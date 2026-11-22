@@ -1,138 +1,300 @@
-<!DOCTYPE html>
+<!doctype html>
+
+<!-- Inicia documento HTML -->
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hist&oacute;rico de Vendas &mdash; Pixel Burguer</title>
-  <meta name="description" content="Registro de comandas encerradas e vendas da lanchonete.">
-  <link rel="stylesheet" href="../assets/css/style.css">
-</head>
-<body>
-  <a class="skip-link" href="#conteudo-principal">Pular para o conte&uacute;do</a>
-  <div class="app-layout">
-    <aside class="sidebar" aria-label="Navegação Administrativa">
-      <div>
-        <a href="admin.html" class="sidebar-brand" title="Pixel Burguer - Painel Admin">
-          <img src="../assets/images/LogoPixelBurguer1.png" alt="Pixel Burguer" class="logo-img">
-        </a>
+  <!-- Inicia cabeçalho documento -->
+  <head>
+    <!-- Define metadados página -->
+    <meta charset="utf-8" />
+    <!-- Define metadados página -->
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <!-- Define título página -->
+    <title>Histórico de Vendas — Pixel Burguer</title>
+    <!-- Define metadados página -->
+    <meta
+      content="Registro de comandas encerradas e vendas da lanchonete."
+      name="description"
+    />
+    <!-- Carrega folha visual -->
+    <link href="/css/style.css" rel="stylesheet" />
+    <!-- Encerra elemento HTML -->
+  </head>
+  <!-- Inicia conteúdo visual -->
+  <body>
+    <!-- Cria ligação navegável -->
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+    <!-- Agrupa elementos visuais -->
+    <div class="app-layout">
+      <!-- Define barra lateral -->
+      <aside aria-label="Navegação Administrativa" class="sidebar">
+        <!-- Agrupa elementos visuais -->
+        <div>
+          <!-- Cria ligação navegável -->
+          <a
+            class="sidebar-brand"
+            href="/admin"
+            title="Pixel Burguer - Painel Admin"
+          >
+            <!-- Exibe imagem ilustrativa -->
+            <img
+              alt="Pixel Burguer"
+              class="logo-img"
+              src="/images/LogoPixelBurguer1.png"
+            />
+            <!-- Encerra elemento HTML -->
+          </a>
+          <!-- Define navegação principal -->
+          <nav class="sidebar-nav">
+            <!-- Cria ligação navegável -->
+            <a class="nav-link" href="/admin" title="Fila de Pedidos (Kanban)">
+              <!-- Exibe ícone visual -->
+              <i
+                aria-hidden="true"
+                class="fa-solid fa-gamepad"
+                style="color: var(--neon-cyan)"
+              ></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Fila de Pedidos</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a
+              aria-current="page"
+              class="nav-link active"
+              href="/historico"
+              title="Histórico de Vendas"
+            >
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-clock-rotate-left"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Histórico</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a class="nav-link" href="/estoque" title="Controle de Estoque">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Controle de Estoque</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a class="nav-link" href="/cardapio" title="Ver Cardápio Público">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-utensils"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Cardápio</span>
+              <!-- Encerra elemento HTML -->
+            </a>
 
-        <nav class="sidebar-nav">
-          <a href="admin.html" class="nav-link" title="Fila de Pedidos (Kanban)">
-            <i class="fa-solid fa-gamepad" aria-hidden="true" style="color: var(--neon-cyan);"></i>
-            <span>Fila de Pedidos</span>
-          </a>
-          <a href="historico.html" class="nav-link active" aria-current="page" title="Histórico de Vendas">
-            <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
-            <span>Histórico</span>
-          </a>
-          <a href="estoque.html" class="nav-link" title="Controle de Estoque">
-            <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
-            <span>Controle de Estoque</span>
-          </a>
-          <a href="cardapio.html" class="nav-link" title="Ver Cardápio Público">
-            <i class="fa-solid fa-utensils" aria-hidden="true"></i>
-            <span>Cardápio</span>
-          </a>
-          <!-- Acesso à nova área infantil diretamente pelo painel. -->
-          <a href="kids.html" class="nav-link nav-link-kids" title="Ver Área Kids">
-            <i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i>
-            <span>Área Kids</span>
-          </a>
-          <a href="index.html" class="nav-link" title="Ir para a Visão do Cliente">
-            <i class="fa-solid fa-store" aria-hidden="true"></i>
-            <span>Voltar ao Salão</span>
-          </a>
-          <a href="login.html" class="nav-link" title="Sair da Conta de Administrador" style="margin-top: 16px; color: #FF2E63;">
-            <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true" style="color: #FF2E63;"></i>
-            <span>Sair do Admin</span>
-          </a>
-        </nav>
-      </div>
-
-      <!-- Rodapé do menu administrativo -->
-      <div class="sidebar-footer">
-        <img src="../assets/images/LogoPixelBurguer1.png" alt="" class="footer-icon" aria-hidden="true">
-        <p class="footer-text">Central de Produção &amp; Pedidos Gamer</p>
-        <div class="accent-line" aria-hidden="true"></div>
-      </div>
-    </aside>
-    <div class="main-content">
-      <main id="conteudo-principal" class="page-container" style="padding-top: 28px;">
-<header class="admin-top-bar">
-          <div class="admin-title-area">
-            <h1>Hist&oacute;rico de Vendas</h1>
-            <p>
-              <i class="fa-solid fa-gamepad" aria-hidden="true" style="color: var(--neon-cyan);"></i>
-              <span>Registro de comandas encerradas e vendas da lanchonete.</span>
-            </p>
-          </div>
-
-          <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
-            <!-- Perfil do Administrador -->
-            <div class="admin-user-profile">
-              <div class="admin-avatar">T</div>
-              <div class="admin-user-info">
-                <span class="admin-user-name">Teste</span>
-              </div>
-            </div>
-          </div>
-        </header>
-
-        <!-- SUB-NAV DE TELAS (ABAS RÁPIDAS) -->
-        <nav class="admin-view-tabs" aria-label="Se&ccedil;&otilde;es Administrativas">
-          <a href="admin.html" class="admin-tab-btn"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>Fila de Pedidos</span></a>
-          <a href="historico.html" class="admin-tab-btn active" aria-current="page"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><span>Hist&oacute;rico</span></a>
-          <a href="estoque.html" class="admin-tab-btn"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span>Controle de Estoque</span></a>
-        </nav>
-<div id="view-historico" class="admin-tab-view" style="margin-top: 40px;">
-          <div class="section-header">
-            <div>
-              <h2 class="section-title">Histórico de Comandas Encerradas</h2>
-              <p style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">
-                Registro completo de todos os pedidos finalizados e contas pagas na lanchonete.
-              </p>
-            </div>
-          </div>
-
-          <div class="history-table-wrapper">
-            <table class="history-table">
-              <thead>
-                <tr>
-                  <th># Pedido</th>
-                  <th>Horário</th>
-                  <th>Mesa</th>
-                  <th>Cliente</th>
-                  <th>Itens Consumidos</th>
-                  <th>Total</th>
-                  <th>Pagamento</th>
-                </tr>
-              </thead>
-              <tbody id="history-table-body">
-                <tr>
-                  <td><strong style="color: var(--neon-cyan);">#1035</strong></td>
-                  <td>18:50</td>
-                  <td><span class="status-tag tag-table">Mesa 06</span></td>
-                  <td><strong>Renata Castro</strong></td>
-                  <td>2x Smash Burger Duplo, 2x Coca-Cola 350ml</td>
-                  <td><strong style="color: #FFF;">R$ 73,80</strong></td>
-                  <td><span style="color: var(--neon-green);">Pago no Cartão de Crédito</span></td>
-                </tr>
-                <tr>
-                  <td><strong style="color: var(--neon-cyan);">#1034</strong></td>
-                  <td>18:30</td>
-                  <td><span class="status-tag tag-counter">Balcão 01</span></td>
-                  <td><strong>Guilherme Santos</strong></td>
-                  <td>1x Combo Duplo Clássico</td>
-                  <td><strong style="color: #FFF;">R$ 42,90</strong></td>
-                  <td><span style="color: var(--neon-green);">Pago no PIX</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+            <!-- Cria ligação navegável -->
+            <a
+              class="nav-link nav-link-kids"
+              href="/kids"
+              title="Ver Área Kids"
+            >
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-puzzle-piece"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Área Kids</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a class="nav-link" href="/" title="Ir para a Visão do Cliente">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-store"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Voltar ao Salão</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a
+              class="nav-link"
+              href="/auth/logout"
+              style="margin-top: 16px; color: #ff2e63"
+              title="Sair da Conta de Administrador"
+            >
+              <!-- Exibe ícone visual -->
+              <i
+                aria-hidden="true"
+                class="fa-solid fa-arrow-right-from-bracket"
+                style="color: #ff2e63"
+              ></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Sair do Admin</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Encerra elemento HTML -->
+          </nav>
+          <!-- Encerra elemento HTML -->
         </div>
 
-              </main>
+        <!-- Agrupa elementos visuais -->
+        <div class="sidebar-footer">
+          <!-- Exibe imagem ilustrativa -->
+          <img
+            alt=""
+            aria-hidden="true"
+            class="footer-icon"
+            src="/images/LogoPixelBurguer1.png"
+          />
+          <!-- Exibe parágrafo informativo -->
+          <p class="footer-text">Central de Produção &amp; Pedidos Gamer</p>
+          <!-- Agrupa elementos visuais -->
+          <div aria-hidden="true" class="accent-line"></div>
+          <!-- Encerra elemento HTML -->
+        </div>
+        <!-- Finaliza elemento atual -->
+      </aside>
+      <!-- Agrupa elementos visuais -->
+      <div class="main-content">
+        <!-- Inicia conteúdo principal -->
+        <main
+          class="page-container"
+          id="conteudo-principal"
+          style="padding-top: 28px"
+        >
+          <!-- Inicia cabeçalho visual -->
+          <header class="admin-top-bar">
+            <!-- Agrupa elementos visuais -->
+            <div class="admin-title-area">
+              <!-- Exibe título principal -->
+              <h1>Histórico de Vendas</h1>
+              <!-- Exibe parágrafo informativo -->
+              <p>
+                <!-- Exibe ícone visual -->
+                <i
+                  aria-hidden="true"
+                  class="fa-solid fa-gamepad"
+                  style="color: var(--neon-cyan)"
+                ></i>
+                <!-- Exibe texto auxiliar -->
+                <span
+                  >Registro de comandas encerradas e vendas da lanchonete.</span
+                >
+                <!-- Encerra elemento HTML -->
+              </p>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Agrupa elementos visuais -->
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                flex-wrap: wrap;
+              "
+            >
+              <!-- Agrupa elementos visuais -->
+              <div class="admin-user-profile">
+                <!-- Agrupa elementos visuais -->
+                <div class="admin-avatar">T</div>
+                <!-- Agrupa elementos visuais -->
+                <div class="admin-user-info">
+                  <!-- Exibe texto auxiliar -->
+                  <span class="admin-user-name">Teste</span>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </div>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Encerra elemento HTML -->
+          </header>
+
+          <!-- Define navegação principal -->
+          <nav aria-label="Seções Administrativas" class="admin-view-tabs">
+            <!-- Cria ligação navegável -->
+            <a class="admin-tab-btn" href="/admin"
+              ><i aria-hidden="true" class="fa-solid fa-layer-group"></i
+              ><span>Fila de Pedidos</span></a
+            >
+            <!-- Cria ligação navegável -->
+            <a
+              aria-current="page"
+              class="admin-tab-btn active"
+              href="/historico"
+              ><i aria-hidden="true" class="fa-solid fa-clock-rotate-left"></i
+              ><span>Histórico</span></a
+            >
+            <!-- Cria ligação navegável -->
+            <a class="admin-tab-btn" href="/estoque"
+              ><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i
+              ><span>Controle de Estoque</span></a
+            >
+            <!-- Encerra elemento HTML -->
+          </nav>
+          <!-- Agrupa elementos visuais -->
+          <div
+            class="admin-tab-view"
+            id="view-historico"
+            style="margin-top: 40px"
+          >
+            <!-- Agrupa elementos visuais -->
+            <div class="section-header">
+              <!-- Agrupa elementos visuais -->
+              <div>
+                <!-- Exibe título secundário -->
+                <h2 class="section-title">Histórico de Comandas Encerradas</h2>
+                <!-- Exibe parágrafo informativo -->
+                <p
+                  style="
+                    color: var(--text-muted);
+                    font-size: 14px;
+                    margin-top: 4px;
+                  "
+                >
+                  Registro completo de todos os pedidos finalizados e contas
+                  pagas na lanchonete.
+                  <!-- Encerra elemento HTML -->
+                </p>
+                <!-- Encerra elemento HTML -->
+              </div>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Agrupa elementos visuais -->
+            <div class="history-table-wrapper">
+              <!-- Inicia tabela informativa -->
+              <table class="history-table">
+                <!-- Cria elemento HTML -->
+                <thead>
+                  <!-- Cria linha tabela -->
+                  <tr>
+                    <!-- Define cabeçalho tabela -->
+                    <th># Pedido</th>
+                    <!-- Define cabeçalho tabela -->
+                    <th>Horário</th>
+                    <!-- Define cabeçalho tabela -->
+                    <th>Mesa</th>
+                    <!-- Define cabeçalho tabela -->
+                    <th>Cliente</th>
+                    <!-- Define cabeçalho tabela -->
+                    <th>Itens Consumidos</th>
+                    <!-- Define cabeçalho tabela -->
+                    <th>Total</th>
+                    <!-- Define cabeçalho tabela -->
+                    <th>Pagamento</th>
+                    <!-- Encerra elemento HTML -->
+                  </tr>
+                  <!-- Finaliza elemento atual -->
+                </thead>
+                <!-- Cria elemento HTML -->
+                <tbody id="history-table-body"></tbody>
+                <!-- Encerra elemento HTML -->
+              </table>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Encerra elemento HTML -->
+          </div>
+          <!-- Encerra elemento HTML -->
+        </main>
+        <!-- Encerra elemento HTML -->
+      </div>
+      <!-- Encerra elemento HTML -->
     </div>
-  </div>
-</body>
+    <!-- Carrega script JavaScript -->
+    <script src="/js/historico.js"></script>
+    <!-- Encerra elemento HTML -->
+  </body>
+  <!-- Encerra elemento HTML -->
 </html>

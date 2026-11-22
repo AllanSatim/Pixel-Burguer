@@ -1,310 +1,624 @@
-<!DOCTYPE html>
+<!doctype html>
+
+<!-- Inicia documento HTML -->
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Meu Pedido na Mesa — Pixel Burguer</title>
-  <meta name="description" content="Atendimento digital da Pixel Burguer. Monte seu pedido, defina a forma de pagamento e receba quentinho na mesa.">
-  <!-- CSS base mantém o layout; o tema abaixo personaliza cores e componentes. -->
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <link rel="stylesheet" href="../assets/css/tema-gamer.css">
-</head>
-<body>
-  <!-- Acessibilidade: permite pular a navegação usando a tecla Tab. -->
-  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+  <!-- Inicia cabeçalho documento -->
+  <head>
+    <!-- Define metadados página -->
+    <meta charset="utf-8" />
+    <!-- Define metadados página -->
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <!-- Define título página -->
+    <title>Meu Pedido na Mesa — Pixel Burguer</title>
+    <!-- Define metadados página -->
+    <meta
+      content="Atendimento digital da Pixel Burguer. Monte seu pedido, defina a forma de pagamento e receba quentinho na mesa."
+      name="description"
+    />
 
-  <!-- Checkout de mesa: coleta identificação e pagamento e apresenta o resumo do pedido. -->
-  <div class="app-layout">
+    <!-- Carrega folha visual -->
+    <link href="/css/style.css" rel="stylesheet" />
+    <!-- Carrega folha visual -->
+    <link href="/css/tema-gamer.css" rel="stylesheet" />
+    <!-- Encerra elemento HTML -->
+  </head>
+  <!-- Inicia conteúdo visual -->
+  <body>
+    <!-- Cria ligação navegável -->
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
 
-    <!-- BARRA LATERAL (SIDEBAR) -->
-    <aside class="sidebar" aria-label="Menu Principal">
-      <div>
-        <a href="index.html" class="sidebar-brand" title="Pixel Burguer - Início">
-          <img src="../assets/images/LogoPixelBurguer1.png" alt="Pixel Burguer" class="logo-img">
-        </a>
+    <!-- Agrupa elementos visuais -->
+    <div class="app-layout">
+      <!-- Define barra lateral -->
+      <aside aria-label="Menu Principal" class="sidebar">
+        <!-- Agrupa elementos visuais -->
+        <div>
+          <!-- Cria ligação navegável -->
+          <a class="sidebar-brand" href="/" title="Pixel Burguer - Início">
+            <!-- Exibe imagem ilustrativa -->
+            <img
+              alt="Pixel Burguer"
+              class="logo-img"
+              src="/images/LogoPixelBurguer1.png"
+            />
+            <!-- Encerra elemento HTML -->
+          </a>
+          <!-- Define navegação principal -->
+          <nav class="sidebar-nav">
+            <!-- Cria ligação navegável -->
+            <a class="nav-link" href="/" title="Página Inicial">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-house"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Início</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a class="nav-link" href="/cardapio" title="Cardápio Completo">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-burger"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Cardápio</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a
+              class="nav-link nav-link-kids"
+              href="/kids"
+              title="Lanches e combos para pequenos gamers"
+            >
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-puzzle-piece"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Área Kids</span
+              ><span aria-hidden="true" class="kids-nav-spark">★</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a
+              class="nav-link active"
+              href="/pedido"
+              title="Meu Pedido na Mesa"
+            >
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-receipt"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Meu Pedido</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a class="nav-link" href="/sobre" title="Sobre a Pixel Burguer">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-circle-info"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Sobre</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a class="nav-link" href="/contato" title="Fale Conosco">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-envelope"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Contato</span>
+              <!-- Encerra elemento HTML -->
+            </a>
 
-        <nav class="sidebar-nav">
-          <a href="index.html" class="nav-link" title="Página Inicial">
-            <i class="fa-solid fa-house" aria-hidden="true"></i>
-            <span>Início</span>
-          </a>
-          <a href="cardapio.html" class="nav-link" title="Cardápio Completo">
-            <i class="fa-solid fa-burger" aria-hidden="true"></i>
-            <span>Cardápio</span>
-          </a>
-          <a href="kids.html" class="nav-link nav-link-kids" title="Lanches e combos para pequenos gamers">
-            <i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i>
-            <span>Área Kids</span><span class="kids-nav-spark" aria-hidden="true">★</span>
-          </a>
-          <a href="pedido.html" class="nav-link active" title="Meu Pedido na Mesa">
-            <i class="fa-solid fa-receipt" aria-hidden="true"></i>
-            <span>Meu Pedido</span>
-          </a>
-          <a href="sobre.html" class="nav-link" title="Sobre a Pixel Burguer">
-            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-            <span>Sobre</span>
-          </a>
-          <a href="contato.html" class="nav-link" title="Fale Conosco">
-            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-            <span>Contato</span>
-          </a>
-          <!-- Link do Administrador inserido no Menu Principal -->
-          <a href="admin.html" class="nav-link nav-link-admin" title="Painel da Cozinha / Administração (Acesso liberado para testes)">
-            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-            <span>Painel Admin</span>
-            <span class="nav-badge-pill">Acesso</span>
-          </a>
-        </nav>
-      </div>
-
-      <!-- Rodapé da barra lateral -->
-      <div class="sidebar-footer">
-        <img src="../assets/images/LogoPixelBurguer1.png" alt="" class="footer-icon" aria-hidden="true">
-        <p class="footer-text">Sabor, qualidade e aquele toque especial em cada mordida.</p>
-        <div class="accent-line" aria-hidden="true"></div>
-      </div>
-    </aside>
-
-    <!-- ÁREA PRINCIPAL -->
-    <div class="main-content">
-
-      <!-- CABEÇALHO SUPERIOR -->
-      <header class="top-header">
-        <div class="search-bar">
-          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-          <input type="search" placeholder="Buscar no cardápio..." aria-label="Buscar produtos no cardápio">
+            <!-- Cria ligação navegável -->
+            <a
+              class="nav-link nav-link-admin"
+              href="/admin"
+              title="Área restrita à administração"
+            >
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-shield-halved"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Painel Admin</span>
+              <!-- Exibe texto auxiliar -->
+              <span class="nav-badge-pill">Acesso</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Encerra elemento HTML -->
+          </nav>
+          <!-- Encerra elemento HTML -->
         </div>
 
-        <div class="header-actions">
-          <a href="pedido.html" class="header-icon-btn" title="Ver pedido da mesa" aria-label="Carrinho zerado">
-            <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
-            <span class="badge-count">0</span>
-          </a>
-          <a href="perfil.html" class="header-icon-btn" title="Minha Conta / Entrar" aria-label="Meu perfil">
-            <i class="fa-regular fa-user" aria-hidden="true"></i>
-          </a>
+        <!-- Agrupa elementos visuais -->
+        <div class="sidebar-footer">
+          <!-- Exibe imagem ilustrativa -->
+          <img
+            alt=""
+            aria-hidden="true"
+            class="footer-icon"
+            src="/images/LogoPixelBurguer1.png"
+          />
+          <!-- Exibe parágrafo informativo -->
+          <p class="footer-text">
+            Sabor, qualidade e aquele toque especial em cada mordida.
+          </p>
+          <!-- Agrupa elementos visuais -->
+          <div aria-hidden="true" class="accent-line"></div>
+          <!-- Encerra elemento HTML -->
         </div>
-      </header>
+        <!-- Finaliza elemento atual -->
+      </aside>
 
-      <!-- CONTEÚDO PRINCIPAL DO PEDIDO -->
-      <main class="page-container" id="conteudo-principal">
-
-        <header class="pedido-header">
-          <h1>Meu Pedido na Mesa</h1>
-          <p>Monte sua comanda, indique sua mesa e simule a finalização. Esta versão ainda não envia pedidos para a cozinha.</p>
+      <!-- Agrupa elementos visuais -->
+      <div class="main-content">
+        <!-- Inicia cabeçalho visual -->
+        <header class="top-header">
+          <!-- Agrupa elementos visuais -->
+          <div class="search-bar">
+            <!-- Exibe ícone visual -->
+            <i aria-hidden="true" class="fa-solid fa-magnifying-glass"></i>
+            <!-- Define campo editável -->
+            <input
+              aria-label="Buscar produtos no cardápio"
+              placeholder="Buscar no cardápio..."
+              type="search"
+            />
+            <!-- Encerra elemento HTML -->
+          </div>
+          <!-- Agrupa elementos visuais -->
+          <div class="header-actions">
+            <!-- Cria ligação navegável -->
+            <a
+              aria-label="Carrinho zerado"
+              class="header-icon-btn"
+              href="/pedido"
+              title="Ver pedido da mesa"
+            >
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-cart-shopping"></i>
+              <!-- Exibe texto auxiliar -->
+              <span class="badge-count">0</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a
+              aria-label="Meu perfil"
+              class="header-icon-btn"
+              href="/perfil"
+              title="Minha Conta / Entrar"
+            >
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-regular fa-user"></i>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Encerra elemento HTML -->
+          </div>
+          <!-- Encerra elemento HTML -->
         </header>
 
-        <form action="#" method="post" class="checkout-grid">
-
-          <!-- COLUNA ESQUERDA: ITENS ZERADOS + IDENTIFICAÇÃO DA MESA + FORMA DE PAGAMENTO -->
-          <div class="checkout-main-col">
-
-            <!-- ITENS SELECIONADOS (ZERADOS INICIALMENTE) -->
-            <section class="checkout-card" aria-label="Itens do Pedido">
-              <div class="checkout-card-header">
-                <i class="fa-solid fa-receipt" aria-hidden="true"></i>
-                <h2 class="checkout-card-title">Itens da Comanda (0 itens)</h2>
-              </div>
-
-              <!-- ESTADO DO CARRINHO ZERADO (Sem informações pré-carregadas) -->
-              <div class="empty-cart-box">
-                <div class="empty-cart-icon" aria-hidden="true">
-                  <i class="fa-solid fa-basket-shopping"></i>
+        <!-- Inicia conteúdo principal -->
+        <main class="page-container" id="conteudo-principal">
+          <!-- Inicia cabeçalho visual -->
+          <header class="pedido-header">
+            <!-- Exibe título principal -->
+            <h1>Meu Pedido na Mesa</h1>
+            <!-- Exibe parágrafo informativo -->
+            <p>
+              Monte sua comanda, indique sua mesa e simule a finalização. Esta
+              versão ainda não envia pedidos para a cozinha.
+            </p>
+            <!-- Encerra elemento HTML -->
+          </header>
+          <!-- Inicia formulário interativo -->
+          <form action="#" class="checkout-grid" method="post">
+            <!-- Agrupa elementos visuais -->
+            <div class="checkout-main-col">
+              <!-- Inicia seção temática -->
+              <section aria-label="Itens do Pedido" class="checkout-card">
+                <!-- Agrupa elementos visuais -->
+                <div class="checkout-card-header">
+                  <!-- Exibe ícone visual -->
+                  <i aria-hidden="true" class="fa-solid fa-receipt"></i>
+                  <!-- Exibe título secundário -->
+                  <h2 class="checkout-card-title">
+                    Itens da Comanda (0 itens)
+                  </h2>
+                  <!-- Encerra elemento HTML -->
                 </div>
-                <h3 class="empty-cart-title">Sua comanda está vazia</h3>
-                <p class="empty-cart-text">
-                  Você ainda não adicionou nenhum hambúrguer, porção ou bebida. Acesse o cardápio para escolher o que vai pedir hoje.
-                </p>
-                <a href="cardapio.html" class="btn btn-primary btn-sm">
-                  <i class="fa-solid fa-utensils" aria-hidden="true"></i>
-                  <span>Explorar Cardápio</span>
-                </a>
-              </div>
 
-              <!-- Estrutura demonstrativa pronta para quando itens forem adicionados via JavaScript pela equipe -->
-              <div id="cart-items-container" class="cart-items-list" hidden>
-                <!-- Os itens adicionados no cardápio serão renderizados aqui dinamicamente -->
-              </div>
-            </section>
-
-            <!-- IDENTIFICAÇÃO DO LOCAL NA LANCHONETE (MESA / SALÃO) -->
-            <section class="checkout-card" aria-label="Identificação da Mesa">
-              <div class="checkout-card-header">
-                <i class="fa-solid fa-chair" aria-hidden="true"></i>
-                <h2 class="checkout-card-title">Identificação do seu Atendimento</h2>
-              </div>
-
-              <div class="table-notice-box">
-                <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-                <span>Este pedido será preparado pela cozinha e servido diretamente na sua mesa no salão.</span>
-              </div>
-
-              <div class="table-id-grid">
-                <div class="form-group">
-                  <label for="table-number" class="form-label">Número da Mesa ou Balcão *</label>
-                  <div class="input-icon-group">
-                    <i class="fa-solid fa-tag" aria-hidden="true"></i>
-                    <input 
-                      type="text" 
-                      id="table-number" 
-                      name="table-number" 
-                      class="form-input" 
-                      placeholder="Ex: Mesa 04 (ou Balcão 02)" 
-                      required>
+                <!-- Agrupa elementos visuais -->
+                <div class="empty-cart-box">
+                  <!-- Agrupa elementos visuais -->
+                  <div aria-hidden="true" class="empty-cart-icon">
+                    <!-- Exibe ícone visual -->
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <!-- Encerra elemento HTML -->
                   </div>
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="empty-cart-title">Sua comanda está vazia</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="empty-cart-text">
+                    Você ainda não adicionou nenhum hambúrguer, porção ou
+                    bebida. Acesse o cardápio para escolher o que vai pedir
+                    hoje.
+                    <!-- Encerra elemento HTML -->
+                  </p>
+                  <!-- Cria ligação navegável -->
+                  <a class="btn btn-primary btn-sm" href="/cardapio">
+                    <!-- Exibe ícone visual -->
+                    <i aria-hidden="true" class="fa-solid fa-utensils"></i>
+                    <!-- Exibe texto auxiliar -->
+                    <span>Explorar Cardápio</span>
+                    <!-- Encerra elemento HTML -->
+                  </a>
+                  <!-- Encerra elemento HTML -->
                 </div>
 
-                <div class="form-group">
-                  <label for="client-name" class="form-label">Nome do Cliente *</label>
-                  <div class="input-icon-group">
-                    <i class="fa-regular fa-user" aria-hidden="true"></i>
-                    <input 
-                      type="text" 
-                      id="client-name" 
-                      name="client-name" 
-                      class="form-input" 
-                      placeholder="Seu nome para a comanda" 
-                      required>
+                <!-- Agrupa elementos visuais -->
+                <div
+                  class="cart-items-list"
+                  hidden=""
+                  id="cart-items-container"
+                >
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </section>
+
+              <!-- Inicia seção temática -->
+              <section aria-label="Identificação da Mesa" class="checkout-card">
+                <!-- Agrupa elementos visuais -->
+                <div class="checkout-card-header">
+                  <!-- Exibe ícone visual -->
+                  <i aria-hidden="true" class="fa-solid fa-chair"></i>
+                  <!-- Exibe título secundário -->
+                  <h2 class="checkout-card-title">
+                    Identificação do seu Atendimento
+                  </h2>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="table-notice-box">
+                  <!-- Exibe ícone visual -->
+                  <i aria-hidden="true" class="fa-solid fa-circle-info"></i>
+                  <!-- Exibe texto auxiliar -->
+                  <span
+                    >Este pedido será preparado pela cozinha e servido
+                    diretamente na sua mesa no salão.</span
+                  >
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="table-id-grid">
+                  <!-- Agrupa elementos visuais -->
+                  <div class="form-group">
+                    <!-- Identifica campo formulário -->
+                    <label class="form-label" for="table-number"
+                      >Número da Mesa ou Balcão *</label
+                    >
+                    <!-- Agrupa elementos visuais -->
+                    <div class="input-icon-group">
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-tag"></i>
+                      <!-- Define campo editável -->
+                      <input
+                        class="form-input"
+                        id="table-number"
+                        name="table-number"
+                        placeholder="Ex: Mesa 04 (ou Balcão 02)"
+                        required=""
+                        type="text"
+                      />
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Encerra elemento HTML -->
                   </div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="form-group">
+                    <!-- Identifica campo formulário -->
+                    <label class="form-label" for="client-name"
+                      >Nome do Cliente *</label
+                    >
+                    <!-- Agrupa elementos visuais -->
+                    <div class="input-icon-group">
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-regular fa-user"></i>
+                      <!-- Define campo editável -->
+                      <input
+                        class="form-input"
+                        id="client-name"
+                        name="client-name"
+                        placeholder="Seu nome para a comanda"
+                        required=""
+                        type="text"
+                      />
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
                 </div>
-              </div>
-            </section>
+                <!-- Encerra elemento HTML -->
+              </section>
 
-            <!-- OBSERVAÇÕES PARA A COZINHA -->
-            <section class="checkout-card" aria-label="Observações para a cozinha">
-              <div class="checkout-card-header">
-                <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
-                <h2 class="checkout-card-title">Observações para a Cozinha</h2>
-              </div>
-
-              <div class="form-group" style="margin-bottom: 0;">
-                <label for="order-notes" class="form-label">
-                  Preferências de preparo (opcional)
-                </label>
-                <textarea id="order-notes" name="order-notes" rows="3" class="form-textarea" placeholder="Ex: Ponto da carne bem passado, tirar a cebola, maionese servida à parte..."></textarea>
-              </div>
-            </section>
-
-            <!-- FORMA DE PAGAMENTO (COMO VAI PAGAR AO PEDIR A CONTA) -->
-            <section class="checkout-card" aria-label="Forma de Pagamento">
-              <div class="checkout-card-header">
-                <i class="fa-solid fa-wallet" aria-hidden="true"></i>
-                <h2 class="checkout-card-title">Forma de Pagamento (Ao Pedir a Conta)</h2>
-              </div>
-
-              <div class="payment-methods-grid">
-
-                <label class="payment-method-card">
-                  <input type="radio" name="payment-method" value="credit" checked style="display: none;">
-                  <i class="fa-regular fa-credit-card" aria-hidden="true"></i>
-                  <span class="payment-method-title">Cartão Crédito</span>
-                </label>
-
-                <label class="payment-method-card">
-                  <input type="radio" name="payment-method" value="debit" style="display: none;">
-                  <i class="fa-solid fa-credit-card" aria-hidden="true"></i>
-                  <span class="payment-method-title">Cartão Débito</span>
-                </label>
-
-                <label class="payment-method-card">
-                  <input type="radio" name="payment-method" value="pix" style="display: none;">
-                  <i class="fa-brands fa-pix" aria-hidden="true"></i>
-                  <span class="payment-method-title">PIX</span>
-                </label>
-
-                <label class="payment-method-card">
-                  <input type="radio" name="payment-method" value="cash" style="display: none;">
-                  <i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i>
-                  <span class="payment-method-title">Dinheiro</span>
-                </label>
-
-              </div>
-
-              <fieldset id="cash-change-options" class="cash-change-options" hidden>
-                <legend class="form-label">Precisa de troco?</legend>
-                <div class="cash-change-choices">
-                  <label>
-                    <input type="radio" name="needs-change" value="no" required>
-                    <span>Não</span>
-                  </label>
-                  <label>
-                    <input type="radio" name="needs-change" value="yes" required>
-                    <span>Sim</span>
-                  </label>
+              <!-- Inicia seção temática -->
+              <section
+                aria-label="Observações para a cozinha"
+                class="checkout-card"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="checkout-card-header">
+                  <!-- Exibe ícone visual -->
+                  <i aria-hidden="true" class="fa-regular fa-comment-dots"></i>
+                  <!-- Exibe título secundário -->
+                  <h2 class="checkout-card-title">
+                    Observações para a Cozinha
+                  </h2>
+                  <!-- Encerra elemento HTML -->
                 </div>
-                <div id="cash-change-amount-group" class="form-group" hidden>
-                  <label for="cash-change-amount" class="form-label">Troco para quanto?</label>
-                  <div class="input-icon-group">
-                    <i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i>
+                <!-- Agrupa elementos visuais -->
+                <div class="form-group" style="margin-bottom: 0">
+                  <!-- Identifica campo formulário -->
+                  <label class="form-label" for="order-notes">
+                    Preferências de preparo (opcional)
+                    <!-- Finaliza elemento atual -->
+                  </label>
+                  <!-- Define entrada textual -->
+                  <textarea
+                    class="form-textarea"
+                    id="order-notes"
+                    name="order-notes"
+                    placeholder="Ex: Ponto da carne bem passado, tirar a cebola, maionese servida à parte..."
+                    rows="3"
+                  ></textarea>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </section>
+
+              <!-- Inicia seção temática -->
+              <section aria-label="Forma de Pagamento" class="checkout-card">
+                <!-- Agrupa elementos visuais -->
+                <div class="checkout-card-header">
+                  <!-- Exibe ícone visual -->
+                  <i aria-hidden="true" class="fa-solid fa-wallet"></i>
+                  <!-- Exibe título secundário -->
+                  <h2 class="checkout-card-title">
+                    Forma de Pagamento (Ao Pedir a Conta)
+                  </h2>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="payment-methods-grid">
+                  <!-- Identifica campo formulário -->
+                  <label class="payment-method-card">
+                    <!-- Define campo editável -->
                     <input
-                      type="number"
-                      id="cash-change-amount"
-                      name="cash-change-amount"
-                      class="form-input"
-                      min="0.01"
-                      step="0.01"
-                      inputmode="decimal"
-                      placeholder="Ex.: 50,00">
+                      checked=""
+                      name="payment-method"
+                      style="display: none"
+                      type="radio"
+                      value="credit"
+                    />
+                    <!-- Exibe ícone visual -->
+                    <i aria-hidden="true" class="fa-regular fa-credit-card"></i>
+                    <!-- Exibe texto auxiliar -->
+                    <span class="payment-method-title">Cartão Crédito</span>
+                    <!-- Finaliza elemento atual -->
+                  </label>
+                  <!-- Identifica campo formulário -->
+                  <label class="payment-method-card">
+                    <!-- Define campo editável -->
+                    <input
+                      name="payment-method"
+                      style="display: none"
+                      type="radio"
+                      value="debit"
+                    />
+                    <!-- Exibe ícone visual -->
+                    <i aria-hidden="true" class="fa-solid fa-credit-card"></i>
+                    <!-- Exibe texto auxiliar -->
+                    <span class="payment-method-title">Cartão Débito</span>
+                    <!-- Finaliza elemento atual -->
+                  </label>
+                  <!-- Identifica campo formulário -->
+                  <label class="payment-method-card">
+                    <!-- Define campo editável -->
+                    <input
+                      name="payment-method"
+                      style="display: none"
+                      type="radio"
+                      value="pix"
+                    />
+                    <!-- Exibe ícone visual -->
+                    <i aria-hidden="true" class="fa-brands fa-pix"></i>
+                    <!-- Exibe texto auxiliar -->
+                    <span class="payment-method-title">PIX</span>
+                    <!-- Finaliza elemento atual -->
+                  </label>
+                  <!-- Identifica campo formulário -->
+                  <label class="payment-method-card">
+                    <!-- Define campo editável -->
+                    <input
+                      name="payment-method"
+                      style="display: none"
+                      type="radio"
+                      value="cash"
+                    />
+                    <!-- Exibe ícone visual -->
+                    <i
+                      aria-hidden="true"
+                      class="fa-solid fa-money-bill-wave"
+                    ></i>
+                    <!-- Exibe texto auxiliar -->
+                    <span class="payment-method-title">Dinheiro</span>
+                    <!-- Finaliza elemento atual -->
+                  </label>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Cria elemento HTML -->
+                <fieldset
+                  class="cash-change-options"
+                  hidden=""
+                  id="cash-change-options"
+                >
+                  <!-- Cria elemento HTML -->
+                  <legend class="form-label">Precisa de troco?</legend>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="cash-change-choices">
+                    <!-- Identifica campo formulário -->
+                    <label>
+                      <!-- Define campo editável -->
+                      <input
+                        name="needs-change"
+                        required=""
+                        type="radio"
+                        value="no"
+                      />
+                      <!-- Exibe texto auxiliar -->
+                      <span>Não</span>
+                      <!-- Finaliza elemento atual -->
+                    </label>
+                    <!-- Identifica campo formulário -->
+                    <label>
+                      <!-- Define campo editável -->
+                      <input
+                        name="needs-change"
+                        required=""
+                        type="radio"
+                        value="yes"
+                      />
+                      <!-- Exibe texto auxiliar -->
+                      <span>Sim</span>
+                      <!-- Finaliza elemento atual -->
+                    </label>
+                    <!-- Encerra elemento HTML -->
                   </div>
+                  <!-- Agrupa elementos visuais -->
+                  <div
+                    class="form-group"
+                    hidden=""
+                    id="cash-change-amount-group"
+                  >
+                    <!-- Identifica campo formulário -->
+                    <label class="form-label" for="cash-change-amount"
+                      >Troco para quanto?</label
+                    >
+                    <!-- Agrupa elementos visuais -->
+                    <div class="input-icon-group">
+                      <!-- Exibe ícone visual -->
+                      <i
+                        aria-hidden="true"
+                        class="fa-solid fa-money-bill-wave"
+                      ></i>
+                      <!-- Define campo editável -->
+                      <input
+                        class="form-input"
+                        id="cash-change-amount"
+                        inputmode="decimal"
+                        min="0.01"
+                        name="cash-change-amount"
+                        placeholder="Ex.: 50,00"
+                        step="0.01"
+                        type="number"
+                      />
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Finaliza elemento atual -->
+                </fieldset>
+                <!-- Agrupa elementos visuais -->
+                <div class="payment-explanation">
+                  <!-- Exibe ícone visual -->
+                  <i aria-hidden="true" class="fa-solid fa-circle-question"></i>
+                  <!-- Exibe texto auxiliar -->
+                  <span>
+                    <!-- Destaca texto importante -->
+                    <strong>Como funciona:</strong> você seleciona a forma de
+                    pagamento agora. Depois que você comer e for pedir a conta,
+                    a equipe já sabe exatamente como você vai pagar, agilizando
+                    seu fechamento na mesa!
+                    <!-- Encerra elemento HTML -->
+                  </span>
+                  <!-- Encerra elemento HTML -->
                 </div>
-              </fieldset>
+                <!-- Encerra elemento HTML -->
+              </section>
+              <!-- Encerra elemento HTML -->
+            </div>
 
-              <div class="payment-explanation">
-                <i class="fa-solid fa-circle-question" aria-hidden="true"></i>
-                <span>
-                  <strong>Como funciona:</strong> você seleciona a forma de pagamento agora. Depois que você comer e for pedir a conta, a equipe já sabe exatamente como você vai pagar, agilizando seu fechamento na mesa!
-                </span>
-              </div>
-            </section>
-
-          </div>
-
-          <!-- COLUNA DIREITA: RESUMO DA COMANDA (ZERADO) -->
-          <div class="checkout-side-col">
-            <aside class="order-summary-card" aria-label="Resumo dos Valores">
-              <h3 class="summary-header">Resumo da Comanda</h3>
-
-              <div class="summary-rows">
-                <div class="summary-row">
-                  <span>Itens selecionados</span>
-                  <span>0 produtos</span>
+            <!-- Agrupa elementos visuais -->
+            <div class="checkout-side-col">
+              <!-- Define barra lateral -->
+              <aside aria-label="Resumo dos Valores" class="order-summary-card">
+                <!-- Exibe subtítulo informativo -->
+                <h3 class="summary-header">Resumo da Comanda</h3>
+                <!-- Agrupa elementos visuais -->
+                <div class="summary-rows">
+                  <!-- Agrupa elementos visuais -->
+                  <div class="summary-row">
+                    <!-- Exibe texto auxiliar -->
+                    <span>Itens selecionados</span>
+                    <!-- Exibe texto auxiliar -->
+                    <span>0 produtos</span>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="summary-row">
+                    <!-- Exibe texto auxiliar -->
+                    <span>Subtotal</span>
+                    <!-- Exibe texto auxiliar -->
+                    <span>R$ 0,00</span>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
                 </div>
-                <div class="summary-row">
-                  <span>Subtotal</span>
-                  <span>R$ 0,00</span>
+                <!-- Agrupa elementos visuais -->
+                <div class="summary-divider"></div>
+                <!-- Agrupa elementos visuais -->
+                <div class="summary-total">
+                  <!-- Exibe texto auxiliar -->
+                  <span>Total a pagar</span>
+                  <!-- Exibe texto auxiliar -->
+                  <span class="summary-total-val">R$ 0,00</span>
+                  <!-- Encerra elemento HTML -->
                 </div>
-              </div>
 
-              <div class="summary-divider"></div>
-
-              <div class="summary-total">
-                <span>Total a pagar</span>
-                <span class="summary-total-val">R$ 0,00</span>
-              </div>
-
-              <!-- Ações -->
-              <div class="summary-buttons">
-                <button type="submit" class="btn btn-primary btn-block btn-lg">
-                  <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
-                  <span>Finalizar Pedido</span>
-                </button>
-                <a href="cardapio.html" class="btn btn-secondary btn-block">
-                  <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                  <span>Escolher no Cardápio</span>
-                </a>
-              </div>
-            </aside>
-          </div>
-
-        </form>
-
-      </main>
+                <!-- Agrupa elementos visuais -->
+                <div class="summary-buttons">
+                  <!-- Adiciona botão interativo -->
+                  <button
+                    class="btn btn-primary btn-block btn-lg"
+                    type="submit"
+                  >
+                    <!-- Exibe ícone visual -->
+                    <i aria-hidden="true" class="fa-solid fa-paper-plane"></i>
+                    <!-- Exibe texto auxiliar -->
+                    <span>Finalizar Pedido</span>
+                    <!-- Encerra elemento HTML -->
+                  </button>
+                  <!-- Cria ligação navegável -->
+                  <a class="btn btn-secondary btn-block" href="/cardapio">
+                    <!-- Exibe ícone visual -->
+                    <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                    <!-- Exibe texto auxiliar -->
+                    <span>Escolher no Cardápio</span>
+                    <!-- Encerra elemento HTML -->
+                  </a>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Finaliza elemento atual -->
+              </aside>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Encerra elemento HTML -->
+          </form>
+          <!-- Encerra elemento HTML -->
+        </main>
+        <!-- Encerra elemento HTML -->
+      </div>
+      <!-- Encerra elemento HTML -->
     </div>
 
-  </div>
-
-  <!-- Primeiro as ações compartilhadas; depois o código específico desta tela. -->
-  <script src="../assets/js/comum.js"></script>
-  <script src="../assets/js/pedido.js"></script>
-</body>
+    <!-- Carrega script JavaScript -->
+    <script src="/js/comum.js"></script>
+    <!-- Carrega script JavaScript -->
+    <script src="/js/pedido.js"></script>
+    <!-- Encerra elemento HTML -->
+  </body>
+  <!-- Encerra elemento HTML -->
 </html>

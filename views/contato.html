@@ -1,229 +1,467 @@
-<!DOCTYPE html>
+<!doctype html>
+
+<!-- Inicia documento HTML -->
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contato &amp; Localização — Pixel Burguer</title>
-  <meta name="description" content="Entre em contato com a Pixel Burguer. Confira nosso endereço, horários de atendimento, WhatsApp e envie sua mensagem.">
-  <!-- CSS base mantém o layout; o tema abaixo personaliza cores e componentes. -->
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <link rel="stylesheet" href="../assets/css/tema-gamer.css">
-</head>
-<body>
-  <!-- Acessibilidade: permite pular a navegação usando a tecla Tab. -->
-  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+  <!-- Inicia cabeçalho documento -->
+  <head>
+    <!-- Define metadados página -->
+    <meta charset="utf-8" />
+    <!-- Define metadados página -->
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <!-- Define título página -->
+    <title>Contato &amp; Localização — Pixel Burguer</title>
+    <!-- Define metadados página -->
+    <meta
+      content="Entre em contato com a Pixel Burguer. Confira nosso endereço, horários de atendimento, WhatsApp e envie sua mensagem."
+      name="description"
+    />
 
-  <!-- Contato: reúne localização, canais de atendimento e formulário de mensagem. -->
-  <div class="app-layout">
+    <!-- Carrega folha visual -->
+    <link href="/css/style.css" rel="stylesheet" />
+    <!-- Carrega folha visual -->
+    <link href="/css/tema-gamer.css" rel="stylesheet" />
+    <!-- Encerra elemento HTML -->
+  </head>
+  <!-- Inicia conteúdo visual -->
+  <body>
+    <!-- Cria ligação navegável -->
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
 
-    <!-- BARRA LATERAL (SIDEBAR) -->
-    <aside class="sidebar" aria-label="Menu Principal">
-      <div>
-        <a href="index.html" class="sidebar-brand" title="Pixel Burguer - Início">
-          <img src="../assets/images/LogoPixelBurguer1.png" alt="Pixel Burguer" class="logo-img">
-        </a>
+    <!-- Agrupa elementos visuais -->
+    <div class="app-layout">
+      <!-- Define barra lateral -->
+      <aside aria-label="Menu Principal" class="sidebar">
+        <!-- Agrupa elementos visuais -->
+        <div>
+          <!-- Cria ligação navegável -->
+          <a class="sidebar-brand" href="/" title="Pixel Burguer - Início">
+            <!-- Exibe imagem ilustrativa -->
+            <img
+              alt="Pixel Burguer"
+              class="logo-img"
+              src="/images/LogoPixelBurguer1.png"
+            />
+            <!-- Encerra elemento HTML -->
+          </a>
+          <!-- Define navegação principal -->
+          <nav class="sidebar-nav">
+            <!-- Cria ligação navegável -->
+            <a class="nav-link" href="/" title="Página Inicial">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-house"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Início</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a class="nav-link" href="/cardapio" title="Ver Cardápio Completo">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-burger"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Cardápio</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a
+              class="nav-link nav-link-kids"
+              href="/kids"
+              title="Lanches e combos para pequenos gamers"
+            >
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-puzzle-piece"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Área Kids</span
+              ><span aria-hidden="true" class="kids-nav-spark">★</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a class="nav-link" href="/pedido" title="Meu Pedido na Mesa">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-receipt"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Meu Pedido</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a class="nav-link" href="/sobre" title="Sobre a Pixel Burguer">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-circle-info"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Sobre</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a class="nav-link active" href="/contato" title="Fale Conosco">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-envelope"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Contato</span>
+              <!-- Encerra elemento HTML -->
+            </a>
 
-        <nav class="sidebar-nav">
-          <a href="index.html" class="nav-link" title="Página Inicial">
-            <i class="fa-solid fa-house" aria-hidden="true"></i>
-            <span>Início</span>
-          </a>
-          <a href="cardapio.html" class="nav-link" title="Ver Cardápio Completo">
-            <i class="fa-solid fa-burger" aria-hidden="true"></i>
-            <span>Cardápio</span>
-          </a>
-          <a href="kids.html" class="nav-link nav-link-kids" title="Lanches e combos para pequenos gamers">
-            <i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i>
-            <span>Área Kids</span><span class="kids-nav-spark" aria-hidden="true">★</span>
-          </a>
-          <a href="pedido.html" class="nav-link" title="Meu Pedido na Mesa">
-            <i class="fa-solid fa-receipt" aria-hidden="true"></i>
-            <span>Meu Pedido</span>
-          </a>
-          <a href="sobre.html" class="nav-link" title="Sobre a Pixel Burguer">
-            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-            <span>Sobre</span>
-          </a>
-          <a href="contato.html" class="nav-link active" title="Fale Conosco">
-            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-            <span>Contato</span>
-          </a>
-          <!-- Link do Administrador inserido no Menu Principal -->
-          <a href="admin.html" class="nav-link nav-link-admin" title="Painel da Cozinha / Administração (Acesso liberado para testes)">
-            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-            <span>Painel Admin</span>
-            <span class="nav-badge-pill">Acesso</span>
-          </a>
-        </nav>
-      </div>
-
-      <!-- Rodapé da barra lateral -->
-      <div class="sidebar-footer">
-        <img src="../assets/images/LogoPixelBurguer1.png" alt="" class="footer-icon" aria-hidden="true">
-        <p class="footer-text">Sabor, qualidade e aquele toque especial em cada mordida.</p>
-        <div class="accent-line" aria-hidden="true"></div>
-      </div>
-    </aside>
-
-    <!-- ÁREA PRINCIPAL -->
-    <div class="main-content">
-
-      <!-- CABEÇALHO SUPERIOR -->
-      <header class="top-header">
-        <div class="search-bar">
-          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-          <input type="search" placeholder="Buscar no cardápio..." aria-label="Buscar produtos no cardápio">
+            <!-- Cria ligação navegável -->
+            <a
+              class="nav-link nav-link-admin"
+              href="/admin"
+              title="Área restrita à administração"
+            >
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-shield-halved"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Painel Admin</span>
+              <!-- Exibe texto auxiliar -->
+              <span class="nav-badge-pill">Acesso</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Encerra elemento HTML -->
+          </nav>
+          <!-- Encerra elemento HTML -->
         </div>
 
-        <div class="header-actions">
-          <a href="pedido.html" class="header-icon-btn" title="Ver pedido da mesa" aria-label="Carrinho zerado">
-            <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
-            <span class="badge-count">0</span>
-          </a>
-          <a href="perfil.html" class="header-icon-btn" title="Minha Conta / Entrar" aria-label="Meu perfil">
-            <i class="fa-regular fa-user" aria-hidden="true"></i>
-          </a>
+        <!-- Agrupa elementos visuais -->
+        <div class="sidebar-footer">
+          <!-- Exibe imagem ilustrativa -->
+          <img
+            alt=""
+            aria-hidden="true"
+            class="footer-icon"
+            src="/images/LogoPixelBurguer1.png"
+          />
+          <!-- Exibe parágrafo informativo -->
+          <p class="footer-text">
+            Sabor, qualidade e aquele toque especial em cada mordida.
+          </p>
+          <!-- Agrupa elementos visuais -->
+          <div aria-hidden="true" class="accent-line"></div>
+          <!-- Encerra elemento HTML -->
         </div>
-      </header>
+        <!-- Finaliza elemento atual -->
+      </aside>
 
-      <!-- CONTEÚDO PRINCIPAL: CONTATO -->
-      <main class="page-container" id="conteudo-principal">
-
-        <header class="contato-header">
-          <h1>Fale Conosco &amp; Onde Estamos</h1>
-          <p>Venha nos visitar no nosso salão físico ou envie uma mensagem com suas dúvidas, sugestões ou reservas.</p>
+      <!-- Agrupa elementos visuais -->
+      <div class="main-content">
+        <!-- Inicia cabeçalho visual -->
+        <header class="top-header">
+          <!-- Agrupa elementos visuais -->
+          <div class="search-bar">
+            <!-- Exibe ícone visual -->
+            <i aria-hidden="true" class="fa-solid fa-magnifying-glass"></i>
+            <!-- Define campo editável -->
+            <input
+              aria-label="Buscar produtos no cardápio"
+              placeholder="Buscar no cardápio..."
+              type="search"
+            />
+            <!-- Encerra elemento HTML -->
+          </div>
+          <!-- Agrupa elementos visuais -->
+          <div class="header-actions">
+            <!-- Cria ligação navegável -->
+            <a
+              aria-label="Carrinho zerado"
+              class="header-icon-btn"
+              href="/pedido"
+              title="Ver pedido da mesa"
+            >
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-cart-shopping"></i>
+              <!-- Exibe texto auxiliar -->
+              <span class="badge-count">0</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a
+              aria-label="Meu perfil"
+              class="header-icon-btn"
+              href="/perfil"
+              title="Minha Conta / Entrar"
+            >
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-regular fa-user"></i>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Encerra elemento HTML -->
+          </div>
+          <!-- Encerra elemento HTML -->
         </header>
 
-        <div class="contato-grid">
-
-          <!-- COLUNA ESQUERDA: INFORMAÇÕES DE CONTATO -->
-          <div class="contato-info-col">
-
-            <!-- Card 1: Endereço da Lanchonete -->
-            <article class="contato-info-card">
-              <div class="contato-info-icon" aria-hidden="true">
-                <i class="fa-solid fa-location-dot"></i>
-              </div>
-              <div class="contato-info-content">
-                <h3>Nosso Endereço Físico</h3>
-                <p><strong>Pixel Burguer — Salão Principal</strong></p>
-                <p>Rua dos Burgers, 120 - Centro Gastronômico</p>
-                <p>São Paulo - SP • CEP 01310-100</p>
-              </div>
-            </article>
-
-            <!-- Card 2: Horários de Funcionamento -->
-            <article class="contato-info-card">
-              <div class="contato-info-icon" aria-hidden="true">
-                <i class="fa-regular fa-clock"></i>
-              </div>
-              <div class="contato-info-content">
-                <h3>Horários de Atendimento no Salão</h3>
-                <p><strong>Terça a Quinta:</strong> 18h00 às 23h00</p>
-                <p><strong>Sexta e Sábado:</strong> 18h00 às 00h00</p>
-                <p><strong>Domingo:</strong> 18h00 às 23h30</p>
-                <p style="color: #F87171;">Segundas-feiras: Fechado para descanso</p>
-              </div>
-            </article>
-
-            <!-- Card 3: Telefone e WhatsApp -->
-            <article class="contato-info-card">
-              <div class="contato-info-icon" aria-hidden="true">
-                <i class="fa-solid fa-phone"></i>
-              </div>
-              <div class="contato-info-content">
-                <h3>Telefone &amp; WhatsApp</h3>
-                <p>WhatsApp da Lanchonete: <strong>(11) 98765-4321</strong></p>
-                <p>Telefone Fixo: (11) 3456-7890</p>
-                <p>Atendimento durante o horário de funcionamento</p>
-              </div>
-            </article>
-
-            <!-- Card 4: E-mail -->
-            <article class="contato-info-card">
-              <div class="contato-info-icon" aria-hidden="true">
-                <i class="fa-regular fa-envelope"></i>
-              </div>
-              <div class="contato-info-content">
-                <h3>E-mail de Contato</h3>
-                <p><strong>contato@burguerexpress.com.br</strong></p>
-                <p>eventos@burguerexpress.com.br</p>
-              </div>
-            </article>
-
-          </div>
-
-          <!-- COLUNA DIREITA: FORMULÁRIO DE MENSAGEM -->
-          <div class="contato-form-card">
-            <h2 class="contato-form-title">Envie sua mensagem</h2>
-            <p class="contato-form-desc">Tem uma dúvida sobre o cardápio, sugestão ou elogio? Preencha os campos abaixo.</p>
-
-            <form action="#" method="post">
-
-              <!-- Nome -->
-              <div class="form-group">
-                <label for="contact-name" class="form-label">Nome Completo *</label>
-                <div class="input-icon-group">
-                  <i class="fa-regular fa-user" aria-hidden="true"></i>
-                  <input type="text" id="contact-name" name="name" class="form-input" placeholder="Seu nome" required>
+        <!-- Inicia conteúdo principal -->
+        <main class="page-container" id="conteudo-principal">
+          <!-- Inicia cabeçalho visual -->
+          <header class="contato-header">
+            <!-- Exibe título principal -->
+            <h1>Fale Conosco &amp; Onde Estamos</h1>
+            <!-- Exibe parágrafo informativo -->
+            <p>
+              Venha nos visitar no nosso salão físico ou envie uma mensagem com
+              suas dúvidas, sugestões ou reservas.
+            </p>
+            <!-- Encerra elemento HTML -->
+          </header>
+          <!-- Agrupa elementos visuais -->
+          <div class="contato-grid">
+            <!-- Agrupa elementos visuais -->
+            <div class="contato-info-col">
+              <!-- Inicia cartão conteúdo -->
+              <article class="contato-info-card">
+                <!-- Agrupa elementos visuais -->
+                <div aria-hidden="true" class="contato-info-icon">
+                  <!-- Exibe ícone visual -->
+                  <i class="fa-solid fa-location-dot"></i>
+                  <!-- Encerra elemento HTML -->
                 </div>
-              </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="contato-info-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3>Nosso Endereço Físico</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p><strong>Pixel Burguer — Salão Principal</strong></p>
+                  <!-- Exibe parágrafo informativo -->
+                  <p>Rua dos Burgers, 120 - Centro Gastronômico</p>
+                  <!-- Exibe parágrafo informativo -->
+                  <p>São Paulo - SP • CEP 01310-100</p>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
 
-              <!-- Grid E-mail e Telefone -->
-              <div class="contato-form-grid">
+              <!-- Inicia cartão conteúdo -->
+              <article class="contato-info-card">
+                <!-- Agrupa elementos visuais -->
+                <div aria-hidden="true" class="contato-info-icon">
+                  <!-- Exibe ícone visual -->
+                  <i class="fa-regular fa-clock"></i>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="contato-info-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3>Horários de Atendimento no Salão</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p><strong>Terça a Quinta:</strong> 18h00 às 23h00</p>
+                  <!-- Exibe parágrafo informativo -->
+                  <p><strong>Sexta e Sábado:</strong> 18h00 às 00h00</p>
+                  <!-- Exibe parágrafo informativo -->
+                  <p><strong>Domingo:</strong> 18h00 às 23h30</p>
+                  <!-- Exibe parágrafo informativo -->
+                  <p style="color: #f87171">
+                    Segundas-feiras: Fechado para descanso
+                  </p>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+
+              <!-- Inicia cartão conteúdo -->
+              <article class="contato-info-card">
+                <!-- Agrupa elementos visuais -->
+                <div aria-hidden="true" class="contato-info-icon">
+                  <!-- Exibe ícone visual -->
+                  <i class="fa-solid fa-phone"></i>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="contato-info-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3>Telefone &amp; WhatsApp</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p>
+                    WhatsApp da Lanchonete: <strong>(11) 98765-4321</strong>
+                  </p>
+                  <!-- Exibe parágrafo informativo -->
+                  <p>Telefone Fixo: (11) 3456-7890</p>
+                  <!-- Exibe parágrafo informativo -->
+                  <p>Atendimento durante o horário de funcionamento</p>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+
+              <!-- Inicia cartão conteúdo -->
+              <article class="contato-info-card">
+                <!-- Agrupa elementos visuais -->
+                <div aria-hidden="true" class="contato-info-icon">
+                  <!-- Exibe ícone visual -->
+                  <i class="fa-regular fa-envelope"></i>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="contato-info-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3>E-mail de Contato</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p><strong>contato@burguerexpress.com.br</strong></p>
+                  <!-- Exibe parágrafo informativo -->
+                  <p>eventos@burguerexpress.com.br</p>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+              <!-- Encerra elemento HTML -->
+            </div>
+
+            <!-- Agrupa elementos visuais -->
+            <div class="contato-form-card">
+              <!-- Exibe título secundário -->
+              <h2 class="contato-form-title">Envie sua mensagem</h2>
+              <!-- Exibe parágrafo informativo -->
+              <p class="contato-form-desc">
+                Tem uma dúvida sobre o cardápio, sugestão ou elogio? Preencha os
+                campos abaixo.
+              </p>
+              <!-- Inicia formulário interativo -->
+              <form action="#" method="post">
+                <!-- Agrupa elementos visuais -->
                 <div class="form-group">
-                  <label for="contact-email" class="form-label">E-mail *</label>
+                  <!-- Identifica campo formulário -->
+                  <label class="form-label" for="contact-name"
+                    >Nome Completo *</label
+                  >
+                  <!-- Agrupa elementos visuais -->
                   <div class="input-icon-group">
-                    <i class="fa-regular fa-envelope" aria-hidden="true"></i>
-                    <input type="email" id="contact-email" name="email" class="form-input" placeholder="seu@email.com" required>
+                    <!-- Exibe ícone visual -->
+                    <i aria-hidden="true" class="fa-regular fa-user"></i>
+                    <!-- Define campo editável -->
+                    <input
+                      class="form-input"
+                      id="contact-name"
+                      name="name"
+                      placeholder="Seu nome"
+                      required=""
+                      type="text"
+                    />
+                    <!-- Encerra elemento HTML -->
                   </div>
+                  <!-- Encerra elemento HTML -->
                 </div>
 
+                <!-- Agrupa elementos visuais -->
+                <div class="contato-form-grid">
+                  <!-- Agrupa elementos visuais -->
+                  <div class="form-group">
+                    <!-- Identifica campo formulário -->
+                    <label class="form-label" for="contact-email"
+                      >E-mail *</label
+                    >
+                    <!-- Agrupa elementos visuais -->
+                    <div class="input-icon-group">
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-regular fa-envelope"></i>
+                      <!-- Define campo editável -->
+                      <input
+                        class="form-input"
+                        id="contact-email"
+                        name="email"
+                        placeholder="seu@email.com"
+                        required=""
+                        type="email"
+                      />
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="form-group">
+                    <!-- Identifica campo formulário -->
+                    <label class="form-label" for="contact-phone"
+                      >Telefone / WhatsApp</label
+                    >
+                    <!-- Agrupa elementos visuais -->
+                    <div class="input-icon-group">
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-phone"></i>
+                      <!-- Define campo editável -->
+                      <input
+                        class="form-input"
+                        id="contact-phone"
+                        name="phone"
+                        placeholder="(11) 99999-9999"
+                        type="tel"
+                      />
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+
+                <!-- Agrupa elementos visuais -->
                 <div class="form-group">
-                  <label for="contact-phone" class="form-label">Telefone / WhatsApp</label>
-                  <div class="input-icon-group">
-                    <i class="fa-solid fa-phone" aria-hidden="true"></i>
-                    <input type="tel" id="contact-phone" name="phone" class="form-input" placeholder="(11) 99999-9999">
-                  </div>
+                  <!-- Identifica campo formulário -->
+                  <label class="form-label" for="contact-subject"
+                    >Motivo do Contato *</label
+                  >
+                  <!-- Adiciona seletor interativo -->
+                  <select
+                    class="form-select"
+                    id="contact-subject"
+                    name="subject"
+                  >
+                    <!-- Define alternativa selecionável -->
+                    <option value="duvida">
+                      Dúvida sobre o cardápio ou ingredientes
+                    </option>
+                    <!-- Define alternativa selecionável -->
+                    <option value="elogio">
+                      Elogio ao atendimento da lanchonete
+                    </option>
+                    <!-- Define alternativa selecionável -->
+                    <option value="sugestao">Sugestão de melhoria</option>
+                    <!-- Define alternativa selecionável -->
+                    <option value="reserva">
+                      Reserva de mesa para grupos ou aniversários
+                    </option>
+                    <!-- Define alternativa selecionável -->
+                    <option value="outro">Outro assunto</option>
+                    <!-- Encerra elemento HTML -->
+                  </select>
+                  <!-- Encerra elemento HTML -->
                 </div>
-              </div>
 
-              <!-- Assunto -->
-              <div class="form-group">
-                <label for="contact-subject" class="form-label">Motivo do Contato *</label>
-                <select id="contact-subject" name="subject" class="form-select">
-                  <option value="duvida">Dúvida sobre o cardápio ou ingredientes</option>
-                  <option value="elogio">Elogio ao atendimento da lanchonete</option>
-                  <option value="sugestao">Sugestão de melhoria</option>
-                  <option value="reserva">Reserva de mesa para grupos ou aniversários</option>
-                  <option value="outro">Outro assunto</option>
-                </select>
-              </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="form-group">
+                  <!-- Identifica campo formulário -->
+                  <label class="form-label" for="contact-message"
+                    >Mensagem *</label
+                  >
+                  <!-- Define entrada textual -->
+                  <textarea
+                    class="form-textarea"
+                    id="contact-message"
+                    name="message"
+                    placeholder="Escreva aqui sua mensagem detalhada..."
+                    required=""
+                    rows="4"
+                  ></textarea>
+                  <!-- Encerra elemento HTML -->
+                </div>
 
-              <!-- Mensagem -->
-              <div class="form-group">
-                <label for="contact-message" class="form-label">Mensagem *</label>
-                <textarea id="contact-message" name="message" rows="4" class="form-textarea" placeholder="Escreva aqui sua mensagem detalhada..." required></textarea>
-              </div>
-
-              <!-- Botão Enviar -->
-              <button type="submit" class="btn btn-primary btn-block btn-lg">
-                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
-                <span>Enviar Mensagem</span>
-              </button>
-
-            </form>
+                <!-- Adiciona botão interativo -->
+                <button class="btn btn-primary btn-block btn-lg" type="submit">
+                  <!-- Exibe ícone visual -->
+                  <i aria-hidden="true" class="fa-solid fa-paper-plane"></i>
+                  <!-- Exibe texto auxiliar -->
+                  <span>Enviar Mensagem</span>
+                  <!-- Encerra elemento HTML -->
+                </button>
+                <!-- Encerra elemento HTML -->
+              </form>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Encerra elemento HTML -->
           </div>
-
-        </div>
-
-      </main>
+          <!-- Encerra elemento HTML -->
+        </main>
+        <!-- Encerra elemento HTML -->
+      </div>
+      <!-- Encerra elemento HTML -->
     </div>
 
-  </div>
-
-  <!-- Primeiro as ações compartilhadas; depois o código específico desta tela. -->
-  <script src="../assets/js/comum.js"></script>
-  <script src="../assets/js/contato.js"></script>
-</body>
+    <!-- Carrega script JavaScript -->
+    <script src="/js/comum.js"></script>
+    <!-- Carrega script JavaScript -->
+    <script src="/js/contato.js"></script>
+    <!-- Encerra elemento HTML -->
+  </body>
+  <!-- Encerra elemento HTML -->
 </html>

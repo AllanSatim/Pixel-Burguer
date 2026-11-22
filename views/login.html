@@ -1,185 +1,316 @@
-<!DOCTYPE html>
+<!doctype html>
+
+<!-- Inicia documento HTML -->
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Check-in do Jogador — Pixel Burguer</title>
-  <meta name="description" content="Conecte sua mesa para fazer pedidos sem complicação na Pixel Burguer.">
-  <!-- CSS base mantém o layout; o tema abaixo personaliza cores e componentes. -->
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <link rel="stylesheet" href="../assets/css/tema-gamer.css">
-</head>
-<body>
-  <!-- Acessibilidade: permite pular a navegação usando a tecla Tab. -->
-  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+  <!-- Inicia cabeçalho documento -->
+  <head>
+    <!-- Define metadados página -->
+    <meta charset="utf-8" />
+    <!-- Define metadados página -->
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <!-- Define título página -->
+    <title>Check-in do Jogador — Pixel Burguer</title>
+    <!-- Define metadados página -->
+    <meta
+      content="Conecte sua mesa para fazer pedidos sem complicação na Pixel Burguer."
+      name="description"
+    />
 
-  <!-- Acesso: alterna entre identificação de cliente e formulário administrativo. -->
-  <!-- ===================================================================
-       CONTROLES DE ABA EM PURO CSS (Zero JavaScript)
-       Alterna entre: Cliente (Sem senha) e Administrador (Com senha)
-       =================================================================== -->
-  <input type="radio" name="auth-mode" id="auth-tab-client" class="auth-toggle-radios" checked>
-  <input type="radio" name="auth-mode" id="auth-tab-admin" class="auth-toggle-radios">
+    <!-- Carrega folha visual -->
+    <link href="/css/style.css" rel="stylesheet" />
+    <!-- Carrega folha visual -->
+    <link href="/css/tema-gamer.css" rel="stylesheet" />
+    <!-- Encerra elemento HTML -->
+  </head>
+  <!-- Inicia conteúdo visual -->
+  <body>
+    <!-- Cria ligação navegável -->
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
 
-  <main class="auth-wrapper" id="conteudo-principal">
-    <div class="auth-card">
+    <!-- Define campo editável -->
+    <input
+      checked=""
+      class="auth-toggle-radios"
+      id="auth-tab-client"
+      name="auth-mode"
+      type="radio"
+    />
+    <!-- Define campo editável -->
+    <input
+      class="auth-toggle-radios"
+      id="auth-tab-admin"
+      name="auth-mode"
+      type="radio"
+    />
+    <!-- Inicia conteúdo principal -->
+    <main class="auth-wrapper" id="conteudo-principal">
+      <!-- Agrupa elementos visuais -->
+      <div class="auth-card">
+        <!-- Inicia cabeçalho visual -->
+        <header class="auth-header">
+          <!-- Cria ligação navegável -->
+          <a
+            class="auth-logo-link"
+            href="/"
+            title="Voltar para a página inicial"
+          >
+            <!-- Exibe imagem ilustrativa -->
+            <img
+              alt="Pixel Burguer"
+              class="auth-logo-img"
+              src="/images/LogoPixelBurguer1.png"
+            />
+            <!-- Encerra elemento HTML -->
+          </a>
+          <!-- Exibe título principal -->
+          <h1 class="auth-title">Portal Gamer</h1>
+          <!-- Exibe parágrafo informativo -->
+          <p class="auth-subtitle">
+            Selecione seu tipo de acesso para continuar
+          </p>
+          <!-- Encerra elemento HTML -->
+        </header>
 
-      <!-- CABEÇALHO GAMER COM LOGO -->
-      <header class="auth-header">
-        <a href="index.html" class="auth-logo-link" title="Voltar para a página inicial">
-          <img src="../assets/images/LogoPixelBurguer1.png" alt="Pixel Burguer" class="auth-logo-img">
+        <!-- Define navegação principal -->
+        <nav aria-label="Tipo de Acesso" class="auth-nav-tabs">
+          <!-- Identifica campo formulário -->
+          <label
+            class="auth-tab-btn"
+            for="auth-tab-client"
+            id="tab-label-client"
+            title="Login de cliente sem senha"
+          >
+            <!-- Exibe ícone visual -->
+            <i aria-hidden="true" class="fa-solid fa-gamepad"></i>
+            <!-- Exibe texto auxiliar -->
+            <span>Cliente na Mesa</span>
+            <!-- Finaliza elemento atual -->
+          </label>
+          <!-- Identifica campo formulário -->
+          <label
+            class="auth-tab-btn"
+            for="auth-tab-admin"
+            id="tab-label-admin"
+            title="Login de administrador com senha"
+          >
+            <!-- Exibe ícone visual -->
+            <i aria-hidden="true" class="fa-solid fa-shield-halved"></i>
+            <!-- Exibe texto auxiliar -->
+            <span>Painel Admin</span>
+            <!-- Finaliza elemento atual -->
+          </label>
+          <!-- Encerra elemento HTML -->
+        </nav>
+
+        <!-- Inicia seção temática -->
+        <section id="section-client-login">
+          <!-- Agrupa elementos visuais -->
+          <div class="gamer-banner-notice">
+            <!-- Exibe ícone visual -->
+            <i aria-hidden="true" class="fa-solid fa-bolt"></i>
+            <!-- Agrupa elementos visuais -->
+            <div>
+              <!-- Destaca texto importante -->
+              <strong>Acesso rápido sem senha!</strong>
+              <!-- Exibe texto auxiliar -->
+              <span
+                >Basta colocar seu nome e o número da sua mesa para abrir o
+                cardápio e pedir.</span
+              >
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Encerra elemento HTML -->
+          </div>
+          <!-- Inicia formulário interativo -->
+          <form action="/auth/cliente" class="auth-form" method="post">
+            <!-- Agrupa elementos visuais -->
+            <div class="form-group">
+              <!-- Identifica campo formulário -->
+              <label class="form-label" for="client-name">
+                <!-- Exibe texto auxiliar -->
+                <span>Seu Nome ou Gamer Tag *</span>
+                <!-- Exibe texto auxiliar -->
+                <span class="label-badge">Player</span>
+                <!-- Finaliza elemento atual -->
+              </label>
+              <!-- Agrupa elementos visuais -->
+              <div class="input-icon-group">
+                <!-- Exibe ícone visual -->
+                <i aria-hidden="true" class="fa-solid fa-user-ninja"></i>
+                <!-- Define campo editável -->
+                <input
+                  autocomplete="name"
+                  class="form-input"
+                  id="client-name"
+                  name="cliente_nome"
+                  placeholder="Ex: Vitor, Lucas, Gamer01..."
+                  required=""
+                  type="text"
+                />
+                <!-- Encerra elemento HTML -->
+              </div>
+              <!-- Encerra elemento HTML -->
+            </div>
+
+            <!-- Agrupa elementos visuais -->
+            <div class="form-group">
+              <!-- Identifica campo formulário -->
+              <label class="form-label" for="client-table">
+                <!-- Exibe texto auxiliar -->
+                <span>Número da sua Mesa ou Balcão *</span>
+                <!-- Exibe texto auxiliar -->
+                <span class="label-badge">Mesa</span>
+                <!-- Finaliza elemento atual -->
+              </label>
+              <!-- Agrupa elementos visuais -->
+              <div class="input-icon-group">
+                <!-- Exibe ícone visual -->
+                <i aria-hidden="true" class="fa-solid fa-chair"></i>
+                <!-- Define campo editável -->
+                <input
+                  class="form-input"
+                  id="client-table"
+                  name="numero_mesa"
+                  placeholder="Ex: Mesa 04 (ou Balcão 02)"
+                  required=""
+                  type="text"
+                />
+                <!-- Encerra elemento HTML -->
+              </div>
+              <!-- Encerra elemento HTML -->
+            </div>
+
+            <!-- Adiciona botão interativo -->
+            <button
+              class="btn btn-gamer-cyan btn-block btn-lg"
+              style="margin-top: 14px"
+              type="submit"
+            >
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-gamepad"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Conectar na Mesa &amp; Abrir Cardápio</span>
+              <!-- Encerra elemento HTML -->
+            </button>
+            <!-- Encerra elemento HTML -->
+          </form>
+          <!-- Encerra elemento HTML -->
+        </section>
+
+        <!-- Inicia seção temática -->
+        <section id="section-admin-login" style="display: none">
+          <!-- Agrupa elementos visuais -->
+          <div class="admin-banner-notice">
+            <!-- Exibe ícone visual -->
+            <i aria-hidden="true" class="fa-solid fa-shield-halved"></i>
+            <!-- Agrupa elementos visuais -->
+            <div>
+              <!-- Destaca texto importante -->
+              <strong>Acesso Restrito ao Administrador</strong>
+              <!-- Exibe texto auxiliar -->
+              <span
+                >Área restrita. Entre com seu usuário e senha de
+                administrador.</span
+              >
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Encerra elemento HTML -->
+          </div>
+          <!-- Inicia formulário interativo -->
+          <form action="/auth/admin" class="auth-form" method="post">
+            <!-- Agrupa elementos visuais -->
+            <div class="form-group">
+              <!-- Identifica campo formulário -->
+              <label class="form-label" for="admin-user-input"
+                >Usuário ou E-mail Admin</label
+              >
+              <!-- Agrupa elementos visuais -->
+              <div class="input-icon-group">
+                <!-- Exibe ícone visual -->
+                <i aria-hidden="true" class="fa-solid fa-user-shield"></i>
+                <!-- Define campo editável -->
+                <input
+                  class="form-input"
+                  id="admin-user-input"
+                  name="admin_user"
+                  required=""
+                  type="text"
+                  value="admin"
+                />
+                <!-- Encerra elemento HTML -->
+              </div>
+              <!-- Encerra elemento HTML -->
+            </div>
+
+            <!-- Agrupa elementos visuais -->
+            <div class="form-group">
+              <!-- Identifica campo formulário -->
+              <label class="form-label" for="admin-pass-input">
+                <!-- Exibe texto auxiliar -->
+                <span>Senha do Administrador *</span>
+                <!-- Exibe texto auxiliar -->
+                <span class="label-badge badge-lock"
+                  ><i class="fa-solid fa-lock"></i> Requer Senha</span
+                >
+                <!-- Finaliza elemento atual -->
+              </label>
+              <!-- Agrupa elementos visuais -->
+              <div class="input-icon-group">
+                <!-- Exibe ícone visual -->
+                <i aria-hidden="true" class="fa-solid fa-key"></i>
+                <!-- Define campo editável -->
+                <input
+                  class="form-input"
+                  id="admin-pass-input"
+                  name="admin_password"
+                  placeholder="Digite sua senha..."
+                  required=""
+                  type="password"
+                />
+                <!-- Encerra elemento HTML -->
+              </div>
+              <!-- Encerra elemento HTML -->
+            </div>
+
+            <!-- Adiciona botão interativo -->
+            <button
+              class="btn btn-gamer-purple btn-block btn-lg"
+              style="margin-top: 14px"
+              type="submit"
+            >
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-unlock-keyhole"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Entrar no Painel Admin</span>
+              <!-- Encerra elemento HTML -->
+            </button>
+            <!-- Encerra elemento HTML -->
+          </form>
+          <!-- Encerra elemento HTML -->
+        </section>
+        <!-- Encerra elemento HTML -->
+      </div>
+
+      <!-- Agrupa elementos visuais -->
+      <div class="auth-back-home">
+        <!-- Cria ligação navegável -->
+        <a class="auth-back-link" href="/">
+          <!-- Exibe ícone visual -->
+          <i aria-hidden="true" class="fa-solid fa-arrow-left"></i>
+          <!-- Exibe texto auxiliar -->
+          <span>Voltar para o Salão Principal</span>
+          <!-- Encerra elemento HTML -->
         </a>
-        <h1 class="auth-title">Portal Gamer</h1>
-        <p class="auth-subtitle">Selecione seu tipo de acesso para continuar</p>
-      </header>
+        <!-- Encerra elemento HTML -->
+      </div>
+      <!-- Encerra elemento HTML -->
+    </main>
 
-      <!-- SELETOR DE ABAS PURO CSS -->
-      <nav class="auth-nav-tabs" aria-label="Tipo de Acesso">
-        <label for="auth-tab-client" class="auth-tab-btn" id="tab-label-client" title="Login de cliente sem senha">
-          <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
-          <span>Cliente na Mesa</span>
-        </label>
-        <label for="auth-tab-admin" class="auth-tab-btn" id="tab-label-admin" title="Login de administrador com senha">
-          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-          <span>Painel Admin</span>
-        </label>
-      </nav>
-
-      <!-- ===================================================================
-           SEÇÃO 1: LOGIN DO CLIENTE (SEM SENHA - APENAS NOME E MESA)
-           =================================================================== -->
-      <section id="section-client-login">
-        
-        <div class="gamer-banner-notice">
-          <i class="fa-solid fa-bolt" aria-hidden="true"></i>
-          <div>
-            <strong>Acesso rápido sem senha!</strong>
-            <span>Basta colocar seu nome e o número da sua mesa para abrir o cardápio e pedir.</span>
-          </div>
-        </div>
-
-        <form action="cardapio.html" method="get" class="auth-form">
-
-          <!-- Campo Nome do Jogador / Cliente -->
-          <div class="form-group">
-            <label for="client-name" class="form-label">
-              <span>Seu Nome ou Gamer Tag *</span>
-              <span class="label-badge">Player</span>
-            </label>
-            <div class="input-icon-group">
-              <i class="fa-solid fa-user-ninja" aria-hidden="true"></i>
-              <input 
-                type="text" 
-                id="client-name" 
-                name="cliente_nome" 
-                class="form-input" 
-                placeholder="Ex: Vitor, Lucas, Gamer01..." 
-                required 
-                autocomplete="name">
-            </div>
-          </div>
-
-          <!-- Campo Número da Mesa -->
-          <div class="form-group">
-            <label for="client-table" class="form-label">
-              <span>Número da sua Mesa ou Balcão *</span>
-              <span class="label-badge">Mesa</span>
-            </label>
-            <div class="input-icon-group">
-              <i class="fa-solid fa-chair" aria-hidden="true"></i>
-              <input 
-                type="text" 
-                id="client-table" 
-                name="numero_mesa" 
-                class="form-input" 
-                placeholder="Ex: Mesa 04 (ou Balcão 02)" 
-                required>
-            </div>
-          </div>
-
-          <!-- Botão Entrar na Mesa -->
-          <button type="submit" class="btn btn-gamer-cyan btn-block btn-lg" style="margin-top: 14px;">
-            <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
-            <span>Conectar na Mesa &amp; Abrir Cardápio</span>
-          </button>
-
-        </form>
-
-      </section>
-
-      <!-- ===================================================================
-           SEÇÃO 2: LOGIN DO ADMINISTRADOR (RESTRITO COM SENHA)
-           =================================================================== -->
-      <section id="section-admin-login" style="display: none;">
-
-        <div class="admin-banner-notice">
-          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-          <div>
-            <strong>Acesso Restrito ao Administrador</strong>
-            <span>Protótipo visual sem autenticação. Não digite senhas reais; acesso somente para demonstração.</span>
-          </div>
-        </div>
-
-        <form action="admin.html" method="get" class="auth-form">
-
-          <!-- Campo Usuário Admin -->
-          <div class="form-group">
-            <label for="admin-user-input" class="form-label">Usuário ou E-mail Admin</label>
-            <div class="input-icon-group">
-              <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
-              <input 
-                type="text" 
-                id="admin-user-input" 
-                name="admin_user" 
-                class="form-input" 
-                value="admin"
-                required>
-            </div>
-          </div>
-
-          <!-- Campo Senha do Admin (Apenas no Painel do Administrador!) -->
-          <div class="form-group">
-            <label for="admin-pass-input" class="form-label">
-              <span>Senha do Administrador *</span>
-              <span class="label-badge badge-lock"><i class="fa-solid fa-lock"></i> Requer Senha</span>
-            </label>
-            <div class="input-icon-group">
-              <i class="fa-solid fa-key" aria-hidden="true"></i>
-              <input 
-                type="password" 
-                id="admin-pass-input" 
-                name="admin_password" 
-                class="form-input" 
-                placeholder="Digite sua senha..." 
-                required>
-            </div>
-          </div>
-
-          <!-- Botão Entrar Admin -->
-          <button type="submit" class="btn btn-gamer-purple btn-block btn-lg" style="margin-top: 14px;">
-            <i class="fa-solid fa-unlock-keyhole" aria-hidden="true"></i>
-            <span>Entrar no Painel Admin</span>
-          </button>
-
-        </form>
-
-      </section>
-
-    </div>
-
-    <!-- LINK PARA VOLTAR AO INÍCIO -->
-    <div class="auth-back-home">
-      <a href="index.html" class="auth-back-link">
-        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-        <span>Voltar para o Salão Principal</span>
-      </a>
-    </div>
-  </main>
-
-  <!-- Espaço reservado para implementação JavaScript pelos membros da equipe -->
-  <!-- Primeiro as ações compartilhadas; depois o código específico desta tela. -->
-  <script src="../assets/js/comum.js"></script>
-  <script src="../assets/js/login.js"></script>
-
-</body>
+    <!-- Carrega script JavaScript -->
+    <script src="/js/comum.js"></script>
+    <!-- Carrega script JavaScript -->
+    <script src="/js/login.js"></script>
+    <!-- Encerra elemento HTML -->
+  </body>
+  <!-- Encerra elemento HTML -->
 </html>

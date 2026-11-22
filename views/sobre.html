@@ -1,196 +1,393 @@
-<!DOCTYPE html>
+<!doctype html>
+
+<!-- Inicia documento HTML -->
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sobre Nós — Pixel Burguer</title>
-  <meta name="description" content="Conheça a Pixel Burguer, nossa paixão por hambúrgueres artesanais e o ambiente gamer na medida.">
-  <!-- CSS base mantém o layout; o tema abaixo personaliza cores e componentes. -->
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <link rel="stylesheet" href="../assets/css/tema-gamer.css">
-</head>
-<body>
-  <!-- Acessibilidade: permite pular a navegação usando a tecla Tab. -->
-  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+  <!-- Inicia cabeçalho documento -->
+  <head>
+    <!-- Define metadados página -->
+    <meta charset="utf-8" />
+    <!-- Define metadados página -->
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <!-- Define título página -->
+    <title>Sobre Nós — Pixel Burguer</title>
+    <!-- Define metadados página -->
+    <meta
+      content="Conheça a Pixel Burguer, nossa paixão por hambúrgueres artesanais e o ambiente gamer na medida."
+      name="description"
+    />
 
-  <!-- Sobre: apresenta a história, valores e proposta da Pixel Burguer. -->
-  <div class="app-layout">
+    <!-- Carrega folha visual -->
+    <link href="/css/style.css" rel="stylesheet" />
+    <!-- Carrega folha visual -->
+    <link href="/css/tema-gamer.css" rel="stylesheet" />
+    <!-- Encerra elemento HTML -->
+  </head>
+  <!-- Inicia conteúdo visual -->
+  <body>
+    <!-- Cria ligação navegável -->
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
 
-    <!-- BARRA LATERAL (SIDEBAR) -->
-    <aside class="sidebar" aria-label="Menu Principal">
-      <div>
-        <a href="index.html" class="sidebar-brand" title="Pixel Burguer - Início">
-          <img src="../assets/images/LogoPixelBurguer1.png" alt="Pixel Burguer" class="logo-img">
-        </a>
+    <!-- Agrupa elementos visuais -->
+    <div class="app-layout">
+      <!-- Define barra lateral -->
+      <aside aria-label="Menu Principal" class="sidebar">
+        <!-- Agrupa elementos visuais -->
+        <div>
+          <!-- Cria ligação navegável -->
+          <a class="sidebar-brand" href="/" title="Pixel Burguer - Início">
+            <!-- Exibe imagem ilustrativa -->
+            <img
+              alt="Pixel Burguer"
+              class="logo-img"
+              src="/images/LogoPixelBurguer1.png"
+            />
+            <!-- Encerra elemento HTML -->
+          </a>
+          <!-- Define navegação principal -->
+          <nav class="sidebar-nav">
+            <!-- Cria ligação navegável -->
+            <a class="nav-link" href="/" title="Página Inicial">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-house"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Início</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a class="nav-link" href="/cardapio" title="Ver Cardápio Completo">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-burger"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Cardápio</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a
+              class="nav-link nav-link-kids"
+              href="/kids"
+              title="Lanches e combos para pequenos gamers"
+            >
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-puzzle-piece"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Área Kids</span
+              ><span aria-hidden="true" class="kids-nav-spark">★</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a class="nav-link" href="/pedido" title="Meu Pedido na Mesa">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-receipt"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Meu Pedido</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a
+              class="nav-link active"
+              href="/sobre"
+              title="Sobre a Pixel Burguer"
+            >
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-circle-info"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Sobre</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a class="nav-link" href="/contato" title="Fale Conosco">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-envelope"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Contato</span>
+              <!-- Encerra elemento HTML -->
+            </a>
 
-        <nav class="sidebar-nav">
-          <a href="index.html" class="nav-link" title="Página Inicial">
-            <i class="fa-solid fa-house" aria-hidden="true"></i>
-            <span>Início</span>
-          </a>
-          <a href="cardapio.html" class="nav-link" title="Ver Cardápio Completo">
-            <i class="fa-solid fa-burger" aria-hidden="true"></i>
-            <span>Cardápio</span>
-          </a>
-          <a href="kids.html" class="nav-link nav-link-kids" title="Lanches e combos para pequenos gamers">
-            <i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i>
-            <span>Área Kids</span><span class="kids-nav-spark" aria-hidden="true">★</span>
-          </a>
-          <a href="pedido.html" class="nav-link" title="Meu Pedido na Mesa">
-            <i class="fa-solid fa-receipt" aria-hidden="true"></i>
-            <span>Meu Pedido</span>
-          </a>
-          <a href="sobre.html" class="nav-link active" title="Sobre a Pixel Burguer">
-            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-            <span>Sobre</span>
-          </a>
-          <a href="contato.html" class="nav-link" title="Fale Conosco">
-            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-            <span>Contato</span>
-          </a>
-          <!-- Link do Administrador inserido no Menu Principal -->
-          <a href="admin.html" class="nav-link nav-link-admin" title="Painel da Cozinha / Administração (Acesso liberado para testes)">
-            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-            <span>Painel Admin</span>
-            <span class="nav-badge-pill">Acesso</span>
-          </a>
-        </nav>
-      </div>
-
-      <!-- Rodapé da barra lateral -->
-      <div class="sidebar-footer">
-        <img src="../assets/images/LogoPixelBurguer1.png" alt="" class="footer-icon" aria-hidden="true">
-        <p class="footer-text">Sabor, qualidade e aquele toque especial em cada mordida.</p>
-        <div class="accent-line" aria-hidden="true"></div>
-      </div>
-    </aside>
-
-    <!-- ÁREA PRINCIPAL -->
-    <div class="main-content">
-
-      <!-- CABEÇALHO SUPERIOR -->
-      <header class="top-header">
-        <div class="search-bar">
-          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-          <input type="search" placeholder="Buscar no cardápio..." aria-label="Buscar produtos no cardápio">
+            <!-- Cria ligação navegável -->
+            <a
+              class="nav-link nav-link-admin"
+              href="/admin"
+              title="Área restrita à administração"
+            >
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-shield-halved"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Painel Admin</span>
+              <!-- Exibe texto auxiliar -->
+              <span class="nav-badge-pill">Acesso</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Encerra elemento HTML -->
+          </nav>
+          <!-- Encerra elemento HTML -->
         </div>
 
-        <div class="header-actions">
-          <a href="pedido.html" class="header-icon-btn" title="Ver pedido da mesa" aria-label="Carrinho zerado">
-            <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
-            <span class="badge-count">0</span>
-          </a>
-          <a href="perfil.html" class="header-icon-btn" title="Minha Conta / Entrar" aria-label="Meu perfil">
-            <i class="fa-regular fa-user" aria-hidden="true"></i>
-          </a>
-        </div>
-      </header>
-
-      <!-- CONTEÚDO PRINCIPAL: SOBRE -->
-      <main class="page-container" id="conteudo-principal">
-
-        <!-- DESTAQUE PRINCIPAL -->
-        <section class="sobre-hero">
-          <span class="sobre-tag">Nossa Identidade &amp; Propósito</span>
-          <h1>A paixão pelo hambúrguer artesanal feito para saborear <span>no salão</span></h1>
-          <p>
-            A Pixel Burguer nasceu com o compromisso de unir a autenticidade do hambúrguer artesanal na brasa com a praticidade de uma experiência moderna e um toque de cultura gamer.
+        <!-- Agrupa elementos visuais -->
+        <div class="sidebar-footer">
+          <!-- Exibe imagem ilustrativa -->
+          <img
+            alt=""
+            aria-hidden="true"
+            class="footer-icon"
+            src="/images/LogoPixelBurguer1.png"
+          />
+          <!-- Exibe parágrafo informativo -->
+          <p class="footer-text">
+            Sabor, qualidade e aquele toque especial em cada mordida.
           </p>
-        </section>
-
-        <!-- HISTÓRIA E ESPAÇO FÍSICO -->
-        <div class="sobre-grid-two">
-
-          <article class="sobre-card">
-            <div class="sobre-card-icon" aria-hidden="true">
-              <i class="fa-solid fa-fire-flame-curved"></i>
-            </div>
-            <h2>Nossa História</h2>
-            <p>
-              Iniciamos nossa jornada com o sonho de resgatar o sabor verdadeiro da carne grelhada na temperatura exata, longe do padrão industrializado dos fast foods tradicionais.
-            </p>
-            <p>
-              Cada receita foi testada exaustivamente para alcançar o equilíbrio ideal entre crocância, suculência e textura, escolhendo produtores locais e pães brioche assados todos os dias na primeira hora da manhã.
-            </p>
-          </article>
-
-          <article class="sobre-card">
-            <div class="sobre-card-icon" aria-hidden="true">
-              <i class="fa-solid fa-store"></i>
-            </div>
-            <h2>Nosso Espaço Físico</h2>
-            <p>
-              Criamos uma lanchonete acolhedora com iluminação quente, ambiente industrial contemporâneo e música selecionada para receber famílias, amigos e apreciadores de boa gastronomia.
-            </p>
-            <p>
-              Em cada mesa, você tem acesso ao nosso atendente virtual: você marca seus lanches, escolhe a forma de pagamento e quando for pedir a conta, a equipe já saberá como finalizar seu atendimento sem esperas.
-            </p>
-          </article>
-
+          <!-- Agrupa elementos visuais -->
+          <div aria-hidden="true" class="accent-line"></div>
+          <!-- Encerra elemento HTML -->
         </div>
+        <!-- Finaliza elemento atual -->
+      </aside>
 
-        <!-- NOSSOS DIFERENCIAIS -->
-        <section class="pillars-section" aria-label="Nossos Diferenciais">
-          <div class="section-header">
-            <h2 class="section-title">Nossos Diferenciais</h2>
+      <!-- Agrupa elementos visuais -->
+      <div class="main-content">
+        <!-- Inicia cabeçalho visual -->
+        <header class="top-header">
+          <!-- Agrupa elementos visuais -->
+          <div class="search-bar">
+            <!-- Exibe ícone visual -->
+            <i aria-hidden="true" class="fa-solid fa-magnifying-glass"></i>
+            <!-- Define campo editável -->
+            <input
+              aria-label="Buscar produtos no cardápio"
+              placeholder="Buscar no cardápio..."
+              type="search"
+            />
+            <!-- Encerra elemento HTML -->
+          </div>
+          <!-- Agrupa elementos visuais -->
+          <div class="header-actions">
+            <!-- Cria ligação navegável -->
+            <a
+              aria-label="Carrinho zerado"
+              class="header-icon-btn"
+              href="/pedido"
+              title="Ver pedido da mesa"
+            >
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-cart-shopping"></i>
+              <!-- Exibe texto auxiliar -->
+              <span class="badge-count">0</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a
+              aria-label="Meu perfil"
+              class="header-icon-btn"
+              href="/perfil"
+              title="Minha Conta / Entrar"
+            >
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-regular fa-user"></i>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Encerra elemento HTML -->
+          </div>
+          <!-- Encerra elemento HTML -->
+        </header>
+
+        <!-- Inicia conteúdo principal -->
+        <main class="page-container" id="conteudo-principal">
+          <!-- Inicia seção temática -->
+          <section class="sobre-hero">
+            <!-- Exibe texto auxiliar -->
+            <span class="sobre-tag">Nossa Identidade &amp; Propósito</span>
+            <!-- Exibe título principal -->
+            <h1>
+              A paixão pelo hambúrguer artesanal feito para saborear
+              <span>no salão</span>
+            </h1>
+            <!-- Exibe parágrafo informativo -->
+            <p>
+              A Pixel Burguer nasceu com o compromisso de unir a autenticidade
+              do hambúrguer artesanal na brasa com a praticidade de uma
+              experiência moderna e um toque de cultura gamer.
+              <!-- Encerra elemento HTML -->
+            </p>
+            <!-- Encerra elemento HTML -->
+          </section>
+
+          <!-- Agrupa elementos visuais -->
+          <div class="sobre-grid-two">
+            <!-- Inicia cartão conteúdo -->
+            <article class="sobre-card">
+              <!-- Agrupa elementos visuais -->
+              <div aria-hidden="true" class="sobre-card-icon">
+                <!-- Exibe ícone visual -->
+                <i class="fa-solid fa-fire-flame-curved"></i>
+                <!-- Encerra elemento HTML -->
+              </div>
+              <!-- Exibe título secundário -->
+              <h2>Nossa História</h2>
+              <!-- Exibe parágrafo informativo -->
+              <p>
+                Iniciamos nossa jornada com o sonho de resgatar o sabor
+                verdadeiro da carne grelhada na temperatura exata, longe do
+                padrão industrializado dos fast foods tradicionais.
+                <!-- Encerra elemento HTML -->
+              </p>
+              <!-- Exibe parágrafo informativo -->
+              <p>
+                Cada receita foi testada exaustivamente para alcançar o
+                equilíbrio ideal entre crocância, suculência e textura,
+                escolhendo produtores locais e pães brioche assados todos os
+                dias na primeira hora da manhã.
+                <!-- Encerra elemento HTML -->
+              </p>
+              <!-- Encerra elemento HTML -->
+            </article>
+            <!-- Inicia cartão conteúdo -->
+            <article class="sobre-card">
+              <!-- Agrupa elementos visuais -->
+              <div aria-hidden="true" class="sobre-card-icon">
+                <!-- Exibe ícone visual -->
+                <i class="fa-solid fa-store"></i>
+                <!-- Encerra elemento HTML -->
+              </div>
+              <!-- Exibe título secundário -->
+              <h2>Nosso Espaço Físico</h2>
+              <!-- Exibe parágrafo informativo -->
+              <p>
+                Criamos uma lanchonete acolhedora com iluminação quente,
+                ambiente industrial contemporâneo e música selecionada para
+                receber famílias, amigos e apreciadores de boa gastronomia.
+                <!-- Encerra elemento HTML -->
+              </p>
+              <!-- Exibe parágrafo informativo -->
+              <p>
+                Em cada mesa, você tem acesso ao nosso atendente virtual: você
+                marca seus lanches, escolhe a forma de pagamento e quando for
+                pedir a conta, a equipe já saberá como finalizar seu atendimento
+                sem esperas.
+                <!-- Encerra elemento HTML -->
+              </p>
+              <!-- Encerra elemento HTML -->
+            </article>
+            <!-- Encerra elemento HTML -->
           </div>
 
-          <div class="pillars-grid">
-
-            <div class="pillar-card">
-              <div class="pillar-icon" aria-hidden="true">
-                <i class="fa-solid fa-drumstick-bite"></i>
-              </div>
-              <h3>Blend 100% Nobre</h3>
-              <p>Carnes de cortes selecionados moídas diariamente, temperadas apenas com sal de parrilla e pimenta do reino moída na hora.</p>
+          <!-- Inicia seção temática -->
+          <section aria-label="Nossos Diferenciais" class="pillars-section">
+            <!-- Agrupa elementos visuais -->
+            <div class="section-header">
+              <!-- Exibe título secundário -->
+              <h2 class="section-title">Nossos Diferenciais</h2>
+              <!-- Encerra elemento HTML -->
             </div>
-
-            <div class="pillar-card">
-              <div class="pillar-icon" aria-hidden="true">
-                <i class="fa-solid fa-seedling"></i>
+            <!-- Agrupa elementos visuais -->
+            <div class="pillars-grid">
+              <!-- Agrupa elementos visuais -->
+              <div class="pillar-card">
+                <!-- Agrupa elementos visuais -->
+                <div aria-hidden="true" class="pillar-icon">
+                  <!-- Exibe ícone visual -->
+                  <i class="fa-solid fa-drumstick-bite"></i>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Exibe subtítulo informativo -->
+                <h3>Blend 100% Nobre</h3>
+                <!-- Exibe parágrafo informativo -->
+                <p>
+                  Carnes de cortes selecionados moídas diariamente, temperadas
+                  apenas com sal de parrilla e pimenta do reino moída na hora.
+                </p>
+                <!-- Encerra elemento HTML -->
               </div>
-              <h3>Ingredientes Frescos</h3>
-              <p>Queijo cheddar autêntico fatiado, bacon curado e defumado naturalmente e hortaliças frescas entregues todos os dias.</p>
-            </div>
-
-            <div class="pillar-card">
-              <div class="pillar-icon" aria-hidden="true">
-                <i class="fa-solid fa-mobile-screen-button"></i>
+              <!-- Agrupa elementos visuais -->
+              <div class="pillar-card">
+                <!-- Agrupa elementos visuais -->
+                <div aria-hidden="true" class="pillar-icon">
+                  <!-- Exibe ícone visual -->
+                  <i class="fa-solid fa-seedling"></i>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Exibe subtítulo informativo -->
+                <h3>Ingredientes Frescos</h3>
+                <!-- Exibe parágrafo informativo -->
+                <p>
+                  Queijo cheddar autêntico fatiado, bacon curado e defumado
+                  naturalmente e hortaliças frescas entregues todos os dias.
+                </p>
+                <!-- Encerra elemento HTML -->
               </div>
-              <h3>Atendimento Virtual</h3>
-              <p>Sem filas no balcão: você faz o pedido na mesa pelo cardápio digital e acompanha a produção diretamente com a cozinha.</p>
-            </div>
-
-            <div class="pillar-card">
-              <div class="pillar-icon" aria-hidden="true">
-                <i class="fa-solid fa-puzzle-piece"></i>
+              <!-- Agrupa elementos visuais -->
+              <div class="pillar-card">
+                <!-- Agrupa elementos visuais -->
+                <div aria-hidden="true" class="pillar-icon">
+                  <!-- Exibe ícone visual -->
+                  <i class="fa-solid fa-mobile-screen-button"></i>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Exibe subtítulo informativo -->
+                <h3>Atendimento Virtual</h3>
+                <!-- Exibe parágrafo informativo -->
+                <p>
+                  Sem filas no balcão: você faz o pedido na mesa pelo cardápio
+                  digital e acompanha a produção diretamente com a cozinha.
+                </p>
+                <!-- Encerra elemento HTML -->
               </div>
-              <h3>Área Kids</h3>
-              <p>Um espaço especial no cardápio para os pequenos, com mini burgers, combos e sobremesas que deixam a experiência em família ainda mais divertida.</p>
+              <!-- Agrupa elementos visuais -->
+              <div class="pillar-card">
+                <!-- Agrupa elementos visuais -->
+                <div aria-hidden="true" class="pillar-icon">
+                  <!-- Exibe ícone visual -->
+                  <i class="fa-solid fa-puzzle-piece"></i>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Exibe subtítulo informativo -->
+                <h3>Área Kids</h3>
+                <!-- Exibe parágrafo informativo -->
+                <p>
+                  Um espaço especial no cardápio para os pequenos, com mini
+                  burgers, combos e sobremesas que deixam a experiência em
+                  família ainda mais divertida.
+                </p>
+                <!-- Encerra elemento HTML -->
+              </div>
+              <!-- Encerra elemento HTML -->
             </div>
+            <!-- Encerra elemento HTML -->
+          </section>
 
+          <!-- Agrupa elementos visuais -->
+          <div class="sobre-cta-card">
+            <!-- Agrupa elementos visuais -->
+            <div class="sobre-cta-text">
+              <!-- Exibe subtítulo informativo -->
+              <h3>Preparado para saborear o verdadeiro hambúrguer?</h3>
+              <!-- Exibe parágrafo informativo -->
+              <p>
+                Explore nosso cardápio completo e monte seu pedido no salão da
+                Pixel Burguer.
+              </p>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Cria ligação navegável -->
+            <a class="btn btn-primary" href="/cardapio">
+              <!-- Exibe texto auxiliar -->
+              <span>Ver Cardápio</span>
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-arrow-right"></i>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Encerra elemento HTML -->
           </div>
-        </section>
-
-        <!-- CTA FINAL -->
-        <div class="sobre-cta-card">
-          <div class="sobre-cta-text">
-            <h3>Preparado para saborear o verdadeiro hambúrguer?</h3>
-            <p>Explore nosso cardápio completo e monte seu pedido no salão da Pixel Burguer.</p>
-          </div>
-          <a href="cardapio.html" class="btn btn-primary">
-            <span>Ver Cardápio</span>
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </a>
-        </div>
-
-      </main>
+          <!-- Encerra elemento HTML -->
+        </main>
+        <!-- Encerra elemento HTML -->
+      </div>
+      <!-- Encerra elemento HTML -->
     </div>
 
-  </div>
-
-  <!-- Primeiro as ações compartilhadas; depois o código específico desta tela. -->
-  <script src="../assets/js/comum.js"></script>
-  <script src="../assets/js/sobre.js"></script>
-</body>
+    <!-- Carrega script JavaScript -->
+    <script src="/js/comum.js"></script>
+    <!-- Carrega script JavaScript -->
+    <script src="/js/sobre.js"></script>
+    <!-- Encerra elemento HTML -->
+  </body>
+  <!-- Encerra elemento HTML -->
 </html>
