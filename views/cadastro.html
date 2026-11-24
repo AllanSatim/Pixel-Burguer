@@ -1,160 +1,259 @@
-<!DOCTYPE html>
+<!doctype html>
+
+<!-- Inicia documento HTML -->
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Criar Conta — Pixel Burguer</title>
-  <meta name="description" content="Cadastre-se na Pixel Burguer para acompanhar seus pedidos e aproveitar novidades exclusivas.">
-  <!-- CSS base mantém o layout; o tema abaixo personaliza cores e componentes. -->
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <link rel="stylesheet" href="../assets/css/tema-gamer.css">
-</head>
-<body>
-  <!-- Acessibilidade: permite pular a navegação usando a tecla Tab. -->
-  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+  <!-- Inicia cabeçalho documento -->
+  <head>
+    <!-- Define metadados página -->
+    <meta charset="utf-8" />
+    <!-- Define metadados página -->
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <!-- Define título página -->
+    <title>Criar Conta — Pixel Burguer</title>
+    <!-- Define metadados página -->
+    <meta
+      content="Cadastre-se na Pixel Burguer para acompanhar seus pedidos e aproveitar novidades exclusivas."
+      name="description"
+    />
 
-  <!-- Cadastro: coleta dados de contato e credenciais para uma nova conta. -->
-  <main class="auth-wrapper" id="conteudo-principal">
-    <div class="auth-card-signup">
+    <!-- Carrega folha visual -->
+    <link href="/css/style.css" rel="stylesheet" />
+    <!-- Carrega folha visual -->
+    <link href="/css/tema-gamer.css" rel="stylesheet" />
+    <!-- Encerra elemento HTML -->
+  </head>
+  <!-- Inicia conteúdo visual -->
+  <body>
+    <!-- Cria ligação navegável -->
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
 
-      <!-- CABEÇALHO COM LOGO -->
-      <header class="auth-header">
-        <a href="index.html" class="auth-logo-link" title="Voltar para a página inicial">
-          <img src="../assets/images/LogoPixelBurguer1.png" alt="Pixel Burguer" class="auth-logo-img">
-        </a>
-        <h1 class="auth-title">Crie sua conta</h1>
-        <p class="auth-subtitle">Preencha os dados abaixo para fazer seus pedidos rapidamente</p>
-      </header>
+    <!-- Inicia conteúdo principal -->
+    <main class="auth-wrapper" id="conteudo-principal">
+      <!-- Agrupa elementos visuais -->
+      <div class="auth-card-signup">
+        <!-- Inicia cabeçalho visual -->
+        <header class="auth-header">
+          <!-- Cria ligação navegável -->
+          <a
+            class="auth-logo-link"
+            href="/"
+            title="Voltar para a página inicial"
+          >
+            <!-- Exibe imagem ilustrativa -->
+            <img
+              alt="Pixel Burguer"
+              class="auth-logo-img"
+              src="/images/LogoPixelBurguer1.png"
+            />
+            <!-- Encerra elemento HTML -->
+          </a>
+          <!-- Exibe título principal -->
+          <h1 class="auth-title">Crie sua conta</h1>
+          <!-- Exibe parágrafo informativo -->
+          <p class="auth-subtitle">
+            Preencha os dados abaixo para fazer seus pedidos rapidamente
+          </p>
+          <!-- Encerra elemento HTML -->
+        </header>
 
-      <!-- ESPAÇO VISUAL PARA MENSAGENS DE VALIDAÇÃO FUTURAS -->
-      <div id="signup-feedback" class="auth-alert-area" aria-live="polite">
-        <!-- Exemplo visual preparado para validação futura via JavaScript -->
-        <div class="alert-box alert-info" role="status">
-          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-          <span>Todos os campos com asterisco (*) são de preenchimento obrigatório.</span>
+        <!-- Agrupa elementos visuais -->
+        <div aria-live="polite" class="auth-alert-area" id="signup-feedback">
+          <!-- Agrupa elementos visuais -->
+          <div class="alert-box alert-info" role="status">
+            <!-- Exibe ícone visual -->
+            <i aria-hidden="true" class="fa-solid fa-circle-info"></i>
+            <!-- Exibe texto auxiliar -->
+            <span
+              >Todos os campos com asterisco (*) são de preenchimento
+              obrigatório.</span
+            >
+            <!-- Encerra elemento HTML -->
+          </div>
+          <!-- Encerra elemento HTML -->
         </div>
+
+        <!-- Inicia formulário interativo -->
+        <form action="/auth/cadastro" class="auth-form" method="post">
+          <!-- Agrupa elementos visuais -->
+          <div class="form-group">
+            <!-- Identifica campo formulário -->
+            <label class="form-label" for="signup-name">Nome Completo *</label>
+            <!-- Agrupa elementos visuais -->
+            <div class="input-icon-group">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-regular fa-user"></i>
+              <!-- Define campo editável -->
+              <input
+                autocomplete="name"
+                class="form-input"
+                id="signup-name"
+                name="fullname"
+                placeholder="Seu nome completo"
+                required=""
+                type="text"
+              />
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Encerra elemento HTML -->
+          </div>
+
+          <!-- Agrupa elementos visuais -->
+          <div class="form-row">
+            <!-- Agrupa elementos visuais -->
+            <div class="form-group">
+              <!-- Identifica campo formulário -->
+              <label class="form-label" for="signup-email">E-mail *</label>
+              <!-- Agrupa elementos visuais -->
+              <div class="input-icon-group">
+                <!-- Exibe ícone visual -->
+                <i aria-hidden="true" class="fa-regular fa-envelope"></i>
+                <!-- Define campo editável -->
+                <input
+                  autocomplete="email"
+                  class="form-input"
+                  id="signup-email"
+                  name="email"
+                  placeholder="seu@email.com"
+                  required=""
+                  type="email"
+                />
+                <!-- Encerra elemento HTML -->
+              </div>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Agrupa elementos visuais -->
+            <div class="form-group">
+              <!-- Identifica campo formulário -->
+              <label class="form-label" for="signup-phone"
+                >Telefone / WhatsApp *</label
+              >
+              <!-- Agrupa elementos visuais -->
+              <div class="input-icon-group">
+                <!-- Exibe ícone visual -->
+                <i aria-hidden="true" class="fa-solid fa-phone"></i>
+                <!-- Define campo editável -->
+                <input
+                  autocomplete="tel"
+                  class="form-input"
+                  id="signup-phone"
+                  name="phone"
+                  placeholder="(11) 99999-9999"
+                  required=""
+                  type="tel"
+                />
+                <!-- Encerra elemento HTML -->
+              </div>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Encerra elemento HTML -->
+          </div>
+
+          <!-- Agrupa elementos visuais -->
+          <div class="form-row">
+            <!-- Agrupa elementos visuais -->
+            <div class="form-group">
+              <!-- Identifica campo formulário -->
+              <label class="form-label" for="signup-password">Senha *</label>
+              <!-- Agrupa elementos visuais -->
+              <div class="input-icon-group">
+                <!-- Exibe ícone visual -->
+                <i aria-hidden="true" class="fa-solid fa-lock"></i>
+                <!-- Define campo editável -->
+                <input
+                  autocomplete="new-password"
+                  class="form-input"
+                  id="signup-password"
+                  name="password"
+                  placeholder="Mínimo 6 caracteres"
+                  required=""
+                  type="password"
+                />
+                <!-- Encerra elemento HTML -->
+              </div>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Agrupa elementos visuais -->
+            <div class="form-group">
+              <!-- Identifica campo formulário -->
+              <label class="form-label" for="signup-confirm-password"
+                >Confirmar Senha *</label
+              >
+              <!-- Agrupa elementos visuais -->
+              <div class="input-icon-group">
+                <!-- Exibe ícone visual -->
+                <i aria-hidden="true" class="fa-solid fa-shield-halved"></i>
+                <!-- Define campo editável -->
+                <input
+                  autocomplete="new-password"
+                  class="form-input"
+                  id="signup-confirm-password"
+                  name="confirm_password"
+                  placeholder="Repita a senha"
+                  required=""
+                  type="password"
+                />
+                <!-- Encerra elemento HTML -->
+              </div>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Encerra elemento HTML -->
+          </div>
+
+          <!-- Agrupa elementos visuais -->
+          <div class="form-terms">
+            <!-- Define campo editável -->
+            <input id="terms-agree" name="terms" required="" type="checkbox" />
+            <!-- Identifica campo formulário -->
+            <label for="terms-agree">
+              Li e concordo com os <a href="#">Termos de Uso</a> e a
+              <a href="#">Política de Privacidade</a> da Pixel Burguer.
+              <!-- Finaliza elemento atual -->
+            </label>
+            <!-- Encerra elemento HTML -->
+          </div>
+
+          <!-- Adiciona botão interativo -->
+          <button class="btn btn-primary btn-block btn-lg" type="submit">
+            <!-- Exibe texto auxiliar -->
+            <span>Cadastrar</span>
+            <!-- Exibe ícone visual -->
+            <i aria-hidden="true" class="fa-solid fa-user-plus"></i>
+            <!-- Encerra elemento HTML -->
+          </button>
+          <!-- Encerra elemento HTML -->
+        </form>
+
+        <!-- Inicia rodapé visual -->
+        <footer class="auth-footer">
+          <!-- Exibe texto auxiliar -->
+          <span>Já tem uma conta cadastrada?</span>
+          <!-- Cria ligação navegável -->
+          <a href="/login">Fazer Login</a>
+          <!-- Encerra elemento HTML -->
+        </footer>
+        <!-- Encerra elemento HTML -->
       </div>
 
-      <!-- FORMULÁRIO DE CADASTRO -->
-      <form action="#" method="post" class="auth-form">
+      <!-- Agrupa elementos visuais -->
+      <div class="auth-back-home">
+        <!-- Cria ligação navegável -->
+        <a class="auth-back-link" href="/">
+          <!-- Exibe ícone visual -->
+          <i aria-hidden="true" class="fa-solid fa-arrow-left"></i>
+          <!-- Exibe texto auxiliar -->
+          <span>Voltar para a página inicial</span>
+          <!-- Encerra elemento HTML -->
+        </a>
+        <!-- Encerra elemento HTML -->
+      </div>
+      <!-- Encerra elemento HTML -->
+    </main>
 
-        <!-- Nome Completo -->
-        <div class="form-group">
-          <label for="signup-name" class="form-label">Nome Completo *</label>
-          <div class="input-icon-group">
-            <i class="fa-regular fa-user" aria-hidden="true"></i>
-            <input 
-              type="text" 
-              id="signup-name" 
-              name="fullname" 
-              class="form-input" 
-              placeholder="Seu nome completo" 
-              required 
-              autocomplete="name">
-          </div>
-        </div>
-
-        <!-- Linha: E-mail e Telefone -->
-        <div class="form-row">
-          <div class="form-group">
-            <label for="signup-email" class="form-label">E-mail *</label>
-            <div class="input-icon-group">
-              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
-              <input 
-                type="email" 
-                id="signup-email" 
-                name="email" 
-                class="form-input" 
-                placeholder="seu@email.com" 
-                required 
-                autocomplete="email">
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="signup-phone" class="form-label">Telefone / WhatsApp *</label>
-            <div class="input-icon-group">
-              <i class="fa-solid fa-phone" aria-hidden="true"></i>
-              <input 
-                type="tel" 
-                id="signup-phone" 
-                name="phone" 
-                class="form-input" 
-                placeholder="(11) 99999-9999" 
-                required 
-                autocomplete="tel">
-            </div>
-          </div>
-        </div>
-
-        <!-- Linha: Senha e Confirmação de Senha -->
-        <div class="form-row">
-          <div class="form-group">
-            <label for="signup-password" class="form-label">Senha *</label>
-            <div class="input-icon-group">
-              <i class="fa-solid fa-lock" aria-hidden="true"></i>
-              <input 
-                type="password" 
-                id="signup-password" 
-                name="password" 
-                class="form-input" 
-                placeholder="Mínimo 6 caracteres" 
-                required 
-                autocomplete="new-password">
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="signup-confirm-password" class="form-label">Confirmar Senha *</label>
-            <div class="input-icon-group">
-              <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-              <input 
-                type="password" 
-                id="signup-confirm-password" 
-                name="confirm_password" 
-                class="form-input" 
-                placeholder="Repita a senha" 
-                required 
-                autocomplete="new-password">
-            </div>
-          </div>
-        </div>
-
-        <!-- Termos de Uso -->
-        <div class="form-terms">
-          <input type="checkbox" id="terms-agree" name="terms" required>
-          <label for="terms-agree">
-            Li e concordo com os <a href="#">Termos de Uso</a> e a <a href="#">Política de Privacidade</a> da Pixel Burguer.
-          </label>
-        </div>
-
-        <!-- Botão Cadastrar -->
-        <button type="submit" class="btn btn-primary btn-block btn-lg">
-          <span>Cadastrar</span>
-          <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
-        </button>
-
-      </form>
-
-      <!-- RODAPÉ DO CARD COM LINK PARA LOGIN -->
-      <footer class="auth-footer">
-        <span>Já tem uma conta cadastrada?</span>
-        <a href="login.html">Fazer Login</a>
-      </footer>
-
-    </div>
-
-    <!-- LINK PARA VOLTAR AO INÍCIO -->
-    <div class="auth-back-home">
-      <a href="index.html" class="auth-back-link">
-        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-        <span>Voltar para a página inicial</span>
-      </a>
-    </div>
-  </main>
-
-  <!-- Primeiro as ações compartilhadas; depois o código específico desta tela. -->
-  <script src="../assets/js/comum.js"></script>
-  <script src="../assets/js/cadastro.js"></script>
-</body>
+    <!-- Carrega script JavaScript -->
+    <script src="/js/comum.js"></script>
+    <!-- Carrega script JavaScript -->
+    <script src="/js/cadastro.js"></script>
+    <!-- Encerra elemento HTML -->
+  </body>
+  <!-- Encerra elemento HTML -->
 </html>

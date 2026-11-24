@@ -1,0 +1,1237 @@
+/* Seleciona elementos visuais. */
+:root {
+  /* Define cor reutilizável. */
+  --bg-main: #10121b;
+  /* Define cor reutilizável. */
+  --bg-sidebar: #0b0d15;
+  /* Define cor reutilizável. */
+  --bg-card: #1a1e2b;
+  /* Define cor reutilizável. */
+  --bg-card-hover: #222837;
+  /* Define cor reutilizável. */
+  --bg-input: #131823;
+  /* Define cor reutilizável. */
+  --primary: #e6ae70;
+  /* Define cor reutilizável. */
+  --primary-hover: #f4c68b;
+  /* Define cor reutilizável. */
+  --primary-light: rgba(230, 174, 112, 0.13);
+  /* Define cor reutilizável. */
+  --primary-glow: rgba(230, 174, 112, 0.18);
+  /* Define cor reutilizável. */
+  --neon-cyan: #80b6b6;
+  /* Define cor reutilizável. */
+  --neon-cyan-hover: #a1cfcd;
+  /* Define cor reutilizável. */
+  --neon-cyan-glow: rgba(128, 182, 182, 0.2);
+  /* Define cor reutilizável. */
+  --neon-cyan-light: rgba(128, 182, 182, 0.11);
+  /* Define cor reutilizável. */
+  --neon-purple: #9890b7;
+  /* Define cor reutilizável. */
+  --neon-purple-hover: #b1a8ca;
+  /* Define cor reutilizável. */
+  --neon-purple-glow: rgba(152, 144, 183, 0.16);
+  /* Define cor reutilizável. */
+  --neon-purple-light: rgba(152, 144, 183, 0.09);
+  /* Define cor reutilizável. */
+  --neon-green: #9eba99;
+  /* Define cor reutilizável. */
+  --neon-green-glow: rgba(158, 186, 153, 0.15);
+  /* Define cor reutilizável. */
+  --neon-green-light: rgba(158, 186, 153, 0.1);
+  /* Define cor reutilizável. */
+  --neon-amber: #e6ae70;
+  /* Define cor reutilizável. */
+  --neon-amber-glow: rgba(230, 174, 112, 0.17);
+  /* Define cor reutilizável. */
+  --neon-red: #d7827c;
+  /* Define cor reutilizável. */
+  --neon-red-glow: rgba(215, 130, 124, 0.16);
+  /* Define cor reutilizável. */
+  --text-main: #f5f1e9;
+  /* Define cor reutilizável. */
+  --text-muted: #b3b6c4;
+  /* Define cor reutilizável. */
+  --text-dim: #9298a7;
+  /* Define cor reutilizável. */
+  --text-dark: #151922;
+  /* Define cor reutilizável. */
+  --border: rgba(183, 193, 218, 0.13);
+  /* Define cor reutilizável. */
+  --border-light: rgba(183, 193, 218, 0.23);
+  /* Define cor reutilizável. */
+  --border-glow-cyan: rgba(128, 182, 182, 0.23);
+  /* Define cor reutilizável. */
+  --border-glow-purple: rgba(152, 144, 183, 0.2);
+  /* Define cor reutilizável. */
+  --success: #9eba99;
+  /* Define cor reutilizável. */
+  --success-bg: rgba(158, 186, 153, 0.12);
+  /* Define cor reutilizável. */
+  --warning: #e6ae70;
+  /* Define cor reutilizável. */
+  --warning-bg: rgba(230, 174, 112, 0.11);
+  /* Define cor reutilizável. */
+  --danger: #d7827c;
+  /* Define cor reutilizável. */
+  --danger-bg: rgba(215, 130, 124, 0.12);
+  /* Define cor reutilizável. */
+  --info: #80b6b6;
+  /* Define cor reutilizável. */
+  --info-bg: rgba(128, 182, 182, 0.12);
+  /* Define estilo reutilizável. */
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  /* Define estilo reutilizável. */
+  --font-display: "Rajdhani", "Trebuchet MS", "Arial Narrow", sans-serif;
+  /* Define estilo reutilizável. */
+  --radius-sm: 9px;
+  /* Define estilo reutilizável. */
+  --radius-md: 13px;
+  /* Define estilo reutilizável. */
+  --radius-lg: 18px;
+  /* Define estilo reutilizável. */
+  --radius-xl: 24px;
+  /* Define estilo reutilizável. */
+  --shadow-card: 0 14px 45px rgba(0, 0, 0, 0.23);
+  /* Define cor reutilizável. */
+  --shadow-glow: 0 0 24px rgba(128, 182, 182, 0.1);
+  /* Define estilo reutilizável. */
+  --shadow-input: 0 0 0 3px rgba(128, 182, 182, 0.23);
+  /* Encerra regra visual. */
+}
+
+/* Continua seletor composto. */
+body,
+/* Continua seletor composto. */
+.app-layout,
+/* Seleciona elementos visuais. */
+.main-content {
+  /* Define fundo visual. */
+  background-color: var(--bg-main);
+  /* Encerra regra visual. */
+}
+/* Seleciona elementos visuais. */
+body {
+  /* Define fundo visual. */
+  background-image:
+    /* Continua seletor composto. */
+    radial-gradient(
+      ellipse at 90% 0%,
+      rgba(128, 182, 182, 0.073),
+      transparent 40%
+    ),
+    /* Continua seletor composto. */
+    radial-gradient(
+        ellipse at 10% 95%,
+        rgba(230, 174, 112, 0.048),
+        transparent 46%
+      ),
+    /* Continua seletor composto. */
+    linear-gradient(rgba(229, 235, 248, 0.012) 1px, transparent 1px),
+    /* Finaliza declaração visual. */
+    linear-gradient(90deg, rgba(229, 235, 248, 0.012) 1px, transparent 1px);
+  /* Configura propriedade visual. */
+  background-size:
+    auto,
+    auto,
+    52px 52px,
+    52px 52px;
+  /* Encerra regra visual. */
+}
+/* Estiliza foco teclado. */
+:where(button, a, input, select, textarea):focus-visible {
+  /* Configura propriedade visual. */
+  outline: 2px solid var(--neon-cyan);
+  /* Configura propriedade visual. */
+  outline-offset: 3px;
+  /* Encerra regra visual. */
+}
+/* Seleciona elementos visuais. */
+::selection {
+  background: rgba(128, 182, 182, 0.33);
+  color: #fff;
+}
+/* Estiliza navegação lateral. */
+::-webkit-scrollbar-track {
+  background: var(--bg-sidebar);
+}
+/* Seleciona elementos visuais. */
+::-webkit-scrollbar-thumb {
+  background: #384151;
+}
+/* Estiliza interação ponteiro. */
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-cyan);
+  box-shadow: none;
+}
+
+/* Estiliza navegação lateral. */
+.sidebar {
+  /* Define fundo visual. */
+  background: linear-gradient(170deg, #10131e 0%, #0a0c14 82%);
+  /* Configura propriedade visual. */
+  border-right-color: rgba(230, 174, 112, 0.13);
+  /* Define espaçamento interno. */
+  padding: 30px 17px 24px;
+  /* Encerra regra visual. */
+}
+/* Estiliza navegação lateral. */
+.sidebar-brand {
+  justify-content: center;
+  width: 100%;
+  padding: 0 0 24px;
+}
+/* Estiliza navegação lateral. */
+.sidebar-brand .logo-img {
+  width: 132px;
+  max-height: 132px;
+  object-fit: contain;
+}
+/* Estiliza navegação lateral. */
+.sidebar-nav {
+  gap: 7px;
+}
+/* Estiliza navegação lateral. */
+.nav-link {
+  /* Define cor visual. */
+  color: #aeb4c1;
+  /* Define borda elemento. */
+  border: 1px solid transparent;
+  /* Define borda elemento. */
+  border-left: 3px solid transparent;
+  /* Arredonda cantos visuais. */
+  border-radius: 12px;
+  /* Configura tipografia visual. */
+  font-weight: 650;
+  /* Ajusta apresentação textual. */
+  letter-spacing: 0.05px;
+  /* Encerra regra visual. */
+}
+/* Estiliza interação ponteiro. */
+.nav-link:hover {
+  color: var(--text-main);
+  background: rgba(128, 182, 182, 0.07);
+  border-color: rgba(128, 182, 182, 0.1);
+}
+/* Estiliza interação ponteiro. */
+.nav-link:hover i {
+  color: var(--neon-cyan);
+}
+/* Estiliza estado ativo. */
+.nav-link.active {
+  /* Configura propriedade visual. */
+  border-color: rgba(230, 174, 112, 0.18);
+  /* Configura propriedade visual. */
+  border-left-color: var(--primary);
+  /* Define cor visual. */
+  color: var(--text-main);
+  /* Define fundo visual. */
+  background: linear-gradient(
+    90deg,
+    rgba(230, 174, 112, 0.14),
+    rgba(230, 174, 112, 0.025)
+  );
+  /* Encerra regra visual. */
+}
+/* Estiliza estado ativo. */
+.nav-link.active i {
+  color: var(--primary);
+}
+/* Continua seletor composto. */
+.nav-link-admin,
+/* Estiliza interação ponteiro. */
+.nav-link-admin:hover {
+  border: 1px dashed rgba(152, 144, 183, 0.28);
+  background: rgba(152, 144, 183, 0.065);
+  color: #c4bfda;
+}
+/* Continua seletor composto. */
+.nav-link-admin i,
+/* Estiliza navegação lateral. */
+.nav-link-admin .nav-badge-pill {
+  color: #b3a9d0;
+}
+/* Estiliza navegação lateral. */
+.nav-badge-pill {
+  background: rgba(152, 144, 183, 0.15);
+}
+/* Estiliza navegação lateral. */
+.sidebar-footer {
+  gap: 12px;
+}
+/* Estiliza navegação lateral. */
+.sidebar-footer .footer-icon {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  object-fit: contain;
+}
+/* Estiliza navegação lateral. */
+.sidebar-footer .accent-line {
+  background: linear-gradient(90deg, var(--primary), var(--neon-cyan));
+  width: 62px;
+  height: 3px;
+}
+
+/* Seleciona elementos visuais. */
+.top-header {
+  /* Define fundo visual. */
+  background: rgba(15, 18, 27, 0.94);
+  /* Define borda elemento. */
+  border-bottom: 1px solid var(--border);
+  /* Configura propriedade visual. */
+  backdrop-filter: blur(16px);
+  /* Configura altura elemento. */
+  min-height: 76px;
+  /* Encerra regra visual. */
+}
+/* Estiliza cartões visuais. */
+.search-bar input,
+.cardapio-search-box input,
+.admin-search-input {
+  /* Define fundo visual. */
+  background: #171d29;
+  /* Configura propriedade visual. */
+  border-color: var(--border);
+  /* Encerra regra visual. */
+}
+/* Estiliza foco teclado. */
+.search-bar input:focus,
+.cardapio-search-box input:focus,
+.form-input:focus,
+.form-textarea:focus,
+.admin-search-input:focus {
+  /* Configura propriedade visual. */
+  border-color: var(--neon-cyan);
+  /* Aplica sombra visual. */
+  box-shadow: var(--shadow-input);
+  /* Encerra regra visual. */
+}
+/* Seleciona elementos visuais. */
+.header-icon-btn {
+  border-color: var(--border);
+  background: #1b202c;
+}
+/* Estiliza interação ponteiro. */
+.header-icon-btn:hover {
+  background: #2a303e;
+  border-color: var(--primary);
+  color: var(--primary);
+}
+/* Seleciona elementos visuais. */
+.badge-count {
+  background: var(--primary);
+  color: #1c1820;
+  box-shadow: none;
+}
+/* Seleciona elementos visuais. */
+.page-container {
+  max-width: 1740px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+/* Estiliza destaque principal. */
+.hero-banner {
+  /* Configura altura elemento. */
+  min-height: 280px;
+  /* Define fundo visual. */
+  background:
+    /* Continua seletor composto. */
+    radial-gradient(
+      circle at 64% 32%,
+      rgba(230, 174, 112, 0.09),
+      transparent 35%
+    ),
+    /* Finaliza declaração visual. */
+    linear-gradient(120deg, #202332 0%, #1b202d 55%, #26222d 100%);
+  /* Define borda elemento. */
+  border: 1px solid rgba(230, 174, 112, 0.2);
+  /* Aplica sombra visual. */
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.21);
+  /* Configura propriedade visual. */
+  isolation: isolate;
+  /* Encerra regra visual. */
+}
+/* Estiliza destaque principal. */
+.hero-banner::after {
+  /* Insere conteúdo decorativo. */
+  content: "01 / PLAYER ONE";
+  /* Configura posicionamento elemento. */
+  position: absolute;
+  /* Define posição elemento. */
+  top: 22px;
+  /* Define posição elemento. */
+  right: 24px;
+  /* Define ordem visual. */
+  z-index: 5;
+  /* Configura tipografia visual. */
+  font: 700 11px/1 var(--font-display);
+  /* Ajusta apresentação textual. */
+  letter-spacing: 2px;
+  /* Define cor visual. */
+  color: #ead8bc;
+  /* Define fundo visual. */
+  background: rgba(15, 18, 27, 0.78);
+  /* Define borda elemento. */
+  border: 1px solid rgba(230, 174, 112, 0.23);
+  /* Define espaçamento interno. */
+  padding: 9px 13px;
+  /* Arredonda cantos visuais. */
+  border-radius: 7px;
+  /* Encerra regra visual. */
+}
+/* Estiliza destaque principal. */
+.hero-content {
+  flex: 0 0 53%;
+  max-width: 760px;
+  padding: 18px 20px 20px 42px;
+}
+/* Estiliza destaque principal. */
+.hero-subtitle {
+  color: #e7bc88;
+  font-weight: 800;
+  letter-spacing: 1.9px;
+  font-size: 11px;
+}
+/* Estiliza destaque principal. */
+.hero-accent-line {
+  background: var(--primary);
+  height: 3px;
+  width: 27px;
+}
+/* Estiliza destaque principal. */
+.hero-title {
+  font-size: clamp(2.4rem, 3.7vw, 4.2rem);
+  letter-spacing: -0.8px;
+  line-height: 1.02;
+  font-weight: 800;
+  margin: 12px 0;
+}
+/* Estiliza destaque principal. */
+.hero-title .highlight {
+  color: #e6ae70;
+  max-width: 590px;
+}
+/* Estiliza destaque principal. */
+.hero-text {
+  font-size: 15px;
+  line-height: 1.75;
+  max-width: 500px;
+  color: #bbc0cc;
+  margin-bottom: 18px;
+}
+/* Estiliza destaque principal. */
+.hero-image-wrapper {
+  width: 47%;
+  flex: 1 1 47%;
+  align-self: stretch;
+  height: auto;
+  min-height: 280px;
+  overflow: hidden;
+}
+/* Estiliza destaque principal. */
+.hero-img {
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.91);
+}
+/* Estiliza destaque principal. */
+.hero-image-wrapper::before {
+  width: 105px;
+  background: linear-gradient(90deg, #1d2230 0%, transparent);
+}
+/* Estiliza destaque principal. */
+.hero-image-wrapper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(16, 18, 27, 0.1), transparent 38%);
+  pointer-events: none;
+}
+
+/* Estiliza botão interativo. */
+.btn-primary,
+.btn-gamer-cyan,
+.hero-btn {
+  /* Define fundo visual. */
+  background: var(--primary);
+  /* Define cor visual. */
+  color: #171923;
+  /* Define borda elemento. */
+  border: 1px solid rgba(255, 220, 171, 0.48);
+  /* Aplica sombra visual. */
+  box-shadow: 0 5px 18px rgba(230, 174, 112, 0.12);
+  /* Configura tipografia visual. */
+  font-weight: 800;
+  /* Encerra regra visual. */
+}
+/* Estiliza interação ponteiro. */
+.btn-primary:hover,
+.btn-gamer-cyan:hover,
+.hero-btn:hover {
+  /* Define fundo visual. */
+  background: var(--primary-hover);
+  /* Define cor visual. */
+  color: #141820;
+  /* Configura propriedade visual. */
+  border-color: #f8d5ab;
+  /* Aplica sombra visual. */
+  box-shadow: 0 6px 24px rgba(230, 174, 112, 0.19);
+  /* Transforma elemento visual. */
+  transform: translateY(-2px);
+  /* Encerra regra visual. */
+}
+/* Estiliza botão interativo. */
+.btn-outline,
+.btn-secondary {
+  border-color: rgba(128, 182, 182, 0.36);
+  color: #b6d5d5;
+}
+/* Estiliza interação ponteiro. */
+.btn-outline:hover,
+.btn-secondary:hover {
+  border-color: var(--neon-cyan);
+  background: rgba(128, 182, 182, 0.1);
+  color: #edf9f7;
+}
+
+/* Seleciona elementos visuais. */
+.section-title,
+.category-section-title {
+  font-weight: 800;
+  letter-spacing: -0.15px;
+}
+/* Estiliza pseudoelemento visual. */
+.section-title::before {
+  /* Insere conteúdo decorativo. */
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 5px;
+  height: 23px;
+  /* Arredonda cantos visuais. */
+  border-radius: 4px;
+  background: var(--primary);
+  margin-right: 12px;
+  /* Encerra regra visual. */
+}
+/* Seleciona elementos visuais. */
+.section-link {
+  color: var(--neon-cyan);
+}
+/* Estiliza cartões visuais. */
+.products-grid,
+.cardapio-grid {
+  gap: 19px;
+}
+/* Estiliza cartões visuais. */
+.product-card {
+  /* Define fundo visual. */
+  background: #1b202c;
+  /* Define borda elemento. */
+  border: 1px solid var(--border);
+  /* Arredonda cantos visuais. */
+  border-radius: 18px;
+  /* Aplica sombra visual. */
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
+  /* Controla conteúdo excedente. */
+  overflow: hidden;
+  /* Encerra regra visual. */
+}
+/* Estiliza interação ponteiro. */
+.product-card:hover {
+  border-color: rgba(230, 174, 112, 0.34);
+  transform: translateY(-4px);
+  box-shadow: 0 22px 32px rgba(0, 0, 0, 0.16);
+}
+/* Estiliza imagem exibida. */
+.product-img-wrapper {
+  background: #211e27;
+  position: relative;
+  overflow: hidden;
+}
+/* Estiliza imagem exibida. */
+.products-grid .product-img-wrapper {
+  height: 280px;
+}
+/* Estiliza cartões visuais. */
+.cardapio-grid .product-img-wrapper {
+  height: 310px;
+}
+/* Estiliza imagem exibida. */
+.product-img {
+  object-fit: cover;
+  transform: scale(1);
+  transition: transform 0.4s ease;
+}
+/* Estiliza interação ponteiro. */
+.product-card:hover .product-img {
+  transform: scale(1.045);
+}
+/* Seleciona elementos visuais. */
+.product-content {
+  padding: 19px 19px 20px;
+}
+/* Seleciona elementos visuais. */
+.product-title {
+  color: var(--text-main);
+  font-size: 17px;
+}
+/* Seleciona elementos visuais. */
+.product-desc {
+  color: var(--text-muted);
+  line-height: 1.62;
+}
+/* Seleciona elementos visuais. */
+.product-price {
+  color: #f0bd81;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+/* Seleciona elementos visuais. */
+.qty-selector {
+  border: 1px solid var(--border);
+  background: #121722;
+}
+/* Estiliza interação ponteiro. */
+.qty-btn:hover {
+  background: rgba(128, 182, 182, 0.12);
+  color: var(--neon-cyan);
+}
+/* Estiliza botão interativo. */
+.btn-add-product {
+  border: 1px solid rgba(230, 174, 112, 0.34);
+  color: #f1c18a;
+  background: rgba(230, 174, 112, 0.1);
+}
+/* Estiliza interação ponteiro. */
+.btn-add-product:hover {
+  background: var(--primary);
+  color: #161b24;
+  border-color: var(--primary);
+}
+/* Seleciona elementos visuais. */
+.product-badge {
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.13);
+}
+/* Seleciona elementos visuais. */
+.badge-popular,
+.badge-new {
+  background: var(--primary);
+  color: #201921;
+}
+/* Seleciona elementos visuais. */
+.badge-available {
+  background: #30443f;
+  color: #bddfd4;
+}
+
+/* Estiliza cartões visuais. */
+.cardapio-header h1,
+.pedido-header h1,
+.contato-header h1,
+.admin-title-area h1 {
+  color: var(--text-main);
+}
+/* Seleciona elementos visuais. */
+.category-pill {
+  background: #1a1f2c;
+  border-color: var(--border);
+  color: #c4c9d4;
+}
+/* Estiliza interação ponteiro. */
+.category-pill:hover,
+.category-pill.active {
+  background: rgba(128, 182, 182, 0.12);
+  border-color: rgba(128, 182, 182, 0.4);
+  color: #daf0f0;
+}
+/* Seleciona elementos visuais. */
+.menu-category-section {
+  scroll-margin-top: 110px;
+}
+/* Seleciona elementos visuais. */
+.category-section-header i {
+  color: var(--primary);
+}
+/* Estiliza cartões visuais. */
+.cardapio-cart-bar {
+  /* Define fundo visual. */
+  background: rgba(23, 30, 41, 0.97);
+  border-color: rgba(230, 174, 112, 0.36);
+  /* Aplica sombra visual. */
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(16px);
+  /* Encerra regra visual. */
+}
+/* Seleciona elementos visuais. */
+.cart-bar-badge {
+  background: rgba(230, 174, 112, 0.12);
+  color: var(--primary);
+}
+
+/* Seleciona elementos visuais. */
+.dining-banner {
+  /* Define fundo visual. */
+  background: linear-gradient(125deg, #222a33, #1b222d 64%, #202630);
+  /* Configura propriedade visual. */
+  border-color: rgba(128, 182, 182, 0.2);
+  box-shadow: var(--shadow-card);
+  /* Encerra regra visual. */
+}
+/* Seleciona elementos visuais. */
+.dining-icon {
+  background: rgba(128, 182, 182, 0.12);
+  border-color: rgba(128, 182, 182, 0.25);
+  color: var(--neon-cyan);
+}
+/* Seleciona elementos visuais. */
+.dining-tag {
+  color: var(--neon-cyan);
+}
+/* Seleciona elementos visuais. */
+.dining-right-bg {
+  opacity: 0.22;
+}
+
+/* Seleciona elementos visuais. */
+.auth-wrapper {
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(128, 182, 182, 0.085),
+    transparent 55%
+  );
+}
+/* Estiliza cartões visuais. */
+.auth-card,
+.auth-card-signup,
+.auth-card-recovery,
+.checkout-card,
+.order-summary-card,
+.contato-info-card,
+.contato-form-card,
+.sobre-card,
+.pillar-card {
+  /* Define fundo visual. */
+  background: #1a1f2b;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  /* Encerra regra visual. */
+}
+/* Estiliza cartões visuais. */
+.auth-card,
+.auth-card-signup,
+.auth-card-recovery {
+  border-top: 3px solid var(--primary);
+}
+/* Estiliza imagem exibida. */
+.auth-logo-img {
+  max-width: 155px;
+}
+/* Seleciona elementos visuais. */
+.auth-title {
+  color: var(--text-main);
+}
+/* Estiliza campo formulário. */
+.form-input,
+.form-textarea,
+.form-select {
+  background: #121824;
+  border: 1px solid var(--border);
+  color: var(--text-main);
+}
+/* Seleciona elementos visuais. */
+.form-label {
+  color: #dce0e8;
+}
+/* Estiliza campo formulário. */
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: #8f97a6;
+}
+/* Estiliza cartões visuais. */
+.payment-method-card {
+  border-color: var(--border);
+  background: #131923;
+}
+/* Estiliza estado ativo. */
+.payment-method-card.active,
+.payment-method-card:has(input:checked) {
+  border-color: var(--primary);
+  background: rgba(230, 174, 112, 0.095);
+}
+/* Estiliza cartões visuais. */
+.order-summary-card {
+  border-top: 3px solid var(--primary);
+}
+/* Seleciona elementos visuais. */
+.summary-total-val {
+  color: var(--primary);
+}
+/* Estiliza destaque principal. */
+.sobre-hero {
+  background: linear-gradient(120deg, #212632, #1a1f2c);
+  border: 1px solid rgba(230, 174, 112, 0.19);
+}
+/* Estiliza destaque principal. */
+.sobre-tag,
+.sobre-hero h1 span {
+  color: var(--primary);
+}
+
+/* Estiliza cartões visuais. */
+.kpi-card,
+.kanban-column,
+.admin-filters-bar,
+.admin-user-profile {
+  background: #1a1f2b;
+  border-color: var(--border);
+}
+/* Estiliza interação ponteiro. */
+.kpi-card:hover {
+  border-color: var(--border-light);
+}
+/* Seleciona elementos visuais. */
+.kpi-recebidos .kpi-icon-box {
+  background: rgba(128, 182, 182, 0.11);
+  color: var(--neon-cyan);
+  border-color: rgba(128, 182, 182, 0.27);
+}
+/* Seleciona elementos visuais. */
+.kpi-preparo .kpi-icon-box {
+  background: rgba(230, 174, 112, 0.1);
+  color: var(--primary);
+  border-color: rgba(230, 174, 112, 0.23);
+}
+/* Seleciona elementos visuais. */
+.kpi-prontos .kpi-icon-box {
+  background: rgba(158, 186, 153, 0.12);
+  color: var(--success);
+  border-color: rgba(158, 186, 153, 0.3);
+}
+/* Estiliza estado ativo. */
+.admin-tab-btn.active {
+  background: var(--primary);
+  color: #151a22;
+  border-color: var(--primary);
+}
+/* Seleciona elementos visuais. */
+.store-status-badge {
+  background: rgba(158, 186, 153, 0.09);
+  border-color: rgba(158, 186, 153, 0.29);
+}
+
+/* Seleciona elementos visuais. */
+.toast-pixel {
+  /* Configura posicionamento elemento. */
+  position: fixed;
+  bottom: 25px;
+  right: 24px;
+  z-index: 9999;
+  /* Define exibição elemento. */
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  /* Define fundo visual. */
+  background: #26342f;
+  color: #e7f4ea;
+  /* Define borda elemento. */
+  border: 1px solid rgba(158, 186, 153, 0.42);
+  border-radius: 12px;
+  /* Define espaçamento interno. */
+  padding: 14px 19px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+  /* Configura largura elemento. */
+  max-width: min(380px, calc(100vw - 30px));
+  font-size: 14px;
+  font-weight: 650;
+  /* Encerra regra visual. */
+}
+/* Seleciona elementos visuais. */
+.cart-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+/* Seleciona elementos visuais. */
+.cart-line:last-child {
+  border-bottom: 0;
+}
+/* Seleciona elementos visuais. */
+.cart-line-info {
+  flex: 1;
+}
+/* Seleciona elementos visuais. */
+.cart-line-info strong {
+  display: block;
+  color: var(--text-main);
+}
+/* Seleciona elementos visuais. */
+.cart-line-info small {
+  color: var(--text-muted);
+}
+/* Seleciona elementos visuais. */
+.cart-line-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* Estiliza botão interativo. */
+.cart-line-actions button {
+  background: rgba(128, 182, 182, 0.11);
+  border: 1px solid rgba(128, 182, 182, 0.23);
+  color: var(--text-main);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+/* Estiliza interação ponteiro. */
+.cart-line-actions button:hover {
+  border-color: var(--primary);
+}
+/* Seleciona elementos visuais. */
+.status-note {
+  display: block;
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+/* Seleciona elementos visuais. */
+.search-empty {
+  padding: 30px;
+  color: var(--text-muted);
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+/* Seleciona elementos visuais. */
+.skip-link {
+  position: fixed;
+  z-index: 999;
+  left: 15px;
+  top: -100px;
+  padding: 10px 16px;
+  background: var(--primary);
+  color: #12151d;
+  border-radius: 7px;
+}
+/* Estiliza foco teclado. */
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Adapta resolução visual. */
+@media (max-width: 1200px) {
+  /* Estiliza destaque principal. */
+  .hero-content {
+    padding: 36px 28px;
+  }
+  /* Estiliza destaque principal. */
+  .hero-title {
+    font-size: clamp(2.3rem, 4.3vw, 3.8rem);
+  }
+  /* Encerra regra visual. */
+}
+/* Adapta resolução visual. */
+@media (max-width: 991px) {
+  /* Estiliza navegação lateral. */
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 14px 18px;
+  }
+  /* Estiliza navegação lateral. */
+  .sidebar-brand {
+    justify-content: flex-start;
+    padding: 0;
+  }
+  /* Estiliza navegação lateral. */
+  .sidebar-brand .logo-img {
+    width: 120px;
+    max-height: 120px;
+  }
+  /* Estiliza navegação lateral. */
+  .sidebar-nav {
+    gap: 5px;
+    padding-top: 10px;
+  }
+  /* Estiliza estado ativo. */
+  .nav-link.active {
+    border-left: 1px solid rgba(230, 174, 112, 0.5);
+    border-bottom: 2px solid var(--primary);
+  }
+  /* Estiliza destaque principal. */
+  .hero-banner {
+    flex-direction: column;
+  }
+  /* Estiliza destaque principal. */
+  .hero-content {
+    flex: 1 1 auto;
+    max-width: none;
+    width: 100%;
+    padding: 42px 36px 28px;
+  }
+  /* Estiliza destaque principal. */
+  .hero-image-wrapper {
+    width: 100%;
+    min-height: 285px;
+    max-height: 325px;
+  }
+  /* Estiliza destaque principal. */
+  .hero-image-wrapper::before {
+    display: none;
+  }
+  /* Estiliza destaque principal. */
+  .hero-img {
+    object-position: center 42%;
+  }
+  /* Estiliza destaque principal. */
+  .hero-banner::after {
+    top: auto;
+    bottom: 14px;
+  }
+  /* Seleciona elementos visuais. */
+  .dining-right-bg {
+    opacity: 0.12;
+  }
+  /* Encerra regra visual. */
+}
+/* Adapta resolução visual. */
+@media (max-width: 576px) {
+  /* Seleciona elementos visuais. */
+  .top-header {
+    min-height: 58px;
+    padding: 0 14px;
+  }
+  /* Estiliza navegação lateral. */
+  .sidebar {
+    padding: 12px 14px;
+  }
+  /* Estiliza navegação lateral. */
+  .sidebar-brand .logo-img {
+    width: 105px;
+    max-height: 105px;
+  }
+  /* Seleciona elementos visuais. */
+  .page-container {
+    padding: 20px 15px 40px;
+  }
+  /* Estiliza destaque principal. */
+  .hero-content {
+    padding: 34px 22px 24px;
+  }
+  /* Estiliza destaque principal. */
+  .hero-title {
+    font-size: clamp(2.15rem, 10.8vw, 3.3rem);
+    margin: 14px 0;
+  }
+  /* Estiliza destaque principal. */
+  .hero-text {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  /* Estiliza destaque principal. */
+  .hero-image-wrapper {
+    min-height: 210px;
+    max-height: 230px;
+  }
+  /* Estiliza destaque principal. */
+  .hero-banner::after {
+    right: 12px;
+    bottom: 12px;
+    font-size: 9px;
+  }
+  /* Estiliza cartões visuais. */
+  .products-grid,
+  .cardapio-grid {
+    gap: 17px;
+  }
+  /* Estiliza imagem exibida. */
+  .products-grid .product-img-wrapper {
+    height: 240px;
+  }
+  /* Estiliza cartões visuais. */
+  .cardapio-grid .product-img-wrapper {
+    height: 300px;
+  }
+  /* Seleciona elementos visuais. */
+  .product-content {
+    padding: 17px;
+  }
+  /* Seleciona elementos visuais. */
+  .section-title {
+    font-size: 22px;
+  }
+  /* Seleciona elementos visuais. */
+  .dining-banner {
+    margin-top: 34px;
+  }
+  /* Seleciona elementos visuais. */
+  .toast-pixel {
+    right: 15px;
+    bottom: 15px;
+  }
+  /* Encerra regra visual. */
+}
+
+/* Adapta resolução visual. */
+@media (prefers-reduced-motion: reduce) {
+  /* Estiliza pseudoelemento visual. */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* Encerra regra visual. */
+}
+
+/* Continua seletor composto. */
+.nav-link i::before,.header-icon-btn i::before,.search-bar i::before,
+/* Estiliza cartões visuais. */
+.cardapio-search-box i::before,.dining-icon i::before {
+  font-family: "Segoe UI Symbol", "Arial", sans-serif !important;
+  font-style: normal;
+  font-weight: 800;
+}
+/* Estiliza pseudoelemento visual. */
+.fa-house::before {
+  content: "⌂" !important;
+}
+/* Estiliza pseudoelemento visual. */
+.fa-burger::before {
+  content: "☰" !important;
+}
+/* Estiliza pseudoelemento visual. */
+.fa-receipt::before {
+  content: "▤" !important;
+}
+/* Estiliza pseudoelemento visual. */
+.fa-circle-info::before {
+  content: "ⓘ" !important;
+}
+/* Estiliza pseudoelemento visual. */
+.fa-envelope::before {
+  content: "✉" !important;
+}
+/* Estiliza pseudoelemento visual. */
+.fa-shield-halved::before {
+  content: "⛨" !important;
+}
+/* Estiliza pseudoelemento visual. */
+.fa-cart-shopping::before,
+.fa-basket-shopping::before {
+  content: "▣" !important;
+}
+/* Estiliza pseudoelemento visual. */
+.fa-user::before {
+  content: "♙" !important;
+}
+/* Estiliza pseudoelemento visual. */
+.fa-magnifying-glass::before {
+  content: "⌕" !important;
+}
+/* Estiliza pseudoelemento visual. */
+.fa-gamepad::before {
+  content: "✣" !important;
+}
+/* Estiliza pseudoelemento visual. */
+.fa-arrow-right::before {
+  content: "→" !important;
+}
+/* Estiliza pseudoelemento visual. */
+.fa-arrow-left::before {
+  content: "←" !important;
+}
+/* Estiliza pseudoelemento visual. */
+.fa-plus::before {
+  content: "+" !important;
+}
+/* Estiliza pseudoelemento visual. */
+.fa-clock-rotate-left::before {
+  content: "↶" !important;
+}
+/* Estiliza pseudoelemento visual. */
+.fa-bell-concierge::before {
+  content: "✦" !important;
+}
+/* Estiliza pseudoelemento visual. */
+.fa-fire::before,
+.fa-fire-flame-curved::before {
+  content: "♨" !important;
+}
+/* Estiliza pseudoelemento visual. */
+.fa-box-archive::before {
+  content: "▥" !important;
+}
+/* Estiliza pseudoelemento visual. */
+.fa-bowl-food::before {
+  content: "◉" !important;
+}
+/* Estiliza pseudoelemento visual. */
+.fa-ice-cream::before {
+  content: "♢" !important;
+}
+/* Estiliza pseudoelemento visual. */
+.fa-wine-bottle::before {
+  content: "♧" !important;
+}
+/* Estiliza pseudoelemento visual. */
+.fa-location-dot::before {
+  content: "⌖" !important;
+}
+/* Estiliza pseudoelemento visual. */
+.fa-phone::before {
+  content: "☎" !important;
+}
+/* Estiliza pseudoelemento visual. */
+.fa-chair::before {
+  content: "▥" !important;
+}
+/* Estiliza pseudoelemento visual. */
+.fa-wallet::before {
+  content: "▱" !important;
+}
+/* Estiliza pseudoelemento visual. */
+.fa-paper-plane::before {
+  content: "➤" !important;
+}
+/* Estiliza pseudoelemento visual. */
+.fa-lock::before,
+.fa-key::before {
+  content: "⚿" !important;
+}
+/* Estiliza pseudoelemento visual. */
+.fa-circle-check::before {
+  content: "✓" !important;
+}
+
+/* Seleciona elementos visuais. */
+[hidden] {
+  display: none !important;
+}
+
+/* Adapta resolução visual. */
+@media (max-width: 576px) {
+  /* Seleciona elementos visuais. */
+  .cart-line {
+    flex-wrap: wrap;
+  }
+  /* Seleciona elementos visuais. */
+  .cart-line-info {
+    flex-basis: 100%;
+  }
+  /* Seleciona elementos visuais. */
+  .cart-line-actions {
+    flex: 1 1 auto;
+  }
+  /* Encerra regra visual. */
+}

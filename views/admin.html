@@ -1,465 +1,625 @@
-<!DOCTYPE html>
+<!doctype html>
+
+<!-- Inicia documento HTML -->
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Central de Comando da Cozinha &mdash; Pixel Burguer</title>
-  <meta name="description" content="Registro de pedidos">
-  <link rel="stylesheet" href="../assets/css/style.css">
-</head>
-<body>
-  <a class="skip-link" href="#conteudo-principal">Pular para o conte&uacute;do</a>
-  <input type="radio" name="order-status-filter" id="filter-all" class="order-filter-radio" checked>
-  <input type="radio" name="order-status-filter" id="filter-recebidos" class="order-filter-radio">
-  <input type="radio" name="order-status-filter" id="filter-preparo" class="order-filter-radio">
-  <input type="radio" name="order-status-filter" id="filter-prontos" class="order-filter-radio">
-  <input type="radio" name="order-status-filter" id="filter-finalizados" class="order-filter-radio">
-  <div class="app-layout">
-    <aside class="sidebar" aria-label="Navegação Administrativa">
-      <div>
-        <a href="admin.html" class="sidebar-brand" title="Pixel Burguer - Painel Admin">
-          <img src="../assets/images/LogoPixelBurguer1.png" alt="Pixel Burguer" class="logo-img">
-        </a>
-
-        <nav class="sidebar-nav">
-          <a href="admin.html" class="nav-link active" title="Fila de Pedidos (Kanban)">
-            <i class="fa-solid fa-gamepad" aria-hidden="true" style="color: var(--neon-cyan);"></i>
-            <span>Fila de Pedidos</span>
+  <!-- Inicia cabeçalho documento -->
+  <head>
+    <!-- Define metadados página -->
+    <meta charset="utf-8" />
+    <!-- Define metadados página -->
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <!-- Define título página -->
+    <title>Central de Comando da Cozinha — Pixel Burguer</title>
+    <!-- Define metadados página -->
+    <meta content="Registro de pedidos" name="description" />
+    <!-- Carrega folha visual -->
+    <link href="/css/style.css" rel="stylesheet" />
+    <!-- Encerra elemento HTML -->
+  </head>
+  <!-- Inicia conteúdo visual -->
+  <body>
+    <!-- Cria ligação navegável -->
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+    <!-- Define campo editável -->
+    <input
+      checked=""
+      class="order-filter-radio"
+      id="filter-all"
+      name="order-status-filter"
+      type="radio"
+    />
+    <!-- Define campo editável -->
+    <input
+      class="order-filter-radio"
+      id="filter-recebidos"
+      name="order-status-filter"
+      type="radio"
+    />
+    <!-- Define campo editável -->
+    <input
+      class="order-filter-radio"
+      id="filter-preparo"
+      name="order-status-filter"
+      type="radio"
+    />
+    <!-- Define campo editável -->
+    <input
+      class="order-filter-radio"
+      id="filter-prontos"
+      name="order-status-filter"
+      type="radio"
+    />
+    <!-- Define campo editável -->
+    <input
+      class="order-filter-radio"
+      id="filter-finalizados"
+      name="order-status-filter"
+      type="radio"
+    />
+    <!-- Agrupa elementos visuais -->
+    <div class="app-layout">
+      <!-- Define barra lateral -->
+      <aside aria-label="Navegação Administrativa" class="sidebar">
+        <!-- Agrupa elementos visuais -->
+        <div>
+          <!-- Cria ligação navegável -->
+          <a
+            class="sidebar-brand"
+            href="/admin"
+            title="Pixel Burguer - Painel Admin"
+          >
+            <!-- Exibe imagem ilustrativa -->
+            <img
+              alt="Pixel Burguer"
+              class="logo-img"
+              src="/images/LogoPixelBurguer1.png"
+            />
+            <!-- Encerra elemento HTML -->
           </a>
-          <a href="historico.html" class="nav-link" title="Histórico de Vendas">
-            <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
-            <span>Histórico</span>
-          </a>
-          <a href="estoque.html" class="nav-link" title="Controle de Estoque">
-            <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
-            <span>Controle de Estoque</span>
-          </a>
-          <a href="cardapio.html" class="nav-link" title="Ver Cardápio Público">
-            <i class="fa-solid fa-utensils" aria-hidden="true"></i>
-            <span>Cardápio</span>
-          </a>
-          <!-- Acesso à nova área infantil diretamente pelo painel. -->
-          <a href="kids.html" class="nav-link nav-link-kids" title="Ver Área Kids">
-            <i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i>
-            <span>Área Kids</span>
-          </a>
-          <a href="index.html" class="nav-link" title="Ir para a Visão do Cliente">
-            <i class="fa-solid fa-store" aria-hidden="true"></i>
-            <span>Voltar ao Salão</span>
-          </a>
-          <a href="login.html" class="nav-link" title="Sair da Conta de Administrador" style="margin-top: 16px; color: #FF2E63;">
-            <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true" style="color: #FF2E63;"></i>
-            <span>Sair do Admin</span>
-          </a>
-        </nav>
-      </div>
+          <!-- Define navegação principal -->
+          <nav class="sidebar-nav">
+            <!-- Cria ligação navegável -->
+            <a
+              class="nav-link active"
+              href="/admin"
+              title="Fila de Pedidos (Kanban)"
+            >
+              <!-- Exibe ícone visual -->
+              <i
+                aria-hidden="true"
+                class="fa-solid fa-gamepad"
+                style="color: var(--neon-cyan)"
+              ></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Fila de Pedidos</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a class="nav-link" href="/historico" title="Histórico de Vendas">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-clock-rotate-left"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Histórico</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a class="nav-link" href="/estoque" title="Controle de Estoque">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Controle de Estoque</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a class="nav-link" href="/cardapio" title="Ver Cardápio Público">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-utensils"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Cardápio</span>
+              <!-- Encerra elemento HTML -->
+            </a>
 
-      <!-- Rodapé do menu administrativo -->
-      <div class="sidebar-footer">
-        <img src="../assets/images/LogoPixelBurguer1.png" alt="" class="footer-icon" aria-hidden="true">
-        <p class="footer-text">Central de Produção &amp; Pedidos Gamer</p>
-        <div class="accent-line" aria-hidden="true"></div>
-      </div>
-    </aside>
-    <div class="main-content">
-      <main id="conteudo-principal" class="page-container" style="padding-top: 28px;">
-<header class="admin-top-bar">
-          <div class="admin-title-area">
-            <h1>Central de Comando da Cozinha</h1>
-            <p>
-              <i class="fa-solid fa-gamepad" aria-hidden="true" style="color: var(--neon-cyan);"></i>
-              <span>Registro de Pedidos</span>
-            </p>
-          </div>
-
-          <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
-            <!-- Perfil do Administrador -->
-            <div class="admin-user-profile">
-              <div class="admin-avatar">T</div>
-              <div class="admin-user-info">
-                <span class="admin-user-name">Teste</span>
-              </div>
-            </div>
-          </div>
-        </header>
-
-        <!-- SUB-NAV DE TELAS (ABAS RÁPIDAS) -->
-        <nav class="admin-view-tabs" aria-label="Se&ccedil;&otilde;es Administrativas">
-          <a href="admin.html" class="admin-tab-btn active" aria-current="page"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>Fila de Pedidos</span></a>
-          <a href="historico.html" class="admin-tab-btn"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><span>Hist&oacute;rico</span></a>
-          <a href="estoque.html" class="admin-tab-btn"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span>Controle de Estoque</span></a>
-        </nav>
-<div id="view-visao-geral" class="admin-tab-view" style="display: block;">
-
-          <!-- INDICADORES (KPI CARDS - CLIQUES ALTERNAM O FILTRO PURO CSS) -->
-          <section class="kpi-indicators-grid" aria-label="Indicadores de Pedidos">
-
-            <!-- Indicador 1: Recebidos -->
-            <label for="filter-recebidos" class="kpi-card kpi-recebidos" title="Clique para filtrar apenas pedidos Recebidos">
-              <div class="kpi-info">
-                <span class="kpi-label">Pedidos Recebidos</span>
-                <span class="kpi-value" id="kpi-val-recebidos">2</span>
-                <span class="kpi-sub">Novos pedidos nas mesas</span>
-              </div>
-              <div class="kpi-icon-box" aria-hidden="true">
-                <i class="fa-solid fa-bell"></i>
-              </div>
-            </label>
-
-            <!-- Indicador 2: Em Preparo -->
-            <label for="filter-preparo" class="kpi-card kpi-preparo" title="Clique para filtrar apenas pedidos Em Preparo">
-              <div class="kpi-info">
-                <span class="kpi-label">Em Preparo na Chapa</span>
-                <span class="kpi-value" id="kpi-val-preparo">1</span>
-                <span class="kpi-sub">Cozinha montando</span>
-              </div>
-              <div class="kpi-icon-box" aria-hidden="true">
-                <i class="fa-solid fa-fire-burner"></i>
-              </div>
-            </label>
-
-            <!-- Indicador 3: Prontos / Servir -->
-            <label for="filter-prontos" class="kpi-card kpi-prontos" title="Clique para filtrar apenas pedidos Prontos">
-              <div class="kpi-info">
-                <span class="kpi-label">Prontos para Servir</span>
-                <span class="kpi-value" id="kpi-val-prontos">1</span>
-                <span class="kpi-sub">Levar à mesa do cliente</span>
-              </div>
-              <div class="kpi-icon-box" aria-hidden="true">
-                <i class="fa-solid fa-bell-concierge"></i>
-              </div>
-            </label>
-
-            <!-- Indicador 4: Finalizados / Conta Paga -->
-            <label for="filter-finalizados" class="kpi-card kpi-finalizados" title="Clique para filtrar apenas pedidos Encerrados">
-              <div class="kpi-info">
-                <span class="kpi-label">Encerrados (Conta Paga)</span>
-                <span class="kpi-value" id="kpi-val-finalizados">1</span>
-                <span class="kpi-sub">Contas fechadas hoje</span>
-              </div>
-              <div class="kpi-icon-box" aria-hidden="true">
-                <i class="fa-solid fa-circle-check"></i>
-              </div>
-            </label>
-
-          </section>
-
-          <!-- BARRA DE FILTROS E BUSCA -->
-          <section class="admin-filters-bar" aria-label="Filtros e Ações de Pedidos">
-            <div class="filter-groups">
-              <!-- Filtro por Status (Controlado 100% via CSS) -->
-              <label for="filter-all" class="filter-btn filter-label-all" title="Exibir todos os pedidos em todas as etapas">
-                <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
-                <span>Todos</span>
-              </label>
-
-              <label for="filter-recebidos" class="filter-btn filter-label-recebidos" title="Exibir apenas pedidos recebidos">
-                <i class="fa-solid fa-bell" aria-hidden="true" style="color: #FFAA16;"></i>
-                <span>Recebidos</span>
-              </label>
-
-              <label for="filter-preparo" class="filter-btn filter-label-preparo" title="Exibir apenas pedidos em preparo">
-                <i class="fa-solid fa-fire-burner" aria-hidden="true" style="color: #00F0FF;"></i>
-                <span>Em preparo</span>
-              </label>
-
-              <label for="filter-prontos" class="filter-btn filter-label-prontos" title="Exibir apenas pedidos prontos para servir">
-                <i class="fa-solid fa-bell-concierge" aria-hidden="true" style="color: #00FF88;"></i>
-                <span>Prontos</span>
-              </label>
-
-              <label for="filter-finalizados" class="filter-btn filter-label-finalizados" title="Exibir apenas pedidos encerrados">
-                <i class="fa-solid fa-circle-check" aria-hidden="true" style="color: #BD00FF;"></i>
-                <span>Encerrados</span>
-              </label>
-            </div>
-
-            <div class="admin-toolbar-actions">
-              <!-- Busca de Pedidos -->
-              <div class="admin-search-input">
-                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                <input type="search" id="admin-search-field" placeholder="Buscar por mesa, comanda ou cliente..." aria-label="Buscar pedidos">
-              </div>
-
-              <!-- Botão Adicionar Novo Pedido -->
-              <a href="#modal-add-order" class="btn btn-gamer-cyan btn-sm">
-                <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                <span>Novo Pedido</span>
-              </a>
-            </div>
-          </section>
-
-          <!-- FILA DE PEDIDOS — KANBAN COM 4 COLUNAS INTERATIVAS -->
-          <section class="kanban-board" aria-label="Fila de Produção e Pedidos">
-
-            <!-- COLUNA 1: RECEBIDOS -->
-            <div class="kanban-column col-recebidos">
-              <div class="kanban-col-header">
-                <div class="kanban-col-title">
-                  <i class="fa-solid fa-bell" style="color: #FFAA16;" aria-hidden="true"></i>
-                  <span>Recebidos</span>
-                </div>
-                <span class="col-badge" id="badge-col-recebidos">2 na fila</span>
-              </div>
-              <div id="kanban-col-recebidos-cards" class="kanban-cards-container">
-                
-                <!-- Card 1: Mariana Souza -->
-                <article class="order-card">
-                  <div class="order-header-row">
-                    <span class="order-id">#1042</span>
-                    <span class="order-time"><i class="fa-regular fa-clock" aria-hidden="true"></i> 19:35 (há 10 min)</span>
-                  </div>
-                  <div class="order-customer-row">
-                    <div class="order-customer">
-                      <i class="fa-regular fa-user" aria-hidden="true"></i>
-                      <span>Mariana Souza</span>
-                    </div>
-                  </div>
-                  <div class="order-modality-block">
-                    <span class="status-tag tag-table"><i class="fa-solid fa-chair"></i> Mesa 04</span>
-                  </div>
-                  <div class="order-items-list">
-                    <div class="order-item-line">
-                      <span><strong class="order-item-qty">1x</strong> Bacon Burger</span>
-                      <span>R$ 27,90</span>
-                    </div>
-                    <div class="order-item-line">
-                      <span><strong class="order-item-qty">1x</strong> Batata Frita Crocante</span>
-                      <span>R$ 12,90</span>
-                    </div>
-                    <div class="order-item-line">
-                      <span><strong class="order-item-qty">1x</strong> Coca-Cola 350ml</span>
-                      <span>R$ 7,00</span>
-                    </div>
-                  </div>
-                  <div class="order-notes-box">
-                    <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
-                    <span>Obs: Ponto da carne bem passado, refrigerante bem gelado.</span>
-                  </div>
-                  <div class="order-footer-info">
-                    <span class="order-total-price">R$ 47,80</span>
-                    <span class="order-payment-method"><i class="fa-solid fa-wallet"></i> PIX (Ao fechar conta)</span>
-                  </div>
-                  <div class="order-card-actions">
-                    <button type="button" class="btn-card-action btn-action-primary">
-                      <i class="fa-solid fa-fire-burner" aria-hidden="true"></i>
-                      <span>Iniciar preparo</span>
-                    </button>
-                  </div>
-                </article>
-
-                <!-- Card 2: Lucas Almeida -->
-                <article class="order-card">
-                  <div class="order-header-row">
-                    <span class="order-id">#1043</span>
-                    <span class="order-time"><i class="fa-regular fa-clock" aria-hidden="true"></i> 19:41 (há 4 min)</span>
-                  </div>
-                  <div class="order-customer-row">
-                    <div class="order-customer">
-                      <i class="fa-regular fa-user" aria-hidden="true"></i>
-                      <span>Lucas Almeida</span>
-                    </div>
-                  </div>
-                  <div class="order-modality-block">
-                    <span class="status-tag tag-table"><i class="fa-solid fa-chair"></i> Mesa 08</span>
-                  </div>
-                  <div class="order-items-list">
-                    <div class="order-item-line">
-                      <span><strong class="order-item-qty">2x</strong> Cheeseburger Clássico</span>
-                      <span>R$ 49,80</span>
-                    </div>
-                    <div class="order-item-line">
-                      <span><strong class="order-item-qty">1x</strong> Onion Rings Especial</span>
-                      <span>R$ 15,90</span>
-                    </div>
-                  </div>
-                  <div class="order-notes-box">
-                    <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
-                    <span>Obs: Sem cebola em um dos burgers.</span>
-                  </div>
-                  <div class="order-footer-info">
-                    <span class="order-total-price">R$ 65,70</span>
-                    <span class="order-payment-method"><i class="fa-solid fa-wallet"></i> Cartão Crédito (Ao fechar)</span>
-                  </div>
-                  <div class="order-card-actions">
-                    <button type="button" class="btn-card-action btn-action-primary">
-                      <i class="fa-solid fa-fire-burner" aria-hidden="true"></i>
-                      <span>Iniciar preparo</span>
-                    </button>
-                  </div>
-                </article>
-
-              </div>
-            </div>
-
-            <!-- COLUNA 2: EM PREPARO -->
-            <div class="kanban-column col-preparo">
-              <div class="kanban-col-header">
-                <div class="kanban-col-title">
-                  <i class="fa-solid fa-fire-burner" style="color: #00F0FF;" aria-hidden="true"></i>
-                  <span>Em preparo</span>
-                </div>
-                <span class="col-badge" id="badge-col-preparo">1 na chapa</span>
-              </div>
-              <div id="kanban-col-preparo-cards" class="kanban-cards-container">
-                
-                <!-- Card: Camila Ribeiro -->
-                <article class="order-card">
-                  <div class="order-header-row">
-                    <span class="order-id">#1040</span>
-                    <span class="order-time"><i class="fa-regular fa-clock" aria-hidden="true"></i> 19:22 (na chapa)</span>
-                  </div>
-                  <div class="order-customer-row">
-                    <div class="order-customer">
-                      <i class="fa-regular fa-user" aria-hidden="true"></i>
-                      <span>Camila Ribeiro</span>
-                    </div>
-                  </div>
-                  <div class="order-modality-block">
-                    <span class="status-tag tag-counter"><i class="fa-solid fa-gamepad"></i> Balcão 02</span>
-                  </div>
-                  <div class="order-items-list">
-                    <div class="order-item-line">
-                      <span><strong class="order-item-qty">1x</strong> Combo Duplo Clássico</span>
-                      <span>R$ 42,90</span>
-                    </div>
-                    <div class="order-item-line">
-                      <span><strong class="order-item-qty">1x</strong> Milkshake de Chocolate</span>
-                      <span>R$ 18,90</span>
-                    </div>
-                  </div>
-                  <div class="order-notes-box">
-                    <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
-                    <span>Obs: Cortar burger ao meio, servir milkshake junto.</span>
-                  </div>
-                  <div class="order-footer-info">
-                    <span class="order-total-price">R$ 61,80</span>
-                    <span class="order-payment-method"><i class="fa-solid fa-wallet"></i> Cartão Débito (Ao fechar)</span>
-                  </div>
-                  <div class="order-card-actions">
-                    <button type="button" class="btn-card-action btn-action-blue">
-                      <i class="fa-solid fa-bell-concierge" aria-hidden="true"></i>
-                      <span>Marcar como pronto</span>
-                    </button>
-                  </div>
-                </article>
-
-              </div>
-            </div>
-
-            <!-- COLUNA 3: PRONTOS -->
-            <div class="kanban-column col-prontos">
-              <div class="kanban-col-header">
-                <div class="kanban-col-title">
-                  <i class="fa-solid fa-bell-concierge" style="color: #00FF88;" aria-hidden="true"></i>
-                  <span>Prontos para Servir</span>
-                </div>
-                <span class="col-badge" id="badge-col-prontos">1 para servir</span>
-              </div>
-              <div id="kanban-col-prontos-cards" class="kanban-cards-container">
-                
-                <!-- Card: Fernando Gomes -->
-                <article class="order-card">
-                  <div class="order-header-row">
-                    <span class="order-id">#1038</span>
-                    <span class="order-time"><i class="fa-regular fa-clock" aria-hidden="true"></i> 19:15 (pronto)</span>
-                  </div>
-                  <div class="order-customer-row">
-                    <div class="order-customer">
-                      <i class="fa-regular fa-user" aria-hidden="true"></i>
-                      <span>Fernando Gomes</span>
-                    </div>
-                  </div>
-                  <div class="order-modality-block">
-                    <span class="status-tag tag-table"><i class="fa-solid fa-chair"></i> Mesa 02</span>
-                  </div>
-                  <div class="order-items-list">
-                    <div class="order-item-line">
-                      <span><strong class="order-item-qty">1x</strong> Trufado Artesanal</span>
-                      <span>R$ 34,90</span>
-                    </div>
-                    <div class="order-item-line">
-                      <span><strong class="order-item-qty">1x</strong> Batata Frita Crocante</span>
-                      <span>R$ 12,90</span>
-                    </div>
-                  </div>
-                  <div class="order-notes-box">
-                    <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
-                    <span>Obs: Maionese extra em pote.</span>
-                  </div>
-                  <div class="order-footer-info">
-                    <span class="order-total-price">R$ 47,80</span>
-                    <span class="order-payment-method"><i class="fa-solid fa-wallet"></i> Dinheiro (Ao fechar conta)</span>
-                  </div>
-                  <div class="order-card-actions">
-                    <button type="button" class="btn-card-action btn-action-green">
-                      <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-                      <span>Servido (Conta paga)</span>
-                    </button>
-                  </div>
-                </article>
-
-              </div>
-            </div>
-
-            <!-- COLUNA 4: FINALIZADOS -->
-            <div class="kanban-column col-finalizados">
-              <div class="kanban-col-header">
-                <div class="kanban-col-title">
-                  <i class="fa-solid fa-circle-check" style="color: #BD00FF;" aria-hidden="true"></i>
-                  <span>Conta Paga &amp; Encerrado</span>
-                </div>
-                <span class="col-badge" id="badge-col-finalizados">1 hoje</span>
-              </div>
-              <div id="kanban-col-finalizados-cards" class="kanban-cards-container">
-                
-                <!-- Card: Renata Castro -->
-                <article class="order-card" style="opacity: 0.85;">
-                  <div class="order-header-row">
-                    <span class="order-id">#1035</span>
-                    <span class="order-time"><i class="fa-regular fa-clock" aria-hidden="true"></i> 18:50 (Encerrado 19:10)</span>
-                  </div>
-                  <div class="order-customer-row">
-                    <div class="order-customer">
-                      <i class="fa-regular fa-user" aria-hidden="true"></i>
-                      <span>Renata Castro</span>
-                    </div>
-                  </div>
-                  <div class="order-modality-block">
-                    <span class="status-tag tag-table"><i class="fa-solid fa-chair"></i> Mesa 06</span>
-                  </div>
-                  <div class="order-items-list">
-                    <div class="order-item-line">
-                      <span><strong class="order-item-qty">2x</strong> Smash Burger Duplo</span>
-                      <span>R$ 59,80</span>
-                    </div>
-                    <div class="order-item-line">
-                      <span><strong class="order-item-qty">2x</strong> Coca-Cola 350ml</span>
-                      <span>R$ 14,00</span>
-                    </div>
-                  </div>
-                  <div class="order-footer-info">
-                    <span class="order-total-price">R$ 73,80</span>
-                    <span class="order-payment-method"><i class="fa-solid fa-circle-check"></i> Pago no Cartão de Crédito</span>
-                  </div>
-                  <div class="order-card-actions">
-                    <button type="button" class="btn-card-action btn-action-details">
-                      <i class="fa-regular fa-eye" aria-hidden="true"></i>
-                      <span>Ver Comanda Encerrada</span>
-                    </button>
-                  </div>
-                </article>
-
-              </div>
-            </div>
-
-          </section>
-
+            <!-- Cria ligação navegável -->
+            <a
+              class="nav-link nav-link-kids"
+              href="/kids"
+              title="Ver Área Kids"
+            >
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-puzzle-piece"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Área Kids</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a class="nav-link" href="/" title="Ir para a Visão do Cliente">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-store"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Voltar ao Salão</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a
+              class="nav-link"
+              href="/auth/logout"
+              style="margin-top: 16px; color: #ff2e63"
+              title="Sair da Conta de Administrador"
+            >
+              <!-- Exibe ícone visual -->
+              <i
+                aria-hidden="true"
+                class="fa-solid fa-arrow-right-from-bracket"
+                style="color: #ff2e63"
+              ></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Sair do Admin</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Encerra elemento HTML -->
+          </nav>
+          <!-- Encerra elemento HTML -->
         </div>
-      </main>
+
+        <!-- Agrupa elementos visuais -->
+        <div class="sidebar-footer">
+          <!-- Exibe imagem ilustrativa -->
+          <img
+            alt=""
+            aria-hidden="true"
+            class="footer-icon"
+            src="/images/LogoPixelBurguer1.png"
+          />
+          <!-- Exibe parágrafo informativo -->
+          <p class="footer-text">Central de Produção &amp; Pedidos Gamer</p>
+          <!-- Agrupa elementos visuais -->
+          <div aria-hidden="true" class="accent-line"></div>
+          <!-- Encerra elemento HTML -->
+        </div>
+        <!-- Finaliza elemento atual -->
+      </aside>
+      <!-- Agrupa elementos visuais -->
+      <div class="main-content">
+        <!-- Inicia conteúdo principal -->
+        <main
+          class="page-container"
+          id="conteudo-principal"
+          style="padding-top: 28px"
+        >
+          <!-- Inicia cabeçalho visual -->
+          <header class="admin-top-bar">
+            <!-- Agrupa elementos visuais -->
+            <div class="admin-title-area">
+              <!-- Exibe título principal -->
+              <h1>Central de Comando da Cozinha</h1>
+              <!-- Exibe parágrafo informativo -->
+              <p>
+                <!-- Exibe ícone visual -->
+                <i
+                  aria-hidden="true"
+                  class="fa-solid fa-gamepad"
+                  style="color: var(--neon-cyan)"
+                ></i>
+                <!-- Exibe texto auxiliar -->
+                <span>Registro de Pedidos</span>
+                <!-- Encerra elemento HTML -->
+              </p>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Agrupa elementos visuais -->
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                flex-wrap: wrap;
+              "
+            >
+              <!-- Agrupa elementos visuais -->
+              <div class="admin-user-profile">
+                <!-- Agrupa elementos visuais -->
+                <div class="admin-avatar">T</div>
+                <!-- Agrupa elementos visuais -->
+                <div class="admin-user-info">
+                  <!-- Exibe texto auxiliar -->
+                  <span class="admin-user-name">Teste</span>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </div>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Encerra elemento HTML -->
+          </header>
+
+          <!-- Define navegação principal -->
+          <nav aria-label="Seções Administrativas" class="admin-view-tabs">
+            <!-- Cria ligação navegável -->
+            <a aria-current="page" class="admin-tab-btn active" href="/admin"
+              ><i aria-hidden="true" class="fa-solid fa-layer-group"></i
+              ><span>Fila de Pedidos</span></a
+            >
+            <!-- Cria ligação navegável -->
+            <a class="admin-tab-btn" href="/historico"
+              ><i aria-hidden="true" class="fa-solid fa-clock-rotate-left"></i
+              ><span>Histórico</span></a
+            >
+            <!-- Cria ligação navegável -->
+            <a class="admin-tab-btn" href="/estoque"
+              ><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i
+              ><span>Controle de Estoque</span></a
+            >
+            <!-- Encerra elemento HTML -->
+          </nav>
+          <!-- Agrupa elementos visuais -->
+          <div
+            class="admin-tab-view"
+            id="view-visao-geral"
+            style="display: block"
+          >
+            <!-- Inicia seção temática -->
+            <section
+              aria-label="Indicadores de Pedidos"
+              class="kpi-indicators-grid"
+            >
+              <!-- Identifica campo formulário -->
+              <label
+                class="kpi-card kpi-recebidos"
+                for="filter-recebidos"
+                title="Clique para filtrar apenas pedidos Recebidos"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="kpi-info">
+                  <!-- Exibe texto auxiliar -->
+                  <span class="kpi-label">Pedidos Recebidos</span>
+                  <!-- Exibe texto auxiliar -->
+                  <span class="kpi-value" id="kpi-val-recebidos">0</span>
+                  <!-- Exibe texto auxiliar -->
+                  <span class="kpi-sub">Novos pedidos nas mesas</span>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div aria-hidden="true" class="kpi-icon-box">
+                  <!-- Exibe ícone visual -->
+                  <i class="fa-solid fa-bell"></i>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Finaliza elemento atual -->
+              </label>
+
+              <!-- Identifica campo formulário -->
+              <label
+                class="kpi-card kpi-preparo"
+                for="filter-preparo"
+                title="Clique para filtrar apenas pedidos Em Preparo"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="kpi-info">
+                  <!-- Exibe texto auxiliar -->
+                  <span class="kpi-label">Em Preparo na Chapa</span>
+                  <!-- Exibe texto auxiliar -->
+                  <span class="kpi-value" id="kpi-val-preparo">0</span>
+                  <!-- Exibe texto auxiliar -->
+                  <span class="kpi-sub">Cozinha montando</span>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div aria-hidden="true" class="kpi-icon-box">
+                  <!-- Exibe ícone visual -->
+                  <i class="fa-solid fa-fire-burner"></i>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Finaliza elemento atual -->
+              </label>
+
+              <!-- Identifica campo formulário -->
+              <label
+                class="kpi-card kpi-prontos"
+                for="filter-prontos"
+                title="Clique para filtrar apenas pedidos Prontos"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="kpi-info">
+                  <!-- Exibe texto auxiliar -->
+                  <span class="kpi-label">Prontos para Servir</span>
+                  <!-- Exibe texto auxiliar -->
+                  <span class="kpi-value" id="kpi-val-prontos">0</span>
+                  <!-- Exibe texto auxiliar -->
+                  <span class="kpi-sub">Levar à mesa do cliente</span>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div aria-hidden="true" class="kpi-icon-box">
+                  <!-- Exibe ícone visual -->
+                  <i class="fa-solid fa-bell-concierge"></i>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Finaliza elemento atual -->
+              </label>
+
+              <!-- Identifica campo formulário -->
+              <label
+                class="kpi-card kpi-finalizados"
+                for="filter-finalizados"
+                title="Clique para filtrar apenas pedidos Encerrados"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="kpi-info">
+                  <!-- Exibe texto auxiliar -->
+                  <span class="kpi-label">Encerrados (Conta Paga)</span>
+                  <!-- Exibe texto auxiliar -->
+                  <span class="kpi-value" id="kpi-val-finalizados">0</span>
+                  <!-- Exibe texto auxiliar -->
+                  <span class="kpi-sub">Contas fechadas hoje</span>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div aria-hidden="true" class="kpi-icon-box">
+                  <!-- Exibe ícone visual -->
+                  <i class="fa-solid fa-circle-check"></i>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Finaliza elemento atual -->
+              </label>
+              <!-- Encerra elemento HTML -->
+            </section>
+
+            <!-- Inicia seção temática -->
+            <section
+              aria-label="Filtros e Ações de Pedidos"
+              class="admin-filters-bar"
+            >
+              <!-- Agrupa elementos visuais -->
+              <div class="filter-groups">
+                <!-- Identifica campo formulário -->
+                <label
+                  class="filter-btn filter-label-all"
+                  for="filter-all"
+                  title="Exibir todos os pedidos em todas as etapas"
+                >
+                  <!-- Exibe ícone visual -->
+                  <i aria-hidden="true" class="fa-solid fa-layer-group"></i>
+                  <!-- Exibe texto auxiliar -->
+                  <span>Todos</span>
+                  <!-- Finaliza elemento atual -->
+                </label>
+                <!-- Identifica campo formulário -->
+                <label
+                  class="filter-btn filter-label-recebidos"
+                  for="filter-recebidos"
+                  title="Exibir apenas pedidos recebidos"
+                >
+                  <!-- Exibe ícone visual -->
+                  <i
+                    aria-hidden="true"
+                    class="fa-solid fa-bell"
+                    style="color: #ffaa16"
+                  ></i>
+                  <!-- Exibe texto auxiliar -->
+                  <span>Recebidos</span>
+                  <!-- Finaliza elemento atual -->
+                </label>
+                <!-- Identifica campo formulário -->
+                <label
+                  class="filter-btn filter-label-preparo"
+                  for="filter-preparo"
+                  title="Exibir apenas pedidos em preparo"
+                >
+                  <!-- Exibe ícone visual -->
+                  <i
+                    aria-hidden="true"
+                    class="fa-solid fa-fire-burner"
+                    style="color: #00f0ff"
+                  ></i>
+                  <!-- Exibe texto auxiliar -->
+                  <span>Em preparo</span>
+                  <!-- Finaliza elemento atual -->
+                </label>
+                <!-- Identifica campo formulário -->
+                <label
+                  class="filter-btn filter-label-prontos"
+                  for="filter-prontos"
+                  title="Exibir apenas pedidos prontos para servir"
+                >
+                  <!-- Exibe ícone visual -->
+                  <i
+                    aria-hidden="true"
+                    class="fa-solid fa-bell-concierge"
+                    style="color: #00ff88"
+                  ></i>
+                  <!-- Exibe texto auxiliar -->
+                  <span>Prontos</span>
+                  <!-- Finaliza elemento atual -->
+                </label>
+                <!-- Identifica campo formulário -->
+                <label
+                  class="filter-btn filter-label-finalizados"
+                  for="filter-finalizados"
+                  title="Exibir apenas pedidos encerrados"
+                >
+                  <!-- Exibe ícone visual -->
+                  <i
+                    aria-hidden="true"
+                    class="fa-solid fa-circle-check"
+                    style="color: #bd00ff"
+                  ></i>
+                  <!-- Exibe texto auxiliar -->
+                  <span>Encerrados</span>
+                  <!-- Finaliza elemento atual -->
+                </label>
+                <!-- Encerra elemento HTML -->
+              </div>
+              <!-- Agrupa elementos visuais -->
+              <div class="admin-toolbar-actions">
+                <!-- Agrupa elementos visuais -->
+                <div class="admin-search-input">
+                  <!-- Exibe ícone visual -->
+                  <i
+                    aria-hidden="true"
+                    class="fa-solid fa-magnifying-glass"
+                  ></i>
+                  <!-- Define campo editável -->
+                  <input
+                    aria-label="Buscar pedidos"
+                    id="admin-search-field"
+                    placeholder="Buscar por mesa, comanda ou cliente..."
+                    type="search"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+
+                <!-- Cria ligação navegável -->
+                <a class="btn btn-gamer-cyan btn-sm" href="/cardapio">
+                  <!-- Exibe ícone visual -->
+                  <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                  <!-- Exibe texto auxiliar -->
+                  <span>Novo Pedido</span>
+                  <!-- Encerra elemento HTML -->
+                </a>
+                <!-- Encerra elemento HTML -->
+              </div>
+              <!-- Encerra elemento HTML -->
+            </section>
+
+            <!-- Inicia seção temática -->
+            <section
+              aria-label="Fila de Produção e Pedidos"
+              class="kanban-board"
+            >
+              <!-- Agrupa elementos visuais -->
+              <div class="kanban-column col-recebidos">
+                <!-- Agrupa elementos visuais -->
+                <div class="kanban-col-header">
+                  <!-- Agrupa elementos visuais -->
+                  <div class="kanban-col-title">
+                    <!-- Exibe ícone visual -->
+                    <i
+                      aria-hidden="true"
+                      class="fa-solid fa-bell"
+                      style="color: #ffaa16"
+                    ></i>
+                    <!-- Exibe texto auxiliar -->
+                    <span>Recebidos</span>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Exibe texto auxiliar -->
+                  <span class="col-badge" id="badge-col-recebidos"
+                    >0 na fila</span
+                  >
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div
+                  class="kanban-cards-container"
+                  id="kanban-col-recebidos-cards"
+                ></div>
+                <!-- Encerra elemento HTML -->
+              </div>
+
+              <!-- Agrupa elementos visuais -->
+              <div class="kanban-column col-preparo">
+                <!-- Agrupa elementos visuais -->
+                <div class="kanban-col-header">
+                  <!-- Agrupa elementos visuais -->
+                  <div class="kanban-col-title">
+                    <!-- Exibe ícone visual -->
+                    <i
+                      aria-hidden="true"
+                      class="fa-solid fa-fire-burner"
+                      style="color: #00f0ff"
+                    ></i>
+                    <!-- Exibe texto auxiliar -->
+                    <span>Em preparo</span>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Exibe texto auxiliar -->
+                  <span class="col-badge" id="badge-col-preparo"
+                    >0 na fila</span
+                  >
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div
+                  class="kanban-cards-container"
+                  id="kanban-col-preparo-cards"
+                ></div>
+                <!-- Encerra elemento HTML -->
+              </div>
+
+              <!-- Agrupa elementos visuais -->
+              <div class="kanban-column col-prontos">
+                <!-- Agrupa elementos visuais -->
+                <div class="kanban-col-header">
+                  <!-- Agrupa elementos visuais -->
+                  <div class="kanban-col-title">
+                    <!-- Exibe ícone visual -->
+                    <i
+                      aria-hidden="true"
+                      class="fa-solid fa-bell-concierge"
+                      style="color: #00ff88"
+                    ></i>
+                    <!-- Exibe texto auxiliar -->
+                    <span>Prontos para Servir</span>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Exibe texto auxiliar -->
+                  <span class="col-badge" id="badge-col-prontos"
+                    >0 na fila</span
+                  >
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div
+                  class="kanban-cards-container"
+                  id="kanban-col-prontos-cards"
+                ></div>
+                <!-- Encerra elemento HTML -->
+              </div>
+
+              <!-- Agrupa elementos visuais -->
+              <div class="kanban-column col-finalizados">
+                <!-- Agrupa elementos visuais -->
+                <div class="kanban-col-header">
+                  <!-- Agrupa elementos visuais -->
+                  <div class="kanban-col-title">
+                    <!-- Exibe ícone visual -->
+                    <i
+                      aria-hidden="true"
+                      class="fa-solid fa-circle-check"
+                      style="color: #bd00ff"
+                    ></i>
+                    <!-- Exibe texto auxiliar -->
+                    <span>Conta Paga &amp; Encerrado</span>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Exibe texto auxiliar -->
+                  <span class="col-badge" id="badge-col-finalizados"
+                    >0 na fila</span
+                  >
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div
+                  class="kanban-cards-container"
+                  id="kanban-col-finalizados-cards"
+                ></div>
+                <!-- Encerra elemento HTML -->
+              </div>
+              <!-- Encerra elemento HTML -->
+            </section>
+            <!-- Encerra elemento HTML -->
+          </div>
+          <!-- Encerra elemento HTML -->
+        </main>
+        <!-- Encerra elemento HTML -->
+      </div>
+      <!-- Encerra elemento HTML -->
     </div>
-  </div>
-  <script src="../assets/js/comum.js"></script>
-  <script src="../assets/js/admin.js"></script>
-</body>
+    <!-- Carrega script JavaScript -->
+    <script src="/js/comum.js"></script>
+    <!-- Carrega script JavaScript -->
+    <script src="/js/admin.js"></script>
+    <!-- Encerra elemento HTML -->
+  </body>
+  <!-- Encerra elemento HTML -->
 </html>

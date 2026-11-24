@@ -1,931 +1,2731 @@
-<!DOCTYPE html>
+<!doctype html>
+
+<!-- Inicia documento HTML -->
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cardápio — Pixel Burguer</title>
-  <meta name="description" content="Confira o cardápio completo da Pixel Burguer: hambúrgueres artesanais, combos especiais, porções, bebidas e sobremesas.">
-  <!-- CSS unificado: estrutura original, tema gamer e Área Kids estão em style.css. -->
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <!-- Complemento visual Kids preserva a paleta e as fontes originais. -->
-</head>
-<body>
-  <!-- Acessibilidade: permite pular a navegação usando a tecla Tab. -->
-  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+  <!-- Inicia cabeçalho documento -->
+  <head>
+    <!-- Define metadados página -->
+    <meta charset="utf-8" />
+    <!-- Define metadados página -->
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <!-- Define título página -->
+    <title>Cardápio — Pixel Burguer</title>
+    <!-- Define metadados página -->
+    <meta
+      content="Confira o cardápio completo da Pixel Burguer: hambúrgueres artesanais, combos especiais, porções, bebidas e sobremesas."
+      name="description"
+    />
 
-  <!-- Cardápio público: agrupa categorias, busca, produtos e resumo da comanda. -->
-  <div class="app-layout">
+    <!-- Carrega folha visual -->
+    <link href="/css/style.css" rel="stylesheet" />
 
-    <!-- BARRA LATERAL (SIDEBAR) -->
-    <aside class="sidebar" aria-label="Menu Principal">
-      <div>
-        <a href="index.html" class="sidebar-brand" title="Pixel Burguer - Início">
-          <img src="../assets/images/LogoPixelBurguer1.png" alt="Pixel Burguer" class="logo-img">
-        </a>
+    <!-- Encerra elemento HTML -->
+  </head>
+  <!-- Inicia conteúdo visual -->
+  <body>
+    <!-- Cria ligação navegável -->
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
 
-        <nav class="sidebar-nav">
-          <a href="index.html" class="nav-link" title="Página Inicial">
-            <i class="fa-solid fa-house" aria-hidden="true"></i>
-            <span>Início</span>
+    <!-- Agrupa elementos visuais -->
+    <div class="app-layout">
+      <!-- Define barra lateral -->
+      <aside aria-label="Menu Principal" class="sidebar">
+        <!-- Agrupa elementos visuais -->
+        <div>
+          <!-- Cria ligação navegável -->
+          <a class="sidebar-brand" href="/" title="Pixel Burguer - Início">
+            <!-- Exibe imagem ilustrativa -->
+            <img
+              alt="Pixel Burguer"
+              class="logo-img"
+              src="/images/LogoPixelBurguer1.png"
+            />
+            <!-- Encerra elemento HTML -->
           </a>
-          <a href="cardapio.html" class="nav-link active" title="Cardápio Completo">
-            <i class="fa-solid fa-burger" aria-hidden="true"></i>
-            <span>Cardápio</span>
-          </a>
-          <!-- NAVEGAÇÃO KIDS: página infantil integrada ao menu principal. -->
-          <a href="kids.html" class="nav-link nav-link-kids" title="Cardápio infantil gamer">
-            <i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i>
-            <span>Área Kids</span><span class="kids-nav-spark" aria-hidden="true">★</span>
-          </a>
-          <a href="pedido.html" class="nav-link" title="Meu Pedido na Mesa">
-            <i class="fa-solid fa-receipt" aria-hidden="true"></i>
-            <span>Meu Pedido</span>
-          </a>
-          <a href="sobre.html" class="nav-link" title="Sobre a Pixel Burguer">
-            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-            <span>Sobre</span>
-          </a>
-          <a href="contato.html" class="nav-link" title="Fale Conosco">
-            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-            <span>Contato</span>
-          </a>
-          <!-- Link do Administrador inserido no Menu Principal -->
-          <a href="admin.html" class="nav-link nav-link-admin" title="Painel da Cozinha / Administração (Acesso liberado para testes)">
-            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-            <span>Painel Admin</span>
-            <span class="nav-badge-pill">Acesso</span>
-          </a>
-        </nav>
-      </div>
-
-      <!-- Rodapé da barra lateral -->
-      <div class="sidebar-footer">
-        <img src="../assets/images/LogoPixelBurguer1.png" alt="" class="footer-icon" aria-hidden="true">
-        <p class="footer-text">Sabor, qualidade e aquele toque especial em cada mordida.</p>
-        <div class="accent-line" aria-hidden="true"></div>
-      </div>
-    </aside>
-
-    <!-- ÁREA PRINCIPAL -->
-    <div class="main-content">
-
-      <!-- CABEÇALHO SUPERIOR -->
-      <header class="top-header">
-        <div class="search-bar">
-          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-          <input type="search" placeholder="Buscar no cardápio..." aria-label="Buscar produtos no cardápio">
-        </div>
-
-        <div class="header-actions">
-          <a href="pedido.html" class="header-icon-btn" title="Ver pedido da mesa" aria-label="Carrinho zerado">
-            <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
-            <span class="badge-count">0</span>
-          </a>
-          <a href="perfil.html" class="header-icon-btn" title="Minha Conta / Entrar" aria-label="Meu perfil">
-            <i class="fa-regular fa-user" aria-hidden="true"></i>
-          </a>
-        </div>
-      </header>
-
-      <!-- CONTEÚDO DO CARDÁPIO -->
-      <main class="page-container" id="conteudo-principal">
-
-        <!-- CABEÇALHO DA SEÇÃO DE CARDÁPIO -->
-        <header class="cardapio-header">
-          <div class="cardapio-top-bar">
-            <div class="cardapio-title-group">
-              <h1>Nosso Cardápio</h1>
-              <p>Escolha seus itens favoritos para saborear quentinho na sua mesa.</p>
-            </div>
-
-            <!-- Campo de Busca específico da página -->
-            <div class="cardapio-search-box">
-              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-              <input type="search" placeholder="Filtrar por nome ou ingrediente..." aria-label="Filtrar produtos">
-            </div>
-          </div>
-
-          <!-- NAVEGAÇÃO VISUAL POR CATEGORIAS -->
-          <nav class="category-filter-nav" aria-label="Filtro de categorias">
-            <!-- Área Kids possui catálogo próprio e sua identidade visual dedicada. -->
-            <a href="kids.html" class="category-pill kids-category-pill"><i class="fa-solid fa-gamepad" aria-hidden="true"></i><span>Área Kids</span></a>
-            <a href="#todos" class="category-pill active">
-              <i class="fa-solid fa-fire" aria-hidden="true"></i>
-              <span>Todos</span>
+          <!-- Define navegação principal -->
+          <nav class="sidebar-nav">
+            <!-- Cria ligação navegável -->
+            <a class="nav-link" href="/" title="Página Inicial">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-house"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Início</span>
+              <!-- Encerra elemento HTML -->
             </a>
-            <a href="#hamburgueres" class="category-pill">
-              <i class="fa-solid fa-burger" aria-hidden="true"></i>
-              <span>Hambúrgueres</span>
+            <!-- Cria ligação navegável -->
+            <a
+              class="nav-link active"
+              href="/cardapio"
+              title="Cardápio Completo"
+            >
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-burger"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Cardápio</span>
+              <!-- Encerra elemento HTML -->
             </a>
-            <a href="#combos" class="category-pill">
-              <i class="fa-solid fa-box-archive" aria-hidden="true"></i>
-              <span>Combos</span>
+
+            <!-- Cria ligação navegável -->
+            <a
+              class="nav-link nav-link-kids"
+              href="/kids"
+              title="Cardápio infantil gamer"
+            >
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-puzzle-piece"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Área Kids</span
+              ><span aria-hidden="true" class="kids-nav-spark">★</span>
+              <!-- Encerra elemento HTML -->
             </a>
-            <a href="#acompanhamentos" class="category-pill">
-              <i class="fa-solid fa-bowl-food" aria-hidden="true"></i>
-              <span>Acompanhamentos</span>
+            <!-- Cria ligação navegável -->
+            <a class="nav-link" href="/pedido" title="Meu Pedido na Mesa">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-receipt"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Meu Pedido</span>
+              <!-- Encerra elemento HTML -->
             </a>
-            <a href="#bebidas" class="category-pill">
-              <i class="fa-solid fa-wine-bottle" aria-hidden="true"></i>
-              <span>Bebidas</span>
+            <!-- Cria ligação navegável -->
+            <a class="nav-link" href="/sobre" title="Sobre a Pixel Burguer">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-circle-info"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Sobre</span>
+              <!-- Encerra elemento HTML -->
             </a>
-            <a href="#sobremesas" class="category-pill">
-              <i class="fa-solid fa-ice-cream" aria-hidden="true"></i>
-              <span>Sobremesas</span>
+            <!-- Cria ligação navegável -->
+            <a class="nav-link" href="/contato" title="Fale Conosco">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-envelope"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Contato</span>
+              <!-- Encerra elemento HTML -->
             </a>
+
+            <!-- Cria ligação navegável -->
+            <a
+              class="nav-link nav-link-admin"
+              href="/admin"
+              title="Área restrita à administração"
+            >
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-shield-halved"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Painel Admin</span>
+              <!-- Exibe texto auxiliar -->
+              <span class="nav-badge-pill">Acesso</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Encerra elemento HTML -->
           </nav>
+          <!-- Encerra elemento HTML -->
+        </div>
+
+        <!-- Agrupa elementos visuais -->
+        <div class="sidebar-footer">
+          <!-- Exibe imagem ilustrativa -->
+          <img
+            alt=""
+            aria-hidden="true"
+            class="footer-icon"
+            src="/images/LogoPixelBurguer1.png"
+          />
+          <!-- Exibe parágrafo informativo -->
+          <p class="footer-text">
+            Sabor, qualidade e aquele toque especial em cada mordida.
+          </p>
+          <!-- Agrupa elementos visuais -->
+          <div aria-hidden="true" class="accent-line"></div>
+          <!-- Encerra elemento HTML -->
+        </div>
+        <!-- Finaliza elemento atual -->
+      </aside>
+
+      <!-- Agrupa elementos visuais -->
+      <div class="main-content">
+        <!-- Inicia cabeçalho visual -->
+        <header class="top-header">
+          <!-- Agrupa elementos visuais -->
+          <div class="search-bar">
+            <!-- Exibe ícone visual -->
+            <i aria-hidden="true" class="fa-solid fa-magnifying-glass"></i>
+            <!-- Define campo editável -->
+            <input
+              aria-label="Buscar produtos no cardápio"
+              placeholder="Buscar no cardápio..."
+              type="search"
+            />
+            <!-- Encerra elemento HTML -->
+          </div>
+          <!-- Agrupa elementos visuais -->
+          <div class="header-actions">
+            <!-- Cria ligação navegável -->
+            <a
+              aria-label="Carrinho zerado"
+              class="header-icon-btn"
+              href="/pedido"
+              title="Ver pedido da mesa"
+            >
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-cart-shopping"></i>
+              <!-- Exibe texto auxiliar -->
+              <span class="badge-count">0</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a
+              aria-label="Meu perfil"
+              class="header-icon-btn"
+              href="/perfil"
+              title="Minha Conta / Entrar"
+            >
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-regular fa-user"></i>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Encerra elemento HTML -->
+          </div>
+          <!-- Encerra elemento HTML -->
         </header>
 
-        <!-- SEÇÃO: HAMBÚRGUERES -->
-        <section id="hamburgueres" class="menu-category-section" aria-labelledby="cat-hamburgueres">
-          <div class="category-section-header">
-            <i class="fa-solid fa-burger" aria-hidden="true"></i>
-            <h2 id="cat-hamburgueres" class="category-section-title">Hambúrgueres Artesanais</h2>
-            <span class="category-item-count">8 itens</span>
-          </div>
+        <!-- Inicia conteúdo principal -->
+        <main class="page-container" id="conteudo-principal">
+          <!-- Inicia cabeçalho visual -->
+          <header class="cardapio-header">
+            <!-- Agrupa elementos visuais -->
+            <div class="cardapio-top-bar">
+              <!-- Agrupa elementos visuais -->
+              <div class="cardapio-title-group">
+                <!-- Exibe título principal -->
+                <h1>Nosso Cardápio</h1>
+                <!-- Exibe parágrafo informativo -->
+                <p>
+                  Escolha seus itens favoritos para saborear quentinho na sua
+                  mesa.
+                </p>
+                <!-- Encerra elemento HTML -->
+              </div>
 
-          <div class="cardapio-grid">
-
-            <!-- Item 1: Cheeseburger Clássico -->
-            <article class="product-card" data-category="hamburgueres">
-              <div class="product-img-wrapper">
-                <span class="product-badge badge-popular">Mais Vendido</span>
-                <img src="../assets/images/burger-classic.jpg" alt="Cheeseburger Clássico" class="product-img" loading="lazy">
+              <!-- Agrupa elementos visuais -->
+              <div class="cardapio-search-box">
+                <!-- Exibe ícone visual -->
+                <i aria-hidden="true" class="fa-solid fa-magnifying-glass"></i>
+                <!-- Define campo editável -->
+                <input
+                  aria-label="Filtrar produtos"
+                  placeholder="Filtrar por nome ou ingrediente..."
+                  type="search"
+                />
+                <!-- Encerra elemento HTML -->
               </div>
-              <div class="product-content">
-                <h3 class="product-title">Cheeseburger Clássico</h3>
-                <p class="product-desc">Pão brioche dourado na manteiga, hambúrguer 180g bovino, queijo cheddar derretido, alface fresca, tomate e molho especial Express.</p>
-                <div class="product-price">R$ 24,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Cheeseburger Clássico ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Item 2: Bacon Burger -->
-            <article class="product-card" data-category="hamburgueres">
-              <div class="product-img-wrapper">
-                <img src="../assets/images/burger-bacon.jpg" alt="Bacon Burger" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Bacon Burger</h3>
-                <p class="product-desc">Pão brioche, hambúrguer 180g, generosas fatias de bacon artesanal crocante, queijo cheddar fatiado, cebola roxa e barbecue especial.</p>
-                <div class="product-price">R$ 27,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Bacon Burger ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Item 3: Smash Burger Duplo -->
-            <article class="product-card" data-category="hamburgueres">
-              <div class="product-img-wrapper">
-                <span class="product-badge badge-new">Novo</span>
-                <img src="../assets/images/burger-smash.jpg" alt="Smash Burger Duplo" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Smash Burger Duplo</h3>
-                <p class="product-desc">Dois smash burgers de 90g ultra prensados com crostinha crocante, dobro de american cheese, cebola caramelizada e maionese defumada.</p>
-                <div class="product-price">R$ 29,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Smash Burger ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Item 4: Trufado Artesanal -->
-            <article class="product-card" data-category="hamburgueres">
-              <div class="product-img-wrapper">
-                <span class="product-badge badge-available">Especial do Chef</span>
-                <img src="../assets/images/burger-truffle.jpg" alt="Trufado Artesanal" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Trufado Artesanal</h3>
-                <p class="product-desc">Pão australiano, hambúrguer de costela 200g, queijo gouda cremoso, mix de cogumelos salteados e maionese trufada exclusiva.</p>
-                <div class="product-price">R$ 34,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Trufado Artesanal ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Item 5: Pixel Smash -->
-            <article class="product-card" data-category="hamburgueres">
-              <div class="product-img-wrapper">
-                <span class="product-badge badge-available">Especial do Chef</span>
-                <img src="../assets/images/PixelSmash.jpg" alt="Pixel Smash" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Pixel Smash</h3>
-                <p class="product-desc">Pão brioche tostado, dois hambúrgueres smash de carne bovina, queijo cheddar derretido, alface americana, tomate, picles e molho especial da casa.</p>
-                <div class="product-price">R$ 29,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Pixel Smash ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Item 6: Boss Bacon -->
-            <article class="product-card" data-category="hamburgueres">
-              <div class="product-img-wrapper">
-                <span class="product-badge badge-available">Especial do Chef</span>
-                <img src="../assets/images/BossBacon.jpg" alt="Boss Bacon" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Boss Bacon</h3>
-                <p class="product-desc">Pão brioche, hambúrguer bovino artesanal de 180 g, cheddar cremoso, tiras de bacon crocante, anéis de cebola empanados e molho barbecue.</p>
-                <div class="product-price">R$ 37,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Boss Bacon ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Item 7: XP Chicken -->
-            <article class="product-card" data-category="hamburgueres">
-              <div class="product-img-wrapper">
-                <span class="product-badge badge-available">Especial do Chef</span>
-                <img src="../assets/images/XPChicken.jpg" alt="XP Chicken" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">XP Chicken</h3>
-                <p class="product-desc">Pão brioche, filé de frango empanado e crocante, queijo cheddar, alface fresca, tomate e maionese verde temperada com ervas.</p>
-                <div class="product-price">R$ 31,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar XP Chicken ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Item 8: Double Respawn -->
-            <article class="product-card" data-category="hamburgueres">
-              <div class="product-img-wrapper">
-                <span class="product-badge badge-available">Especial do Chef</span>
-                <img src="../assets/images/DoubleRespawn.jpg" alt="Double Respawn" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Double Respawn</h3>
-                <p class="product-desc">Pão brioche, dois hambúrgueres bovinos artesanais, duas camadas de cheddar, cebola caramelizada, picles e molho especial da casa.</p>
-                <div class="product-price">R$ 36,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Double Respawn ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-          </div>
-        </section>
-
-        <!-- SEÇÃO: COMBOS -->
-        <section id="combos" class="menu-category-section" aria-labelledby="cat-combos">
-          <div class="category-section-header">
-            <i class="fa-solid fa-box-archive" aria-hidden="true"></i>
-            <h2 id="cat-combos" class="category-section-title">Combos Completos</h2>
-            <span class="category-item-count">4 itens</span>
-          </div>
-
-          <div class="cardapio-grid">
-
-             <!-- Item 1: Combo Player 1-->
-            <article class="product-card" data-category="combos">
-              <div class="product-img-wrapper">
-                <span class="product-badge badge-popular">Mais Pedido</span>
-                <img src="../assets/images/ComboPlayer1.jpg" alt="Combo Player 1" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Combo Player 1</h3>
-                <p class="product-desc">Pixel Smash com duas carnes smash, cheddar, salada e molho especial + porção individual de batatas fritas crocantes + refrigerante de 350 ml.</p>
-                <div class="product-price">R$ 39,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Combo Player 1 ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Item 5: Combo Duplo Clássico -->
-            <article class="product-card" data-category="combos">
-              <div class="product-img-wrapper">
-                <span class="product-badge badge-popular">Mais Pedido</span>
-                <img src="../assets/images/burger-combo.jpg" alt="Combo Duplo Clássico" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Combo Duplo Clássico</h3>
-                <p class="product-desc">Hambúrguer duplo artesanal com cheddar e bacon, acompanha porção média de batata frita crocante e refrigerante gelado de 350ml.</p>
-                <div class="product-price">R$ 42,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Combo Duplo ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-
-             <!-- Item 2: Combo Co-op -->
-            <article class="product-card" data-category="combos">
-              <div class="product-img-wrapper">
-                <span class="product-badge badge-popular">Mais Pedido</span>
-                <img src="../assets/images/ComboCoOp.jpg" alt="Combo Co-op" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Combo Co-op</h3>
-                <p class="product-desc">1 Boss Bacon com hambúrguer artesanal, cheddar, bacon, onion rings e barbecue + porção de batatas rústicas temperadas + refrigerante de 350 ml.</p>
-                <div class="product-price">R$ 44,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Combo Duplo ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Item 6: Combo Bacon Lovers -->
-            <article class="product-card" data-category="combos">
-              <div class="product-img-wrapper">
-                <img src="../assets/images/ComboBaconLovers.jpg" alt="Combo Bacon Lovers" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Combo Bacon Lovers</h3>
-                <p class="product-desc">Bacon Burger 180g caprichado, batata rústica com cheddar cremoso e bacon bits + milkshake de chocolate 400ml.</p>
-                <div class="product-price">R$ 46,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Combo Bacon Lovers ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-          </div>
-        </section>
-
-        <!-- SEÇÃO: ACOMPANHAMENTOS -->
-        <section id="acompanhamentos" class="menu-category-section" aria-labelledby="cat-acompanhamentos">
-          <div class="category-section-header">
-            <i class="fa-solid fa-bowl-food" aria-hidden="true"></i>
-            <h2 id="cat-acompanhamentos" class="category-section-title">Acompanhamentos</h2>
-            <span class="category-item-count">8 itens</span>
-          </div>
-
-          <div class="cardapio-grid">
-
-            <!-- Item 7: Batata Frita Crocante -->
-            <article class="product-card" data-category="acompanhamentos">
-              <div class="product-img-wrapper">
-                <img src="../assets/images/BatataFritaCrocante.jpg" alt="Batata Frita Crocante" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Batata Frita Crocante</h3>
-                <p class="product-desc">Porção individual de batatas selecionadas, cortadas em palito, temperadas com sal marinho e páprica suave.</p>
-                <div class="product-price">R$ 12,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Batata Frita ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Item 8: Onion Rings Especial -->
-            <article class="product-card" data-category="acompanhamentos">
-              <div class="product-img-wrapper">
-                <img src="../assets/images/OnionRingsEspecial.jpg" alt="Onion Rings Especial" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Onion Rings Especial</h3>
-                <p class="product-desc">Anéis de cebola fresca empanados em massa crocante especial da casa, acompanhados de molho barbecue defumado.</p>
-                <div class="product-price">R$ 15,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Onion Rings ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Item 9: Nuggets Artesanais -->
-            <article class="product-card" data-category="acompanhamentos">
-              <div class="product-img-wrapper">
-                <img src="../assets/images/NuggetsArtesanais.jpg" alt="Nuggets Artesanais" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Nuggets Artesanais (8 un)</h3>
-                <p class="product-desc">Pedaços selecionados de peito de frango marinados em ervas finas e empanados na farinha panko crocante.</p>
-                <div class="product-price">R$ 16,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Nuggets ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Item 10: Batata Cheddar & Bacon -->
-            <article class="product-card" data-category="acompanhamentos">
-              <div class="product-img-wrapper">
-                <img src="../assets/images/BatataCheddarBacon.jpg" alt="Batata Cheddar & Bacon" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Batata Cheddar & Bacon</h3>
-                <p class="product-desc">Porção de batatas fritas crocantes, cobertas com cheddar cremoso e generosos pedaços de bacon dourado, finalizadas com cebolinha fresca.</p>
-                <div class="product-price">R$ 19,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Batata Cheddar & Bacon ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Item 11: XP Fries — Batata Rústica -->
-            <article class="product-card" data-category="acompanhamentos">
-              <div class="product-img-wrapper">
-                <img src="../assets/images/XPFriesBatataRustica.jpg" alt="XP Fries — Batata Rústica" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">XP Fries — Batata Rústica</h3>
-                <p class="product-desc">Batatas rústicas com casca, cortadas em gomos, temperadas com páprica defumada, alho e ervas finas, acompanhadas de maionese especial da casa.</p>
-                <div class="product-price">R$ 16,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar XP Fries — Batata Rústica ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Item 12: Chicken Bites Crocantes -->
-            <article class="product-card" data-category="acompanhamentos">
-              <div class="product-img-wrapper">
-                <img src="../assets/images/ChickenBitesCrocantes.jpg" alt="Chicken Bites Crocantes" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Chicken Bites Crocantes (8 un)</h3>
-                <p class="product-desc">Cubos suculentos de peito de frango marinados em temperos especiais, empanados em farinha panko e fritos até ficarem dourados. Acompanham molho de cheddar cremoso.</p>
-                <div class="product-price">R$ 19,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Chicken Bites Crocantes ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Item 13: Cheese Balls -->
-            <article class="product-card" data-category="acompanhamentos">
-              <div class="product-img-wrapper">
-                <img src="../assets/images/CheeseBallsEsferasQueijo.jpg" alt="Cheese Balls — Esferas de Queijo (8 un)" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Cheese Balls — Esferas de Queijo (8 un)</h3>
-                <p class="product-desc">Bolinhas de queijo muçarela com recheio cremoso, envolvidas em uma casquinha crocante e dourada, acompanhadas de molho barbecue artesanal.</p>
-                <div class="product-price">R$ 15,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Cheese Balls ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Item 14: Boss Fries -->
-            <article class="product-card" data-category="acompanhamentos">
-              <div class="product-img-wrapper">
-                <img src="../assets/images/BossFries.jpg" alt="Boss Fries — Batata Suprema" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Boss Fries — Batata Suprema</h3>
-                <p class="product-desc">Porção generosa de batatas fritas crocantes, cobertas com cheddar cremoso, carne bovina desfiada, bacon crocante, cebola caramelizada e molho especial Pixel Burguer.</p>
-                <div class="product-price">R$ 24,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Boss Fries ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-          </div>
-        </section>
-
-        <!-- SEÇÃO: BEBIDAS -->
-        <section id="bebidas" class="menu-category-section" aria-labelledby="cat-bebidas">
-          <div class="category-section-header">
-            <i class="fa-solid fa-wine-bottle" aria-hidden="true"></i>
-            <h2 id="cat-bebidas" class="category-section-title">Bebidas</h2>
-            <span class="category-item-count">6 itens</span>
-          </div>
-
-          <div class="cardapio-grid">
-
-            <!-- Item 10: Coca-Cola 350ml -->
-            <article class="product-card" data-category="bebidas">
-              <div class="product-img-wrapper">
-                <img src="../assets/images/drinks.jpg" alt="Coca-Cola 350ml" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Coca-Cola Lata 350ml</h3>
-                <p class="product-desc">Refrigerante Coca-Cola original estupidamente gelado. Servido com copo e gelo na mesa.</p>
-                <div class="product-price">R$ 7,00</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Coca-Cola ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Item 11: Refrigerante Sprite-->
-            <article class="product-card" data-category="bebidas">
-              <div class="product-img-wrapper">
-                <span class="product-badge badge-popular">Favorito</span>
-                <img src="../assets/images/Sprite.png" alt="Sprite" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Sprite Lata 350ml</h3>
-                <p class="product-desc">Refrigerante Sprite 350ml.</p>
-                <div class="product-price">R$ 7,00</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Milkshake ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Item 12: Guaraná Antarctica -->
-            <article class="product-card" data-category="bebidas">
-              <div class="product-img-wrapper">
-                <img src="../assets/images/guarana.png" alt="Guaraná Antarctica 350ml" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Guaraná Antarctica 350ml</h3>
-                <p class="product-desc">Refrigerante Guaraná Antarctica lata 350ml gelada.</p>
-                <div class="product-price">R$ 7,00</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Guaraná Antarctica ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Item 13: Água Mineral 500 ml -->
-            <article class="product-card" data-category="bebidas">
-              <div class="product-img-wrapper">
-                <img src="../assets/images/agua.jpg" alt="Água mineral 500 ml" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Água Mineral 500 ml</h3>
-                <p class="product-desc">Água mineral natural, leve e refrescante, servida gelada. Disponível nas versões com e sem gás.</p>
-                <div class="product-price">R$ 4,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Água Mineral ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Item 14: Suco Natural de Laranja 400 ml -->
-            <article class="product-card" data-category="bebidas">
-              <div class="product-img-wrapper">
-                <img src="../assets/images/sucolaranja.jpg" alt="Suco natural de laranja 400 ml" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Suco Natural de Laranja 400 ml</h3>
-                <p class="product-desc">Suco preparado com laranjas frescas, espremidas na hora, sem adição de conservantes. Uma opção natural e refrescante para acompanhar qualquer lanche.</p>
-                <div class="product-price">R$ 9,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Suco Natural de Laranja ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Item 15: Coca-Cola Original 2 Litros -->
-            <article class="product-card" data-category="bebidas">
-              <div class="product-img-wrapper">
-                <img src="../assets/images/cocacola2lt.jpg" alt="Coca-Cola Original 2 litros" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Coca-Cola Original 2 Litros</h3>
-                <p class="product-desc">Refrigerante Coca-Cola Original em garrafa PET de 2 litros, servido bem gelado. Perfeito para compartilhar com a família e os amigos enquanto aproveitam seus hambúrgueres favoritos da Pixel Burguer.</p>
-                <div class="product-price">R$ 14,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Coca-Cola Original 2 Litros ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-          </div>
-        </section>
-
-        <!-- SEÇÃO: SOBREMESAS -->
-        <section id="sobremesas" class="menu-category-section" aria-labelledby="cat-sobremesas">
-          <div class="category-section-header">
-            <i class="fa-solid fa-ice-cream" aria-hidden="true"></i>
-            <h2 id="cat-sobremesas" class="category-section-title">Sobremesas</h2>
-            <span class="category-item-count">4 itens</span>
-          </div>
-
-          <div class="cardapio-grid">
-
-            <!-- Item 13: Brownie com Sorvete -->
-            <article class="product-card" data-category="sobremesas">
-              <div class="product-img-wrapper">
-                <img src="../assets/images/dessert.jpg" alt="Brownie com Sorvete" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Brownie com Sorvete</h3>
-                <p class="product-desc">Brownie de chocolate meio amargo com nozes crocantes, servido quentinho com bola de sorvete de baunilha.</p>
-                <div class="product-price">R$ 16,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Brownie ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Item 14: Milkshake 8-Bit — Chocolate com Oreo -->
-            <article class="product-card" data-category="sobremesas">
-              <div class="product-img-wrapper">
-                <img src="../assets/images/Milkshake8Bit.jpg" alt="Milkshake 8-Bit" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Milkshake 8-Bit — Chocolate com Oreo</h3>
-                <p class="product-desc">Milkshake cremoso de chocolate, preparado com sorvete, leite e pedaços crocantes de biscoito Oreo, finalizado com chantilly, calda de chocolate e farelos de biscoito.</p>
-                <div class="product-price">R$ 14,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Milkshake ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Item 15: Cookie XP — Cookie com Sorvete -->
-            <article class="product-card" data-category="sobremesas">
-              <div class="product-img-wrapper">
-                <img src="../assets/images/CookieXP.jpg" alt="Cookie XP" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Cookie XP — Cookie com Sorvete</h3>
-                <p class="product-desc">Cookie artesanal de chocolate com gotas de chocolate ao leite, servido quentinho com uma bola de sorvete de baunilha, calda de chocolate e pedaços crocantes de cookie.</p>
-                <div class="product-price">R$ 18,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Cookie XP ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Item 16: Churros XP — Churros com Doce de Leite -->
-            <article class="product-card" data-category="sobremesas">
-              <div class="product-img-wrapper">
-                <img src="../assets/images/ChurrosXP.jpg" alt="Churros com Doce de Leite" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Churros XP — Churros com Doce de Leite</h3>
-                <p class="product-desc">Porção de minichurros dourados, crocantes por fora e macios por dentro, polvilhados com açúcar e canela, acompanhados de doce de leite cremoso para mergulhar.</p>
-                <div class="product-price">R$ 17,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Churros XP ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-          </div>
-        </section>
-
-        <!-- BARRA FLUTUANTE DE PEDIDO ATUAL (ZERADA INICIALMENTE) -->
-        <aside class="cardapio-cart-bar" aria-label="Resumo do pedido na mesa">
-          <div class="cart-bar-info">
-            <div class="cart-bar-badge" aria-hidden="true">
-              <i class="fa-solid fa-receipt"></i>
+              <!-- Encerra elemento HTML -->
             </div>
-            <div class="cart-bar-text">
-              <h4>Pedido da Mesa (0 itens)</h4>
-              <p>Total atual: <strong>R$ 0,00</strong> • Marque seus itens para enviar à cozinha</p>
-            </div>
-          </div>
-          <a href="pedido.html" class="btn btn-primary" title="Abrir comanda e fazer pedido na mesa">
-            Ver Pedido da Mesa <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </a>
-        </aside>
 
-      </main>
+            <!-- Define navegação principal -->
+            <nav aria-label="Filtro de categorias" class="category-filter-nav">
+              <!-- Cria ligação navegável -->
+              <a class="category-pill kids-category-pill" href="/kids"
+                ><i aria-hidden="true" class="fa-solid fa-gamepad"></i
+                ><span>Área Kids</span></a
+              >
+              <!-- Cria ligação navegável -->
+              <a class="category-pill active" href="#todos">
+                <!-- Exibe ícone visual -->
+                <i aria-hidden="true" class="fa-solid fa-fire"></i>
+                <!-- Exibe texto auxiliar -->
+                <span>Todos</span>
+                <!-- Encerra elemento HTML -->
+              </a>
+              <!-- Cria ligação navegável -->
+              <a class="category-pill" href="#hamburgueres">
+                <!-- Exibe ícone visual -->
+                <i aria-hidden="true" class="fa-solid fa-burger"></i>
+                <!-- Exibe texto auxiliar -->
+                <span>Hambúrgueres</span>
+                <!-- Encerra elemento HTML -->
+              </a>
+              <!-- Cria ligação navegável -->
+              <a class="category-pill" href="#combos">
+                <!-- Exibe ícone visual -->
+                <i aria-hidden="true" class="fa-solid fa-box-archive"></i>
+                <!-- Exibe texto auxiliar -->
+                <span>Combos</span>
+                <!-- Encerra elemento HTML -->
+              </a>
+              <!-- Cria ligação navegável -->
+              <a class="category-pill" href="#acompanhamentos">
+                <!-- Exibe ícone visual -->
+                <i aria-hidden="true" class="fa-solid fa-bowl-food"></i>
+                <!-- Exibe texto auxiliar -->
+                <span>Acompanhamentos</span>
+                <!-- Encerra elemento HTML -->
+              </a>
+              <!-- Cria ligação navegável -->
+              <a class="category-pill" href="#bebidas">
+                <!-- Exibe ícone visual -->
+                <i aria-hidden="true" class="fa-solid fa-wine-bottle"></i>
+                <!-- Exibe texto auxiliar -->
+                <span>Bebidas</span>
+                <!-- Encerra elemento HTML -->
+              </a>
+              <!-- Cria ligação navegável -->
+              <a class="category-pill" href="#sobremesas">
+                <!-- Exibe ícone visual -->
+                <i aria-hidden="true" class="fa-solid fa-ice-cream"></i>
+                <!-- Exibe texto auxiliar -->
+                <span>Sobremesas</span>
+                <!-- Encerra elemento HTML -->
+              </a>
+              <!-- Encerra elemento HTML -->
+            </nav>
+            <!-- Encerra elemento HTML -->
+          </header>
+
+          <!-- Inicia seção temática -->
+          <section
+            aria-labelledby="cat-hamburgueres"
+            class="menu-category-section"
+            id="hamburgueres"
+          >
+            <!-- Agrupa elementos visuais -->
+            <div class="category-section-header">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-burger"></i>
+              <!-- Exibe título secundário -->
+              <h2 class="category-section-title" id="cat-hamburgueres">
+                Hambúrgueres Artesanais
+              </h2>
+              <!-- Exibe texto auxiliar -->
+              <span class="category-item-count">8 itens</span>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Agrupa elementos visuais -->
+            <div class="cardapio-grid">
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="hamburgueres"
+                data-product-id="1"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe texto auxiliar -->
+                  <span class="product-badge badge-popular">Mais Vendido</span>
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Cheeseburger Clássico"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/burger-classic.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">Cheeseburger Clássico</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Pão brioche dourado na manteiga, hambúrguer 180g bovino,
+                    queijo cheddar derretido, alface fresca, tomate e molho
+                    especial Express.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 24,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Cheeseburger Clássico ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="hamburgueres"
+                data-product-id="2"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Bacon Burger"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/burger-bacon.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">Bacon Burger</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Pão brioche, hambúrguer 180g, generosas fatias de bacon
+                    artesanal crocante, queijo cheddar fatiado, cebola roxa e
+                    barbecue especial.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 27,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Bacon Burger ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="hamburgueres"
+                data-product-id="3"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe texto auxiliar -->
+                  <span class="product-badge badge-new">Novo</span>
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Smash Burger Duplo"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/burger-smash.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">Smash Burger Duplo</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Dois smash burgers de 90g ultra prensados com crostinha
+                    crocante, dobro de american cheese, cebola caramelizada e
+                    maionese defumada.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 29,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Smash Burger ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="hamburgueres"
+                data-product-id="4"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe texto auxiliar -->
+                  <span class="product-badge badge-available"
+                    >Especial do Chef</span
+                  >
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Trufado Artesanal"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/burger-truffle.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">Trufado Artesanal</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Pão australiano, hambúrguer de costela 200g, queijo gouda
+                    cremoso, mix de cogumelos salteados e maionese trufada
+                    exclusiva.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 34,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Trufado Artesanal ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="hamburgueres"
+                data-product-id="5"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe texto auxiliar -->
+                  <span class="product-badge badge-available"
+                    >Especial do Chef</span
+                  >
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Pixel Smash"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/PixelSmash.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">Pixel Smash</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Pão brioche tostado, dois hambúrgueres smash de carne
+                    bovina, queijo cheddar derretido, alface americana, tomate,
+                    picles e molho especial da casa.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 29,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Pixel Smash ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="hamburgueres"
+                data-product-id="6"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe texto auxiliar -->
+                  <span class="product-badge badge-available"
+                    >Especial do Chef</span
+                  >
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Boss Bacon"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/BossBacon.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">Boss Bacon</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Pão brioche, hambúrguer bovino artesanal de 180 g, cheddar
+                    cremoso, tiras de bacon crocante, anéis de cebola empanados
+                    e molho barbecue.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 37,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Boss Bacon ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="hamburgueres"
+                data-product-id="7"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe texto auxiliar -->
+                  <span class="product-badge badge-available"
+                    >Especial do Chef</span
+                  >
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="XP Chicken"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/XPChicken.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">XP Chicken</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Pão brioche, filé de frango empanado e crocante, queijo
+                    cheddar, alface fresca, tomate e maionese verde temperada
+                    com ervas.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 31,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar XP Chicken ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="hamburgueres"
+                data-product-id="8"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe texto auxiliar -->
+                  <span class="product-badge badge-available"
+                    >Especial do Chef</span
+                  >
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Double Respawn"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/DoubleRespawn.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">Double Respawn</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Pão brioche, dois hambúrgueres bovinos artesanais, duas
+                    camadas de cheddar, cebola caramelizada, picles e molho
+                    especial da casa.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 36,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Double Respawn ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Encerra elemento HTML -->
+          </section>
+
+          <!-- Inicia seção temática -->
+          <section
+            aria-labelledby="cat-combos"
+            class="menu-category-section"
+            id="combos"
+          >
+            <!-- Agrupa elementos visuais -->
+            <div class="category-section-header">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-box-archive"></i>
+              <!-- Exibe título secundário -->
+              <h2 class="category-section-title" id="cat-combos">
+                Combos Completos
+              </h2>
+              <!-- Exibe texto auxiliar -->
+              <span class="category-item-count">4 itens</span>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Agrupa elementos visuais -->
+            <div class="cardapio-grid">
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="combos"
+                data-product-id="9"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe texto auxiliar -->
+                  <span class="product-badge badge-popular">Mais Pedido</span>
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Combo Player 1"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/ComboPlayer1.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">Combo Player 1</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Pixel Smash com duas carnes smash, cheddar, salada e molho
+                    especial + porção individual de batatas fritas crocantes +
+                    refrigerante de 350 ml.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 39,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Combo Player 1 ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="combos"
+                data-product-id="10"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe texto auxiliar -->
+                  <span class="product-badge badge-popular">Mais Pedido</span>
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Combo Duplo Clássico"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/burger-combo.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">Combo Duplo Clássico</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Hambúrguer duplo artesanal com cheddar e bacon, acompanha
+                    porção média de batata frita crocante e refrigerante gelado
+                    de 350ml.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 42,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Combo Duplo ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="combos"
+                data-product-id="11"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe texto auxiliar -->
+                  <span class="product-badge badge-popular">Mais Pedido</span>
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Combo Co-op"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/ComboCoOp.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">Combo Co-op</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    1 Boss Bacon com hambúrguer artesanal, cheddar, bacon, onion
+                    rings e barbecue + porção de batatas rústicas temperadas +
+                    refrigerante de 350 ml.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 44,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Combo Duplo ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="combos"
+                data-product-id="12"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Combo Bacon Lovers"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/ComboBaconLovers.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">Combo Bacon Lovers</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Bacon Burger 180g caprichado, batata rústica com cheddar
+                    cremoso e bacon bits + milkshake de chocolate 400ml.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 46,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Combo Bacon Lovers ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Encerra elemento HTML -->
+          </section>
+
+          <!-- Inicia seção temática -->
+          <section
+            aria-labelledby="cat-acompanhamentos"
+            class="menu-category-section"
+            id="acompanhamentos"
+          >
+            <!-- Agrupa elementos visuais -->
+            <div class="category-section-header">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-bowl-food"></i>
+              <!-- Exibe título secundário -->
+              <h2 class="category-section-title" id="cat-acompanhamentos">
+                Acompanhamentos
+              </h2>
+              <!-- Exibe texto auxiliar -->
+              <span class="category-item-count">8 itens</span>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Agrupa elementos visuais -->
+            <div class="cardapio-grid">
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="acompanhamentos"
+                data-product-id="13"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Batata Frita Crocante"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/BatataFritaCrocante.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">Batata Frita Crocante</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Porção individual de batatas selecionadas, cortadas em
+                    palito, temperadas com sal marinho e páprica suave.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 12,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Batata Frita ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="acompanhamentos"
+                data-product-id="14"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Onion Rings Especial"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/OnionRingsEspecial.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">Onion Rings Especial</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Anéis de cebola fresca empanados em massa crocante especial
+                    da casa, acompanhados de molho barbecue defumado.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 15,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Onion Rings ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="acompanhamentos"
+                data-product-id="15"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Nuggets Artesanais"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/NuggetsArtesanais.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">Nuggets Artesanais (8 un)</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Pedaços selecionados de peito de frango marinados em ervas
+                    finas e empanados na farinha panko crocante.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 16,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Nuggets ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="acompanhamentos"
+                data-product-id="16"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Batata Cheddar &amp; Bacon"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/BatataCheddarBacon.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">Batata Cheddar &amp; Bacon</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Porção de batatas fritas crocantes, cobertas com cheddar
+                    cremoso e generosos pedaços de bacon dourado, finalizadas
+                    com cebolinha fresca.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 19,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Batata Cheddar &amp; Bacon ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="acompanhamentos"
+                data-product-id="17"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="XP Fries — Batata Rústica"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/XPFriesBatataRustica.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">XP Fries — Batata Rústica</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Batatas rústicas com casca, cortadas em gomos, temperadas
+                    com páprica defumada, alho e ervas finas, acompanhadas de
+                    maionese especial da casa.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 16,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar XP Fries — Batata Rústica ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="acompanhamentos"
+                data-product-id="18"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Chicken Bites Crocantes"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/ChickenBitesCrocantes.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">Chicken Bites Crocantes (8 un)</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Cubos suculentos de peito de frango marinados em temperos
+                    especiais, empanados em farinha panko e fritos até ficarem
+                    dourados. Acompanham molho de cheddar cremoso.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 19,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Chicken Bites Crocantes ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="acompanhamentos"
+                data-product-id="19"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Cheese Balls — Esferas de Queijo (8 un)"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/CheeseBallsEsferasQueijo.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">
+                    Cheese Balls — Esferas de Queijo (8 un)
+                  </h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Bolinhas de queijo muçarela com recheio cremoso, envolvidas
+                    em uma casquinha crocante e dourada, acompanhadas de molho
+                    barbecue artesanal.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 15,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Cheese Balls ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="acompanhamentos"
+                data-product-id="20"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Boss Fries — Batata Suprema"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/BossFries.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">Boss Fries — Batata Suprema</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Porção generosa de batatas fritas crocantes, cobertas com
+                    cheddar cremoso, carne bovina desfiada, bacon crocante,
+                    cebola caramelizada e molho especial Pixel Burguer.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 24,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Boss Fries ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Encerra elemento HTML -->
+          </section>
+
+          <!-- Inicia seção temática -->
+          <section
+            aria-labelledby="cat-bebidas"
+            class="menu-category-section"
+            id="bebidas"
+          >
+            <!-- Agrupa elementos visuais -->
+            <div class="category-section-header">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-wine-bottle"></i>
+              <!-- Exibe título secundário -->
+              <h2 class="category-section-title" id="cat-bebidas">Bebidas</h2>
+              <!-- Exibe texto auxiliar -->
+              <span class="category-item-count">6 itens</span>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Agrupa elementos visuais -->
+            <div class="cardapio-grid">
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="bebidas"
+                data-product-id="21"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Coca-Cola 350ml"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/drinks.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">Coca-Cola Lata 350ml</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Refrigerante Coca-Cola original estupidamente gelado.
+                    Servido com copo e gelo na mesa.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 7,00</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Coca-Cola ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="bebidas"
+                data-product-id="22"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe texto auxiliar -->
+                  <span class="product-badge badge-popular">Favorito</span>
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Sprite"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/sprite.png"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">Sprite Lata 350ml</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">Refrigerante Sprite 350ml.</p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 7,00</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Milkshake ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="bebidas"
+                data-product-id="23"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Guaraná Antarctica 350ml"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/guarana.png"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">Guaraná Antarctica 350ml</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Refrigerante Guaraná Antarctica lata 350ml gelada.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 7,00</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Guaraná Antarctica ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="bebidas"
+                data-product-id="24"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Água mineral 500 ml"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/agua.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">Água Mineral 500 ml</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Água mineral natural, leve e refrescante, servida gelada.
+                    Disponível nas versões com e sem gás.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 4,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Água Mineral ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="bebidas"
+                data-product-id="25"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Suco natural de laranja 400 ml"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/sucolaranja.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">Suco Natural de Laranja 400 ml</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Suco preparado com laranjas frescas, espremidas na hora, sem
+                    adição de conservantes. Uma opção natural e refrescante para
+                    acompanhar qualquer lanche.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 9,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Suco Natural de Laranja ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="bebidas"
+                data-product-id="26"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Coca-Cola Original 2 litros"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/cocacola2lt.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">Coca-Cola Original 2 Litros</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Refrigerante Coca-Cola Original em garrafa PET de 2 litros,
+                    servido bem gelado. Perfeito para compartilhar com a família
+                    e os amigos enquanto aproveitam seus hambúrgueres favoritos
+                    da Pixel Burguer.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 14,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Coca-Cola Original 2 Litros ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Encerra elemento HTML -->
+          </section>
+
+          <!-- Inicia seção temática -->
+          <section
+            aria-labelledby="cat-sobremesas"
+            class="menu-category-section"
+            id="sobremesas"
+          >
+            <!-- Agrupa elementos visuais -->
+            <div class="category-section-header">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-ice-cream"></i>
+              <!-- Exibe título secundário -->
+              <h2 class="category-section-title" id="cat-sobremesas">
+                Sobremesas
+              </h2>
+              <!-- Exibe texto auxiliar -->
+              <span class="category-item-count">4 itens</span>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Agrupa elementos visuais -->
+            <div class="cardapio-grid">
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="sobremesas"
+                data-product-id="27"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Brownie com Sorvete"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/dessert.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">Brownie com Sorvete</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Brownie de chocolate meio amargo com nozes crocantes,
+                    servido quentinho com bola de sorvete de baunilha.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 16,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Brownie ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="sobremesas"
+                data-product-id="28"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Milkshake 8-Bit"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/Milkshake8Bit.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">
+                    Milkshake 8-Bit — Chocolate com Oreo
+                  </h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Milkshake cremoso de chocolate, preparado com sorvete, leite
+                    e pedaços crocantes de biscoito Oreo, finalizado com
+                    chantilly, calda de chocolate e farelos de biscoito.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 14,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Milkshake ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="sobremesas"
+                data-product-id="29"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Cookie XP"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/CookieXP.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">Cookie XP — Cookie com Sorvete</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Cookie artesanal de chocolate com gotas de chocolate ao
+                    leite, servido quentinho com uma bola de sorvete de
+                    baunilha, calda de chocolate e pedaços crocantes de cookie.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 18,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Cookie XP ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+
+              <!-- Inicia cartão conteúdo -->
+              <article
+                class="product-card"
+                data-category="sobremesas"
+                data-product-id="30"
+              >
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Churros com Doce de Leite"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/ChurrosXP.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">
+                    Churros XP — Churros com Doce de Leite
+                  </h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Porção de minichurros dourados, crocantes por fora e macios
+                    por dentro, polvilhados com açúcar e canela, acompanhados de
+                    doce de leite cremoso para mergulhar.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 17,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Churros XP ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Encerra elemento HTML -->
+          </section>
+
+          <!-- Define barra lateral -->
+          <aside
+            aria-label="Resumo do pedido na mesa"
+            class="cardapio-cart-bar"
+          >
+            <!-- Agrupa elementos visuais -->
+            <div class="cart-bar-info">
+              <!-- Agrupa elementos visuais -->
+              <div aria-hidden="true" class="cart-bar-badge">
+                <!-- Exibe ícone visual -->
+                <i class="fa-solid fa-receipt"></i>
+                <!-- Encerra elemento HTML -->
+              </div>
+              <!-- Agrupa elementos visuais -->
+              <div class="cart-bar-text">
+                <!-- Exibe subtítulo informativo -->
+                <h4>Pedido da Mesa (0 itens)</h4>
+                <!-- Exibe parágrafo informativo -->
+                <p>
+                  Total atual: <strong>R$ 0,00</strong> • Marque seus itens para
+                  enviar à cozinha
+                </p>
+                <!-- Encerra elemento HTML -->
+              </div>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Cria ligação navegável -->
+            <a
+              class="btn btn-primary"
+              href="/pedido"
+              title="Abrir comanda e fazer pedido na mesa"
+            >
+              Ver Pedido da Mesa
+              <i aria-hidden="true" class="fa-solid fa-arrow-right"></i>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Finaliza elemento atual -->
+          </aside>
+          <!-- Encerra elemento HTML -->
+        </main>
+        <!-- Encerra elemento HTML -->
+      </div>
+      <!-- Encerra elemento HTML -->
     </div>
 
-  </div>
-
-  <!-- Primeiro as ações compartilhadas; depois o código específico desta tela. -->
-  <script src="../assets/js/comum.js"></script>
-  <script src="../assets/js/cardapio.js"></script>
-</body>
+    <!-- Carrega script JavaScript -->
+    <script src="/js/comum.js"></script>
+    <!-- Carrega script JavaScript -->
+    <script src="/js/cardapio.js"></script>
+    <!-- Encerra elemento HTML -->
+  </body>
+  <!-- Encerra elemento HTML -->
 </html>

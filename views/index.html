@@ -1,279 +1,657 @@
-<!DOCTYPE html>
+<!doctype html>
+
+<!-- Inicia documento HTML -->
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pixel Burguer — Hamburgueria Gamer</title>
-  <meta name="description" content="Hambúrgueres artesanais e cultura gamer na medida. Peça na sua mesa com o atendimento digital da Pixel Burguer.">
-  <!-- CSS base mantém o layout; o tema abaixo personaliza cores e componentes. -->
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <link rel="stylesheet" href="../assets/css/tema-gamer.css">
-</head>
-<body>
-  <!-- Acessibilidade: permite pular a navegação usando a tecla Tab. -->
-  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+  <!-- Inicia cabeçalho documento -->
+  <head>
+    <!-- Define metadados página -->
+    <meta charset="utf-8" />
+    <!-- Define metadados página -->
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <!-- Define título página -->
+    <title>Pixel Burguer — Hamburgueria Gamer</title>
+    <!-- Define metadados página -->
+    <meta
+      content="Hambúrgueres artesanais e cultura gamer na medida. Peça na sua mesa com o atendimento digital da Pixel Burguer."
+      name="description"
+    />
 
-  <!-- Tela inicial: organiza navegação, chamada principal e produtos em destaque. -->
-  <div class="app-layout">
+    <!-- Carrega folha visual -->
+    <link href="/css/style.css" rel="stylesheet" />
+    <!-- Carrega folha visual -->
+    <link href="/css/tema-gamer.css" rel="stylesheet" />
+    <!-- Encerra elemento HTML -->
+  </head>
+  <!-- Inicia conteúdo visual -->
+  <body>
+    <!-- Cria ligação navegável -->
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
 
-    <!-- BARRA LATERAL (SIDEBAR) -->
-    <aside class="sidebar" aria-label="Menu Principal">
-      <div>
-        <a href="index.html" class="sidebar-brand" title="Pixel Burguer - Início">
-          <img src="../assets/images/LogoPixelBurguer1.png" alt="Pixel Burguer" class="logo-img">
-        </a>
+    <!-- Agrupa elementos visuais -->
+    <div class="app-layout">
+      <!-- Define barra lateral -->
+      <aside aria-label="Menu Principal" class="sidebar">
+        <!-- Agrupa elementos visuais -->
+        <div>
+          <!-- Cria ligação navegável -->
+          <a class="sidebar-brand" href="/" title="Pixel Burguer - Início">
+            <!-- Exibe imagem ilustrativa -->
+            <img
+              alt="Pixel Burguer"
+              class="logo-img"
+              src="/images/LogoPixelBurguer1.png"
+            />
+            <!-- Encerra elemento HTML -->
+          </a>
+          <!-- Define navegação principal -->
+          <nav class="sidebar-nav">
+            <!-- Cria ligação navegável -->
+            <a class="nav-link active" href="/" title="Página Inicial">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-house"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Início</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a class="nav-link" href="/cardapio" title="Ver Cardápio Completo">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-burger"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Cardápio</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a
+              class="nav-link nav-link-kids"
+              href="/kids"
+              title="Lanches e combos para pequenos gamers"
+            >
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-puzzle-piece"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Área Kids</span
+              ><span aria-hidden="true" class="kids-nav-spark">★</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a class="nav-link" href="/pedido" title="Meu Pedido na Mesa">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-receipt"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Meu Pedido</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a class="nav-link" href="/sobre" title="Sobre a Pixel Burguer">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-circle-info"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Sobre</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a class="nav-link" href="/contato" title="Fale Conosco">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-envelope"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Contato</span>
+              <!-- Encerra elemento HTML -->
+            </a>
 
-        <nav class="sidebar-nav">
-          <a href="index.html" class="nav-link active" title="Página Inicial">
-            <i class="fa-solid fa-house" aria-hidden="true"></i>
-            <span>Início</span>
-          </a>
-          <a href="cardapio.html" class="nav-link" title="Ver Cardápio Completo">
-            <i class="fa-solid fa-burger" aria-hidden="true"></i>
-            <span>Cardápio</span>
-          </a>
-          <a href="kids.html" class="nav-link nav-link-kids" title="Lanches e combos para pequenos gamers">
-            <i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i>
-            <span>Área Kids</span><span class="kids-nav-spark" aria-hidden="true">★</span>
-          </a>
-          <a href="pedido.html" class="nav-link" title="Meu Pedido na Mesa">
-            <i class="fa-solid fa-receipt" aria-hidden="true"></i>
-            <span>Meu Pedido</span>
-          </a>
-          <a href="sobre.html" class="nav-link" title="Sobre a Pixel Burguer">
-            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-            <span>Sobre</span>
-          </a>
-          <a href="contato.html" class="nav-link" title="Fale Conosco">
-            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-            <span>Contato</span>
-          </a>
-          <!-- Link do Administrador inserido no Menu Principal -->
-          <a href="admin.html" class="nav-link nav-link-admin" title="Painel da Cozinha / Administração (Acesso liberado para testes)">
-            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-            <span>Painel Admin</span>
-            <span class="nav-badge-pill">Acesso</span>
-          </a>
-        </nav>
-      </div>
-
-      <!-- Rodapé da barra lateral -->
-      <div class="sidebar-footer">
-        <img src="../assets/images/LogoPixelBurguer1.png" alt="" class="footer-icon" aria-hidden="true">
-        <p class="footer-text">Sabor, qualidade e aquele toque especial em cada mordida.</p>
-        <div class="accent-line" aria-hidden="true"></div>
-      </div>
-    </aside>
-
-    <!-- ÁREA PRINCIPAL -->
-    <div class="main-content">
-
-      <!-- CABEÇALHO SUPERIOR -->
-      <header class="top-header">
-        <div class="search-bar">
-          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-          <input type="search" placeholder="Buscar no cardápio..." aria-label="Buscar produtos no cardápio">
+            <!-- Cria ligação navegável -->
+            <a
+              class="nav-link nav-link-admin"
+              href="/admin"
+              title="Área restrita à administração"
+            >
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-shield-halved"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Painel Admin</span>
+              <!-- Exibe texto auxiliar -->
+              <span class="nav-badge-pill">Acesso</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Encerra elemento HTML -->
+          </nav>
+          <!-- Encerra elemento HTML -->
         </div>
 
-        <div class="header-actions">
-          <a href="pedido.html" class="header-icon-btn" title="Ver pedido da mesa" aria-label="Carrinho zerado">
-            <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
-            <span class="badge-count">0</span>
-          </a>
-          <a href="perfil.html" class="header-icon-btn" title="Minha Conta / Entrar" aria-label="Meu perfil">
-            <i class="fa-regular fa-user" aria-hidden="true"></i>
-          </a>
+        <!-- Agrupa elementos visuais -->
+        <div class="sidebar-footer">
+          <!-- Exibe imagem ilustrativa -->
+          <img
+            alt=""
+            aria-hidden="true"
+            class="footer-icon"
+            src="/images/LogoPixelBurguer1.png"
+          />
+          <!-- Exibe parágrafo informativo -->
+          <p class="footer-text">
+            Sabor, qualidade e aquele toque especial em cada mordida.
+          </p>
+          <!-- Agrupa elementos visuais -->
+          <div aria-hidden="true" class="accent-line"></div>
+          <!-- Encerra elemento HTML -->
         </div>
-      </header>
+        <!-- Finaliza elemento atual -->
+      </aside>
 
-      <!-- CONTEÚDO DA PÁGINA -->
-      <main class="page-container" id="conteudo-principal">
-
-        <!-- BANNER HERO PRINCIPAL -->
-        <section class="hero-banner" aria-label="Destaque Principal">
-          <div class="hero-content">
-            <div class="hero-subtitle-wrapper">
-              <div class="hero-accent-line" aria-hidden="true"></div>
-              <span class="hero-subtitle">ARCADE KITCHEN <span aria-hidden="true">·</span> SABOR NO MODO TURBO</span>
-            </div>
-            <h1 class="hero-title">
-              Seu próximo level
-              <span class="highlight">tem sabor de vitória.</span>
-            </h1>
-            <p class="hero-text">
-              Burgers artesanais, combinações de respeito e uma experiência feita para quem leva sabor tão a sério quanto a próxima partida. Escolha seu combo e dê o play.
-            </p>
-            <a href="cardapio.html" class="btn btn-gamer-cyan hero-btn">
-              <span>Explorar o cardápio</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      <!-- Agrupa elementos visuais -->
+      <div class="main-content">
+        <!-- Inicia cabeçalho visual -->
+        <header class="top-header">
+          <!-- Agrupa elementos visuais -->
+          <div class="search-bar">
+            <!-- Exibe ícone visual -->
+            <i aria-hidden="true" class="fa-solid fa-magnifying-glass"></i>
+            <!-- Define campo editável -->
+            <input
+              aria-label="Buscar produtos no cardápio"
+              placeholder="Buscar no cardápio..."
+              type="search"
+            />
+            <!-- Encerra elemento HTML -->
+          </div>
+          <!-- Agrupa elementos visuais -->
+          <div class="header-actions">
+            <!-- Cria ligação navegável -->
+            <a
+              aria-label="Carrinho zerado"
+              class="header-icon-btn"
+              href="/pedido"
+              title="Ver pedido da mesa"
+            >
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-cart-shopping"></i>
+              <!-- Exibe texto auxiliar -->
+              <span class="badge-count">0</span>
+              <!-- Encerra elemento HTML -->
             </a>
-          </div>
-
-          <div class="hero-image-wrapper">
-            <img src="../assets/images/banner-burger.jpg" alt="Delicioso hambúrguer artesanal suculento com batatas fritas" class="hero-img">
-          </div>
-        </section>
-
-        <!-- DESTAQUE DA ÁREA KIDS -->
-        <section class="kids-home" aria-labelledby="kids-home-title">
-          <div class="kids-home-art" aria-hidden="true">
-            <span class="kids-art-star">★</span>
-            <span class="kids-art-gamepad">🎮</span>
-            <span class="kids-art-burger">🍔</span>
-            <span class="kids-art-star small">✦</span>
-          </div>
-          <div class="kids-home-content">
-            <span class="kids-kicker">DIVERSÃO PARA OS MINI PLAYERS</span>
-            <h2 id="kids-home-title">Uma aventura deliciosa espera na <em>Área Kids!</em></h2>
-            <p>Mini burgers, combos especiais e sobremesas para transformar a refeição dos pequenos em uma nova fase cheia de sabor.</p>
-            <div class="kids-home-benefits" aria-label="Destaques da Área Kids">
-              <span>✦ Combos infantis</span>
-              <span>✦ Sabores para explorar</span>
-              <span>✦ Diversão em cada fase</span>
-            </div>
-            <a href="kids.html" class="kids-cta">
-              <span>Conhecer a Área Kids</span>
-              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            <!-- Cria ligação navegável -->
+            <a
+              aria-label="Meu perfil"
+              class="header-icon-btn"
+              href="/perfil"
+              title="Minha Conta / Entrar"
+            >
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-regular fa-user"></i>
+              <!-- Encerra elemento HTML -->
             </a>
+            <!-- Encerra elemento HTML -->
           </div>
-        </section>
+          <!-- Encerra elemento HTML -->
+        </header>
 
-        <!-- SEÇÃO MAIS PEDIDOS -->
-        <section class="featured-section" aria-label="Mais Pedidos">
-          <div class="section-header">
-            <h2 class="section-title">Os favoritos dos players</h2>
-            <a href="cardapio.html" class="section-link">
-              Ver todos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-            </a>
-          </div>
-
-          <div class="products-grid">
-
-            <!-- Produto 1: Cheeseburger Clássico -->
-            <article class="product-card">
-              <div class="product-img-wrapper">
-                <img src="../assets/images/burger-classic.jpg" alt="Cheeseburger Clássico" class="product-img" loading="lazy">
+        <!-- Inicia conteúdo principal -->
+        <main class="page-container" id="conteudo-principal">
+          <!-- Inicia seção temática -->
+          <section aria-label="Destaque Principal" class="hero-banner">
+            <!-- Agrupa elementos visuais -->
+            <div class="hero-content">
+              <!-- Agrupa elementos visuais -->
+              <div class="hero-subtitle-wrapper">
+                <!-- Agrupa elementos visuais -->
+                <div aria-hidden="true" class="hero-accent-line"></div>
+                <!-- Exibe texto auxiliar -->
+                <span class="hero-subtitle"
+                  >ARCADE KITCHEN <span aria-hidden="true">·</span> SABOR NO
+                  MODO TURBO</span
+                >
+                <!-- Encerra elemento HTML -->
               </div>
-              <div class="product-content">
-                <h3 class="product-title">Cheeseburger Clássico</h3>
-                <p class="product-desc">Pão brioche, hambúrguer 180g, queijo cheddar, alface, tomate e molho especial.</p>
-                <div class="product-price">R$ 24,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir quantidade">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar quantidade">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Cheeseburger Clássico ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Produto 2: Bacon Burger -->
-            <article class="product-card">
-              <div class="product-img-wrapper">
-                <img src="../assets/images/burger-bacon.jpg" alt="Bacon Burger" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Bacon Burger</h3>
-                <p class="product-desc">Pão brioche, hambúrguer 180g, queijo cheddar, bacon crocante, alface, tomate e molho especial.</p>
-                <div class="product-price">R$ 27,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir quantidade">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar quantidade">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Bacon Burger ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Produto 3: Combo Duplo -->
-            <article class="product-card">
-              <div class="product-img-wrapper">
-                <img src="../assets/images/burger-combo.jpg" alt="Combo Duplo" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Combo Duplo</h3>
-                <p class="product-desc">2 hambúrgueres, queijo cheddar, bacon, fritas e refrigerante 350ml.</p>
-                <div class="product-price">R$ 42,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir quantidade">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar quantidade">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Combo Duplo ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Produto 4: Batata Frita -->
-            <article class="product-card">
-              <div class="product-img-wrapper">
-                <img src="../assets/images/BatataFritaCrocante.jpg" alt="Porção de Batata Frita" class="product-img" loading="lazy">
-              </div>
-              <div class="product-content">
-                <h3 class="product-title">Batata Frita</h3>
-                <p class="product-desc">Porção de batatas fritas crocantes e sequinhas servidas na mesa.</p>
-                <div class="product-price">R$ 12,90</div>
-                <div class="product-actions">
-                  <div class="qty-selector" aria-label="Controle de quantidade">
-                    <button type="button" class="qty-btn" aria-label="Diminuir quantidade">−</button>
-                    <span class="qty-number">0</span>
-                    <button type="button" class="qty-btn" aria-label="Aumentar quantidade">+</button>
-                  </div>
-                  <button type="button" class="btn-add-product" aria-label="Adicionar Batata Frita ao pedido">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Adicionar</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-          </div>
-        </section>
-
-        <!-- BANNER INFERIOR — ATENDENTE VIRTUAL NA MESA (SUBSTITUIU ENTREGA) -->
-        <section class="dining-banner" aria-label="Atendimento na Mesa">
-          <div class="dining-left">
-            <div class="dining-icon" aria-hidden="true">
-              <i class="fa-solid fa-bell-concierge"></i>
+              <!-- Exibe título principal -->
+              <h1 class="hero-title">
+                Seu próximo level
+                <!-- Exibe texto auxiliar -->
+                <span class="highlight">tem sabor de vitória.</span>
+                <!-- Finaliza elemento atual -->
+              </h1>
+              <!-- Exibe parágrafo informativo -->
+              <p class="hero-text">
+                Burgers artesanais, combinações de respeito e uma experiência
+                feita para quem leva sabor tão a sério quanto a próxima partida.
+                Escolha seu combo e dê o play.
+                <!-- Encerra elemento HTML -->
+              </p>
+              <!-- Cria ligação navegável -->
+              <a class="btn btn-gamer-cyan hero-btn" href="/cardapio">
+                <!-- Exibe texto auxiliar -->
+                <span>Explorar o cardápio</span>
+                <i aria-hidden="true" class="fa-solid fa-arrow-right"></i>
+                <!-- Encerra elemento HTML -->
+              </a>
+              <!-- Encerra elemento HTML -->
             </div>
-            <div class="dining-info">
-              <span class="dining-tag">Atendimento na Mesa</span>
-              <h2 class="dining-title">Peça na mesa com nosso Atendente Virtual!</h2>
-              <p class="dining-desc">Marque seus pedidos, escolha a forma de pagamento e receba quentinho na sua mesa.</p>
+            <!-- Agrupa elementos visuais -->
+            <div class="hero-image-wrapper">
+              <!-- Exibe imagem ilustrativa -->
+              <img
+                alt="Delicioso hambúrguer artesanal suculento com batatas fritas"
+                class="hero-img"
+                src="/images/banner-burger.jpg"
+              />
+              <!-- Encerra elemento HTML -->
             </div>
-          </div>
+            <!-- Encerra elemento HTML -->
+          </section>
 
-          <div class="dining-center">
-            <a href="pedido.html" class="btn btn-outline dining-btn">
-              Fazer Pedido na Mesa <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-            </a>
-          </div>
+          <!-- Inicia seção temática -->
+          <section aria-labelledby="kids-home-title" class="kids-home">
+            <!-- Agrupa elementos visuais -->
+            <div aria-hidden="true" class="kids-home-art">
+              <!-- Exibe texto auxiliar -->
+              <span class="kids-art-star">★</span>
+              <!-- Exibe texto auxiliar -->
+              <span class="kids-art-gamepad">🎮</span>
+              <!-- Exibe texto auxiliar -->
+              <span class="kids-art-burger">🍔</span>
+              <!-- Exibe texto auxiliar -->
+              <span class="kids-art-star small">✦</span>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Agrupa elementos visuais -->
+            <div class="kids-home-content">
+              <!-- Exibe texto auxiliar -->
+              <span class="kids-kicker">DIVERSÃO PARA OS MINI PLAYERS</span>
+              <!-- Exibe título secundário -->
+              <h2 id="kids-home-title">
+                Uma aventura deliciosa espera na <em>Área Kids!</em>
+              </h2>
+              <!-- Exibe parágrafo informativo -->
+              <p>
+                Mini burgers, combos especiais e sobremesas para transformar a
+                refeição dos pequenos em uma nova fase cheia de sabor.
+              </p>
+              <!-- Agrupa elementos visuais -->
+              <div
+                aria-label="Destaques da Área Kids"
+                class="kids-home-benefits"
+              >
+                <!-- Exibe texto auxiliar -->
+                <span>✦ Combos infantis</span>
+                <!-- Exibe texto auxiliar -->
+                <span>✦ Sabores para explorar</span>
+                <!-- Exibe texto auxiliar -->
+                <span>✦ Diversão em cada fase</span>
+                <!-- Encerra elemento HTML -->
+              </div>
+              <!-- Cria ligação navegável -->
+              <a class="kids-cta" href="/kids">
+                <!-- Exibe texto auxiliar -->
+                <span>Conhecer a Área Kids</span>
+                <!-- Exibe ícone visual -->
+                <i aria-hidden="true" class="fa-solid fa-arrow-right"></i>
+                <!-- Encerra elemento HTML -->
+              </a>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Encerra elemento HTML -->
+          </section>
 
-          <div class="dining-right-bg" aria-hidden="true">
-            <img src="../assets/images/delivery-banner.jpg" alt="" class="dining-bg-img">
-          </div>
-        </section>
+          <!-- Inicia seção temática -->
+          <section aria-label="Mais Pedidos" class="featured-section">
+            <!-- Agrupa elementos visuais -->
+            <div class="section-header">
+              <!-- Exibe título secundário -->
+              <h2 class="section-title">Os favoritos dos players</h2>
+              <!-- Cria ligação navegável -->
+              <a class="section-link" href="/cardapio">
+                Ver todos
+                <i aria-hidden="true" class="fa-solid fa-arrow-right"></i>
+                <!-- Encerra elemento HTML -->
+              </a>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Agrupa elementos visuais -->
+            <div class="products-grid">
+              <!-- Inicia cartão conteúdo -->
+              <article class="product-card" data-product-id="1">
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Cheeseburger Clássico"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/burger-classic.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">Cheeseburger Clássico</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Pão brioche, hambúrguer 180g, queijo cheddar, alface, tomate
+                    e molho especial.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 24,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir quantidade"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar quantidade"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Cheeseburger Clássico ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
 
-      </main>
+              <!-- Inicia cartão conteúdo -->
+              <article class="product-card" data-product-id="2">
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Bacon Burger"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/burger-bacon.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">Bacon Burger</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Pão brioche, hambúrguer 180g, queijo cheddar, bacon
+                    crocante, alface, tomate e molho especial.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 27,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir quantidade"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar quantidade"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Bacon Burger ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+
+              <!-- Inicia cartão conteúdo -->
+              <article class="product-card" data-product-id="10">
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Combo Duplo"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/burger-combo.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">Combo Duplo Clássico</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    2 hambúrgueres, queijo cheddar, bacon, fritas e refrigerante
+                    350ml.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 42,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir quantidade"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar quantidade"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Combo Duplo ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+
+              <!-- Inicia cartão conteúdo -->
+              <article class="product-card" data-product-id="13">
+                <!-- Agrupa elementos visuais -->
+                <div class="product-img-wrapper">
+                  <!-- Exibe imagem ilustrativa -->
+                  <img
+                    alt="Porção de Batata Frita"
+                    class="product-img"
+                    loading="lazy"
+                    src="/images/BatataFritaCrocante.jpg"
+                  />
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Agrupa elementos visuais -->
+                <div class="product-content">
+                  <!-- Exibe subtítulo informativo -->
+                  <h3 class="product-title">Batata Frita Crocante</h3>
+                  <!-- Exibe parágrafo informativo -->
+                  <p class="product-desc">
+                    Porção de batatas fritas crocantes e sequinhas servidas na
+                    mesa.
+                  </p>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-price">R$ 12,90</div>
+                  <!-- Agrupa elementos visuais -->
+                  <div class="product-actions">
+                    <!-- Agrupa elementos visuais -->
+                    <div
+                      aria-label="Controle de quantidade"
+                      class="qty-selector"
+                    >
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Diminuir quantidade"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <!-- Exibe texto auxiliar -->
+                      <span class="qty-number">0</span>
+                      <!-- Adiciona botão interativo -->
+                      <button
+                        aria-label="Aumentar quantidade"
+                        class="qty-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <!-- Encerra elemento HTML -->
+                    </div>
+                    <!-- Adiciona botão interativo -->
+                    <button
+                      aria-label="Adicionar Batata Frita ao pedido"
+                      class="btn-add-product"
+                      type="button"
+                    >
+                      <!-- Exibe ícone visual -->
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>
+                      <!-- Exibe texto auxiliar -->
+                      <span>Adicionar</span>
+                      <!-- Encerra elemento HTML -->
+                    </button>
+                    <!-- Encerra elemento HTML -->
+                  </div>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Encerra elemento HTML -->
+              </article>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Encerra elemento HTML -->
+          </section>
+
+          <!-- Inicia seção temática -->
+          <section aria-label="Atendimento na Mesa" class="dining-banner">
+            <!-- Agrupa elementos visuais -->
+            <div class="dining-left">
+              <!-- Agrupa elementos visuais -->
+              <div aria-hidden="true" class="dining-icon">
+                <!-- Exibe ícone visual -->
+                <i class="fa-solid fa-bell-concierge"></i>
+                <!-- Encerra elemento HTML -->
+              </div>
+              <!-- Agrupa elementos visuais -->
+              <div class="dining-info">
+                <!-- Exibe texto auxiliar -->
+                <span class="dining-tag">Atendimento na Mesa</span>
+                <!-- Exibe título secundário -->
+                <h2 class="dining-title">
+                  Peça na mesa com nosso Atendente Virtual!
+                </h2>
+                <!-- Exibe parágrafo informativo -->
+                <p class="dining-desc">
+                  Marque seus pedidos, escolha a forma de pagamento e receba
+                  quentinho na sua mesa.
+                </p>
+                <!-- Encerra elemento HTML -->
+              </div>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Agrupa elementos visuais -->
+            <div class="dining-center">
+              <!-- Cria ligação navegável -->
+              <a class="btn btn-outline dining-btn" href="/pedido">
+                Fazer Pedido na Mesa
+                <i aria-hidden="true" class="fa-solid fa-arrow-right"></i>
+                <!-- Encerra elemento HTML -->
+              </a>
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Agrupa elementos visuais -->
+            <div aria-hidden="true" class="dining-right-bg">
+              <!-- Exibe imagem ilustrativa -->
+              <img
+                alt=""
+                class="dining-bg-img"
+                src="/images/delivery-banner.jpg"
+              />
+              <!-- Encerra elemento HTML -->
+            </div>
+            <!-- Encerra elemento HTML -->
+          </section>
+          <!-- Encerra elemento HTML -->
+        </main>
+        <!-- Encerra elemento HTML -->
+      </div>
+      <!-- Encerra elemento HTML -->
     </div>
 
-  </div>
-
-  <!-- Primeiro as ações compartilhadas; depois o código específico desta tela. -->
-  <script src="../assets/js/comum.js"></script>
-  <script src="../assets/js/inicio.js"></script>
-</body>
+    <!-- Carrega script JavaScript -->
+    <script src="/js/comum.js"></script>
+    <!-- Carrega script JavaScript -->
+    <script src="/js/inicio.js"></script>
+    <!-- Encerra elemento HTML -->
+  </body>
+  <!-- Encerra elemento HTML -->
 </html>

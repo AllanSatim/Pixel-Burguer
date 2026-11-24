@@ -1,34 +1,36 @@
+// Ativa modo estrito.
 "use strict";
 
-// Carrega variáveis de ambiente.
+// Importa dependência necessária.
 require("dotenv").config();
 
-// Importa biblioteca do MySQL.
+// Importa módulo necessário.
 const mysql = require("mysql2/promise");
 
-// Configura conexões do banco.
+// Configura conexão dados.
 const pool = mysql.createPool({
-  // Define endereço do servidor.
+  // Define propriedade interna.
   host: process.env.DB_HOST || "localhost",
 
-  // Define porta do MySQL.
+  // Define propriedade interna.
   port: Number(process.env.DB_PORT || 3306),
 
-  // Define usuário do banco.
+  // Define propriedade interna.
   user: process.env.DB_USER,
 
-  // Define senha do banco.
+  // Define propriedade interna.
   password: process.env.DB_PASSWORD,
 
-  // Define nome do banco.
+  // Define propriedade interna.
   database: process.env.DB_NAME,
 
-  // Aguarda conexões disponíveis.
+  // Define propriedade interna.
   waitForConnections: true,
 
-  // Limita conexões simultâneas.
+  // Define propriedade interna.
   connectionLimit: 10,
+  // Finaliza estrutura atual.
 });
 
-// Exporta conexão compartilhada.
+// Exporta funcionalidades disponíveis.
 module.exports = pool;
