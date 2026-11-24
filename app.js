@@ -1,40 +1,76 @@
+
 "use strict";
 
-// Importa o framework Express.
 const express = require("express");
-
-// Importa configurações de ambiente.
+const mysql = require("mysql2");
+const path = require("path");
 require("dotenv").config();
 
-// Importa ferramentas de caminhos.
-const path = require("path");
-
-// Inicializa aplicação do Express.
 const app = express();
-
-// Define a porta do servidor.
 const PORT = process.env.PORT || 3000;
 
-// Interpreta dados recebidos em JSON.
-app.use(express.json());
-
-// Interpreta dados de formulários.
-app.use(express.urlencoded({ extended: true }));
-
-// Disponibiliza arquivos CSS, JS e imagens.
-app.use("/assets", express.static(path.join(__dirname, "assets")));
-
-// Rota para verificar funcionamento.
-app.get("/api/status", (req, res) => {
-  // Retorna confirmação do servidor.
-  res.status(200).json({
-    mensagem: "API Pixel-Burguer funcionando!",
-    status: "online",
-  });
+const conexao = mysql.createConnection({
+    host: "127.0.0.1",
+    user: "root",
+    password: "Pixel123",
+    database: "pixel_burguer"
 });
 
-// Inicia servidor na porta configurada.
+// Middlewares
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// Arquivos CSS, JS e imagens
+app.use("/assets", express.static(path.join(__dirname, "assets")));
+
+// Páginas HTML
+app.use(express.static(path.join(__dirname, "views")));
+
+// Página inicial
+app.get("/", (req, res) => {
+    res.sendFile(
+        path.join(__dirname, "views", "index.html")
+    );
+});
+
+// Status da API
+app.get("/api/status", (req, res) => {
+    res.json({
+        mensagem: "API Pixel Burguer funcionando!",
+        status: "online"
+    });
+});
+
+// Cardápio
+app.get("/api/cardapio", (req, res) => {
+    const sql = `
+        SELECT *
+        FROM categorias
+        LEFT JOIN itens_cardapio
+        ON categorias.id = itens_cardapio.id_categoria
+    `;
+
+    conexao.query(sql, (erro, resultado) => {
+        if (erro) {
+            console.error("Erro ao consultar cardápio:", erro.message);
+            return res.status(500).json({
+                erro: "Não foi possível carregar o cardápio."
+            });
+        }
+
+        res.json(resultado);
+    });
+});
+
+// Conexão e inicialização
+conexao.connect((erro) => {
+    if (erro) {
+        console.error("Erro ao conectar ao MySQL:", erro.message);
+    } else {
+        console.log("Conectado ao banco Pixel Burguer!");
+    }
+});
+
 app.listen(PORT, () => {
-  // Informa endereço no terminal.
-  console.log(`Servidor Pixel-Burguer rodando em http://localhost:${PORT}`);
+    console.log(`Servidor rodando em http://localhost:${PORT}`);
 });
