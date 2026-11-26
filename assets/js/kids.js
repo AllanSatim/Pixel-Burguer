@@ -1,238 +1,164 @@
-// Define a chave de armazenamento.
+
 const CHAVE_CARRINHO = "pixelBurguer_pedido";
 
-// Percorre seletores de quantidade.
+// Controla os botões de quantidade dos produtos
 document.querySelectorAll(".kids-product .qty-selector").forEach((selector) => {
-  // Localiza número exibido.
-  const quantidade = selector.querySelector(".qty-number");
-  // Localiza botões de ajuste.
-  const botoes = selector.querySelectorAll(".qty-btn");
+    const quantidade = selector.querySelector(".qty-number");
+    const botoes = selector.querySelectorAll(".qty-btn");
 
-  // Ignora controles incompletos.
-  if (!quantidade || botoes.length < 2) return;
+    if (!quantidade || botoes.length < 2) return;
 
-  // Configura botão de diminuir.
-  botoes[0].addEventListener("click", () => {
-    // Lê quantidade atual.
-    const atual = Number(quantidade.textContent) || 0;
-    // Diminui, mantendo mínimo um.
-    quantidade.textContent = String(Math.max(0, atual - 1));
-  });
+    botoes[0].addEventListener("click", () => {
+      if (botao.disabled) return;
 
-  // Configura botão de aumentar.
-  botoes[1].addEventListener("click", () => {
-    // Lê quantidade atual.
-    const atual = Number(quantidade.textContent) || 0;
-    // Acrescenta uma unidade.
-    quantidade.textContent = String(atual + 1);
-  });
+      botao.disabled = true;
+        const atual = Number(quantidade.textContent) || 1;
+        quantidade.textContent = String(Math.max(1, atual - 1));
+    });
+
+    botoes[1].addEventListener("click", () => {
+        const atual = Number(quantidade.textContent) || 1;
+        quantidade.textContent = String(atual + 1);
+    });
 });
 
-// Recupera carrinho do navegador.
 function obterCarrinhoKids() {
-  // Trata falhas de leitura.
-  try {
-    // Lê texto e converte JSON.
-    const dados = JSON.parse(
-      // Usa lista vazia inicialmente.
-      localStorage.getItem(CHAVE_CARRINHO) || "[]",
-    );
+    try {
+        const dados = JSON.parse(
+            localStorage.getItem(CHAVE_CARRINHO) || "[]"
+        );
 
-    // Rejeita dados não listados.
-    if (!Array.isArray(dados)) {
-      // Retorna lista vazia.
-      return [];
+        if (!Array.isArray(dados)) {
+            return [];
+        }
+
+        // Mantém apenas os itens com dados válidos
+        return dados.filter((item) => {
+            return (
+                item &&
+                typeof item.nome === "string" &&
+                item.nome.trim() !== "" &&
+                Number.isFinite(Number(item.preco)) &&
+                Number(item.preco) >= 0 &&
+                Number.isInteger(Number(item.quantidade)) &&
+                Number(item.quantidade) >= 1
+            );
+        });
+    } catch (erro) {
+        console.error("Erro ao ler o carrinho:", erro);
+        return [];
     }
-
-    // Mantém apenas itens válidos.
-    return dados.filter((item) => {
-      // Confere campos obrigatórios.
-      return (
-        // Exige item existente.
-        item &&
-        // Exige nome em texto.
-        typeof item.nome === "string" &&
-        // Rejeita nomes vazios.
-        item.nome.trim() !== "" &&
-        // Exige preço numérico finito.
-        Number.isFinite(Number(item.preco)) &&
-        // Rejeita preço negativo.
-        Number(item.preco) >= 0 &&
-        // Exige quantidade inteira.
-        Number.isInteger(Number(item.quantidade)) &&
-        // Exige quantidade positiva.
-        Number(item.quantidade) >= 1
-      );
-    });
-  } catch (erro) {
-    // Registra falha no console.
-    console.error("Erro ao ler o carrinho:", erro);
-    // Retorna carrinho vazio.
-    return [];
-  }
 }
 
-// Percorre botões de adicionar.
+// Adiciona os produtos da Área Kids ao carrinho
 document.querySelectorAll(".kids-product .btn-add-product").forEach((botao) => {
-  // Reage ao clique do usuário.
-  botao.addEventListener("click", () => {
-    // Localiza cartão do produto.
-    const produto = botao.closest(".kids-product");
+    botao.addEventListener("click", () => {
+        const produto = botao.closest(".kids-product");
 
-    // Ignora produto inexistente.
-    if (!produto) return;
+        if (!produto) return;
 
-    // Localiza nome do produto.
-    const nomeElemento = produto.querySelector("h3");
-    // Localiza preço do produto.
-    const precoElemento = produto.querySelector(".product-price");
-    // Localiza quantidade selecionada.
-    const quantidadeElemento = produto.querySelector(".qty-number");
+        const nomeElemento = produto.querySelector("h3");
+        const precoElemento = produto.querySelector(".product-price");
+        const quantidadeElemento = produto.querySelector(".qty-number");
 
-    // Verifica elementos necessários.
-    if (!nomeElemento || !precoElemento || !quantidadeElemento) {
-      // Avisa sobre dados ausentes.
-      alert("Não foi possível identificar os dados deste produto.");
-      // Interrompe inclusão no carrinho.
-      return;
-    }
+        if (!nomeElemento || !precoElemento || !quantidadeElemento) {
+            alert("Não foi possível identificar os dados deste produto.");
+            return;
+        }
 
-    // Obtém nome sem espaços.
-    const nome = nomeElemento.textContent.trim();
+        const nome = nomeElemento.textContent.trim();
 
-    // Prepara preço para conversão.
-    const textoPreco = precoElemento.textContent
-      // Remove símbolos não numéricos.
-      .replace(/[^\d,.-]/g, "")
-      // Remove separadores de milhar.
-      .replace(/\./g, "")
-      // Troca vírgula por ponto.
-      .replace(",", ".");
+        const textoPreco = precoElemento.textContent
+            .replace(/[^\d,.-]/g, "")
+            .replace(/\./g, "")
+            .replace(",", ".");
 
-    // Converte preço para número.
-    const preco = Number(textoPreco);
-    // Converte quantidade para inteiro.
-    const quantidade = Math.floor(Number(quantidadeElemento.textContent));
+        const preco = Number(textoPreco);
+        const quantidade = Math.floor(Number(quantidadeElemento.textContent));
 
-    // Confere valores do produto.
-    if (
-      !nome ||
-      !Number.isFinite(preco) ||
-      preco < 0 ||
-      !Number.isInteger(quantidade) ||
-      quantidade < 1
-    ) {
-      // Solicita correção dos dados.
-      alert("Confira o preço e a quantidade do produto.");
-      // Impede inclusão inválida.
-      return;
-    }
+        if (!nome || !Number.isFinite(preco) || preco < 0 ||
+            !Number.isInteger(quantidade) || quantidade < 1) {
+            alert("Confira o preço e a quantidade do produto.");
+            return;
+        }
 
-    // Carrega os itens existentes.
-    const carrinho = obterCarrinhoKids();
+        const carrinho = obterCarrinhoKids();
 
-    // Procura produto pelo nome.
-    const existente = carrinho.find((item) => item.nome === nome);
+        // Se o produto já estiver no carrinho, aumenta a quantidade
+        const existente = carrinho.find((item) => item.nome === nome);
 
-    // Verifica produto já incluído.
-    if (existente) {
-      // Soma as quantidades selecionadas.
-      existente.quantidade = (Number(existente.quantidade) || 0) + quantidade;
-    } else {
-      // Adiciona um novo item.
-      carrinho.push({
-        // Guarda nome do produto.
-        nome: nome,
-        // Guarda preço do produto.
-        preco: preco,
-        // Guarda quantidade escolhida.
-        quantidade: quantidade,
-      });
-    }
+        if (existente) {
+            existente.quantidade = (Number(existente.quantidade) || 0) + quantidade;
+        } else {
+            carrinho.push({
+                nome: nome,
+                preco: preco,
+                quantidade: quantidade
+            });
+        }
 
-    // Trata erros ao salvar.
-    try {
-      // Salva carrinho como JSON.
-      localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(carrinho));
+        try {
+            localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(carrinho));
 
-      // Confirma inclusão uma vez.
-      alert(`${quantidade}x ${nome} adicionado(s) ao carrinho!`);
+            alert(`${quantidade}x ${nome} adicionado(s) ao carrinho!`);
 
-      // Reinicia quantidade selecionada.
-      quantidadeElemento.textContent = "0";
-    } catch (erro) {
-      // Registra erro no console.
-      console.error("Erro ao salvar o carrinho:", erro);
-      // Informa falha ao usuário.
-      alert("Não foi possível salvar o produto. Tente novamente.");
-    }
-  });
+            // Volta a quantidade exibida para 1
+            alert(`${quantidade}x ${nome} adicionado(s) ao carrinho!`);
+botao.disabled = false;
+// Volta a quantidade exibida para 1
+quantidadeElemento.textContent = "1";
+
+botao.disabled = false;
+        } catch (erro) {
+            console.error("Erro ao salvar o carrinho:", erro);
+            alert("Não foi possível salvar o produto. Tente novamente.");
+        }
+    });
 });
 
-// PESQUISA DOS PRODUTOS DA ÁREA KIDS
+/* PESQUISA DOS PRODUTOS DA ÁREA KIDS */
 
-// Localiza campo de pesquisa.
 const campoPesquisaKids = document.querySelector(
-  '.top-header .search-bar input[type="search"]',
+    '.top-header .search-bar input[type="search"]'
 );
 
-// Verifica existência do campo.
 if (campoPesquisaKids) {
-  // Reage ao texto digitado.
-  campoPesquisaKids.addEventListener("input", () => {
-    // Normaliza expressão pesquisada.
-    const pesquisa = campoPesquisaKids.value
-      // Remove espaços excedentes.
-      .trim()
-      // Ignora letras maiúsculas.
-      .toLocaleLowerCase("pt-BR");
+    campoPesquisaKids.addEventListener("input", () => {
+        const pesquisa = campoPesquisaKids.value
+            .trim()
+            .toLocaleLowerCase("pt-BR");
 
-    // Localiza produtos da seção.
-    const produtosKids = document.querySelectorAll(".kids-product");
+        const produtosKids = document.querySelectorAll(".kids-product");
 
-    // Examina cada produto listado.
-    produtosKids.forEach((produto) => {
-      // Obtém nome ou vazio.
-      const nome = produto.querySelector("h3")?.textContent || "";
-      // Obtém descrição ou vazio.
-      const descricao = produto.querySelector("p")?.textContent || "";
-      // Obtém categoria ou vazio.
-      const categoria =
-        produto.querySelector(".kids-product-category")?.textContent || "";
+        produtosKids.forEach((produto) => {
+            const nome = produto.querySelector("h3")?.textContent || "";
+            const descricao = produto.querySelector("p")?.textContent || "";
+            const categoria =
+                produto.querySelector(".kids-product-category")?.textContent || "";
 
-      // Reúne informações pesquisáveis.
-      const textoProduto =
-        `${nome} ${descricao} ${categoria}`.toLocaleLowerCase("pt-BR");
+            const textoProduto =
+                `${nome} ${descricao} ${categoria}`.toLocaleLowerCase("pt-BR");
 
-      // Exibe apenas resultados correspondentes.
-      produto.style.display = textoProduto.includes(pesquisa)
-        ? "" // Mantém produto visível.
-        : "none"; // Esconde produto divergente.
+            produto.style.display = textoProduto.includes(pesquisa)
+                ? ""
+                : "none";
+        });
+
+        // Atualiza o título das seções conforme a pesquisa
+        document.querySelectorAll(".kids-catalog").forEach((secao) => {
+            const produtosVisiveis = secao.querySelectorAll(
+                ".kids-product:not([style*='display: none'])"
+            );
+
+            const contador = secao.querySelector(".kids-heading > p");
+
+            if (contador) {
+                const total = produtosVisiveis.length;
+                contador.textContent = pesquisa
+                    ? `${total} ${total === 1 ? "produto encontrado" : "produtos encontrados"}`
+                    : (secao.id === "kids-produtos" ? "8 lanches" : "8 sobremesas");
+            }
+        });
     });
-
-    // Atualiza contagem por seção.
-    document.querySelectorAll(".kids-catalog").forEach((secao) => {
-      // Seleciona produtos ainda visíveis.
-      const produtosVisiveis = secao.querySelectorAll(
-        '.kids-product:not([style*="display: none"])',
-      );
-
-      // Localiza texto do contador.
-      const contador = secao.querySelector(".kids-heading > p");
-
-      // Confere existência do contador.
-      if (contador) {
-        // Conta produtos visíveis.
-        const total = produtosVisiveis.length;
-        // Mostra resultados ou padrão.
-        contador.textContent = pesquisa
-          ? // Usa singular ou plural.
-            `${total} ${total === 1 ? "produto encontrado" : "produtos encontrados"}`
-          : // Restaura rótulo original fixo.
-            secao.id === "kids-produtos"
-            ? "8 lanches"
-            : "8 sobremesas";
-      }
-    });
-  });
 }
+

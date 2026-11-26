@@ -1,84 +1,54 @@
-// Aguarda carregamento da página.
+
 document.addEventListener("DOMContentLoaded", () => {
-  // Localiza formulário de recuperação.
-  const formulario = document.querySelector(".auth-form");
+    const formulario = document.querySelector(".auth-form");
+    const campoEmail = document.getElementById("recovery-email");
+    const areaFeedback = document.getElementById("recovery-feedback");
 
-  // Localiza campo de e-mail.
-  const campoEmail = document.getElementById("recovery-email");
+    if (!formulario || !campoEmail || !areaFeedback) {
+        console.error("Elementos da recuperação de senha não encontrados.");
+        return;
+    }
 
-  // Localiza área de mensagens.
-  const areaFeedback = document.getElementById("recovery-feedback");
+    // Exibe mensagens na tela
+    function mostrarMensagem(mensagem, tipo) {
+        const icone = tipo === "success"
+            ? "fa-circle-check"
+            : "fa-circle-exclamation";
 
-  // Confere elementos necessários.
-  if (!formulario || !campoEmail || !areaFeedback) {
-    // Registra problema no console.
-    console.error("Elementos da recuperação de senha não encontrados.");
-
-    // Interrompe execução deste bloco.
-    return;
-  }
-
-  // Mostra mensagem com ícone.
-  function mostrarMensagem(mensagem, tipo) {
-    // Seleciona ícone pelo tipo.
-    const icone =
-      tipo === "success"
-        ? // Ícone para mensagem positiva.
-          "fa-circle-check"
-        : // Ícone para mensagem negativa.
-          "fa-circle-exclamation";
-
-    // Monta aviso na página.
-    areaFeedback.innerHTML = `
+        areaFeedback.innerHTML = `
             <div class="alert-box alert-${tipo}" role="status">
                 <i class="fa-solid ${icone}" aria-hidden="true"></i>
                 <span>${mensagem}</span>
             </div>
         `;
-  }
-
-  // Limpa aviso inicial ilustrativo.
-  areaFeedback.innerHTML = "";
-
-  // Detecta envio do formulário.
-  formulario.addEventListener("submit", (evento) => {
-    // Impede recarregamento da página.
-    evento.preventDefault();
-
-    // Remove espaços do e-mail.
-    const email = campoEmail.value.trim();
-
-    // Verifica e-mail não preenchido.
-    if (!email) {
-      // Exibe aviso de preenchimento.
-      mostrarMensagem("Informe seu e-mail cadastrado.", "error");
-
-      // Foca campo de e-mail.
-      campoEmail.focus();
-
-      // Interrompe processamento do formulário.
-      return;
     }
 
-    // Consulta validação nativa HTML.
-    if (!campoEmail.validity.valid) {
-      // Exibe aviso de formato.
-      mostrarMensagem("Digite um endereço de e-mail válido.", "error");
+    // Remove a mensagem inicial de exemplo
+    areaFeedback.innerHTML = "";
 
-      // Foca campo de e-mail.
-      campoEmail.focus();
+    // Processa o formulário
+    formulario.addEventListener("submit", (evento) => {
+        evento.preventDefault();
 
-      // Interrompe processamento do formulário.
-      return;
-    }
+        const email = campoEmail.value.trim();
 
-    // Exibe confirmação apenas demonstrativa.
-    mostrarMensagem(
-      "Solicitação recebida! Em um sistema real, as instruções seriam enviadas ao e-mail informado.",
-      "success",
-    );
+        if (!email) {
+            mostrarMensagem("Informe seu e-mail cadastrado.", "error");
+            campoEmail.focus();
+            return;
+        }
 
-    // Limpa campos do formulário.
-    formulario.reset();
-  });
+        if (!campoEmail.validity.valid) {
+            mostrarMensagem("Digite um endereço de e-mail válido.", "error");
+            campoEmail.focus();
+            return;
+        }
+
+        mostrarMensagem(
+            "Solicitação recebida! Em um sistema real, as instruções seriam enviadas ao e-mail informado.",
+            "success"
+        );
+
+        formulario.reset();
+    });
 });
