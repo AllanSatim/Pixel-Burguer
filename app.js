@@ -1,4 +1,3 @@
-
 "use strict";
 
 require("dotenv").config();
@@ -15,6 +14,7 @@ const porta = Number(process.env.PORT) || 3000;
 // Conexão com o banco de dados MySQL
 const conexao = mysql.createPool({
     host: process.env.DB_HOST || "127.0.0.1",
+    port: Number(process.env.DB_PORT) || 3306,
     user: process.env.DB_USER || "root",
     password: process.env.DB_PASSWORD || "",
     database: process.env.DB_NAME || "pixel_burguer",
@@ -79,11 +79,15 @@ app.get("/api/status", async (req, res) => {
         console.error("Erro no MySQL:", erro.message);
     }
 
+    // Mesma regra usada pelo models/Produto.js: só "mysql" vem do .env;
+    // qualquer outro valor (ou ausência) usa o modelo de memória.
+    const modoDados = process.env.DATA_MODE === "mysql" ? "mysql" : "memoria";
+
     res.json({
         mensagem: "API Pixel Burguer funcionando!",
         status: "online",
         banco: statusBanco,
-        modoDados: process.env.DATA_MODE || "mysql"
+        modoDados
     });
 });
 
