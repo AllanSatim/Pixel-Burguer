@@ -10,6 +10,7 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <!-- Define título página -->
     <title>Cardápio — Pixel Burguer</title>
+    <link rel="icon" type="image/png" href="/images/LogoPixelBurguer1.png" />
     <!-- Define metadados página -->
     <meta
       content="Confira o cardápio completo da Pixel Burguer: hambúrgueres artesanais, combos especiais, porções, bebidas e sobremesas."
@@ -20,6 +21,7 @@
     <link href="/css/style.css" rel="stylesheet" />
 
     <!-- Encerra elemento HTML -->
+    <link rel="stylesheet" href="/css/pixel-ui.css" />
   </head>
   <!-- Inicia conteúdo visual -->
   <body>
@@ -47,7 +49,7 @@
             <!-- Cria ligação navegável -->
             <a class="nav-link" href="/" title="Página Inicial">
               <!-- Exibe ícone visual -->
-              <i aria-hidden="true" class="fa-solid fa-house"></i>
+              <span aria-hidden="true" class="pixel-icon icon-salao"></span>
               <!-- Exibe texto auxiliar -->
               <span>Início</span>
               <!-- Encerra elemento HTML -->
@@ -59,7 +61,7 @@
               title="Cardápio Completo"
             >
               <!-- Exibe ícone visual -->
-              <i aria-hidden="true" class="fa-solid fa-burger"></i>
+              <span aria-hidden="true" class="pixel-icon icon-cardapio"></span>
               <!-- Exibe texto auxiliar -->
               <span>Cardápio</span>
               <!-- Encerra elemento HTML -->
@@ -72,7 +74,7 @@
               title="Cardápio infantil gamer"
             >
               <!-- Exibe ícone visual -->
-              <i aria-hidden="true" class="fa-solid fa-puzzle-piece"></i>
+              <span aria-hidden="true" class="pixel-icon icon-kids"></span>
               <!-- Exibe texto auxiliar -->
               <span>Área Kids</span
               ><span aria-hidden="true" class="kids-nav-spark">★</span>
@@ -81,7 +83,7 @@
             <!-- Cria ligação navegável -->
             <a class="nav-link" href="/pedido" title="Meu Pedido na Mesa">
               <!-- Exibe ícone visual -->
-              <i aria-hidden="true" class="fa-solid fa-receipt"></i>
+              <span aria-hidden="true" class="pixel-icon icon-pedidos"></span>
               <!-- Exibe texto auxiliar -->
               <span>Meu Pedido</span>
               <!-- Encerra elemento HTML -->
@@ -89,34 +91,22 @@
             <!-- Cria ligação navegável -->
             <a class="nav-link" href="/sobre" title="Sobre a Pixel Burguer">
               <!-- Exibe ícone visual -->
-              <i aria-hidden="true" class="fa-solid fa-circle-info"></i>
+              <span aria-hidden="true" class="pixel-icon icon-sobre"></span>
               <!-- Exibe texto auxiliar -->
               <span>Sobre</span>
               <!-- Encerra elemento HTML -->
             </a>
             <!-- Cria ligação navegável -->
-            <a class="nav-link" href="/contato" title="Fale Conosco">
+            <a class="nav-link" href="/contato" title="Nome e endereço">
               <!-- Exibe ícone visual -->
-              <i aria-hidden="true" class="fa-solid fa-envelope"></i>
+              <span aria-hidden="true" class="pixel-icon icon-salao"></span>
               <!-- Exibe texto auxiliar -->
               <span>Contato</span>
               <!-- Encerra elemento HTML -->
             </a>
 
             <!-- Cria ligação navegável -->
-            <a
-              class="nav-link nav-link-admin"
-              href="/admin"
-              title="Área restrita à administração"
-            >
-              <!-- Exibe ícone visual -->
-              <i aria-hidden="true" class="fa-solid fa-shield-halved"></i>
-              <!-- Exibe texto auxiliar -->
-              <span>Painel Admin</span>
-              <!-- Exibe texto auxiliar -->
-              <span class="nav-badge-pill">Acesso</span>
-              <!-- Encerra elemento HTML -->
-            </a>
+
             <!-- Encerra elemento HTML -->
           </nav>
           <!-- Encerra elemento HTML -->
@@ -214,73 +204,72 @@
                 <!-- Define campo editável -->
                 <input
                   aria-label="Filtrar produtos"
-                  placeholder="Filtrar por nome ou ingrediente..."
+                  placeholder="Filtrar por nome..."
                   type="search"
                 />
                 <!-- Encerra elemento HTML -->
               </div>
               <!-- Encerra elemento HTML -->
             </div>
-
-            <!-- Define navegação principal -->
-            <nav aria-label="Filtro de categorias" class="category-filter-nav">
-              <!-- Cria ligação navegável -->
-              <a class="category-pill kids-category-pill" href="/kids"
-                ><i aria-hidden="true" class="fa-solid fa-gamepad"></i
-                ><span>Área Kids</span></a
-              >
-              <!-- Cria ligação navegável -->
-              <a class="category-pill active" href="#todos">
-                <!-- Exibe ícone visual -->
-                <i aria-hidden="true" class="fa-solid fa-fire"></i>
-                <!-- Exibe texto auxiliar -->
-                <span>Todos</span>
-                <!-- Encerra elemento HTML -->
-              </a>
-              <!-- Cria ligação navegável -->
-              <a class="category-pill" href="#hamburgueres">
-                <!-- Exibe ícone visual -->
-                <i aria-hidden="true" class="fa-solid fa-burger"></i>
-                <!-- Exibe texto auxiliar -->
-                <span>Hambúrgueres</span>
-                <!-- Encerra elemento HTML -->
-              </a>
-              <!-- Cria ligação navegável -->
-              <a class="category-pill" href="#combos">
-                <!-- Exibe ícone visual -->
-                <i aria-hidden="true" class="fa-solid fa-box-archive"></i>
-                <!-- Exibe texto auxiliar -->
-                <span>Combos</span>
-                <!-- Encerra elemento HTML -->
-              </a>
-              <!-- Cria ligação navegável -->
-              <a class="category-pill" href="#acompanhamentos">
-                <!-- Exibe ícone visual -->
-                <i aria-hidden="true" class="fa-solid fa-bowl-food"></i>
-                <!-- Exibe texto auxiliar -->
-                <span>Acompanhamentos</span>
-                <!-- Encerra elemento HTML -->
-              </a>
-              <!-- Cria ligação navegável -->
-              <a class="category-pill" href="#bebidas">
-                <!-- Exibe ícone visual -->
-                <i aria-hidden="true" class="fa-solid fa-wine-bottle"></i>
-                <!-- Exibe texto auxiliar -->
-                <span>Bebidas</span>
-                <!-- Encerra elemento HTML -->
-              </a>
-              <!-- Cria ligação navegável -->
-              <a class="category-pill" href="#sobremesas">
-                <!-- Exibe ícone visual -->
-                <i aria-hidden="true" class="fa-solid fa-ice-cream"></i>
-                <!-- Exibe texto auxiliar -->
-                <span>Sobremesas</span>
-                <!-- Encerra elemento HTML -->
-              </a>
-              <!-- Encerra elemento HTML -->
-            </nav>
-            <!-- Encerra elemento HTML -->
           </header>
+
+          <!-- Define navegação principal -->
+          <nav aria-label="Filtro de categorias" class="category-filter-nav">
+            <!-- Cria ligação navegável -->
+            <a class="category-pill kids-category-pill" href="/kids"
+              ><i aria-hidden="true" class="fa-solid fa-gamepad"></i
+              ><span>Área Kids</span></a
+            >
+            <!-- Cria ligação navegável -->
+            <a class="category-pill active" href="#todos">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-fire"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Todos</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a class="category-pill" href="#hamburgueres">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-burger"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Hambúrgueres</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a class="category-pill" href="#combos">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-box-archive"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Combos</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a class="category-pill" href="#acompanhamentos">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-bowl-food"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Acompanhamentos</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a class="category-pill" href="#bebidas">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-wine-bottle"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Bebidas</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Cria ligação navegável -->
+            <a class="category-pill" href="#sobremesas">
+              <!-- Exibe ícone visual -->
+              <i aria-hidden="true" class="fa-solid fa-ice-cream"></i>
+              <!-- Exibe texto auxiliar -->
+              <span>Sobremesas</span>
+              <!-- Encerra elemento HTML -->
+            </a>
+            <!-- Encerra elemento HTML -->
+          </nav>
 
           <!-- Inicia seção temática -->
           <section

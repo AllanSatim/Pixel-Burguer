@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard Financeira — Pixel Burguer</title>
+    <link rel="icon" type="image/png" href="/images/LogoPixelBurguer1.png" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/financeiro.css" />
+    <link rel="stylesheet" href="/css/pixel-ui.css" />
+  </head>
+  <body class="pixel-admin">
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+    <div class="app-layout">
+      <aside aria-label="Navegação Administrativa" class="sidebar">
+        <!-- Agrupa elementos visuais -->
+        <div>
+          <!-- Cria ligação navegável -->
+          <a
+            class="sidebar-brand"
+            href="/admin"
+            title="Pixel Burguer - Painel Admin"
+          >
+            <!-- Exibe imagem ilustrativa -->
+            <img
+              alt="Pixel Burguer"
+              class="logo-img"
+              src="/images/LogoPixelBurguer1.png"
+            />
+            <!-- Encerra elemento HTML -->
+          </a>
+          <!-- Define navegação principal -->
+          <nav class="sidebar-nav" aria-label="Menu administrativo">
+            <a class="nav-link" href="/admin"
+              ><span aria-hidden="true" class="pixel-icon icon-pedidos"></span
+              ><span>Fila de Pedidos</span></a
+            >
+            <a class="nav-link active" href="/financeiro" aria-current="page"
+              ><span
+                aria-hidden="true"
+                class="pixel-icon icon-financeiro"
+              ></span
+              ><span>Financeiro</span></a
+            >
+            <a class="nav-link" href="/historico"
+              ><span aria-hidden="true" class="pixel-icon icon-historico"></span
+              ><span>Histórico</span></a
+            >
+            <a class="nav-link" href="/estoque"
+              ><span aria-hidden="true" class="pixel-icon icon-estoque"></span
+              ><span>Controle de Estoque</span></a
+            >
+            <a class="nav-link nav-logout" href="/auth/logout"
+              ><span aria-hidden="true" class="pixel-icon icon-sair"></span
+              ><span>Sair do Admin</span></a
+            >
+          </nav>
+          <!-- Encerra elemento HTML -->
+        </div>
+
+        <!-- Agrupa elementos visuais -->
+        <div class="sidebar-footer">
+          <!-- Exibe imagem ilustrativa -->
+          <img
+            alt=""
+            aria-hidden="true"
+            class="footer-icon"
+            src="/images/LogoPixelBurguer1.png"
+          />
+          <!-- Exibe parágrafo informativo -->
+          <p class="footer-text">Central de Produção &amp; Pedidos Gamer</p>
+          <!-- Agrupa elementos visuais -->
+          <div aria-hidden="true" class="accent-line"></div>
+          <!-- Encerra elemento HTML -->
+        </div>
+        <!-- Finaliza elemento atual -->
+      </aside>
+      <div class="main-content">
+        <main
+          id="conteudo-principal"
+          class="page-container fin-page"
+          style="padding-top: 28px"
+        >
+          <header class="fin-head">
+            <div>
+              <h1>Dashboard Financeira</h1>
+              <p>
+                <i
+                  aria-hidden="true"
+                  class="fa-solid fa-gamepad"
+                  style="color: var(--neon-cyan)"
+                ></i>
+                <span
+                  >Controle de vendas, despesas e resultados da
+                  hamburgueria.</span
+                >
+              </p>
+            </div>
+            <div class="fin-controls">
+              <label for="fin-date"
+                >Data de referência<input id="fin-date" type="date" /></label
+              ><button type="button" class="btn btn-secondary" id="fin-refresh">
+                <i class="fa-solid fa-rotate" aria-hidden="true"></i> Atualizar
+              </button>
+            </div>
+          </header>
+          <nav aria-label="Seções Administrativas" class="admin-view-tabs">
+            <a class="admin-tab-btn" href="/admin"
+              ><span aria-hidden="true" class="pixel-icon icon-pedidos"></span
+              ><span>Fila de Pedidos</span></a
+            >
+            <a
+              class="admin-tab-btn active"
+              href="/financeiro"
+              aria-current="page"
+              ><span
+                aria-hidden="true"
+                class="pixel-icon icon-financeiro"
+              ></span
+              ><span>Financeiro</span></a
+            >
+            <a class="admin-tab-btn" href="/historico"
+              ><span aria-hidden="true" class="pixel-icon icon-historico"></span
+              ><span>Histórico</span></a
+            >
+            <a class="admin-tab-btn" href="/estoque"
+              ><span aria-hidden="true" class="pixel-icon icon-estoque"></span
+              ><span>Controle de Estoque</span></a
+            >
+          </nav>
+          <p class="fin-notice" id="fin-mode">
+            Consultando a API financeira...
+          </p>
+          <p id="fin-error" class="fin-error" role="alert" hidden></p>
+          <div id="fin-summary" class="fin-summary" hidden>
+            <section
+              aria-label="Resumo por período"
+              class="fin-periods"
+              id="fin-periods"
+            ></section>
+            <div class="fin-detail-heading">
+              <h2 id="fin-selected">Detalhes do dia</h2>
+              <span class="fin-muted" id="fin-range"></span>
+            </div>
+            <section
+              class="fin-kpis"
+              aria-label="Indicadores financeiros"
+              id="fin-kpis"
+            ></section>
+            <div class="fin-split">
+              <section class="fin-panel">
+                <h2>Vendas e despesas</h2>
+                <p class="fin-muted">
+                  Comparativo ao longo do período selecionado.
+                </p>
+                <div class="fin-legend">
+                  <span><i></i>Vendas finalizadas</span
+                  ><span><i class="expense"></i>Despesas</span>
+                </div>
+                <div id="fin-chart" class="fin-chart"></div>
+              </section>
+              <section class="fin-panel">
+                <h2>Formas de pagamento</h2>
+                <p class="fin-muted">
+                  Valores dos pedidos finalizados por forma selecionada. Pix
+                  apenas demonstrativo.
+                </p>
+                <div id="fin-methods" class="fin-methods"></div>
+              </section>
+            </div>
+            <section class="fin-panel">
+              <h2>Produtos vendidos</h2>
+              <p class="fin-muted">
+                Lanches incluem hambúrgueres, combos e lanches Kids
+                identificados; cada combo conta como uma unidade.
+              </p>
+              <div class="fin-table-wrap">
+                <table class="fin-table">
+                  <thead>
+                    <tr>
+                      <th>Produto</th>
+                      <th>Quantidade</th>
+                      <th>Valor vendido</th>
+                    </tr>
+                  </thead>
+                  <tbody id="fin-products"></tbody>
+                </table>
+              </div>
+              <p id="fin-classification" class="fin-muted"></p>
+            </section>
+            <section class="fin-panel">
+              <h2>Controle de despesas</h2>
+              <p class="fin-muted">
+                Registre os gastos reais com ingredientes, embalagens, equipe e
+                outras despesas. Não há cálculo automático de custo de
+                ingredientes.
+              </p>
+              <form id="fin-form" class="fin-form">
+                <label
+                  >Descrição<input
+                    name="descricao"
+                    placeholder="Ex.: compra de pão"
+                    required
+                    maxlength="120" /></label
+                ><label
+                  >Categoria<select name="categoria" required>
+                    <option>Ingredientes</option>
+                    <option>Embalagens</option>
+                    <option>Contas e aluguel</option>
+                    <option>Equipe</option>
+                    <option>Outros</option>
+                  </select></label
+                ><label>Data<input name="data" type="date" required /></label
+                ><label
+                  >Valor (R$)<input
+                    name="valor"
+                    type="number"
+                    min="0.01"
+                    max="9999999.99"
+                    step="0.01"
+                    placeholder="0,00"
+                    required /></label
+                ><button type="submit" class="btn btn-primary">
+                  Registrar despesa
+                </button>
+              </form>
+              <p class="fin-msg" id="fin-form-msg" role="status"></p>
+              <div class="fin-table-wrap">
+                <table class="fin-table">
+                  <thead>
+                    <tr>
+                      <th>Descrição</th>
+                      <th>Categoria</th>
+                      <th>Data</th>
+                      <th>Valor</th>
+                      <th>Ação</th>
+                    </tr>
+                  </thead>
+                  <tbody id="fin-expenses"></tbody>
+                </table>
+              </div>
+            </section>
+            <p class="fin-muted">
+              Critério: data da finalização dos pedidos (data de criação para
+              registros antigos sem essa informação) e status atual Finalizado.
+              Pedidos em andamento usam a data de criação. Semana de
+              segunda-feira até a referência. Mês e ano acumulados até a
+              referência. Pedidos cancelados e excluídos não entram no cálculo.
+              Saldo = faturamento dos pedidos finalizados menos despesas
+              registradas; não é lucro contábil ou confirmação de recebimento.
+            </p>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script src="/js/comum.js"></script>
+    <script src="/js/financeiro.js"></script>
+  </body>
+</html>

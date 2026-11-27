@@ -1,176 +1,178 @@
-
 document.addEventListener("DOMContentLoaded", () => {
-    const CHAVE_PEDIDOS = "pixelBurguer_atendimentos";
+  const CHAVE_PEDIDOS = "pixelBurguer_atendimentos";
 
-    const colunas = {
-        "Recebido": document.querySelector("#kanban-col-recebidos-cards"),
-        "Em Preparo": document.querySelector("#kanban-col-preparo-cards"),
-        "Pronto": document.querySelector("#kanban-col-prontos-cards"),
-        "Finalizado": document.querySelector("#kanban-col-finalizados-cards")
+  const colunas = {
+    Recebido: document.querySelector("#kanban-col-recebidos-cards"),
+    "Em Preparo": document.querySelector("#kanban-col-preparo-cards"),
+    Pronto: document.querySelector("#kanban-col-prontos-cards"),
+    Finalizado: document.querySelector("#kanban-col-finalizados-cards"),
+  };
+
+  const filtros = {
+    "filter-all": null,
+    "filter-recebidos": "Recebido",
+    "filter-preparo": "Em Preparo",
+    "filter-prontos": "Pronto",
+    "filter-finalizados": "Finalizado",
+  };
+
+  const campoBusca = document.querySelector("#admin-search-field");
+
+  function escaparHTML(valor) {
+    return String(valor ?? "").replace(
+      /[&<>"']/g,
+      (caractere) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[caractere],
+    );
+  }
+
+  function carregarPedidos() {
+    try {
+      const dados = JSON.parse(localStorage.getItem(CHAVE_PEDIDOS) || "[]");
+
+      return Array.isArray(dados) ? dados : [];
+    } catch (erro) {
+      console.error("Erro ao carregar os pedidos:", erro);
+      return [];
+    }
+  }
+
+  function salvarPedidos(pedidos) {
+    try {
+      localStorage.setItem(CHAVE_PEDIDOS, JSON.stringify(pedidos));
+      return true;
+    } catch (erro) {
+      console.error("Erro ao salvar os pedidos:", erro);
+      alert("Não foi possível salvar a alteração do pedido.");
+      return false;
+    }
+  }
+
+  function normalizarStatus(status) {
+    const texto = String(status || "")
+      .trim()
+      .toLowerCase();
+
+    if (texto === "cancelado" || texto === "cancelados") {
+      return "Cancelado";
+    }
+
+    if (texto === "recebido" || texto === "recebidos") {
+      return "Recebido";
+    }
+
+    if (
+      texto === "em preparo" ||
+      texto === "preparo" ||
+      texto === "em preparo na chapa"
+    ) {
+      return "Em Preparo";
+    }
+
+    if (
+      texto === "pronto" ||
+      texto === "prontos" ||
+      texto === "pronto para servir"
+    ) {
+      return "Pronto";
+    }
+
+    if (
+      texto === "finalizado" ||
+      texto === "finalizados" ||
+      texto === "encerrado" ||
+      texto === "encerrados"
+    ) {
+      return "Finalizado";
+    }
+
+    return "Recebido";
+  }
+
+  function formatarMoeda(valor) {
+    return Number(valor || 0).toLocaleString("pt-BR", {
+      style: "currency",
+      currency: "BRL",
+    });
+  }
+
+  function formatarHorario(data) {
+    if (!data) return "Horário não informado";
+
+    const dataPedido = new Date(data);
+
+    if (Number.isNaN(dataPedido.getTime())) {
+      return "Horário não informado";
+    }
+
+    return dataPedido.toLocaleTimeString("pt-BR", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  }
+
+  function nomePagamento(pagamento) {
+    const formas = {
+      cash: "Dinheiro",
+      credit: "Cartão de Crédito",
+      debit: "Cartão de Débito",
+      pix: "PIX",
     };
 
-    const filtros = {
-        "filter-all": null,
-        "filter-recebidos": "Recebido",
-        "filter-preparo": "Em Preparo",
-        "filter-prontos": "Pronto",
-        "filter-finalizados": "Finalizado"
+    return formas[pagamento] || pagamento || "Não informado";
+  }
+
+  function obterAcao(status) {
+    const acoes = {
+      Recebido: {
+        texto: "Iniciar preparo",
+        classe: "btn-action-primary",
+        proximo: "Em Preparo",
+        icone: "fa-fire-burner",
+      },
+      "Em Preparo": {
+        texto: "Marcar como pronto",
+        classe: "btn-action-blue",
+        proximo: "Pronto",
+        icone: "fa-bell-concierge",
+      },
+      Pronto: {
+        texto: "Servido (Conta paga)",
+        classe: "btn-action-green",
+        proximo: "Finalizado",
+        icone: "fa-circle-check",
+      },
+      Finalizado: {
+        texto: "Ver Comanda Encerrada",
+        classe: "btn-action-details",
+        proximo: null,
+        icone: "fa-eye",
+      },
     };
 
-    const campoBusca = document.querySelector("#admin-search-field");
+    return acoes[status] || acoes["Recebido"];
+  }
 
-    function escaparHTML(valor) {
-        return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        })[caractere]);
-    }
+  function criarCard(pedido) {
+    const status = normalizarStatus(pedido.status);
+    const acao = obterAcao(status);
 
-    function carregarPedidos() {
-        try {
-            const dados = JSON.parse(
-                localStorage.getItem(CHAVE_PEDIDOS) || "[]"
-            );
+    const produtos = Array.isArray(pedido.produtos) ? pedido.produtos : [];
 
-            return Array.isArray(dados) ? dados : [];
-        } catch (erro) {
-            console.error("Erro ao carregar os pedidos:", erro);
-            return [];
-        }
-    }
+    const numero = String(pedido.id ?? "").slice(-4) || "Novo";
 
-    function salvarPedidos(pedidos) {
-        try {
-            localStorage.setItem(CHAVE_PEDIDOS, JSON.stringify(pedidos));
-            return true;
-        } catch (erro) {
-            console.error("Erro ao salvar os pedidos:", erro);
-            alert("Não foi possível salvar a alteração do pedido.");
-            return false;
-        }
-    }
+    const linhasProdutos = produtos
+      .map((produto) => {
+        const quantidade = Number(produto.quantidade) || 0;
+        const preco = Number(produto.preco) || 0;
 
-    function normalizarStatus(status) {
-        const texto = String(status || "").trim().toLowerCase();
-
-        if (texto === "cancelado" || texto === "cancelados") {
-            return "Cancelado";
-        }
-
-        if (texto === "recebido" || texto === "recebidos") {
-            return "Recebido";
-        }
-
-        if (
-            texto === "em preparo" ||
-            texto === "preparo" ||
-            texto === "em preparo na chapa"
-        ) {
-            return "Em Preparo";
-        }
-
-        if (
-            texto === "pronto" ||
-            texto === "prontos" ||
-            texto === "pronto para servir"
-        ) {
-            return "Pronto";
-        }
-
-        if (
-            texto === "finalizado" ||
-            texto === "finalizados" ||
-            texto === "encerrado" ||
-            texto === "encerrados"
-        ) {
-            return "Finalizado";
-        }
-
-        return "Recebido";
-    }
-
-    function formatarMoeda(valor) {
-        return Number(valor || 0).toLocaleString("pt-BR", {
-            style: "currency",
-            currency: "BRL"
-        });
-    }
-
-    function formatarHorario(data) {
-        if (!data) return "Horário não informado";
-
-        const dataPedido = new Date(data);
-
-        if (Number.isNaN(dataPedido.getTime())) {
-            return "Horário não informado";
-        }
-
-        return dataPedido.toLocaleTimeString("pt-BR", {
-            hour: "2-digit",
-            minute: "2-digit"
-        });
-    }
-
-    function nomePagamento(pagamento) {
-        const formas = {
-            cash: "Dinheiro",
-            credit: "Cartão de Crédito",
-            debit: "Cartão de Débito",
-            pix: "PIX"
-        };
-
-        return formas[pagamento] || pagamento || "Não informado";
-    }
-
-    function obterAcao(status) {
-        const acoes = {
-            "Recebido": {
-                texto: "Iniciar preparo",
-                classe: "btn-action-primary",
-                proximo: "Em Preparo",
-                icone: "fa-fire-burner"
-            },
-            "Em Preparo": {
-                texto: "Marcar como pronto",
-                classe: "btn-action-blue",
-                proximo: "Pronto",
-                icone: "fa-bell-concierge"
-            },
-            "Pronto": {
-                texto: "Servido (Conta paga)",
-                classe: "btn-action-green",
-                proximo: "Finalizado",
-                icone: "fa-circle-check"
-            },
-            "Finalizado": {
-                texto: "Ver Comanda Encerrada",
-                classe: "btn-action-details",
-                proximo: null,
-                icone: "fa-eye"
-            }
-        };
-
-        return acoes[status] || acoes["Recebido"];
-    }
-
-    function criarCard(pedido) {
-        const status = normalizarStatus(pedido.status);
-        const acao = obterAcao(status);
-
-        const produtos = Array.isArray(pedido.produtos)
-            ? pedido.produtos
-            : [];
-
-        const numero = String(pedido.id ?? "").slice(-4) || "Novo";
-
-        const linhasProdutos = produtos.map(produto => {
-            const quantidade = Number(produto.quantidade) || 0;
-            const preco = Number(produto.preco) || 0;
-
-            return `
+        return `
                 <div class="order-item-line">
                     <span>
                         <strong class="order-item-qty">${quantidade}x</strong>
@@ -179,17 +181,18 @@ document.addEventListener("DOMContentLoaded", () => {
                     <span>${formatarMoeda(preco * quantidade)}</span>
                 </div>
             `;
-        }).join("");
+      })
+      .join("");
 
-        const card = document.createElement("article");
-        card.className = "order-card";
-        card.dataset.pedidoId = String(pedido.id);
-        card.dataset.status = status;
+    const card = document.createElement("article");
+    card.className = "order-card";
+    card.dataset.pedidoId = String(pedido.id);
+    card.dataset.status = status;
 
-        let botoes = "";
+    let botoes = "";
 
-        if (status === "Cancelado") {
-            botoes = `
+    if (status === "Cancelado") {
+      botoes = `
                 <div style="color:#c62828;font-weight:bold;margin-bottom:10px;">
                     PEDIDO CANCELADO
                 </div>
@@ -203,8 +206,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     <span>Excluir pedido</span>
                 </button>
             `;
-        } else {
-            botoes = `
+    } else {
+      botoes = `
                 <button
                     type="button"
                     class="btn-card-action ${acao.classe}"
@@ -215,8 +218,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 </button>
 
                 ${
-                    status !== "Finalizado"
-                        ? `
+                  status !== "Finalizado"
+                    ? `
                             <button
                                 type="button"
                                 class="btn-card-action btn-action-details"
@@ -226,12 +229,12 @@ document.addEventListener("DOMContentLoaded", () => {
                                 <span>Cancelar pedido</span>
                             </button>
                         `
-                        : ""
+                    : ""
                 }
             `;
-        }
+    }
 
-        card.innerHTML = `
+    card.innerHTML = `
             <div class="order-header-row">
                 <span class="order-id">#${escaparHTML(numero)}</span>
 
@@ -275,347 +278,341 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
         `;
 
-        return card;
+    return card;
+  }
+
+  function renderizarPedidosSalvos() {
+    const pedidos = carregarPedidos();
+
+    if (pedidos.length === 0) {
+      document.querySelectorAll(".order-card").forEach((card) => {
+        const coluna = card.closest(".kanban-column");
+
+        if (!coluna) return;
+
+        if (coluna.classList.contains("col-recebidos")) {
+          card.dataset.status = "Recebido";
+        } else if (coluna.classList.contains("col-preparo")) {
+          card.dataset.status = "Em Preparo";
+        } else if (coluna.classList.contains("col-prontos")) {
+          card.dataset.status = "Pronto";
+        } else if (coluna.classList.contains("col-finalizados")) {
+          card.dataset.status = "Finalizado";
+        }
+      });
+
+      atualizarPainel();
+      return;
     }
 
-    function renderizarPedidosSalvos() {
-        const pedidos = carregarPedidos();
+    Object.values(colunas).forEach((coluna) => {
+      if (coluna) coluna.replaceChildren();
+    });
 
-        if (pedidos.length === 0) {
-            document.querySelectorAll(".order-card").forEach(card => {
-                const coluna = card.closest(".kanban-column");
+    pedidos.forEach((pedido) => {
+      const status = normalizarStatus(pedido.status);
 
-                if (!coluna) return;
+      // Sem uma coluna própria no HTML, os cancelados ficam
+      // na coluna Recebidos, identificados como cancelados.
+      const destino =
+        status === "Cancelado" ? colunas["Recebido"] : colunas[status];
 
-                if (coluna.classList.contains("col-recebidos")) {
-                    card.dataset.status = "Recebido";
-                } else if (coluna.classList.contains("col-preparo")) {
-                    card.dataset.status = "Em Preparo";
-                } else if (coluna.classList.contains("col-prontos")) {
-                    card.dataset.status = "Pronto";
-                } else if (coluna.classList.contains("col-finalizados")) {
-                    card.dataset.status = "Finalizado";
-                }
-            });
+      if (!destino) return;
 
-            atualizarPainel();
-            return;
+      pedido.status = status;
+      destino.appendChild(criarCard(pedido));
+    });
+
+    atualizarPainel();
+  }
+
+  function atualizarPainel() {
+    const contagens = {
+      Recebido: 0,
+      "Em Preparo": 0,
+      Pronto: 0,
+      Finalizado: 0,
+    };
+
+    document.querySelectorAll(".order-card").forEach((card) => {
+      const coluna = card.closest(".kanban-column");
+      if (!coluna) return;
+
+      let status = card.dataset.status;
+
+      if (!status) {
+        if (coluna.classList.contains("col-recebidos")) {
+          status = "Recebido";
+        } else if (coluna.classList.contains("col-preparo")) {
+          status = "Em Preparo";
+        } else if (coluna.classList.contains("col-prontos")) {
+          status = "Pronto";
+        } else {
+          status = "Finalizado";
         }
 
-        Object.values(colunas).forEach(coluna => {
-            if (coluna) coluna.replaceChildren();
-        });
+        card.dataset.status = status;
+      }
 
-        pedidos.forEach(pedido => {
-            const status = normalizarStatus(pedido.status);
+      if (Object.prototype.hasOwnProperty.call(contagens, status)) {
+        contagens[status]++;
+      }
+    });
 
-            // Sem uma coluna própria no HTML, os cancelados ficam
-            // na coluna Recebidos, identificados como cancelados.
-            const destino = status === "Cancelado"
-                ? colunas["Recebido"]
-                : colunas[status];
+    const indicadores = {
+      Recebido: "#kpi-val-recebidos",
+      "Em Preparo": "#kpi-val-preparo",
+      Pronto: "#kpi-val-prontos",
+      Finalizado: "#kpi-val-finalizados",
+    };
 
-            if (!destino) return;
+    Object.entries(indicadores).forEach(([status, seletor]) => {
+      const elemento = document.querySelector(seletor);
 
-            pedido.status = status;
-            destino.appendChild(criarCard(pedido));
-        });
+      if (elemento) {
+        elemento.textContent = contagens[status];
+      }
+    });
 
-        atualizarPainel();
+    const badges = {
+      Recebido: "#badge-col-recebidos",
+      "Em Preparo": "#badge-col-preparo",
+      Pronto: "#badge-col-prontos",
+      Finalizado: "#badge-col-finalizados",
+    };
+
+    const textos = {
+      Recebido: "na fila",
+      "Em Preparo": "na chapa",
+      Pronto: "para servir",
+      Finalizado: "encerrados",
+    };
+
+    Object.entries(badges).forEach(([status, seletor]) => {
+      const elemento = document.querySelector(seletor);
+
+      if (elemento) {
+        elemento.textContent = `${contagens[status]} ${textos[status]}`;
+      }
+    });
+
+    aplicarFiltros();
+  }
+
+  function aplicarFiltros() {
+    const filtroSelecionado = document.querySelector(
+      'input[name="order-status-filter"]:checked',
+    );
+
+    const statusFiltro = filtroSelecionado
+      ? filtros[filtroSelecionado.id]
+      : null;
+
+    const busca = campoBusca
+      ? campoBusca.value.trim().toLocaleLowerCase("pt-BR")
+      : "";
+
+    document.querySelectorAll(".order-card").forEach((card) => {
+      const status = card.dataset.status || "Recebido";
+
+      const correspondeStatus =
+        !statusFiltro ||
+        status === statusFiltro ||
+        (status === "Cancelado" && !statusFiltro);
+
+      const correspondeBusca = card.textContent
+        .toLocaleLowerCase("pt-BR")
+        .includes(busca);
+
+      card.hidden = !(correspondeStatus && correspondeBusca);
+    });
+  }
+
+  function cancelarPedido(card) {
+    const idPedido = card.dataset.pedidoId;
+
+    if (!idPedido) {
+      alert("Esse pedido de demonstração não pode ser cancelado.");
+      return;
     }
 
-    function atualizarPainel() {
-        const contagens = {
-            "Recebido": 0,
-            "Em Preparo": 0,
-            "Pronto": 0,
-            "Finalizado": 0
-        };
+    const pedidos = carregarPedidos();
 
-        document.querySelectorAll(".order-card").forEach(card => {
-            const coluna = card.closest(".kanban-column");
-            if (!coluna) return;
+    const pedido = pedidos.find((item) => String(item.id) === idPedido);
 
-            let status = card.dataset.status;
-
-            if (!status) {
-                if (coluna.classList.contains("col-recebidos")) {
-                    status = "Recebido";
-                } else if (coluna.classList.contains("col-preparo")) {
-                    status = "Em Preparo";
-                } else if (coluna.classList.contains("col-prontos")) {
-                    status = "Pronto";
-                } else {
-                    status = "Finalizado";
-                }
-
-                card.dataset.status = status;
-            }
-
-            if (Object.prototype.hasOwnProperty.call(contagens, status)) {
-                contagens[status]++;
-            }
-        });
-
-        const indicadores = {
-            "Recebido": "#kpi-val-recebidos",
-            "Em Preparo": "#kpi-val-preparo",
-            "Pronto": "#kpi-val-prontos",
-            "Finalizado": "#kpi-val-finalizados"
-        };
-
-        Object.entries(indicadores).forEach(([status, seletor]) => {
-            const elemento = document.querySelector(seletor);
-
-            if (elemento) {
-                elemento.textContent = contagens[status];
-            }
-        });
-
-        const badges = {
-            "Recebido": "#badge-col-recebidos",
-            "Em Preparo": "#badge-col-preparo",
-            "Pronto": "#badge-col-prontos",
-            "Finalizado": "#badge-col-finalizados"
-        };
-
-        const textos = {
-            "Recebido": "na fila",
-            "Em Preparo": "na chapa",
-            "Pronto": "para servir",
-            "Finalizado": "encerrados"
-        };
-
-        Object.entries(badges).forEach(([status, seletor]) => {
-            const elemento = document.querySelector(seletor);
-
-            if (elemento) {
-                elemento.textContent =
-                    `${contagens[status]} ${textos[status]}`;
-            }
-        });
-
-        aplicarFiltros();
+    if (!pedido) {
+      alert("Não foi possível encontrar esse pedido.");
+      return;
     }
 
-    function aplicarFiltros() {
-        const filtroSelecionado = document.querySelector(
-            'input[name="order-status-filter"]:checked'
-        );
-
-        const statusFiltro = filtroSelecionado
-            ? filtros[filtroSelecionado.id]
-            : null;
-
-        const busca = campoBusca
-            ? campoBusca.value.trim().toLocaleLowerCase("pt-BR")
-            : "";
-
-        document.querySelectorAll(".order-card").forEach(card => {
-            const status = card.dataset.status || "Recebido";
-
-            const correspondeStatus =
-                !statusFiltro ||
-                status === statusFiltro ||
-                (status === "Cancelado" && !statusFiltro);
-
-            const correspondeBusca = card.textContent
-                .toLocaleLowerCase("pt-BR")
-                .includes(busca);
-
-            card.hidden = !(correspondeStatus && correspondeBusca);
-        });
+    if (pedido.status === "Finalizado") {
+      alert("Não é possível cancelar um pedido finalizado.");
+      return;
     }
 
-    function cancelarPedido(card) {
-        const idPedido = card.dataset.pedidoId;
-
-        if (!idPedido) {
-            alert("Esse pedido de demonstração não pode ser cancelado.");
-            return;
-        }
-
-        const pedidos = carregarPedidos();
-
-        const pedido = pedidos.find(
-            item => String(item.id) === idPedido
-        );
-
-        if (!pedido) {
-            alert("Não foi possível encontrar esse pedido.");
-            return;
-        }
-
-        if (pedido.status === "Finalizado") {
-            alert("Não é possível cancelar um pedido finalizado.");
-            return;
-        }
-
-        if (pedido.status === "Cancelado") {
-            alert("Esse pedido já está cancelado.");
-            return;
-        }
-
-        const confirmar = confirm(
-            `Deseja realmente cancelar o pedido de ${pedido.cliente}, da mesa ${pedido.mesa}?`
-        );
-
-        if (!confirmar) return;
-
-        pedido.status = "Cancelado";
-
-        if (!salvarPedidos(pedidos)) return;
-
-        alert("Pedido cancelado com sucesso!");
-        renderizarPedidosSalvos();
+    if (pedido.status === "Cancelado") {
+      alert("Esse pedido já está cancelado.");
+      return;
     }
 
-    function excluirPedido(card) {
-        const idPedido = card.dataset.pedidoId;
+    const confirmar = confirm(
+      `Deseja realmente cancelar o pedido de ${pedido.cliente}, da mesa ${pedido.mesa}?`,
+    );
 
-        if (!idPedido) {
-            alert("Esse pedido de demonstração não pode ser excluído.");
-            return;
-        }
+    if (!confirmar) return;
 
-        const pedidos = carregarPedidos();
+    pedido.status = "Cancelado";
 
-        const pedido = pedidos.find(
-            item => String(item.id) === idPedido
-        );
+    if (!salvarPedidos(pedidos)) return;
 
-        if (!pedido) {
-            alert("Pedido não encontrado.");
-            return;
-        }
+    alert("Pedido cancelado com sucesso!");
+    renderizarPedidosSalvos();
+  }
 
-        if (normalizarStatus(pedido.status) !== "Cancelado") {
-            alert("Só é possível excluir pedidos cancelados.");
-            return;
-        }
+  function excluirPedido(card) {
+    const idPedido = card.dataset.pedidoId;
 
-        const confirmar = confirm(
-            `Deseja excluir definitivamente o pedido de ${pedido.cliente}, da mesa ${pedido.mesa}?`
-        );
-
-        if (!confirmar) return;
-
-        const pedidosAtualizados = pedidos.filter(
-            item => String(item.id) !== idPedido
-        );
-
-        if (!salvarPedidos(pedidosAtualizados)) return;
-
-        alert("Pedido excluído com sucesso!");
-        renderizarPedidosSalvos();
+    if (!idPedido) {
+      alert("Esse pedido de demonstração não pode ser excluído.");
+      return;
     }
 
-    function atualizarStatusCard(card) {
-        const statusAtual = card.dataset.status || "Recebido";
-        const acao = obterAcao(statusAtual);
+    const pedidos = carregarPedidos();
 
-        if (!card.dataset.pedidoId) {
-            if (!acao.proximo) {
-                alert(card.textContent.trim());
-                return;
-            }
+    const pedido = pedidos.find((item) => String(item.id) === idPedido);
 
-            const destino = colunas[acao.proximo];
-            if (!destino) return;
+    if (!pedido) {
+      alert("Pedido não encontrado.");
+      return;
+    }
 
-            card.dataset.status = acao.proximo;
-            destino.appendChild(card);
+    if (normalizarStatus(pedido.status) !== "Cancelado") {
+      alert("Só é possível excluir pedidos cancelados.");
+      return;
+    }
 
-            const novaAcao = obterAcao(acao.proximo);
-            const botao = card.querySelector("[data-acao-pedido]");
+    const confirmar = confirm(
+      `Deseja excluir definitivamente o pedido de ${pedido.cliente}, da mesa ${pedido.mesa}?`,
+    );
 
-            if (botao) {
-                botao.className = `btn-card-action ${novaAcao.classe}`;
-                botao.innerHTML = `
+    if (!confirmar) return;
+
+    const pedidosAtualizados = pedidos.filter(
+      (item) => String(item.id) !== idPedido,
+    );
+
+    if (!salvarPedidos(pedidosAtualizados)) return;
+
+    alert("Pedido excluído com sucesso!");
+    renderizarPedidosSalvos();
+  }
+
+  function atualizarStatusCard(card) {
+    const statusAtual = card.dataset.status || "Recebido";
+    const acao = obterAcao(statusAtual);
+
+    if (!card.dataset.pedidoId) {
+      if (!acao.proximo) {
+        alert(card.textContent.trim());
+        return;
+      }
+
+      const destino = colunas[acao.proximo];
+      if (!destino) return;
+
+      card.dataset.status = acao.proximo;
+      destino.appendChild(card);
+
+      const novaAcao = obterAcao(acao.proximo);
+      const botao = card.querySelector("[data-acao-pedido]");
+
+      if (botao) {
+        botao.className = `btn-card-action ${novaAcao.classe}`;
+        botao.innerHTML = `
                     <i class="fa-solid ${novaAcao.icone}" aria-hidden="true"></i>
                     <span>${novaAcao.texto}</span>
                 `;
-            }
+      }
 
-            atualizarPainel();
-            return;
-        }
-
-        const pedidos = carregarPedidos();
-
-        const pedido = pedidos.find(
-            item => String(item.id) === card.dataset.pedidoId
-        );
-
-        if (!pedido) {
-            alert("Não foi possível encontrar esse pedido salvo.");
-            return;
-        }
-
-        if (!acao.proximo) {
-            const produtos = Array.isArray(pedido.produtos)
-                ? pedido.produtos
-                    .map(item => `${item.quantidade}x ${item.nome}`)
-                    .join("\n")
-                : "Nenhum produto";
-
-            alert(
-                `Comanda #${String(pedido.id).slice(-4)}\n\n` +
-                `Cliente: ${pedido.cliente}\n` +
-                `Mesa: ${pedido.mesa}\n` +
-                `Produtos:\n${produtos}\n\n` +
-                `Total: ${formatarMoeda(pedido.total)}\n` +
-                `Pagamento: ${nomePagamento(pedido.pagamento)}\n` +
-                `Status: ${pedido.status}`
-            );
-
-            return;
-        }
-
-        pedido.status = acao.proximo;
-
-        if (!salvarPedidos(pedidos)) return;
-
-        renderizarPedidosSalvos();
+      atualizarPainel();
+      return;
     }
 
-    document.addEventListener("click", evento => {
-        const botaoExcluir = evento.target.closest("[data-excluir-pedido]");
+    const pedidos = carregarPedidos();
 
-        if (botaoExcluir) {
-            const card = botaoExcluir.closest(".order-card");
+    const pedido = pedidos.find(
+      (item) => String(item.id) === card.dataset.pedidoId,
+    );
 
-            if (card) excluirPedido(card);
-            return;
-        }
-
-        const botaoCancelar = evento.target.closest("[data-cancelar-pedido]");
-
-        if (botaoCancelar) {
-            const card = botaoCancelar.closest(".order-card");
-
-            if (card) cancelarPedido(card);
-            return;
-        }
-
-        const botao = evento.target.closest("[data-acao-pedido]");
-
-        if (!botao) return;
-
-        const card = botao.closest(".order-card");
-
-        if (card) atualizarStatusCard(card);
-    });
-
-    document.querySelectorAll(
-        'input[name="order-status-filter"]'
-    ).forEach(filtro => {
-        filtro.addEventListener("change", aplicarFiltros);
-    });
-
-    if (campoBusca) {
-        campoBusca.addEventListener("input", aplicarFiltros);
+    if (!pedido) {
+      alert("Não foi possível encontrar esse pedido salvo.");
+      return;
     }
+
+    if (!acao.proximo) {
+      const produtos = Array.isArray(pedido.produtos)
+        ? pedido.produtos
+            .map((item) => `${item.quantidade}x ${item.nome}`)
+            .join("\n")
+        : "Nenhum produto";
+
+      alert(
+        `Comanda #${String(pedido.id).slice(-4)}\n\n` +
+          `Cliente: ${pedido.cliente}\n` +
+          `Mesa: ${pedido.mesa}\n` +
+          `Produtos:\n${produtos}\n\n` +
+          `Total: ${formatarMoeda(pedido.total)}\n` +
+          `Pagamento: ${nomePagamento(pedido.pagamento)}\n` +
+          `Status: ${pedido.status}`,
+      );
+
+      return;
+    }
+
+    pedido.status = acao.proximo;
+
+    if (!salvarPedidos(pedidos)) return;
 
     renderizarPedidosSalvos();
+  }
+
+  document.addEventListener("click", (evento) => {
+    const botaoExcluir = evento.target.closest("[data-excluir-pedido]");
+
+    if (botaoExcluir) {
+      const card = botaoExcluir.closest(".order-card");
+
+      if (card) excluirPedido(card);
+      return;
+    }
+
+    const botaoCancelar = evento.target.closest("[data-cancelar-pedido]");
+
+    if (botaoCancelar) {
+      const card = botaoCancelar.closest(".order-card");
+
+      if (card) cancelarPedido(card);
+      return;
+    }
+
+    const botao = evento.target.closest("[data-acao-pedido]");
+
+    if (!botao) return;
+
+    const card = botao.closest(".order-card");
+
+    if (card) atualizarStatusCard(card);
+  });
+
+  document
+    .querySelectorAll('input[name="order-status-filter"]')
+    .forEach((filtro) => {
+      filtro.addEventListener("change", aplicarFiltros);
+    });
+
+  if (campoBusca) {
+    campoBusca.addEventListener("input", aplicarFiltros);
+  }
+
+  renderizarPedidosSalvos();
 });

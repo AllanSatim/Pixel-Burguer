@@ -1,0 +1,88 @@
+/* Pix demonstrativo, integrado ao tema atual do checkout. */
+.pix-dialog h2 {
+  color: var(--neon-cyan);
+  margin: 0 0 8px;
+  font-size: 23px;
+}
+.pix-dialog p {
+  color: var(--text-muted);
+  font-size: 15px;
+  margin: 8px 0;
+}
+.pix-layout {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.pix-qr {
+  display: block;
+  width: 148px;
+  height: 148px;
+  object-fit: contain;
+  background: white;
+  border-radius: 8px;
+  padding: 6px;
+  image-rendering: pixelated;
+}
+.pix-data {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+.pix-data strong {
+  font-size: 22px;
+  color: var(--neon-green);
+}
+.pix-key {
+  color: var(--text-main);
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-light);
+  padding: 9px;
+  border-radius: 6px;
+}
+.pix-dialog {
+  max-width: 510px;
+  width: calc(100% - 24px);
+  max-height: 90vh;
+  overflow: auto;
+  margin: auto;
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--neon-cyan);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 16px 50px #0009;
+}
+.pix-dialog::backdrop {
+  background: #000c;
+}
+.pix-dialog .pix-qr {
+  width: 180px;
+  height: 180px;
+  margin: 0 auto;
+}
+.pix-dialog .pix-layout {
+  justify-content: center;
+}
+.pix-dialog .pix-data {
+  min-width: 180px;
+}
+.pix-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.pix-copy-status {
+  min-height: 18px;
+  color: var(--neon-green) !important;
+  font-size: 13px !important;
+}
+.pix-dialog:focus {
+  outline: none;
+}

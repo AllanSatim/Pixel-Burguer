@@ -173,7 +173,7 @@
     "preco": 7.0,
     "disponivel": true,
     "categoria": "bebidas",
-    "imagem": "/images/Sprite.png"
+    "imagem": "/images/sprite.png"
   },
   {
     "id": 23,
@@ -317,7 +317,7 @@
     "preco": 16.9,
     "disponivel": true,
     "categoria": "kids",
-    "imagem": "/images/PoçãodeVida.jpg"
+    "imagem": "/images/PocaoDeVida.png"
   },
   {
     "id": 41,
@@ -365,6 +365,6 @@
     "preco": 24.9,
     "disponivel": true,
     "categoria": "kids",
-    "imagem": "/images/BaúdoTesouro.jpg"
+    "imagem": "/images/BauDoTesouro.png"
   }
 ]

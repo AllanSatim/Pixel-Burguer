@@ -165,8 +165,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const resumo = produtos
         .filter((produto) => produto && typeof produto.nome === "string")
         .map(
-          (produto) =>
-            `${Number(produto.quantidade) || 0}× ${produto.nome}`,
+          (produto) => `${Number(produto.quantidade) || 0}× ${produto.nome}`,
         );
       cartaoPedido.appendChild(
         criarTexto(

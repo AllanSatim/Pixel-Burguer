@@ -2,8 +2,6 @@
 "use strict";
 // Importa módulo necessário.
 const banco = require("./UsuarioOriginal");
-// Declara variável local.
-const tokensTemporarios = new Map();
 // Exporta funcionalidades disponíveis.
 module.exports = {
   // Executa operação assíncrona.
@@ -20,12 +18,6 @@ module.exports = {
     const id = await banco.criar({ nome, email, senha_hash: senhaHash });
     // Retorna resultado calculado.
     return { id, nome, email, telefone };
-    // Encerra bloco atual.
-  },
-  // Executa operação assíncrona.
-  async salvarTokenRecuperacao(id, token, expiraEm) {
-    // Executa instrução definida.
-    tokensTemporarios.set(id, { token, expiraEm });
     // Encerra bloco atual.
   },
   // Encerra bloco atual.

@@ -1,8 +1,7 @@
 "use strict";
 
 // Cria os handlers do cardápio recebendo o Model como dependência.
-// Isso permite trocar o Model em memória pelo Model MySQL sem reescrever
-// as regras HTTP deste controller.
+// Isso mantém as regras HTTP desacopladas da implementação de persistência.
 function criarCardapioController(Produto) {
   function idValido(id) {
     return /^[1-9]\d*$/.test(String(id)) && Number.isSafeInteger(Number(id));

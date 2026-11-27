@@ -15,7 +15,7 @@ function voltar(res, url, msg, codigo = 400) {
   return res
     .status(codigo)
     .send(
-      `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Pixel Burguer</title><link rel="stylesheet" href="/css/style.css"><main style="max-width:600px;margin:80px auto;padding:35px"><h1>Pixel Burguer</h1><p>${msg}</p><a href="${url}" class="btn btn-primary">Voltar</a></main></html>`,
+      `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Pixel Burguer</title><link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/pixel-ui.css"><main style="max-width:600px;margin:80px auto;padding:35px"><h1>Pixel Burguer</h1><p>${msg}</p><a href="${url}" class="btn btn-primary">Voltar</a></main></html>`,
     );
 }
 // Autentica usuário informado.
@@ -131,39 +131,11 @@ async function cadastrar(req, res) {
 }
 // Define função executável.
 async function recuperarSenha(req, res) {
-  // Verifica condição lógica.
-  if (process.env.DATA_MODE === "mysql")
-    return voltar(
-      res,
-      "/recuperar-senha",
-      "Redefinição de senha aguarda integração com o banco e o serviço de e-mail.",
-      501,
-    );
-  // Extrai dados recebidos.
-  const email = limpa(req.body.email).toLowerCase();
-  // Verifica condição lógica.
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
-    return voltar(res, "/recuperar-senha", "Informe um e-mail válido.");
-  // Aguarda resultado assíncrono.
-  const usuario = await Usuario.buscarPorEmail(email);
-  // Verifica condição lógica.
-  if (usuario) {
-    const token = crypto.randomBytes(24).toString("hex");
-    await Usuario.salvarTokenRecuperacao(
-      usuario.id,
-      token,
-      new Date(Date.now() + 60 * 60 * 1000),
-    );
-    console.log(
-      `[DEMO] Link de redefinição (não enviado por e-mail): http://localhost:${process.env.PORT || 3000}/redefinir-senha/${token}`,
-    );
-  }
-  // Retorna resultado calculado.
   return voltar(
     res,
-    "/login",
-    "Solicitação recebida. Em demonstração, a URL de redefinição é exibida no terminal do servidor. Nenhum e-mail foi enviado.",
-    200,
+    "/recuperar-senha",
+    "Redefinição de senha aguarda integração com o banco e o serviço de e-mail.",
+    501,
   );
   // Encerra bloco atual.
 }
@@ -205,7 +177,7 @@ async function paginaRedefinir(req, res) {
     return voltar(res, "/recuperar-senha", "Link inválido ou expirado.", 400);
   // Retorna resultado calculado.
   return res.send(
-    `<html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="/css/style.css"><main style="max-width:520px;margin:90px auto"><h1>Redefinir senha</h1><form action="/redefinir-senha/${req.params.token}" method="post"><label>Nova senha<input type="password" name="senha" minlength="8" required></label><label>Confirmar senha<input type="password" name="confirmar" minlength="8" required></label><button class="btn btn-primary">Salvar senha</button></form></main></html>`,
+    `<html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/pixel-ui.css"><main style="max-width:520px;margin:90px auto"><h1>Redefinir senha</h1><form action="/redefinir-senha/${req.params.token}" method="post"><label>Nova senha<input type="password" name="senha" minlength="8" required></label><label>Confirmar senha<input type="password" name="confirmar" minlength="8" required></label><button class="btn btn-primary">Salvar senha</button></form></main></html>`,
   );
   // Encerra bloco atual.
 }

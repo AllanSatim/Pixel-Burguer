@@ -4608,6 +4608,22 @@ h3 {
   /* Encerra regra visual. */
 }
 
+.contato-grid.contato-grid-contact-info {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.contato-grid-contact-info .contato-info-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 760px) {
+  .contato-grid-contact-info .contato-info-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Seleciona elementos visuais. */
 .contato-info-col {
   /* Define exibição elemento. */
@@ -4707,54 +4723,6 @@ h3 {
   /* Encerra regra visual. */
 }
 
-/* Estiliza cartões visuais. */
-.contato-form-card {
-  /* Define fundo visual. */
-  background-color: var(--bg-card);
-  /* Define borda elemento. */
-  border: 1px solid var(--border);
-  /* Arredonda cantos visuais. */
-  border-radius: var(--radius-lg);
-  /* Define espaçamento interno. */
-  padding: 32px 28px;
-  /* Encerra regra visual. */
-}
-
-/* Seleciona elementos visuais. */
-.contato-form-title {
-  /* Configura tipografia visual. */
-  font-size: 20px;
-  /* Configura tipografia visual. */
-  font-weight: 800;
-  /* Define cor visual. */
-  color: var(--text-main);
-  /* Define espaçamento externo. */
-  margin-bottom: 6px;
-  /* Encerra regra visual. */
-}
-
-/* Seleciona elementos visuais. */
-.contato-form-desc {
-  /* Configura tipografia visual. */
-  font-size: 13.5px;
-  /* Define cor visual. */
-  color: var(--text-muted);
-  /* Define espaçamento externo. */
-  margin-bottom: 24px;
-  /* Encerra regra visual. */
-}
-
-/* Seleciona elementos visuais. */
-.contato-form-grid {
-  /* Define exibição elemento. */
-  display: grid;
-  /* Organiza grade visual. */
-  grid-template-columns: 1fr 1fr;
-  /* Define espaço componentes. */
-  gap: 16px;
-  /* Encerra regra visual. */
-}
-
 /* Adapta resolução visual. */
 @media (max-width: 991px) {
   /* Seleciona elementos visuais. */
@@ -4764,12 +4732,6 @@ h3 {
     /* Encerra regra visual. */
   }
 
-  /* Seleciona elementos visuais. */
-  .contato-form-grid {
-    /* Organiza grade visual. */
-    grid-template-columns: 1fr;
-    /* Encerra regra visual. */
-  }
   /* Encerra regra visual. */
 }
 
@@ -11658,6 +11620,21 @@ h4 {
   /* Encerra regra visual. */
 }
 
+.btn-action-danger {
+  background: rgba(239, 83, 80, 0.12);
+  border: 1px solid rgba(255, 116, 116, 0.45);
+  color: #ff9a9a;
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+}
+
+.btn-action-danger:hover {
+  background: rgba(239, 83, 80, 0.22);
+  border-color: #ff7b7b;
+  color: #ffe0e0;
+  box-shadow: 0 0 12px rgba(239, 83, 80, 0.25);
+}
+
 /* Seleciona elementos visuais. */
 .history-table-wrapper {
   /* Define fundo visual. */
@@ -12162,19 +12139,6 @@ h4 {
   font-size: 20px;
   /* Organiza elementos flexíveis. */
   flex-shrink: 0;
-  /* Encerra regra visual. */
-}
-
-/* Estiliza cartões visuais. */
-.contato-form-card {
-  /* Define fundo visual. */
-  background-color: var(--bg-card);
-  /* Define borda elemento. */
-  border: 1px solid var(--border);
-  /* Arredonda cantos visuais. */
-  border-radius: var(--radius-lg);
-  /* Define espaçamento interno. */
-  padding: 32px 28px;
   /* Encerra regra visual. */
 }
 
@@ -13033,10 +12997,7 @@ body {
     /* Encerra regra visual. */
   }
 
-  /* Continua seletor composto. */
-  .checkout-card,
-  /* Estiliza cartões visuais. */
-  .contato-form-card {
+  .checkout-card {
     /* Define espaçamento interno. */
     padding: 22px;
     /* Encerra regra visual. */
@@ -13231,8 +13192,6 @@ body {
   .payment-methods-grid,
   /* Continua seletor composto. */
   .form-row,
-  /* Continua seletor composto. */
-  .contato-form-grid,
   /* Seleciona elementos visuais. */
   .table-id-grid {
     /* Organiza grade visual. */
@@ -13286,8 +13245,6 @@ body {
 
   /* Continua seletor composto. */
   .checkout-card,
-  /* Continua seletor composto. */
-  .contato-form-card,
   /* Continua seletor composto. */
   .sobre-hero,
   /* Continua seletor composto. */
@@ -14776,7 +14733,6 @@ body {
 .checkout-card,
 .order-summary-card,
 .contato-info-card,
-.contato-form-card,
 .sobre-card,
 .pillar-card {
   /* Define fundo visual. */
@@ -16194,4 +16150,48 @@ body {
 .kids-category-pill {
   border-color: rgba(230, 174, 112, 0.4);
   color: var(--primary);
+}
+
+.category-filter-nav {
+  position: sticky;
+  top: 76px;
+  z-index: 80;
+  padding: 10px 0 12px;
+  margin-bottom: 24px;
+  background: rgba(17, 19, 29, 0.96);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.menu-category-section {
+  scroll-margin-top: 150px;
+}
+
+@media (max-width: 576px) {
+  .category-filter-nav {
+    top: 58px;
+  }
+}
+
+.kids-catalog-tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.kids-search-box {
+  width: 320px;
+  max-width: 100%;
+}
+
+@media (max-width: 690px) {
+  .kids-catalog-tools {
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  .kids-search-box {
+    width: 100%;
+  }
 }

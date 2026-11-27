@@ -175,8 +175,39 @@ function atualizarResumoPedido() {
   }
   // Encerra bloco atual.
 }
+function exibirConfirmacaoPix(dados) {
+  const dialog = document.getElementById("pix-dialog");
+  document.getElementById("pix-order-id").textContent =
+    `Pedido #${dados.id} enviado para a cozinha • Forma: Pix`;
+  document.getElementById("pix-confirm-total").textContent = formatarMoeda(
+    dados.total,
+  );
+  document.getElementById("pix-confirm-key").textContent = dados.pix.chave;
+  document.getElementById("pix-confirm-qr").src = dados.pix.qrCode;
+  dialog.showModal();
+}
+document.addEventListener("click", async (evento) => {
+  const botao = evento.target.closest("[data-pix-copy]");
+  if (!botao) return;
+  const chave = document.getElementById(botao.dataset.pixCopy).textContent;
+  const status = botao.parentElement.querySelector(".pix-copy-status");
+  try {
+    await navigator.clipboard.writeText(chave);
+    status.textContent = "Chave Pix copiada.";
+  } catch (_) {
+    status.textContent =
+      "Não foi possível copiar automaticamente. Selecione e copie a chave.";
+  }
+});
+document
+  .getElementById("pix-close")
+  ?.addEventListener("click", () =>
+    document.getElementById("pix-dialog").close(),
+  );
+let enviandoPedido = false;
 // Define função executável.
 async function finalizarPedido() {
+  if (enviandoPedido) return;
   // Declara variável local.
   const produtos = carregarPedido();
   // Percorre valores repetidos.
@@ -315,6 +346,11 @@ async function finalizarPedido() {
     }
     // Encerra bloco atual.
   }
+  enviandoPedido = true;
+  const botaoFinalizar = document.querySelector(
+    "form.checkout-grid button[type=submit]",
+  );
+  if (botaoFinalizar) botaoFinalizar.disabled = true;
   // Inicia execução protegida.
   try {
     // Envia requisição HTTP.
@@ -375,9 +411,12 @@ async function finalizarPedido() {
     // Remove informação salva.
     localStorage.removeItem("pixelBurguer_pedido");
     // Executa instrução definida.
-    alert(
-      `Pedido #${dados.id} enviado para a cozinha! Total: ${formatarMoeda(dados.total)}. Acompanhe em Meu Perfil.`,
-    );
+    if (dados.pagamento === "pix" && dados.pix?.chave && dados.pix?.qrCode)
+      exibirConfirmacaoPix(dados);
+    else
+      alert(
+        `Pedido #${dados.id} enviado para a cozinha! Total: ${formatarMoeda(dados.total)}. Acompanhe em Meu Perfil.`,
+      );
     // Executa instrução definida.
     renderizarCarrinhoPixel();
     // Executa instrução definida.
@@ -391,7 +430,9 @@ async function finalizarPedido() {
       erro.message ||
         "Não foi possível enviar o pedido. Seu carrinho foi preservado.",
     );
-    // Encerra bloco atual.
+  } finally {
+    enviandoPedido = false;
+    if (botaoFinalizar) botaoFinalizar.disabled = false;
   }
   // Encerra bloco atual.
 }

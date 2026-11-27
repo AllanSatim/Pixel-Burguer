@@ -115,8 +115,8 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="order-modality-block"><span class="status-tag tag-table">${escapar(p.mesa || "Balcão")}</span></div>
       <div class="order-items-list">${itens || "Sem itens detalhados"}</div>
       <div class="order-notes-box">${escapar(p.observacoes || "Sem observações")}</div>
-      <div class="order-footer-info"><span class="order-total-price">${formatar(p.total ?? (p.itens || []).reduce((s, i) => s + i.preco_unitario * i.quantidade, 0))}</span><span class="order-payment-method">${escapar(p.pagamento || "Pagamento a confirmar")}</span></div>
-      <div class="order-card-actions">${proximo[status] ? `<button type="button" data-next="${proximo[status]}" class="btn-card-action btn-action-primary">${escapar(proximo[status])}</button>` : ""}<button type="button" data-remove class="btn-card-action" aria-label="Excluir pedido">Excluir</button></div>`;
+      <div class="order-footer-info"><span class="order-total-price">${formatar(p.total ?? (p.itens || []).reduce((s, i) => s + i.preco_unitario * i.quantidade, 0))}</span><span class="order-payment-method">${escapar({ pix: "Pix (demo)", cash: "Dinheiro", credit: "Crédito", debit: "Débito" }[p.pagamento] || "Pagamento não informado")}</span></div>
+      <div class="order-card-actions">${proximo[status] ? `<button type="button" data-next="${proximo[status]}" class="btn-card-action btn-action-primary">${escapar(proximo[status])}</button>` : ""}<button type="button" data-remove class="btn-card-action btn-action-danger" aria-label="Excluir pedido">Excluir</button></div>`;
         // Executa instrução definida.
         container.appendChild(card);
         // Encerra bloco atual.

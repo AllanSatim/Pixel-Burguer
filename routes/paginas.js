@@ -22,11 +22,14 @@ const PAGES = [
   "admin",
   "estoque",
   "historico",
+  "financeiro",
 ];
 // Percorre valores repetidos.
 for (const pagina of PAGES) {
   // Encaminha próxima etapa.
-  const middleware = ["admin", "estoque", "historico"].includes(pagina)
+  const middleware = ["admin", "estoque", "historico", "financeiro"].includes(
+    pagina,
+  )
     ? exigirAdmin
     : ["pedido", "perfil"].includes(pagina)
       ? exigirLogin

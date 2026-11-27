@@ -10,6 +10,7 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <!-- Define título página -->
     <title>Controle de Estoque — Pixel Burguer</title>
+    <link rel="icon" type="image/png" href="/images/LogoPixelBurguer1.png" />
     <!-- Define metadados página -->
     <meta
       content="Disponibilidade de produtos no cardápio."
@@ -18,9 +19,10 @@
     <!-- Carrega folha visual -->
     <link href="/css/style.css" rel="stylesheet" />
     <!-- Encerra elemento HTML -->
+    <link rel="stylesheet" href="/css/pixel-ui.css" />
   </head>
   <!-- Inicia conteúdo visual -->
-  <body>
+  <body class="pixel-admin">
     <!-- Cria ligação navegável -->
     <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
     <!-- Agrupa elementos visuais -->
@@ -44,87 +46,30 @@
             <!-- Encerra elemento HTML -->
           </a>
           <!-- Define navegação principal -->
-          <nav class="sidebar-nav">
-            <!-- Cria ligação navegável -->
-            <a class="nav-link" href="/admin" title="Fila de Pedidos (Kanban)">
-              <!-- Exibe ícone visual -->
-              <i
+          <nav class="sidebar-nav" aria-label="Menu administrativo">
+            <a class="nav-link" href="/admin"
+              ><span aria-hidden="true" class="pixel-icon icon-pedidos"></span
+              ><span>Fila de Pedidos</span></a
+            >
+            <a class="nav-link" href="/financeiro"
+              ><span
                 aria-hidden="true"
-                class="fa-solid fa-gamepad"
-                style="color: var(--neon-cyan)"
-              ></i>
-              <!-- Exibe texto auxiliar -->
-              <span>Fila de Pedidos</span>
-              <!-- Encerra elemento HTML -->
-            </a>
-            <!-- Cria ligação navegável -->
-            <a class="nav-link" href="/historico" title="Histórico de Vendas">
-              <!-- Exibe ícone visual -->
-              <i aria-hidden="true" class="fa-solid fa-clock-rotate-left"></i>
-              <!-- Exibe texto auxiliar -->
-              <span>Histórico</span>
-              <!-- Encerra elemento HTML -->
-            </a>
-            <!-- Cria ligação navegável -->
-            <a
-              aria-current="page"
-              class="nav-link active"
-              href="/estoque"
-              title="Controle de Estoque"
+                class="pixel-icon icon-financeiro"
+              ></span
+              ><span>Financeiro</span></a
             >
-              <!-- Exibe ícone visual -->
-              <i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i>
-              <!-- Exibe texto auxiliar -->
-              <span>Controle de Estoque</span>
-              <!-- Encerra elemento HTML -->
-            </a>
-            <!-- Cria ligação navegável -->
-            <a class="nav-link" href="/cardapio" title="Ver Cardápio Público">
-              <!-- Exibe ícone visual -->
-              <i aria-hidden="true" class="fa-solid fa-utensils"></i>
-              <!-- Exibe texto auxiliar -->
-              <span>Cardápio</span>
-              <!-- Encerra elemento HTML -->
-            </a>
-
-            <!-- Cria ligação navegável -->
-            <a
-              class="nav-link nav-link-kids"
-              href="/kids"
-              title="Ver Área Kids"
+            <a class="nav-link" href="/historico"
+              ><span aria-hidden="true" class="pixel-icon icon-historico"></span
+              ><span>Histórico</span></a
             >
-              <!-- Exibe ícone visual -->
-              <i aria-hidden="true" class="fa-solid fa-puzzle-piece"></i>
-              <!-- Exibe texto auxiliar -->
-              <span>Área Kids</span>
-              <!-- Encerra elemento HTML -->
-            </a>
-            <!-- Cria ligação navegável -->
-            <a class="nav-link" href="/" title="Ir para a Visão do Cliente">
-              <!-- Exibe ícone visual -->
-              <i aria-hidden="true" class="fa-solid fa-store"></i>
-              <!-- Exibe texto auxiliar -->
-              <span>Voltar ao Salão</span>
-              <!-- Encerra elemento HTML -->
-            </a>
-            <!-- Cria ligação navegável -->
-            <a
-              class="nav-link"
-              href="/auth/logout"
-              style="margin-top: 16px; color: #ff2e63"
-              title="Sair da Conta de Administrador"
+            <a class="nav-link active" href="/estoque" aria-current="page"
+              ><span aria-hidden="true" class="pixel-icon icon-estoque"></span
+              ><span>Controle de Estoque</span></a
             >
-              <!-- Exibe ícone visual -->
-              <i
-                aria-hidden="true"
-                class="fa-solid fa-arrow-right-from-bracket"
-                style="color: #ff2e63"
-              ></i>
-              <!-- Exibe texto auxiliar -->
-              <span>Sair do Admin</span>
-              <!-- Encerra elemento HTML -->
-            </a>
-            <!-- Encerra elemento HTML -->
+            <a class="nav-link nav-logout" href="/auth/logout"
+              ><span aria-hidden="true" class="pixel-icon icon-sair"></span
+              ><span>Sair do Admin</span></a
+            >
           </nav>
           <!-- Encerra elemento HTML -->
         </div>
@@ -202,22 +147,25 @@
 
           <!-- Define navegação principal -->
           <nav aria-label="Seções Administrativas" class="admin-view-tabs">
-            <!-- Cria ligação navegável -->
             <a class="admin-tab-btn" href="/admin"
-              ><i aria-hidden="true" class="fa-solid fa-layer-group"></i
+              ><span aria-hidden="true" class="pixel-icon icon-pedidos"></span
               ><span>Fila de Pedidos</span></a
             >
-            <!-- Cria ligação navegável -->
+            <a class="admin-tab-btn" href="/financeiro"
+              ><span
+                aria-hidden="true"
+                class="pixel-icon icon-financeiro"
+              ></span
+              ><span>Financeiro</span></a
+            >
             <a class="admin-tab-btn" href="/historico"
-              ><i aria-hidden="true" class="fa-solid fa-clock-rotate-left"></i
+              ><span aria-hidden="true" class="pixel-icon icon-historico"></span
               ><span>Histórico</span></a
             >
-            <!-- Cria ligação navegável -->
-            <a aria-current="page" class="admin-tab-btn active" href="/estoque"
-              ><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i
+            <a class="admin-tab-btn active" href="/estoque" aria-current="page"
+              ><span aria-hidden="true" class="pixel-icon icon-estoque"></span
               ><span>Controle de Estoque</span></a
             >
-            <!-- Encerra elemento HTML -->
           </nav>
           <!-- Inicia seção temática -->
           <section

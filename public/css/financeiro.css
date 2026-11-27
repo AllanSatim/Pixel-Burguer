@@ -1,0 +1,334 @@
+/* Dashboard financeira: usa a mesma paleta do painel gamer. */
+.fin-page {
+  display: grid;
+  gap: 20px;
+  padding-bottom: 40px;
+}
+.fin-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.fin-head h1 {
+  font-size: clamp(27px, 4vw, 38px);
+  margin: 0;
+  color: var(--text-main);
+}
+.fin-head p,
+.fin-muted {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+.fin-eyebrow {
+  color: var(--neon-cyan);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 13px;
+}
+.fin-controls {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+.fin-controls label,
+.fin-form label {
+  display: grid;
+  gap: 5px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.fin-controls input,
+.fin-form input,
+.fin-form select {
+  background: var(--bg-input);
+  border: 1px solid var(--border-light);
+  color: var(--text-main);
+  color-scheme: dark;
+  border-radius: 8px;
+  min-height: 42px;
+  padding: 8px 12px;
+  font: inherit;
+  width: 100%;
+  min-width: 0;
+}
+.fin-controls input {
+  width: auto;
+}
+.fin-notice {
+  background: var(--neon-cyan-light);
+  border: 1px solid var(--border-glow-cyan);
+  color: var(--text-main);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 14px;
+}
+.fin-error {
+  color: #ffc0ce;
+  background: #341422;
+  border: 1px solid var(--danger);
+  padding: 12px;
+  border-radius: 8px;
+}
+.fin-periods {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.fin-period {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+  padding: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  color: var(--text-main);
+  font: inherit;
+  cursor: pointer;
+  min-width: 0;
+}
+.fin-period[aria-pressed="true"] {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 0 1px var(--neon-cyan);
+}
+.fin-period strong {
+  font-size: clamp(20px, 2.6vw, 29px);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.fin-period span {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.fin-period .fin-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--neon-cyan);
+}
+.fin-detail-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.fin-detail-heading h2,
+.fin-panel h2 {
+  font-size: 21px;
+  margin: 0 0 6px;
+}
+.fin-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.fin-kpi,
+.fin-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 17px;
+  min-width: 0;
+}
+.fin-kpi {
+  display: grid;
+  gap: 5px;
+}
+.fin-kpi span {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.fin-kpi strong {
+  font-size: clamp(20px, 2.3vw, 29px);
+  overflow-wrap: anywhere;
+}
+.fin-positive {
+  color: var(--neon-green) !important;
+}
+.fin-negative {
+  color: #ff8ba5 !important;
+}
+.fin-split {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 16px;
+}
+.fin-chart {
+  display: grid;
+  gap: 10px;
+  max-height: 340px;
+  overflow: auto;
+  padding-right: 4px;
+}
+.fin-chart-row {
+  display: grid;
+  grid-template-columns: 65px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+.fin-chart-row > span {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.fin-bars {
+  display: grid;
+  gap: 3px;
+}
+.fin-bar-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  min-height: 18px;
+}
+.fin-track {
+  height: 9px;
+  background: var(--bg-input);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.fin-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--neon-green);
+}
+.fin-fill.expense {
+  background: var(--neon-amber);
+}
+.fin-bar-line small {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.fin-legend {
+  display: flex;
+  gap: 16px;
+  margin: 8px 0 14px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.fin-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 6px;
+  background: var(--neon-green);
+}
+.fin-legend i.expense {
+  background: var(--neon-amber);
+}
+.fin-methods {
+  display: grid;
+  gap: 13px;
+  margin-top: 16px;
+}
+.fin-method {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+.fin-table-wrap {
+  overflow: auto;
+  max-height: 380px;
+}
+.fin-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  text-align: left;
+  white-space: nowrap;
+}
+.fin-table th,
+.fin-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.fin-table th {
+  color: var(--text-muted);
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  background: var(--bg-card);
+}
+.fin-table td:first-child {
+  white-space: normal;
+  min-width: 100px;
+}
+.fin-form {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 1fr 1fr auto;
+  align-items: end;
+  gap: 10px;
+  margin: 16px 0;
+}
+.fin-page button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.fin-small-btn {
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  color: #ff8ba5;
+  background: transparent;
+  padding: 5px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+.fin-msg {
+  font-size: 14px;
+  color: var(--neon-green);
+  min-height: 20px;
+}
+.fin-summary {
+  display: grid;
+  gap: 16px;
+}
+.fin-page [hidden] {
+  display: none !important;
+}
+.fin-empty {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 20px !important;
+}
+@media (max-width: 1150px) {
+  .fin-kpis,
+  .fin-periods {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fin-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fin-form button {
+    justify-self: start;
+  }
+}
+@media (max-width: 800px) {
+  .fin-split {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 470px) {
+  .fin-period,
+  .fin-kpi,
+  .fin-panel {
+    padding: 12px;
+  }
+  .fin-form {
+    grid-template-columns: 1fr;
+  }
+  .fin-kpi strong,
+  .fin-period strong {
+    font-size: 20px;
+  }
+  .fin-controls {
+    width: 100%;
+  }
+}

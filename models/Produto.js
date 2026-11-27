@@ -1,7 +1,4 @@
 // Ativa modo estrito.
 "use strict";
 // Exporta funcionalidades disponíveis.
-module.exports =
-  process.env.DATA_MODE === "mysql"
-    ? require("./ProdutoMysql")
-    : require("./ProdutoMemoria");
+module.exports = require("./ProdutoMysql");

@@ -1,10 +1,8 @@
-
 "use strict";
 
 function criarCardapioController(Produto) {
   function idValido(id) {
-    return /^[1-9]\d*$/.test(String(id)) &&
-      Number.isSafeInteger(Number(id));
+    return /^[1-9]\d*$/.test(String(id)) && Number.isSafeInteger(Number(id));
   }
 
   function validarProduto(dados) {
@@ -20,10 +18,8 @@ function criarCardapioController(Produto) {
       Number(dados.preco) >= 0 &&
       Number.isInteger(Number(dados.categoria_id)) &&
       Number(dados.categoria_id) > 0 &&
-      (dados.descricao === undefined ||
-        typeof dados.descricao === "string") &&
-      (dados.imagem === undefined ||
-        typeof dados.imagem === "string")
+      (dados.descricao === undefined || typeof dados.descricao === "string") &&
+      (dados.imagem === undefined || typeof dados.imagem === "string")
     );
   }
 
@@ -33,7 +29,7 @@ function criarCardapioController(Produto) {
       descricao: dados.descricao || "",
       preco: Number(dados.preco),
       categoria_id: Number(dados.categoria_id),
-      imagem: dados.imagem || ""
+      imagem: dados.imagem || "",
     };
   }
 
@@ -44,7 +40,7 @@ function criarCardapioController(Produto) {
     } catch (erro) {
       console.error("Erro ao listar o cardápio:", erro);
       return res.status(500).json({
-        erro: "Erro ao listar o cardápio"
+        erro: "Erro ao listar o cardápio",
       });
     }
   }
@@ -55,13 +51,11 @@ function criarCardapioController(Produto) {
     }
 
     try {
-      const produto = await Produto.buscarPorId(
-        Number(req.params.id)
-      );
+      const produto = await Produto.buscarPorId(Number(req.params.id));
 
       if (!produto) {
         return res.status(404).json({
-          erro: "Produto não encontrado"
+          erro: "Produto não encontrado",
         });
       }
 
@@ -69,7 +63,7 @@ function criarCardapioController(Produto) {
     } catch (erro) {
       console.error("Erro ao buscar produto:", erro);
       return res.status(500).json({
-        erro: "Erro ao buscar produto"
+        erro: "Erro ao buscar produto",
       });
     }
   }
@@ -77,7 +71,7 @@ function criarCardapioController(Produto) {
   async function criar(req, res) {
     if (!validarProduto(req.body)) {
       return res.status(400).json({
-        erro: "Dados inválidos"
+        erro: "Dados inválidos",
       });
     }
 
@@ -87,47 +81,41 @@ function criarCardapioController(Produto) {
 
       return res.status(201).json({
         id,
-        mensagem: "Produto cadastrado"
+        mensagem: "Produto cadastrado",
       });
     } catch (erro) {
       console.error("Erro ao cadastrar produto:", erro);
       return res.status(500).json({
-        erro: "Erro ao cadastrar produto"
+        erro: "Erro ao cadastrar produto",
       });
     }
   }
 
   async function atualizar(req, res) {
-    if (
-      !idValido(req.params.id) ||
-      !validarProduto(req.body)
-    ) {
+    if (!idValido(req.params.id) || !validarProduto(req.body)) {
       return res.status(400).json({
-        erro: "ID ou dados inválidos"
+        erro: "ID ou dados inválidos",
       });
     }
 
     try {
       const dados = prepararDados(req.body);
 
-      const alterados = await Produto.atualizar(
-        Number(req.params.id),
-        dados
-      );
+      const alterados = await Produto.atualizar(Number(req.params.id), dados);
 
       if (!alterados) {
         return res.status(404).json({
-          erro: "Produto não encontrado"
+          erro: "Produto não encontrado",
         });
       }
 
       return res.status(200).json({
-        mensagem: "Produto atualizado"
+        mensagem: "Produto atualizado",
       });
     } catch (erro) {
       console.error("Erro ao atualizar produto:", erro);
       return res.status(500).json({
-        erro: "Erro ao atualizar produto"
+        erro: "Erro ao atualizar produto",
       });
     }
   }
@@ -135,18 +123,16 @@ function criarCardapioController(Produto) {
   async function excluir(req, res) {
     if (!idValido(req.params.id)) {
       return res.status(400).json({
-        erro: "ID inválido"
+        erro: "ID inválido",
       });
     }
 
     try {
-      const removidos = await Produto.excluir(
-        Number(req.params.id)
-      );
+      const removidos = await Produto.excluir(Number(req.params.id));
 
       if (!removidos) {
         return res.status(404).json({
-          erro: "Produto não encontrado"
+          erro: "Produto não encontrado",
         });
       }
 
@@ -154,7 +140,7 @@ function criarCardapioController(Produto) {
     } catch (erro) {
       console.error("Erro ao excluir produto:", erro);
       return res.status(500).json({
-        erro: "Erro ao excluir produto"
+        erro: "Erro ao excluir produto",
       });
     }
   }
@@ -164,7 +150,7 @@ function criarCardapioController(Produto) {
     buscar,
     criar,
     atualizar,
-    excluir
+    excluir,
   };
 }
 

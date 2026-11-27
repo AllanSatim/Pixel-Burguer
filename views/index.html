@@ -10,6 +10,7 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <!-- Define título página -->
     <title>Pixel Burguer — Hamburgueria Gamer</title>
+    <link rel="icon" type="image/png" href="/images/LogoPixelBurguer1.png" />
     <!-- Define metadados página -->
     <meta
       content="Hambúrgueres artesanais e cultura gamer na medida. Peça na sua mesa com o atendimento digital da Pixel Burguer."
@@ -21,9 +22,10 @@
     <!-- Carrega folha visual -->
     <link href="/css/tema-gamer.css" rel="stylesheet" />
     <!-- Encerra elemento HTML -->
+    <link rel="stylesheet" href="/css/pixel-ui.css" />
   </head>
   <!-- Inicia conteúdo visual -->
-  <body>
+  <body class="pixel-home">
     <!-- Cria ligação navegável -->
     <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
 
@@ -48,7 +50,7 @@
             <!-- Cria ligação navegável -->
             <a class="nav-link active" href="/" title="Página Inicial">
               <!-- Exibe ícone visual -->
-              <i aria-hidden="true" class="fa-solid fa-house"></i>
+              <span aria-hidden="true" class="pixel-icon icon-salao"></span>
               <!-- Exibe texto auxiliar -->
               <span>Início</span>
               <!-- Encerra elemento HTML -->
@@ -56,7 +58,7 @@
             <!-- Cria ligação navegável -->
             <a class="nav-link" href="/cardapio" title="Ver Cardápio Completo">
               <!-- Exibe ícone visual -->
-              <i aria-hidden="true" class="fa-solid fa-burger"></i>
+              <span aria-hidden="true" class="pixel-icon icon-cardapio"></span>
               <!-- Exibe texto auxiliar -->
               <span>Cardápio</span>
               <!-- Encerra elemento HTML -->
@@ -68,7 +70,7 @@
               title="Lanches e combos para pequenos gamers"
             >
               <!-- Exibe ícone visual -->
-              <i aria-hidden="true" class="fa-solid fa-puzzle-piece"></i>
+              <span aria-hidden="true" class="pixel-icon icon-kids"></span>
               <!-- Exibe texto auxiliar -->
               <span>Área Kids</span
               ><span aria-hidden="true" class="kids-nav-spark">★</span>
@@ -77,7 +79,7 @@
             <!-- Cria ligação navegável -->
             <a class="nav-link" href="/pedido" title="Meu Pedido na Mesa">
               <!-- Exibe ícone visual -->
-              <i aria-hidden="true" class="fa-solid fa-receipt"></i>
+              <span aria-hidden="true" class="pixel-icon icon-pedidos"></span>
               <!-- Exibe texto auxiliar -->
               <span>Meu Pedido</span>
               <!-- Encerra elemento HTML -->
@@ -85,34 +87,22 @@
             <!-- Cria ligação navegável -->
             <a class="nav-link" href="/sobre" title="Sobre a Pixel Burguer">
               <!-- Exibe ícone visual -->
-              <i aria-hidden="true" class="fa-solid fa-circle-info"></i>
+              <span aria-hidden="true" class="pixel-icon icon-sobre"></span>
               <!-- Exibe texto auxiliar -->
               <span>Sobre</span>
               <!-- Encerra elemento HTML -->
             </a>
             <!-- Cria ligação navegável -->
-            <a class="nav-link" href="/contato" title="Fale Conosco">
+            <a class="nav-link" href="/contato" title="Nome e endereço">
               <!-- Exibe ícone visual -->
-              <i aria-hidden="true" class="fa-solid fa-envelope"></i>
+              <span aria-hidden="true" class="pixel-icon icon-salao"></span>
               <!-- Exibe texto auxiliar -->
               <span>Contato</span>
               <!-- Encerra elemento HTML -->
             </a>
 
             <!-- Cria ligação navegável -->
-            <a
-              class="nav-link nav-link-admin"
-              href="/admin"
-              title="Área restrita à administração"
-            >
-              <!-- Exibe ícone visual -->
-              <i aria-hidden="true" class="fa-solid fa-shield-halved"></i>
-              <!-- Exibe texto auxiliar -->
-              <span>Painel Admin</span>
-              <!-- Exibe texto auxiliar -->
-              <span class="nav-badge-pill">Acesso</span>
-              <!-- Encerra elemento HTML -->
-            </a>
+
             <!-- Encerra elemento HTML -->
           </nav>
           <!-- Encerra elemento HTML -->
@@ -188,110 +178,110 @@
         <!-- Inicia conteúdo principal -->
         <main class="page-container" id="conteudo-principal">
           <!-- Inicia seção temática -->
-          <section aria-label="Destaque Principal" class="hero-banner">
-            <!-- Agrupa elementos visuais -->
-            <div class="hero-content">
+          <div class="home-spotlights">
+            <section aria-label="Destaque Principal" class="hero-banner">
               <!-- Agrupa elementos visuais -->
-              <div class="hero-subtitle-wrapper">
+              <div class="hero-content">
                 <!-- Agrupa elementos visuais -->
-                <div aria-hidden="true" class="hero-accent-line"></div>
-                <!-- Exibe texto auxiliar -->
-                <span class="hero-subtitle"
-                  >ARCADE KITCHEN <span aria-hidden="true">·</span> SABOR NO
-                  MODO TURBO</span
-                >
+                <div class="hero-subtitle-wrapper">
+                  <!-- Agrupa elementos visuais -->
+                  <div aria-hidden="true" class="hero-accent-line"></div>
+                  <!-- Exibe texto auxiliar -->
+                  <span class="hero-subtitle"
+                    >ARCADE KITCHEN <span aria-hidden="true">·</span> SABOR NO
+                    MODO TURBO</span
+                  >
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Exibe título principal -->
+                <h1 class="hero-title">
+                  Seu próximo level
+                  <!-- Exibe texto auxiliar -->
+                  <span class="highlight">tem sabor de vitória.</span>
+                  <!-- Finaliza elemento atual -->
+                </h1>
+                <!-- Exibe parágrafo informativo -->
+                <p class="hero-text">
+                  Burgers artesanais, combinações de respeito e uma experiência
+                  feita para quem leva sabor tão a sério quanto a próxima
+                  partida. Escolha seu combo e dê o play.
+                  <!-- Encerra elemento HTML -->
+                </p>
+                <!-- Cria ligação navegável -->
+                <a class="btn btn-gamer-cyan hero-btn" href="/cardapio">
+                  <!-- Exibe texto auxiliar -->
+                  <span>Explorar o cardápio</span>
+                  <i aria-hidden="true" class="fa-solid fa-arrow-right"></i>
+                  <!-- Encerra elemento HTML -->
+                </a>
                 <!-- Encerra elemento HTML -->
               </div>
-              <!-- Exibe título principal -->
-              <h1 class="hero-title">
-                Seu próximo level
-                <!-- Exibe texto auxiliar -->
-                <span class="highlight">tem sabor de vitória.</span>
-                <!-- Finaliza elemento atual -->
-              </h1>
-              <!-- Exibe parágrafo informativo -->
-              <p class="hero-text">
-                Burgers artesanais, combinações de respeito e uma experiência
-                feita para quem leva sabor tão a sério quanto a próxima partida.
-                Escolha seu combo e dê o play.
-                <!-- Encerra elemento HTML -->
-              </p>
-              <!-- Cria ligação navegável -->
-              <a class="btn btn-gamer-cyan hero-btn" href="/cardapio">
-                <!-- Exibe texto auxiliar -->
-                <span>Explorar o cardápio</span>
-                <i aria-hidden="true" class="fa-solid fa-arrow-right"></i>
-                <!-- Encerra elemento HTML -->
-              </a>
-              <!-- Encerra elemento HTML -->
-            </div>
-            <!-- Agrupa elementos visuais -->
-            <div class="hero-image-wrapper">
-              <!-- Exibe imagem ilustrativa -->
-              <img
-                alt="Delicioso hambúrguer artesanal suculento com batatas fritas"
-                class="hero-img"
-                src="/images/banner-burger.jpg"
-              />
-              <!-- Encerra elemento HTML -->
-            </div>
-            <!-- Encerra elemento HTML -->
-          </section>
-
-          <!-- Inicia seção temática -->
-          <section aria-labelledby="kids-home-title" class="kids-home">
-            <!-- Agrupa elementos visuais -->
-            <div aria-hidden="true" class="kids-home-art">
-              <!-- Exibe texto auxiliar -->
-              <span class="kids-art-star">★</span>
-              <!-- Exibe texto auxiliar -->
-              <span class="kids-art-gamepad">🎮</span>
-              <!-- Exibe texto auxiliar -->
-              <span class="kids-art-burger">🍔</span>
-              <!-- Exibe texto auxiliar -->
-              <span class="kids-art-star small">✦</span>
-              <!-- Encerra elemento HTML -->
-            </div>
-            <!-- Agrupa elementos visuais -->
-            <div class="kids-home-content">
-              <!-- Exibe texto auxiliar -->
-              <span class="kids-kicker">DIVERSÃO PARA OS MINI PLAYERS</span>
-              <!-- Exibe título secundário -->
-              <h2 id="kids-home-title">
-                Uma aventura deliciosa espera na <em>Área Kids!</em>
-              </h2>
-              <!-- Exibe parágrafo informativo -->
-              <p>
-                Mini burgers, combos especiais e sobremesas para transformar a
-                refeição dos pequenos em uma nova fase cheia de sabor.
-              </p>
               <!-- Agrupa elementos visuais -->
-              <div
-                aria-label="Destaques da Área Kids"
-                class="kids-home-benefits"
-              >
-                <!-- Exibe texto auxiliar -->
-                <span>✦ Combos infantis</span>
-                <!-- Exibe texto auxiliar -->
-                <span>✦ Sabores para explorar</span>
-                <!-- Exibe texto auxiliar -->
-                <span>✦ Diversão em cada fase</span>
+              <div class="hero-image-wrapper">
+                <!-- Exibe imagem ilustrativa -->
+                <img
+                  alt="Delicioso hambúrguer artesanal suculento com batatas fritas"
+                  class="hero-img"
+                  src="/images/banner-burger.jpg"
+                />
                 <!-- Encerra elemento HTML -->
               </div>
-              <!-- Cria ligação navegável -->
-              <a class="kids-cta" href="/kids">
-                <!-- Exibe texto auxiliar -->
-                <span>Conhecer a Área Kids</span>
-                <!-- Exibe ícone visual -->
-                <i aria-hidden="true" class="fa-solid fa-arrow-right"></i>
-                <!-- Encerra elemento HTML -->
-              </a>
               <!-- Encerra elemento HTML -->
-            </div>
-            <!-- Encerra elemento HTML -->
-          </section>
+            </section>
 
-          <!-- Inicia seção temática -->
+            <!-- Inicia seção temática -->
+            <section aria-labelledby="kids-home-title" class="kids-home">
+              <!-- Agrupa elementos visuais -->
+              <div class="kids-home-art">
+                <img
+                  src="/images/ComboMiniBoss.jpg"
+                  alt="Combo infantil Mini Boss"
+                  width="500"
+                  height="320"
+                />
+              </div>
+              <!-- Agrupa elementos visuais -->
+              <div class="kids-home-content">
+                <!-- Exibe texto auxiliar -->
+                <span class="kids-kicker"
+                  ><span aria-hidden="true" class="pixel-icon icon-kids"></span>
+                  EXCLUSIVO PARA MINI PLAYERS</span
+                >
+                <!-- Exibe título secundário -->
+                <h2 id="kids-home-title">Conheça nossa <em>Área Kids!</em></h2>
+                <!-- Exibe parágrafo informativo -->
+                <p>
+                  Mini burgers, combos especiais e sobremesas: diversão em cada
+                  fase.
+                </p>
+                <!-- Agrupa elementos visuais -->
+                <div
+                  aria-label="Destaques da Área Kids"
+                  class="kids-home-benefits"
+                >
+                  <!-- Exibe texto auxiliar -->
+                  <span>✦ Combos infantis</span>
+                  <!-- Exibe texto auxiliar -->
+                  <span>✦ Sabores para explorar</span>
+                  <!-- Exibe texto auxiliar -->
+                  <span>✦ Diversão em cada fase</span>
+                  <!-- Encerra elemento HTML -->
+                </div>
+                <!-- Cria ligação navegável -->
+                <a class="kids-cta" href="/kids">
+                  <!-- Exibe texto auxiliar -->
+                  <span>Conhecer a Área Kids</span>
+                  <!-- Exibe ícone visual -->
+                  <i aria-hidden="true" class="fa-solid fa-arrow-right"></i>
+                  <!-- Encerra elemento HTML -->
+                </a>
+                <!-- Encerra elemento HTML -->
+              </div>
+              <!-- Encerra elemento HTML -->
+            </section>
+
+            <!-- Inicia seção temática -->
+          </div>
           <section aria-label="Mais Pedidos" class="featured-section">
             <!-- Agrupa elementos visuais -->
             <div class="section-header">
@@ -590,57 +580,6 @@
             </div>
             <!-- Encerra elemento HTML -->
           </section>
-
-          <!-- Inicia seção temática -->
-          <section aria-label="Atendimento na Mesa" class="dining-banner">
-            <!-- Agrupa elementos visuais -->
-            <div class="dining-left">
-              <!-- Agrupa elementos visuais -->
-              <div aria-hidden="true" class="dining-icon">
-                <!-- Exibe ícone visual -->
-                <i class="fa-solid fa-bell-concierge"></i>
-                <!-- Encerra elemento HTML -->
-              </div>
-              <!-- Agrupa elementos visuais -->
-              <div class="dining-info">
-                <!-- Exibe texto auxiliar -->
-                <span class="dining-tag">Atendimento na Mesa</span>
-                <!-- Exibe título secundário -->
-                <h2 class="dining-title">
-                  Peça na mesa com nosso Atendente Virtual!
-                </h2>
-                <!-- Exibe parágrafo informativo -->
-                <p class="dining-desc">
-                  Marque seus pedidos, escolha a forma de pagamento e receba
-                  quentinho na sua mesa.
-                </p>
-                <!-- Encerra elemento HTML -->
-              </div>
-              <!-- Encerra elemento HTML -->
-            </div>
-            <!-- Agrupa elementos visuais -->
-            <div class="dining-center">
-              <!-- Cria ligação navegável -->
-              <a class="btn btn-outline dining-btn" href="/pedido">
-                Fazer Pedido na Mesa
-                <i aria-hidden="true" class="fa-solid fa-arrow-right"></i>
-                <!-- Encerra elemento HTML -->
-              </a>
-              <!-- Encerra elemento HTML -->
-            </div>
-            <!-- Agrupa elementos visuais -->
-            <div aria-hidden="true" class="dining-right-bg">
-              <!-- Exibe imagem ilustrativa -->
-              <img
-                alt=""
-                class="dining-bg-img"
-                src="/images/delivery-banner.jpg"
-              />
-              <!-- Encerra elemento HTML -->
-            </div>
-            <!-- Encerra elemento HTML -->
-          </section>
-          <!-- Encerra elemento HTML -->
         </main>
         <!-- Encerra elemento HTML -->
       </div>

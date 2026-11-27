@@ -2,7 +2,9 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { criarCardapioController } = require("../controllers/cardapioController");
+const {
+  criarCardapioController,
+} = require("../controllers/cardapioController");
 
 function criarRespostaFalsa() {
   return {
@@ -25,7 +27,9 @@ function criarRespostaFalsa() {
 }
 
 test("listar devolve os produtos com status 200", async () => {
-  const produtos = [{ id: 1, nome: "Pixel Smash", preco: 29.9, disponivel: true }];
+  const produtos = [
+    { id: 1, nome: "Pixel Smash", preco: 29.9, disponivel: true },
+  ];
   const controller = criarCardapioController({
     listar: async () => produtos,
   });

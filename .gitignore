@@ -6,6 +6,7 @@ node_modules/
 .env
 .env.*
 !.env.example
+docenvie.env
 
 # Ignora registros gerados
 logs/

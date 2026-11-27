@@ -14,6 +14,8 @@ async function listar() {
             p.usuario_id,
             u.nome AS nome_usuario,
             p.status,
+            p.pagamento,
+            p.finalizado_em,
             p.data
          FROM pedidos AS p
          LEFT JOIN usuarios AS u
@@ -37,6 +39,8 @@ async function buscarPorId(id) {
             p.usuario_id,
             u.nome AS nome_usuario,
             p.status,
+            p.pagamento,
+            p.finalizado_em,
             p.data
          FROM pedidos AS p
          LEFT JOIN usuarios AS u
@@ -95,10 +99,10 @@ async function criar(dados) {
     // Executa consulta SQL.
     const [resultado] = await conexao.execute(
       // Define conteúdo textual.
-      `INSERT INTO pedidos (usuario_id, status)
-             VALUES (?, ?)`,
+      `INSERT INTO pedidos (usuario_id, status, pagamento)
+             VALUES (?, ?, ?)`,
       // Executa instrução definida.
-      [dados.usuario_id, dados.status],
+      [dados.usuario_id, dados.status, dados.pagamento],
       // Finaliza estrutura atual.
     );
 
@@ -147,10 +151,11 @@ async function atualizarStatus(id, status) {
   const [resultado] = await pool.execute(
     // Define conteúdo textual.
     `UPDATE pedidos
-         SET status = ?
+         SET finalizado_em = CASE WHEN ? = 'Finalizado' THEN COALESCE(finalizado_em, CURRENT_TIMESTAMP) ELSE NULL END,
+             status = ?
          WHERE id = ?`,
     // Executa instrução definida.
-    [status, id],
+    [status, status, id],
     // Finaliza estrutura atual.
   );
 

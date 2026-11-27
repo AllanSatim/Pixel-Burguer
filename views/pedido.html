@@ -10,6 +10,7 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <!-- Define título página -->
     <title>Meu Pedido na Mesa — Pixel Burguer</title>
+    <link rel="icon" type="image/png" href="/images/LogoPixelBurguer1.png" />
     <!-- Define metadados página -->
     <meta
       content="Atendimento digital da Pixel Burguer. Monte seu pedido, defina a forma de pagamento e receba quentinho na mesa."
@@ -20,7 +21,9 @@
     <link href="/css/style.css" rel="stylesheet" />
     <!-- Carrega folha visual -->
     <link href="/css/tema-gamer.css" rel="stylesheet" />
+    <link href="/css/pix.css" rel="stylesheet" />
     <!-- Encerra elemento HTML -->
+    <link rel="stylesheet" href="/css/pixel-ui.css" />
   </head>
   <!-- Inicia conteúdo visual -->
   <body>
@@ -48,7 +51,7 @@
             <!-- Cria ligação navegável -->
             <a class="nav-link" href="/" title="Página Inicial">
               <!-- Exibe ícone visual -->
-              <i aria-hidden="true" class="fa-solid fa-house"></i>
+              <span aria-hidden="true" class="pixel-icon icon-salao"></span>
               <!-- Exibe texto auxiliar -->
               <span>Início</span>
               <!-- Encerra elemento HTML -->
@@ -56,7 +59,7 @@
             <!-- Cria ligação navegável -->
             <a class="nav-link" href="/cardapio" title="Cardápio Completo">
               <!-- Exibe ícone visual -->
-              <i aria-hidden="true" class="fa-solid fa-burger"></i>
+              <span aria-hidden="true" class="pixel-icon icon-cardapio"></span>
               <!-- Exibe texto auxiliar -->
               <span>Cardápio</span>
               <!-- Encerra elemento HTML -->
@@ -68,7 +71,7 @@
               title="Lanches e combos para pequenos gamers"
             >
               <!-- Exibe ícone visual -->
-              <i aria-hidden="true" class="fa-solid fa-puzzle-piece"></i>
+              <span aria-hidden="true" class="pixel-icon icon-kids"></span>
               <!-- Exibe texto auxiliar -->
               <span>Área Kids</span
               ><span aria-hidden="true" class="kids-nav-spark">★</span>
@@ -81,7 +84,7 @@
               title="Meu Pedido na Mesa"
             >
               <!-- Exibe ícone visual -->
-              <i aria-hidden="true" class="fa-solid fa-receipt"></i>
+              <span aria-hidden="true" class="pixel-icon icon-pedidos"></span>
               <!-- Exibe texto auxiliar -->
               <span>Meu Pedido</span>
               <!-- Encerra elemento HTML -->
@@ -89,34 +92,22 @@
             <!-- Cria ligação navegável -->
             <a class="nav-link" href="/sobre" title="Sobre a Pixel Burguer">
               <!-- Exibe ícone visual -->
-              <i aria-hidden="true" class="fa-solid fa-circle-info"></i>
+              <span aria-hidden="true" class="pixel-icon icon-sobre"></span>
               <!-- Exibe texto auxiliar -->
               <span>Sobre</span>
               <!-- Encerra elemento HTML -->
             </a>
             <!-- Cria ligação navegável -->
-            <a class="nav-link" href="/contato" title="Fale Conosco">
+            <a class="nav-link" href="/contato" title="Nome e endereço">
               <!-- Exibe ícone visual -->
-              <i aria-hidden="true" class="fa-solid fa-envelope"></i>
+              <span aria-hidden="true" class="pixel-icon icon-salao"></span>
               <!-- Exibe texto auxiliar -->
               <span>Contato</span>
               <!-- Encerra elemento HTML -->
             </a>
 
             <!-- Cria ligação navegável -->
-            <a
-              class="nav-link nav-link-admin"
-              href="/admin"
-              title="Área restrita à administração"
-            >
-              <!-- Exibe ícone visual -->
-              <i aria-hidden="true" class="fa-solid fa-shield-halved"></i>
-              <!-- Exibe texto auxiliar -->
-              <span>Painel Admin</span>
-              <!-- Exibe texto auxiliar -->
-              <span class="nav-badge-pill">Acesso</span>
-              <!-- Encerra elemento HTML -->
-            </a>
+
             <!-- Encerra elemento HTML -->
           </nav>
           <!-- Encerra elemento HTML -->
@@ -449,7 +440,6 @@
                   </label>
                   <!-- Encerra elemento HTML -->
                 </div>
-                <!-- Cria elemento HTML -->
                 <fieldset
                   class="cash-change-options"
                   hidden=""
@@ -615,6 +605,40 @@
     </div>
 
     <!-- Carrega script JavaScript -->
+    <dialog
+      id="pix-dialog"
+      class="pix-dialog"
+      aria-labelledby="pix-dialog-title"
+    >
+      <h2 id="pix-dialog-title">Pagamento via Pix</h2>
+      <p id="pix-order-id"></p>
+      <div class="pix-layout">
+        <img
+          id="pix-confirm-qr"
+          class="pix-qr"
+          src="/images/pix-demonstracao.png"
+          alt="QR Code Pix demonstrativo"
+        />
+        <div class="pix-data">
+          <span>Total do pedido</span><strong id="pix-confirm-total"></strong
+          ><span>Chave Pix</span
+          ><code class="pix-key" id="pix-confirm-key"></code
+          ><button
+            class="btn btn-secondary btn-sm"
+            type="button"
+            data-pix-copy="pix-confirm-key"
+          >
+            Copiar chave
+          </button>
+          <p class="pix-copy-status" role="status"></p>
+        </div>
+      </div>
+      <div class="pix-dialog-actions">
+        <button type="button" class="btn btn-primary" id="pix-close">
+          Concluir</button
+        ><a href="/perfil" class="btn btn-secondary">Acompanhar pedido</a>
+      </div>
+    </dialog>
     <script src="/js/comum.js"></script>
     <!-- Carrega script JavaScript -->
     <script src="/js/pedido.js"></script>

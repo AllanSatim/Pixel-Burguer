@@ -199,7 +199,7 @@ document.querySelectorAll(".kids-product .btn-add-product").forEach((botao) => {
 // Seleciona elemento HTML.
 const campoPesquisaKids = document.querySelector(
   // Define conteúdo textual.
-  '.top-header .search-bar input[type="search"]',
+  "#kids-search",
   // Finaliza estrutura atual.
 );
 
@@ -221,20 +221,8 @@ if (campoPesquisaKids) {
     produtosKids.forEach((produto) => {
       // Seleciona elemento HTML.
       const nome = produto.querySelector("h3")?.textContent || "";
-      // Seleciona elemento HTML.
-      const descricao = produto.querySelector("p")?.textContent || "";
-      // Declara variável local.
-      const categoria =
-        // Seleciona elemento HTML.
-        produto.querySelector(".kids-product-category")?.textContent || "";
-
-      // Declara variável local.
-      const textoProduto =
-        // Define conteúdo textual.
-        `${nome} ${descricao} ${categoria}`.toLocaleLowerCase("pt-BR");
-
       // Altera estilo visual.
-      produto.style.display = textoProduto.includes(pesquisa)
+      produto.style.display = nome.toLocaleLowerCase("pt-BR").includes(pesquisa)
         ? // Continua condição lógica.
           ""
         : // Executa instrução definida.
@@ -252,7 +240,7 @@ if (campoPesquisaKids) {
       );
 
       // Seleciona elemento HTML.
-      const contador = secao.querySelector(".kids-heading > p");
+      const contador = secao.querySelector(".kids-heading p");
 
       // Verifica condição lógica.
       if (contador) {

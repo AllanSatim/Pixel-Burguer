@@ -4,6 +4,7 @@
 const Pedido = require("../models/Pedido");
 // Importa módulo necessário.
 const Produto = require("../models/Produto");
+const PIX = require("../config/pix");
 // Declara variável local.
 const STATUS = ["Recebido", "Em Preparo", "Pronto", "Finalizado", "Cancelado"];
 // Declara variável local.
@@ -46,11 +47,9 @@ async function buscar(req, res) {
 async function meusPedidos(req, res) {
   // Verifica condição lógica.
   if (typeof Pedido.listarPorSessao !== "function")
-    return res
-      .status(501)
-      .json({
-        erro: "Histórico individual ainda não integrado ao banco MySQL",
-      });
+    return res.status(501).json({
+      erro: "Histórico individual ainda não integrado ao banco MySQL",
+    });
   // Inicia execução protegida.
   try {
     return res.json(await Pedido.listarPorSessao(req.usuario.identificador));
@@ -81,7 +80,7 @@ async function criar(req, res) {
     // Retorna resultado calculado.
     return res.status(400).json({ erro: "Itens ou quantidades inválidas" });
   // Extrai dados recebidos.
-  const pagamento = req.body.pagamento || "pix";
+  const pagamento = req.body.pagamento;
   // Verifica condição lógica.
   if (!PAGAMENTOS.includes(pagamento))
     return res.status(400).json({ erro: "Forma de pagamento inválida" });
@@ -107,6 +106,7 @@ async function criar(req, res) {
       detalhes.push({
         produto_id: produto.id,
         nome: produto.nome,
+        categoria: produto.categoria,
         quantidade: item.quantidade,
         preco_unitario: preco,
       });
@@ -136,9 +136,13 @@ async function criar(req, res) {
     // Aguarda resultado assíncrono.
     const id = await Pedido.criar(dados);
     // Retorna resultado calculado.
-    return res
-      .status(201)
-      .json({ id, mensagem: "Pedido criado com sucesso", total: dados.total });
+    return res.status(201).json({
+      id,
+      mensagem: "Pedido criado com sucesso",
+      total: dados.total,
+      pagamento,
+      ...(pagamento === "pix" ? { pix: PIX } : {}),
+    });
     // Trata falha encontrada.
   } catch (e) {
     return erroServidor(res, "criar pedido", e);
