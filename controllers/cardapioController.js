@@ -2,34 +2,66 @@
 
 function criarCardapioController(Produto) {
   function idValido(id) {
-    return /^[1-9]\d*$/.test(String(id)) && Number.isSafeInteger(Number(id));
+    return /^[1-9]\d*$/.test(String(id)) &&
+      Number.isSafeInteger(Number(id));
   }
 
-  function validarProduto(dados) {
-    return (
-      dados &&
-      typeof dados.nome === "string" &&
-      dados.nome.trim() !== "" &&
-      dados.nome.trim().length <= 100 &&
-      dados.preco !== null &&
-      dados.preco !== undefined &&
-      dados.preco !== "" &&
-      Number.isFinite(Number(dados.preco)) &&
-      Number(dados.preco) >= 0 &&
-      Number.isInteger(Number(dados.categoria_id)) &&
-      Number(dados.categoria_id) > 0 &&
-      (dados.descricao === undefined || typeof dados.descricao === "string") &&
-      (dados.imagem === undefined || typeof dados.imagem === "string")
-    );
+  function validarProduto(dados, parcial = false) {
+    if (!dados || typeof dados !== "object" || Array.isArray(dados)) {
+      return false;
+    }
+
+    if (!parcial || dados.nome !== undefined) {
+      if (
+        typeof dados.nome !== "string" ||
+        dados.nome.trim() === "" ||
+        dados.nome.trim().length > 100
+      ) return false;
+    }
+
+    if (!parcial || dados.preco !== undefined) {
+      if (
+        dados.preco === null ||
+        dados.preco === undefined ||
+        dados.preco === "" ||
+        !Number.isFinite(Number(dados.preco)) ||
+        Number(dados.preco) < 0
+      ) return false;
+    }
+
+    if (!parcial || dados.categoria_id !== undefined) {
+      if (
+        !Number.isInteger(Number(dados.categoria_id)) ||
+        Number(dados.categoria_id) <= 0
+      ) return false;
+    }
+
+    if (
+      dados.descricao !== undefined &&
+      typeof dados.descricao !== "string"
+    ) return false;
+
+    if (
+      dados.imagem !== undefined &&
+      typeof dados.imagem !== "string"
+    ) return false;
+
+    if (
+      dados.disponivel !== undefined &&
+      typeof dados.disponivel !== "boolean"
+    ) return false;
+
+    return true;
   }
 
   function prepararDados(dados) {
     return {
       nome: dados.nome.trim(),
-      descricao: dados.descricao || "",
+      descricao: dados.descricao ?? null,
       preco: Number(dados.preco),
       categoria_id: Number(dados.categoria_id),
-      imagem: dados.imagem || "",
+      imagem: dados.imagem ?? null,
+      disponivel: dados.disponivel ?? true,
     };
   }
 
@@ -92,20 +124,36 @@ function criarCardapioController(Produto) {
   }
 
   async function atualizar(req, res) {
-    if (!idValido(req.params.id) || !validarProduto(req.body)) {
+    if (!idValido(req.params.id) || !validarProduto(req.body, true)) {
       return res.status(400).json({
         erro: "ID ou dados inválidos",
       });
     }
 
     try {
-      const dados = prepararDados(req.body);
+      const id = Number(req.params.id);
+      const atual = await Produto.buscarPorId(id);
 
-      const alterados = await Produto.atualizar(Number(req.params.id), dados);
-
-      if (!alterados) {
+      if (!atual) {
         return res.status(404).json({
           erro: "Produto não encontrado",
+        });
+      }
+
+      const dados = prepararDados({
+        nome: req.body.nome ?? atual.nome,
+        descricao: req.body.descricao ?? atual.descricao,
+        preco: req.body.preco ?? atual.preco,
+        categoria_id: req.body.categoria_id ?? atual.categoria_id,
+        imagem: req.body.imagem ?? atual.imagem,
+        disponivel: req.body.disponivel ?? atual.disponivel,
+      });
+
+      const alterados = await Produto.atualizar(id, dados);
+
+      if (!alterados) {
+        return res.status(200).json({
+          mensagem: "Nenhuma alteração necessária",
         });
       }
 

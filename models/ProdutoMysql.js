@@ -1,45 +1,109 @@
-// Ativa modo estrito.
 "use strict";
-// Importa módulo necessário.
+
 const pool = require("../config/db");
-// Exporta funcionalidades disponíveis.
+
 module.exports = {
-  // Transforma elementos listados.
   async listar() {
-    const [rows] = await pool.query(
-      "SELECT id, nome, preco, disponivel FROM produtos ORDER BY id",
-    );
-    return rows.map((p) => ({ ...p, disponivel: Boolean(p.disponivel) }));
+    const [rows] = await pool.query(`
+      SELECT
+        p.id,
+        p.nome,
+        p.descricao,
+        p.preco,
+        p.categoria_id,
+        c.nome AS categoria,
+        p.imagem,
+        p.disponivel
+      FROM produtos p
+      INNER JOIN categorias c ON c.id = p.categoria_id
+      ORDER BY p.id
+    `);
+
+    return rows.map((p) => ({
+      ...p,
+      disponivel: Boolean(p.disponivel),
+    }));
   },
-  // Executa consulta SQL.
+
   async buscarPorId(id) {
-    const [rows] = await pool.execute(
-      "SELECT id, nome, preco, disponivel FROM produtos WHERE id=?",
-      [id],
-    );
-    const p = rows[0];
-    return p ? { ...p, disponivel: Boolean(p.disponivel) } : null;
+    const [rows] = await pool.execute(`
+      SELECT
+        p.id,
+        p.nome,
+        p.descricao,
+        p.preco,
+        p.categoria_id,
+        c.nome AS categoria,
+        p.imagem,
+        p.disponivel
+      FROM produtos p
+      INNER JOIN categorias c ON c.id = p.categoria_id
+      WHERE p.id = ?
+    `, [id]);
+
+    const produto = rows[0];
+
+    return produto
+      ? {
+          ...produto,
+          disponivel: Boolean(produto.disponivel),
+        }
+      : null;
   },
-  // Executa consulta SQL.
+
   async criar(p) {
-    const [r] = await pool.execute(
-      "INSERT INTO produtos (nome,preco,disponivel) VALUES (?,?,?)",
-      [p.nome, p.preco, p.disponivel],
+    const [resultado] = await pool.execute(
+      `INSERT INTO produtos
+        (nome, descricao, preco, categoria_id, imagem, disponivel)
+       VALUES (?, ?, ?, ?, ?, ?)`,
+      [
+        p.nome,
+        p.descricao ?? null,
+        p.preco,
+        p.categoria_id,
+        p.imagem ?? null,
+        p.disponivel === undefined ? 1 : Number(Boolean(p.disponivel)),
+      ]
     );
-    return r.insertId;
+
+    return resultado.insertId;
   },
-  // Executa consulta SQL.
+
   async atualizar(id, p) {
-    const [r] = await pool.execute(
-      "UPDATE produtos SET nome=?,preco=?,disponivel=? WHERE id=?",
-      [p.nome, p.preco, p.disponivel, id],
+    const disponibilidade =
+      p.disponivel === undefined
+        ? null
+        : Number(Boolean(p.disponivel));
+
+    const [resultado] = await pool.execute(
+      `UPDATE produtos
+       SET nome = ?,
+           descricao = ?,
+           preco = ?,
+           categoria_id = ?,
+           imagem = ?,
+           disponivel = COALESCE(?, disponivel)
+       WHERE id = ?`,
+      [
+        p.nome,
+        p.descricao ?? null,
+        p.preco,
+        p.categoria_id,
+        p.imagem ?? null,
+        disponibilidade,
+        id,
+      ]
     );
-    return r.affectedRows;
+
+    return resultado.affectedRows;
   },
-  // Executa consulta SQL.
+
   async excluir(id) {
-    const [r] = await pool.execute("DELETE FROM produtos WHERE id=?", [id]);
-    return r.affectedRows;
+    const [resultado] = await pool.execute(
+      "DELETE FROM produtos WHERE id = ?",
+      [id]
+    );
+
+    return resultado.affectedRows;
   },
-  // Encerra bloco atual.
 };
