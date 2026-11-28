@@ -6,6 +6,7 @@ const crypto = require("node:crypto");
 const Usuario = require("../models/Usuario");
 // Importa módulo necessário.
 const { gerarHash, conferirSenha } = require("../utils/senhas");
+const { invalidarSessoesAdmin } = require('../middlewares/sessao');
 // Define função executável.
 function limpa(v) {
   return typeof v === "string" ? v.trim() : "";
@@ -39,40 +40,52 @@ function loginCliente(req, res) {
 }
 // Autentica usuário informado.
 async function loginAdmin(req, res) {
-  // Extrai dados recebidos.
-  const nome = limpa(req.body.admin_user),
-    senha = req.body.admin_password;
-  // Verifica condição lógica.
-  if (!nome || typeof senha !== "string")
+  const nome = limpa(req.body.admin_user);
+  const senha = req.body.admin_password;
+
+  if (!nome || typeof senha !== "string") {
     return voltar(res, "/login?erro=admin", "Preencha usuário e senha.", 401);
-  // Inicia execução protegida.
+  }
+
   try {
-    // Verifica condição lógica.
-    if (
-      nome !== process.env.ADMIN_USER ||
-      !(await conferirSenha(senha, process.env.ADMIN_SENHA_HASH || ""))
-    )
-      return voltar(
-        res,
-        "/login?erro=admin",
-        "Usuário ou senha incorretos. Configure o admin usando node definir-admin.js.",
-        401,
-      );
-    // Redireciona página solicitada.
+    if (nome !== process.env.ADMIN_USER) {
+      return voltar(res, "/login?erro=admin", "Usuário ou senha incorretos.", 401);
+    }
+
+    const db = req.app.locals.db;
+
+    const [registros] = await db.execute(
+      `SELECT senha_hash
+       FROM admin_credenciais
+       WHERE usuario_admin = ?
+       LIMIT 1`,
+      [nome],
+    );
+
+    const hashArmazenado =
+      registros.length > 0
+        ? registros[0].senha_hash
+        : process.env.ADMIN_SENHA_HASH || "";
+
+    const senhaCorreta = await conferirSenha(senha, hashArmazenado);
+
+    if (!senhaCorreta) {
+      return voltar(res, "/login?erro=admin", "Usuário ou senha incorretos.", 401);
+    }
+
     req.autenticar({
       tipo: "admin",
       nome: "Administrador",
       identificador: "admin",
     });
+
     return res.redirect("/admin");
-    // Trata falha encontrada.
   } catch (err) {
     console.error("Falha no login admin:", err);
     return voltar(res, "/login", "Erro no login.", 500);
   }
-  // Encerra bloco atual.
 }
-// Cria registro novo.
+
 async function cadastrar(req, res) {
   // Extrai dados recebidos.
   const nome = limpa(req.body.fullname),
@@ -131,15 +144,308 @@ async function cadastrar(req, res) {
 }
 // Define função executável.
 async function recuperarSenha(req, res) {
-  return voltar(
-    res,
-    "/recuperar-senha",
-    "Redefinição de senha aguarda integração com o banco e o serviço de e-mail.",
-    501,
-  );
-  // Encerra bloco atual.
+  const email = String(req.body.email || "").trim().toLowerCase();
+  const emailsPermitidos = (process.env.ADMIN_RECUPERACAO_EMAILS || "")
+    .split(",")
+    .map((item) => item.trim().toLowerCase())
+    .filter(Boolean);
+
+  if (
+    !email ||
+    email.length > 254 ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+    !emailsPermitidos.includes(email) ||
+    !process.env.ADMIN_USER
+  ) {
+    return voltar(
+      res,
+      "/recuperar-senha",
+      "Nao foi possivel registrar a solicitacao com os dados informados.",
+      400,
+    );
+  }
+
+  try {
+    const db = req.app.locals.db;
+    const protocolo = crypto.randomUUID();
+
+    await db.execute(
+      `INSERT INTO recuperacao_senha_admin
+        (protocolo, usuario_admin, status, expira_em)
+       VALUES (?, ?, 'pendente', DATE_ADD(NOW(), INTERVAL 15 MINUTE))`,
+      [protocolo, process.env.ADMIN_USER],
+    );
+
+    res.set("Cache-Control", "no-store");
+
+    return res.status(201).send(`
+      <!doctype html>
+      <html lang="pt-BR">
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Protocolo de Recuperacao - Pixel Burguer</title>
+        <link rel="stylesheet" href="/css/style.css">
+        <link rel="stylesheet" href="/css/pixel-ui.css">
+      </head>
+      <body>
+        <main class="auth-wrapper">
+          <section class="auth-card-recovery">
+            <h1 class="auth-title">Solicitacao registrada</h1>
+            <p class="auth-subtitle">
+              O e-mail informado foi aceito. Guarde o protocolo abaixo
+              para continuar a recuperacao.
+            </p>
+            <p><strong>Protocolo:</strong></p>
+            <p style="word-break:break-all;font-weight:bold">
+              ${protocolo}
+            </p>
+            <p>Validade: 15 minutos.</p>
+            <p>Informe a chave interna para autorizar a recuperacao:</p>
+            <form action="/auth/recuperar-senha/autorizar" method="post">
+              <input type="hidden" name="protocolo" value="${protocolo}">
+              <label>Chave interna
+                <input type="password" name="chave" autocomplete="off" required>
+              </label>
+              <button class="btn btn-primary" type="submit">Autorizar recuperação</button>
+            </form>
+            <a class="btn btn-primary" href="/recuperar-senha">
+              Voltar
+            </a>
+          </section>
+        </main>
+      </body>
+      </html>
+    `);
+  } catch (err) {
+    console.error("Falha ao registrar recuperacao administrativa:", err);
+    return voltar(
+      res,
+      "/recuperar-senha",
+      "Nao foi possivel registrar a solicitacao. Verifique o banco de dados.",
+      500,
+    );
+  }
+}async function autorizarRecuperacao(req, res) {
+  const protocolo = limpa(req.body.protocolo);
+  const chave = req.body.chave;
+  const protocoloValido = /^[0-9a-f-]{36}$/i.test(protocolo);
+
+  if (!protocoloValido || typeof chave !== "string" || !chave) {
+    return voltar(res, "/recuperar-senha", "Informe o protocolo e a chave interna.");
+  }
+
+  const chaveConfigurada = process.env.ADMIN_RECUPERACAO_CHAVE || "";
+  const chaveBuffer = Buffer.from(chave, "utf8");
+  const configuradaBuffer = Buffer.from(chaveConfigurada, "utf8");
+
+  const chaveCorreta =
+    configuradaBuffer.length > 0 &&
+    chaveBuffer.length === configuradaBuffer.length &&
+    crypto.timingSafeEqual(chaveBuffer, configuradaBuffer);
+
+  const db = req.app.locals.db;
+  let conexao;
+
+  try {
+    conexao = await db.getConnection();
+    await conexao.beginTransaction();
+
+    const [linhas] = await conexao.execute(
+      `SELECT usuario_admin, status, tentativas,
+              (expira_em > NOW()) AS vigente
+       FROM recuperacao_senha_admin
+       WHERE protocolo = ?
+       FOR UPDATE`,
+      [protocolo],
+    );
+
+    const solicitacao = linhas[0];
+
+    if (
+      !solicitacao ||
+      solicitacao.status !== "pendente" ||
+      Number(solicitacao.vigente) !== 1 ||
+      solicitacao.usuario_admin !== process.env.ADMIN_USER
+    ) {
+      await conexao.rollback();
+      return voltar(
+        res,
+        "/recuperar-senha",
+        "Protocolo inválido, expirado ou já utilizado.",
+        400,
+      );
+    }
+
+    if (!chaveCorreta) {
+      await conexao.execute(
+        `UPDATE recuperacao_senha_admin
+         SET status = CASE WHEN tentativas >= 4 THEN 'recusada' ELSE status END,
+             tentativas = tentativas + 1
+         WHERE protocolo = ? AND status = 'pendente'`,
+        [protocolo],
+      );
+
+      await conexao.commit();
+
+      return voltar(
+        res,
+        "/recuperar-senha",
+        "Chave interna incorreta. Confira os dados e tente novamente.",
+        403,
+      );
+    }
+
+    await conexao.execute(
+      `UPDATE recuperacao_senha_admin
+       SET status = 'aprovada'
+       WHERE protocolo = ? AND status = 'pendente'`,
+      [protocolo],
+    );
+
+    await conexao.commit();
+
+    res.set("Cache-Control", "no-store");
+
+    return res.send(`
+      <!doctype html>
+      <html lang="pt-BR">
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Nova senha - Pixel Burguer</title>
+        <link rel="stylesheet" href="/css/style.css">
+        <link rel="stylesheet" href="/css/pixel-ui.css">
+      </head>
+      <body>
+        <main class="auth-wrapper">
+          <section class="auth-card-recovery">
+            <h1 class="auth-title">Autorização confirmada</h1>
+            <p class="auth-subtitle">Cadastre sua nova senha administrativa.</p>
+            <form action="/auth/recuperar-senha/redefinir" method="post">
+              <input type="hidden" name="protocolo" value="${protocolo}">
+              <label>Nova senha
+                <input type="password" name="senha" minlength="12"
+                  maxlength="128" autocomplete="new-password" required>
+              </label>
+              <label>Confirmar nova senha
+                <input type="password" name="confirmar" minlength="12"
+                  maxlength="128" autocomplete="new-password" required>
+              </label>
+              <button class="btn btn-primary" type="submit">
+                Salvar nova senha
+              </button>
+            </form>
+          </section>
+        </main>
+      </body>
+      </html>
+    `);
+  } catch (err) {
+    if (conexao) await conexao.rollback();
+    console.error("Falha na autorizacao da recuperacao administrativa:", err);
+    return voltar(
+      res,
+      "/recuperar-senha",
+      "Nao foi possivel autorizar a recuperacao.",
+      500,
+    );
+  } finally {
+    if (conexao) conexao.release();
+  }
 }
-// Define função executável.
+
+async function concluirRecuperacao(req, res) {
+  const protocolo = limpa(req.body.protocolo);
+  const senha = req.body.senha;
+  const confirmar = req.body.confirmar;
+
+  if (
+    !/^[0-9a-f-]{36}$/i.test(protocolo) ||
+    typeof senha !== "string" ||
+    senha.length < 12 ||
+    senha.length > 128 ||
+    senha !== confirmar
+  ) {
+    return voltar(
+      res,
+      "/recuperar-senha",
+      "Use uma senha de 12 a 128 caracteres e confirme corretamente.",
+      400,
+    );
+  }
+
+  const db = req.app.locals.db;
+  let conexao;
+
+  try {
+    conexao = await db.getConnection();
+    await conexao.beginTransaction();
+
+    const [linhas] = await conexao.execute(
+      `SELECT usuario_admin
+       FROM recuperacao_senha_admin
+       WHERE protocolo = ?
+         AND status = 'aprovada'
+         AND expira_em > NOW()
+       FOR UPDATE`,
+      [protocolo],
+    );
+
+    const solicitacao = linhas[0];
+
+    if (
+      !solicitacao ||
+      solicitacao.usuario_admin !== process.env.ADMIN_USER
+    ) {
+      await conexao.rollback();
+      return voltar(
+        res,
+        "/recuperar-senha",
+        "Autorizacao invalida ou expirada. Inicie uma nova solicitacao.",
+        400,
+      );
+    }
+
+    const hash = await gerarHash(senha);
+
+    await conexao.execute(
+      `INSERT INTO admin_credenciais (usuario_admin, senha_hash)
+       VALUES (?, ?)
+       ON DUPLICATE KEY UPDATE senha_hash = VALUES(senha_hash)`,
+      [solicitacao.usuario_admin, hash],
+    );
+
+    await conexao.execute(
+      `UPDATE recuperacao_senha_admin
+       SET status = 'concluida', concluido_em = NOW()
+       WHERE protocolo = ? AND status = 'aprovada'`,
+      [protocolo],
+    );
+
+    await conexao.commit();
+
+    invalidarSessoesAdmin();
+
+    return voltar(
+      res,
+      "/login",
+      "Senha administrativa alterada com sucesso. Entre com a nova senha.",
+      200,
+    );
+  } catch (err) {
+    if (conexao) await conexao.rollback();
+    console.error("Falha ao concluir recuperacao administrativa:", err);
+    return voltar(
+      res,
+      "/recuperar-senha",
+      "Nao foi possivel salvar a nova senha.",
+      500,
+    );
+  } finally {
+    if (conexao) conexao.release();
+  }
+}
 async function redefinirSenha(req, res) {
   // Extrai dados recebidos.
   const token = req.params.token,
@@ -196,8 +502,14 @@ module.exports = {
   loginAdmin,
   cadastrar,
   recuperarSenha,
+  autorizarRecuperacao,
+  concluirRecuperacao,
   redefinirSenha,
   paginaRedefinir,
   logout,
   sessaoAtual,
 };
+
+
+
+

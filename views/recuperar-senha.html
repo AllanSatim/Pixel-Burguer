@@ -1,160 +1,84 @@
 <!doctype html>
-
-<!-- Inicia documento HTML -->
 <html lang="pt-BR">
-  <!-- Inicia cabeçalho documento -->
-  <head>
-    <!-- Define metadados página -->
-    <meta charset="utf-8" />
-    <!-- Define metadados página -->
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <!-- Define título página -->
-    <title>Recuperar Senha — Pixel Burguer</title>
-    <link rel="icon" type="image/png" href="/images/LogoPixelBurguer1.png" />
-    <!-- Define metadados página -->
-    <meta
-      content="Recupere o acesso à sua conta Pixel Burguer através do envio de instruções para seu e-mail cadastrado."
-      name="description"
-    />
-
-    <!-- Carrega folha visual -->
-    <link href="/css/style.css" rel="stylesheet" />
-    <!-- Carrega folha visual -->
-    <link href="/css/tema-gamer.css" rel="stylesheet" />
-    <!-- Encerra elemento HTML -->
-    <link rel="stylesheet" href="/css/pixel-ui.css" />
-  </head>
-  <!-- Inicia conteúdo visual -->
-  <body>
-    <!-- Cria ligação navegável -->
-    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
-
-    <!-- Inicia conteúdo principal -->
-    <main class="auth-wrapper" id="conteudo-principal">
-      <!-- Agrupa elementos visuais -->
-      <div class="auth-card-recovery">
-        <!-- Inicia cabeçalho visual -->
-        <header class="auth-header">
-          <!-- Cria ligação navegável -->
-          <a
-            class="auth-logo-link"
-            href="/"
-            title="Voltar para a página inicial"
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recuperação de Senha — Pixel Burguer</title>
+  <link rel="icon" type="image/png" href="/images/LogoPixelBurguer1.png">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/tema-gamer.css">
+  <link rel="stylesheet" href="/css/pixel-ui.css">
+</head>
+<body>
+  <main class="auth-wrapper" id="conteudo-principal">
+    <div class="auth-card-recovery">
+      <header class="auth-header">
+        <a class="auth-logo-link" href="/" title="Página inicial">
+          <img
+            src="/images/LogoPixelBurguer1.png"
+            alt="Pixel Burguer"
+            class="auth-logo-img"
           >
-            <!-- Exibe imagem ilustrativa -->
-            <img
-              alt="Pixel Burguer"
-              class="auth-logo-img"
-              src="/images/LogoPixelBurguer1.png"
-            />
-            <!-- Encerra elemento HTML -->
-          </a>
-          <!-- Agrupa elementos visuais -->
-          <div aria-hidden="true" class="auth-icon-circle">
-            <!-- Exibe ícone visual -->
-            <i class="fa-solid fa-key"></i>
-            <!-- Encerra elemento HTML -->
-          </div>
-          <!-- Exibe título principal -->
-          <h1 class="auth-title">Esqueceu sua senha?</h1>
-          <!-- Exibe parágrafo informativo -->
-          <p class="auth-subtitle">
-            Recuperação por e-mail não está integrada neste protótipo. Entre em
-            contato com a administração.
-          </p>
-          <!-- Encerra elemento HTML -->
-        </header>
+        </a>
 
-        <!-- Agrupa elementos visuais -->
-        <div aria-live="polite" class="auth-alert-area" id="recovery-feedback">
-          <!-- Agrupa elementos visuais -->
-          <div class="alert-box alert-success" role="status">
-            <!-- Exibe ícone visual -->
-            <i aria-hidden="true" class="fa-solid fa-circle-check"></i>
-            <!-- Exibe texto auxiliar -->
-            <span>Não há envio automático de e-mail nesta versão.</span>
-            <!-- Encerra elemento HTML -->
+        <h1 class="auth-title">Central de Recuperação</h1>
+
+        <p class="auth-subtitle">
+          Recupere o acesso administrativo do Pixel Burguer
+          através do procedimento interno de segurança.
+        </p>
+      </header>
+
+      <div class="auth-alert-area">
+        <div class="alert-box alert-success" role="status">
+          <span>
+            A recuperação será realizada neste sistema.
+            Informe um dos e-mails autorizados para iniciar a recuperação.
+          </span>
+        </div>
+      </div>
+
+      <form
+        action="/auth/recuperar-senha"
+        method="post"
+        class="auth-form"
+      >
+        <div class="form-group">
+          <label class="form-label" for="email-recuperacao">
+            E-mail autorizado
+          </label>
+
+          <div class="input-icon-group">
+            <input
+              class="form-input"
+              id="email-recuperacao"
+              name="email"
+              type="email"
+              placeholder="Digite seu e-mail autorizado"
+              autocomplete="email"
+              maxlength="254"
+              required
+            >
           </div>
-          <!-- Encerra elemento HTML -->
         </div>
 
-        <!-- Inicia formulário interativo -->
-        <form action="/auth/recuperar-senha" class="auth-form" method="post">
-          <!-- Agrupa elementos visuais -->
-          <div class="form-group">
-            <!-- Identifica campo formulário -->
-            <label class="form-label" for="recovery-email"
-              >E-mail Cadastrado</label
-            >
-            <!-- Agrupa elementos visuais -->
-            <div class="input-icon-group">
-              <!-- Exibe ícone visual -->
-              <i aria-hidden="true" class="fa-regular fa-envelope"></i>
-              <!-- Define campo editável -->
-              <input
-                autocomplete="email"
-                class="form-input"
-                id="recovery-email"
-                name="email"
-                placeholder="seuemail@exemplo.com"
-                required=""
-                type="email"
-              />
-              <!-- Encerra elemento HTML -->
-            </div>
-            <!-- Encerra elemento HTML -->
-          </div>
+        <button
+          class="btn btn-primary btn-block btn-lg"
+          style="margin-top: 10px"
+          type="submit"
+        >
+          Solicitar recuperação
+        </button>
+      </form>
 
-          <!-- Adiciona botão interativo -->
-          <button
-            class="btn btn-primary btn-block btn-lg"
-            style="margin-top: 10px"
-            type="submit"
-          >
-            <!-- Exibe texto auxiliar -->
-            <span>Enviar instruções</span>
-            <!-- Exibe ícone visual -->
-            <i aria-hidden="true" class="fa-solid fa-paper-plane"></i>
-            <!-- Encerra elemento HTML -->
-          </button>
-          <!-- Encerra elemento HTML -->
-        </form>
-
-        <!-- Inicia rodapé visual -->
-        <footer class="auth-footer">
-          <!-- Cria ligação navegável -->
-          <a class="btn-back-login" href="/login">
-            <!-- Exibe ícone visual -->
-            <i aria-hidden="true" class="fa-solid fa-arrow-left"></i>
-            <!-- Exibe texto auxiliar -->
-            <span>Voltar ao login</span>
-            <!-- Encerra elemento HTML -->
-          </a>
-          <!-- Encerra elemento HTML -->
-        </footer>
-        <!-- Encerra elemento HTML -->
-      </div>
-
-      <!-- Agrupa elementos visuais -->
-      <div class="auth-back-home">
-        <!-- Cria ligação navegável -->
-        <a class="auth-back-link" href="/">
-          <!-- Exibe ícone visual -->
-          <i aria-hidden="true" class="fa-solid fa-house"></i>
-          <!-- Exibe texto auxiliar -->
-          <span>Voltar para a página inicial</span>
-          <!-- Encerra elemento HTML -->
+      <footer class="auth-footer">
+        <a class="btn-back-login" href="/login">
+          Voltar ao login
         </a>
-        <!-- Encerra elemento HTML -->
-      </div>
-      <!-- Encerra elemento HTML -->
-    </main>
+      </footer>
+    </div>
+  </main>
 
-    <!-- Carrega script JavaScript -->
-    <script src="/js/comum.js"></script>
-    <!-- Carrega script JavaScript -->
-    <script src="/js/recuperar-senha.js"></script>
-    <!-- Encerra elemento HTML -->
-  </body>
-  <!-- Encerra elemento HTML -->
+  <script src="/js/comum.js"></script>
+</body>
 </html>

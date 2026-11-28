@@ -105,4 +105,13 @@ function sessao(req, res, next) {
   // Encerra bloco atual.
 }
 // Exporta funcionalidades disponíveis.
-module.exports = { sessao };
+function invalidarSessoesAdmin() {
+  for (const [id, sessaoAtual] of sessoes) {
+    if (sessaoAtual.usuario?.tipo === "admin") {
+      sessoes.delete(id);
+    }
+  }
+}
+
+module.exports = { sessao, invalidarSessoesAdmin };
+

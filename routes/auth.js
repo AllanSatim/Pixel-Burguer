@@ -12,6 +12,8 @@ router.post("/auth/admin", c.loginAdmin);
 router.post("/auth/cadastro", c.cadastrar);
 // Registra rota POST.
 router.post("/auth/recuperar-senha", c.recuperarSenha);
+router.post('/auth/recuperar-senha/autorizar', c.autorizarRecuperacao);
+router.post('/auth/recuperar-senha/redefinir', c.concluirRecuperacao);
 // Registra rota GET.
 router.get("/redefinir-senha/:token", c.paginaRedefinir);
 // Registra rota POST.
@@ -24,3 +26,4 @@ router.get("/auth/logout", c.logout);
 router.get("/api/auth/me", c.sessaoAtual);
 // Exporta funcionalidades disponíveis.
 module.exports = router;
+
