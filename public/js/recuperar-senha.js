@@ -1,2 +1,1 @@
-// Ativa modo estrito.
-"use strict";
+"use strict";  // Ativa modo estrito.

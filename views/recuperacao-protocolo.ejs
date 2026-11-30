@@ -1,0 +1,28 @@
+<%- include("partials/head", {"titulo": "Protocolo de Recuperacao - Pixel Burguer", "descricao": "", "escala": "1", "estilos": ["/css/style.css", "/css/pixel-ui.css"], "icone": false, "classe": ""}) %>  <%# Inclui head. %>
+        <main class="auth-wrapper">  <%# Define conteúdo principal. %>
+          <section class="auth-card-recovery">  <%# Organiza seção. %>
+            <h1 class="auth-title">Solicitacao registrada</h1>  <%# Exibe título. %>
+            <p class="auth-subtitle">  <%# Exibe parágrafo. %>
+              O e-mail informado foi aceito. Guarde o protocolo abaixo<%# Exibe conteúdo. %>
+              para continuar a recuperacao.<%# Exibe conteúdo. %>
+            </p>  <%# Fecha elemento. %>
+            <p><strong>Protocolo:</strong></p>  <%# Exibe parágrafo. %>
+            <p style="word-break:break-all;font-weight:bold">  <%# Exibe parágrafo. %>
+              <%= protocolo %>  <%# Exibe dado escapado. %>
+            </p>  <%# Fecha elemento. %>
+            <p>Validade: 15 minutos.</p>  <%# Exibe parágrafo. %>
+            <p>Informe a chave interna para autorizar a recuperacao:</p>  <%# Exibe parágrafo. %>
+            <form action="/auth/recuperar-senha/autorizar" method="post">  <%# Define formulário. %>
+              <%- include("partials/csrf-field") %>  <%# Inclui csrf-field. %>
+              <input type="hidden" name="protocolo" value="<%= protocolo %>">  <%# Define campo. %>
+              <label>Chave interna<%# Identifica campo. %>
+                <input type="password" name="chave" autocomplete="off" required>  <%# Define campo. %>
+              </label>  <%# Fecha elemento. %>
+              <button class="btn btn-primary" type="submit">Autorizar recuperação</button>  <%# Cria botão. %>
+            </form>  <%# Fecha elemento. %>
+            <a class="btn btn-primary" href="/recuperar-senha">  <%# Cria link. %>
+              Voltar<%# Exibe conteúdo. %>
+            </a>  <%# Fecha elemento. %>
+          </section>  <%# Fecha elemento. %>
+        </main>  <%# Fecha elemento. %>
+    <%- include("partials/footer", {"scripts": []}) %>  <%# Inclui footer. %>

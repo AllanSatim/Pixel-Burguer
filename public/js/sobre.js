@@ -1,119 +1,79 @@
-// Registra evento interativo.
 document.addEventListener("DOMContentLoaded", () => {
-  // Seleciona elemento HTML.
+  // Registra evento interativo.
   const botaoCardapio = document.querySelector(
-    // Define conteúdo textual.
-    ".sobre-cta-card a[href='cardapio.html']",
-    // Finaliza estrutura atual.
-  );
+    // Seleciona elemento HTML.
+    ".sobre-cta-card a[href='cardapio.html']", // Define conteúdo textual.
+  ); // Finaliza estrutura atual.
 
-  // Seleciona elementos HTML.
-  const cardsDiferenciais = document.querySelectorAll(".pillar-card");
-  // Seleciona elementos HTML.
-  const cardsSobre = document.querySelectorAll(".sobre-card");
+  const cardsDiferenciais = document.querySelectorAll(".pillar-card"); // Seleciona elementos HTML.
+  const cardsSobre = document.querySelectorAll(".sobre-card"); // Seleciona elementos HTML.
 
-  // Percorre coleção existente.
   cardsDiferenciais.forEach((card) => {
-    // Altera estilo visual.
-    card.style.cursor = "pointer";
-    // Executa instrução definida.
-    card.setAttribute("tabindex", "0");
-    // Executa instrução definida.
-    card.setAttribute("role", "button");
-    // Executa instrução definida.
-    card.setAttribute("aria-pressed", "false");
+    // Percorre coleção existente.
+    card.style.cursor = "pointer"; // Altera estilo visual.
+    card.setAttribute("tabindex", "0"); // Executa instrução definida.
+    card.setAttribute("role", "button"); // Executa instrução definida.
+    card.setAttribute("aria-pressed", "false"); // Executa instrução definida.
 
-    // Define função executável.
     function alternarDestaque() {
-      // Atualiza classes visuais.
-      const selecionado = card.classList.toggle("diferencial-selecionado");
+      // Define função executável.
+      const selecionado = card.classList.toggle("diferencial-selecionado"); // Atualiza classes visuais.
 
-      // Executa instrução definida.
-      card.setAttribute("aria-pressed", String(selecionado));
-      // Encerra bloco atual.
-    }
+      card.setAttribute("aria-pressed", String(selecionado)); // Executa instrução definida.
+    } // Encerra bloco atual.
 
-    // Registra evento interativo.
-    card.addEventListener("click", alternarDestaque);
+    card.addEventListener("click", alternarDestaque); // Registra evento interativo.
 
-    // Registra evento interativo.
     card.addEventListener("keydown", (evento) => {
-      // Verifica condição lógica.
+      // Registra evento interativo.
       if (evento.key === "Enter" || evento.key === " ") {
-        // Executa instrução definida.
-        evento.preventDefault();
-        // Executa instrução definida.
-        alternarDestaque();
-        // Encerra bloco atual.
-      }
-      // Finaliza estrutura atual.
-    });
-    // Finaliza estrutura atual.
-  });
+        // Verifica condição lógica.
+        evento.preventDefault(); // Executa instrução definida.
+        alternarDestaque(); // Executa instrução definida.
+      } // Encerra bloco atual.
+    }); // Finaliza estrutura atual.
+  }); // Finaliza estrutura atual.
 
-  // Percorre coleção existente.
   cardsSobre.forEach((card) => {
-    // Seleciona elementos HTML.
-    const paragrafos = card.querySelectorAll("p");
+    // Percorre coleção existente.
+    const paragrafos = card.querySelectorAll("p"); // Seleciona elementos HTML.
 
-    // Verifica condição lógica.
     if (paragrafos.length < 2) {
-      // Retorna resultado calculado.
-      return;
-      // Encerra bloco atual.
-    }
+      // Verifica condição lógica.
+      return; // Retorna resultado calculado.
+    } // Encerra bloco atual.
 
-    // Declara variável local.
-    const segundoParagrafo = paragrafos[1];
+    const segundoParagrafo = paragrafos[1]; // Declara variável local.
 
-    // Controla visibilidade visual.
-    segundoParagrafo.hidden = true;
+    segundoParagrafo.hidden = true; // Controla visibilidade visual.
 
-    // Declara variável local.
-    const botao = document.createElement("button");
+    const botao = document.createElement("button"); // Declara variável local.
 
-    // Atualiza valor existente.
-    botao.type = "button";
-    // Atualiza texto exibido.
-    botao.textContent = "Ler mais";
-    // Atualiza valor existente.
-    botao.className = "btn btn-primary";
-    // Altera estilo visual.
-    botao.style.marginTop = "10px";
-    // Executa instrução definida.
-    botao.setAttribute("aria-expanded", "false");
+    botao.type = "button"; // Atualiza valor existente.
+    botao.textContent = "Ler mais"; // Atualiza texto exibido.
+    botao.className = "btn btn-primary"; // Atualiza valor existente.
+    botao.style.marginTop = "10px"; // Altera estilo visual.
+    botao.setAttribute("aria-expanded", "false"); // Executa instrução definida.
 
-    // Executa instrução definida.
-    segundoParagrafo.insertAdjacentElement("afterend", botao);
+    segundoParagrafo.insertAdjacentElement("afterend", botao); // Executa instrução definida.
 
-    // Registra evento interativo.
     botao.addEventListener("click", () => {
-      // Controla visibilidade visual.
-      const expandido = !segundoParagrafo.hidden;
+      // Registra evento interativo.
+      const expandido = !segundoParagrafo.hidden; // Controla visibilidade visual.
 
-      // Controla visibilidade visual.
-      segundoParagrafo.hidden = expandido;
-      // Atualiza texto exibido.
-      botao.textContent = expandido ? "Ler mais" : "Ler menos";
-      // Executa instrução definida.
-      botao.setAttribute("aria-expanded", String(!expandido));
-      // Finaliza estrutura atual.
-    });
-    // Finaliza estrutura atual.
-  });
+      segundoParagrafo.hidden = expandido; // Controla visibilidade visual.
+      botao.textContent = expandido ? "Ler mais" : "Ler menos"; // Atualiza texto exibido.
+      botao.setAttribute("aria-expanded", String(!expandido)); // Executa instrução definida.
+    }); // Finaliza estrutura atual.
+  }); // Finaliza estrutura atual.
 
-  // Verifica condição lógica.
   if (botaoCardapio) {
-    // Registra evento interativo.
+    // Verifica condição lógica.
     botaoCardapio.addEventListener("click", () => {
-      // Exibe mensagem diagnóstica.
-      console.log("O usuário escolheu acessar o cardápio.");
-      // Finaliza estrutura atual.
-    });
-    // Encerra bloco atual.
-  }
+      // Registra evento interativo.
+      console.log("O usuário escolheu acessar o cardápio."); // Exibe mensagem diagnóstica.
+    }); // Finaliza estrutura atual.
+  } // Encerra bloco atual.
 
-  // Exibe mensagem diagnóstica.
-  console.log("Página Sobre carregada com sucesso.");
-  // Finaliza estrutura atual.
-});
+  console.log("Página Sobre carregada com sucesso."); // Exibe mensagem diagnóstica.
+}); // Finaliza estrutura atual.

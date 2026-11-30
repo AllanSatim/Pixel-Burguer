@@ -1,24 +1,23 @@
-// Ativa modo estrito.
-"use strict";
-// Registra evento interativo.
+"use strict"; // Ativa modo estrito.
 document.addEventListener("DOMContentLoaded", () => {
-  // Seleciona elemento HTML.
-  const form = document.querySelector("form.auth-form");
-  // Verifica condição lógica.
-  if (!form) return;
   // Registra evento interativo.
+  const form = document.querySelector("form.auth-form"); // Seleciona elemento HTML.
+  if (!form) return; // Verifica condição lógica.
   form.addEventListener("submit", (e) => {
-    // Seleciona elemento HTML.
-    const senha = form.querySelector("[name=password]")?.value || "";
-    // Seleciona elemento HTML.
-    const confirmar =
-      form.querySelector("[name=confirm_password]")?.value || "";
-    // Verifica condição lógica.
-    if (senha.length < 8 || senha !== confirmar) {
-      e.preventDefault();
-      alert("Use uma senha de 8 ou mais caracteres e confirme corretamente.");
-    }
-    // Finaliza estrutura atual.
-  });
-  // Finaliza estrutura atual.
-});
+    // Registra evento interativo.
+    const senha = form.querySelector("[name=password]")?.value || ""; // Seleciona elemento HTML.
+    const confirmar = // Seleciona elemento HTML.
+      form.querySelector("[name=confirm_password]")?.value || ""; // Seleciona elemento.
+    if (
+      senha.length < 8 ||
+      new TextEncoder().encode(senha).length > 72 ||
+      senha !== confirmar
+    ) {
+      // Verifica condição lógica.
+      e.preventDefault(); // Impede ação padrão.
+      alert(
+        "Use uma senha de 8 ou mais caracteres, até 72 bytes, e confirme corretamente.",
+      ); // Continua instrução.
+    } // Fecha estrutura.
+  }); // Finaliza estrutura atual.
+}); // Finaliza estrutura atual.

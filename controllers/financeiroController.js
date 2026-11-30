@@ -1,67 +1,85 @@
-"use strict";
-const Financeiro = require("../models/Financeiro");
+"use strict"; // Ativa modo estrito.
+const Financeiro = require("../models/Financeiro"); // Importa dependência.
 const {
-  diaBrasil,
-  dataValida,
-  limites,
-  resumir,
-  validarDespesa,
-  METODOS,
-  CATEGORIAS_DESPESA,
-} = require("../utils/financeiro");
+  // Extrai valores.
+  diaBrasil, // Continua instrução.
+  dataValida, // Continua instrução.
+  limites, // Continua instrução.
+  resumir, // Continua instrução.
+  validarDespesa, // Continua instrução.
+  METODOS, // Continua instrução.
+  CATEGORIAS_DESPESA, // Continua instrução.
+} = require("../utils/financeiro"); // Continua instrução.
 function falha(res, e) {
-  console.error("Erro financeiro:", e.message);
-  return res
-    .status(500)
+  // Define falha.
+  console.error("Erro financeiro:", e?.code || e?.name); // Registra diagnóstico.
+  return res // Retorna resultado.
+    .status(500) // Define status HTTP.
     .json({
-      erro: "Não foi possível acessar os dados financeiros. Verifique o banco e a migração financeira.",
-    });
-}
+      // Processa JSON.
+      erro: "Não foi possível acessar os dados financeiros. Verifique o banco e a migração financeira.", // Define erro.
+    }); // Fecha estrutura.
+} // Fecha estrutura.
 async function resumo(req, res) {
-  const referencia = req.query.data ?? diaBrasil();
+  // Define resumo.
+  const referencia = req.query.data ?? diaBrasil(); // Define referencia.
   if (!dataValida(referencia) || referencia > diaBrasil())
-    return res.status(400).json({ erro: "Data de referência inválida." });
+    // Verifica condição.
+    return res.status(400).json({ erro: "Data de referência inválida." }); // Envia resposta.
   try {
-    const inicio = Object.values(limites(referencia)).sort()[0];
+    // Tenta operação.
+    const inicio = Object.values(limites(referencia)).sort()[0]; // Ordena elementos.
     const { pedidos, despesas } = await Financeiro.listarDados(
-      inicio,
-      referencia,
-    );
+      // Aguarda operação.
+      inicio, // Continua instrução.
+      referencia, // Continua instrução.
+    ); // Fecha estrutura.
     return res.json({
-      referencia,
-      modo: Financeiro.modo,
-      metodos: METODOS,
-      categoriasDespesa: CATEGORIAS_DESPESA,
-      periodos: resumir(pedidos, despesas, referencia),
-    });
+      // Envia resposta.
+      referencia, // Continua instrução.
+      modo: Financeiro.modo, // Define modo.
+      metodos: METODOS, // Define metodos.
+      categoriasDespesa: CATEGORIAS_DESPESA, // Define categoriasDespesa.
+      periodos: resumir(pedidos, despesas, referencia), // Define periodos.
+    }); // Fecha estrutura.
   } catch (e) {
-    return falha(res, e);
-  }
-}
+    // Trata erro.
+    return falha(res, e); // Retorna resultado.
+  } // Fecha estrutura.
+} // Fecha estrutura.
 async function criarDespesa(req, res) {
-  let dados;
+  // Define criarDespesa.
+  let dados; // Define dados.
   try {
-    dados = validarDespesa(req.body);
+    // Tenta operação.
+    dados = validarDespesa(req.body); // Atualiza valor.
   } catch (e) {
-    return res.status(400).json({ erro: e.message });
-  }
+    // Trata erro.
+    return res.status(400).json({ erro: e.message }); // Envia resposta.
+  } // Fecha estrutura.
   try {
-    const id = await Financeiro.criarDespesa(dados);
-    return res.status(201).json({ id, ...dados });
+    // Tenta operação.
+    const id = await Financeiro.criarDespesa(dados); // Aguarda operação.
+    return res.status(201).json({ id, ...dados }); // Envia resposta.
   } catch (e) {
-    return falha(res, e);
-  }
-}
+    // Trata erro.
+    return falha(res, e); // Retorna resultado.
+  } // Fecha estrutura.
+} // Fecha estrutura.
 async function excluirDespesa(req, res) {
-  const id = Number(req.params.id);
+  // Define excluirDespesa.
+  const id = Number(req.params.id); // Define id.
   if (!/^[1-9]\d*$/.test(req.params.id) || !Number.isSafeInteger(id))
-    return res.status(400).json({ erro: "ID inválido." });
+    // Verifica condição.
+    return res.status(400).json({ erro: "ID inválido." }); // Envia resposta.
   try {
-    return (await Financeiro.excluirDespesa(id))
-      ? res.status(204).send()
-      : res.status(404).json({ erro: "Despesa não encontrada." });
+    // Tenta operação.
+    return (await Financeiro.excluirDespesa(id)) // Retorna resultado.
+      ? res.status(204).send() // Define status HTTP.
+      : res.status(404).json({ erro: "Despesa não encontrada." }); // Processa JSON.
   } catch (e) {
-    return falha(res, e);
-  }
-}
-module.exports = { resumo, criarDespesa, excluirDespesa };
+    // Trata erro.
+    return falha(res, e); // Retorna resultado.
+  } // Fecha estrutura.
+} // Fecha estrutura.
+module.exports = { resumo, criarDespesa, excluirDespesa }; // Exporta módulo.

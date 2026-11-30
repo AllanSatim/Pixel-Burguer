@@ -1,130 +1,120 @@
-"use strict";
+"use strict"; // Ativa modo estrito.
 
-require("dotenv").config();
+require("dotenv").config(); // Importa dependência.
 
-const express = require("express");
-const path = require("node:path");
-const mysql = require("mysql2/promise");
+const express = require("express"); // Importa dependência.
+const path = require("node:path"); // Importa dependência.
+const mysql = require("mysql2/promise"); // Importa dependência.
 
-const { sessao } = require("./middlewares/sessao");
+const { sessao } = require("./middlewares/sessao"); // Importa dependência.
+const { csrf, cabecalhos } = require("./middlewares/seguranca"); // Importa dependência.
 
-const app = express();
-const porta = Number(process.env.PORT) || 3000;
+const app = express(); // Define app.
+const porta = Number(process.env.PORT) || 3000; // Define porta.
 
-// Conexão com o banco de dados MySQL
+app.engine("ejs", require("ejs").renderFile); // Configura EJS.
+app.set("view engine", "ejs"); // Define configuração.
+app.set("views", path.join(__dirname, "views")); // Define configuração.
+
 const conexao = mysql.createPool({
-  host: process.env.DB_HOST || "127.0.0.1",
-  port: Number(process.env.DB_PORT) || 3306,
-  user: process.env.DB_USER || "root",
-  password: process.env.DB_PASSWORD || "",
-  database: process.env.DB_NAME || "pixel_burguer",
-  waitForConnections: true,
-  connectionLimit: 10,
-  queueLimit: 0,
-});
+  // Define conexao.
+  host: process.env.DB_HOST || "127.0.0.1", // Define host.
+  port: Number(process.env.DB_PORT) || 3306, // Define port.
+  user: process.env.DB_USER || "root", // Define user.
+  password: process.env.DB_PASSWORD || "", // Define password.
+  database: process.env.DB_NAME || "pixel_burguer", // Define database.
+  waitForConnections: true, // Define waitForConnections.
+  connectionLimit: 10, // Define connectionLimit.
+  queueLimit: 0, // Define queueLimit.
+}); // Fecha estrutura.
 
-// Disponibiliza o banco para as rotas do sistema
-app.locals.db = conexao;
+app.locals.db = conexao; // Atualiza valor.
 
-// Configurações de segurança
-app.disable("x-powered-by");
+app.disable("x-powered-by"); // Configurações de segurança.
+if (process.env.TRUST_PROXY === "1") app.set("trust proxy", 1); // Verifica condição.
+app.use(cabecalhos); // Registra middleware.
 
-// Middlewares
-app.use(express.json({ limit: "100kb" }));
-app.use(express.urlencoded({ extended: false, limit: "100kb" }));
+app.use(express.json({ limit: "100kb" })); // Middlewares.
+app.use(express.urlencoded({ extended: false, limit: "100kb" })); // Registra middleware.
 
-// Arquivos estáticos dos colegas
-app.use("/css", express.static(path.join(__dirname, "public", "css")));
-app.use("/js", express.static(path.join(__dirname, "public", "js")));
-app.use("/images", express.static(path.join(__dirname, "public", "images")));
+app.use("/css", express.static(path.join(__dirname, "public", "css"))); // Registra middleware.
+app.use("/js", express.static(path.join(__dirname, "public", "js"))); // Registra middleware.
+app.use("/images", express.static(path.join(__dirname, "public", "images"))); // Registra middleware.
 
-// Seus arquivos de recursos
-app.use("/assets", express.static(path.join(__dirname, "assets")));
+app.use(
+  "/assets/images",
+  express.static(path.join(__dirname, "public", "images")),
+); // Registra middleware.
+app.use("/assets", express.static(path.join(__dirname, "legacy", "assets"))); // Preserva URLs legadas.
 
-// Mantém compatibilidade com as páginas HTML existentes
-// As páginas são servidas pelas rotas MVC, após a validação de sessão.
+app.use(sessao); // Sessões.
 
-// Sessões
-app.use(sessao);
+app.use(csrf); // Registra middleware.
 
-// Verificação de origem das requisições
-app.use((req, res, next) => {
-  if (["GET", "HEAD", "OPTIONS"].includes(req.method)) {
-    return next();
-  }
-
-  const origem = req.get("origin");
-
-  if (!origem) return next();
-
-  const destino = `${req.protocol}://${req.get("host")}`;
-
-  if (origem !== destino) {
-    return res.status(403).json({
-      erro: "Origem não autorizada",
-    });
-  }
-
-  next();
-});
-
-// Status da API
 app.get("/api/status", async (req, res) => {
-  let statusBanco = "offline";
+  // Status da API.
+  let statusBanco = "offline"; // Define statusBanco.
 
   try {
-    await conexao.query("SELECT 1");
-    statusBanco = "online";
+    // Tenta operação.
+    await conexao.query("SELECT 1"); // Consulta banco.
+    statusBanco = "online"; // Atualiza valor.
   } catch (erro) {
-    console.error("Erro no MySQL:", erro.message);
-  }
+    // Trata erro.
+    console.error("Erro no MySQL:", erro.code || erro.name); // Registra diagnóstico.
+  } // Fecha estrutura.
 
   res.json({
-    mensagem: "API Pixel Burguer funcionando!",
-    status: "online",
-    banco: statusBanco,
-    modoDados: "mysql",
-  });
-});
+    // Processa JSON.
+    mensagem: "API Pixel Burguer funcionando!", // Define mensagem.
+    status: "online", // Define status.
+    banco: statusBanco, // Define banco.
+    modoDados: "mysql", // Define modoDados.
+  }); // Fecha estrutura.
+}); // Fecha estrutura.
 
-// Rotas do sistema MVC
-app.use("/api/financeiro", require("./routes/financeiro"));
-app.use("/api/pedidos", require("./routes/pedidos"));
-app.use("/api/cardapio", require("./routes/cardapio"));
-app.use("/api/produtos", require("./routes/cardapio"));
+app.use("/api/financeiro", require("./routes/financeiro")); // Registra middleware.
+app.use("/api/pedidos", require("./routes/pedidos")); // Registra middleware.
+app.use("/api/cardapio", require("./routes/cardapio")); // Registra middleware.
+app.use("/api/produtos", require("./routes/cardapio")); // Registra middleware.
 
-app.use("/", require("./routes/auth"));
-app.use("/", require("./routes/paginas"));
+app.use("/", require("./routes/auth")); // Registra middleware.
+app.use("/", require("./routes/paginas")); // Registra middleware.
 
-// Rota para páginas não encontradas
 app.use((req, res) => {
+  // Registra middleware.
   res.status(404).json({
-    erro: "Rota não encontrada",
-  });
-});
+    // Processa JSON.
+    erro: "Rota não encontrada", // Define erro.
+  }); // Fecha estrutura.
+}); // Fecha estrutura.
 
-// Tratamento de erros
 app.use((erro, req, res, next) => {
-  console.error("Erro não tratado:", erro);
+  // Tratamento de erros.
+  console.error("Erro não tratado:", erro.code || erro.name); // Registra diagnóstico.
+  if (res.headersSent) return next(erro); // Verifica condição.
 
   res.status(erro.status || 500).json({
-    erro: erro.status === 400 ? "Requisição inválida" : "Erro interno",
-  });
-});
+    // Processa JSON.
+    erro: erro.status === 400 ? "Requisição inválida" : "Erro interno", // Define erro.
+  }); // Fecha estrutura.
+}); // Fecha estrutura.
 
-// Inicialização do servidor
 if (require.main === module) {
+  // Inicialização do servidor.
   app.listen(porta, async () => {
-    console.log(`Pixel Burguer online em http://localhost:${porta}`);
+    // Inicia servidor.
+    console.log(`Pixel Burguer online em http://localhost:${porta}`); // Registra diagnóstico.
 
     try {
-      await conexao.query("SELECT 1");
-      console.log("Conectado ao banco Pixel Burguer!");
+      // Tenta operação.
+      await conexao.query("SELECT 1"); // Consulta banco.
+      console.log("Conectado ao banco Pixel Burguer!"); // Registra diagnóstico.
     } catch (erro) {
-      console.error("Erro ao conectar ao MySQL:", erro.message);
-    }
-  });
-}
+      // Trata erro.
+      console.error("Erro ao conectar ao MySQL:", erro.code || erro.name); // Registra diagnóstico.
+    } // Fecha estrutura.
+  }); // Fecha estrutura.
+} // Fecha estrutura.
 
-// Exportação da aplicação
-module.exports = app;
+module.exports = app; // Exportação da aplicação.

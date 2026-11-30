@@ -1,31 +1,31 @@
 
-# Ignora dependencias instaladas
+# Dependências instaladas
 node_modules/
 
-# Protege configuracoes privadas
+# Configurações privadas
 .env
 .env.*
 !.env.example
 docenvie.env
 
-# Ignora registros gerados
+# Registros gerados
 logs/
 *.log
 npm-debug.log*
 
-# Ignora arquivos temporarios
+# Arquivos temporários
 .cache/
 temp/
 tmp/
 
-# Ignora arquivos sistema
+# Arquivos sistema
 .DS_Store
 Thumbs.db
 
-# Ignora configuracoes locais
+# Configurações locais
 .vscode/
 .idea/
 
-# Ignora relatorios testes
+# Relatórios testes
 coverage/
 .nyc_output/

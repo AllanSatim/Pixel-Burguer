@@ -1,95 +1,86 @@
-// Ativa modo estrito.
-"use strict";
-// Registra evento interativo.
+"use strict"; // Ativa modo estrito.
 document.addEventListener("DOMContentLoaded", async () => {
-  // Seleciona elementos HTML.
-  const linhas = [...document.querySelectorAll(".stock-product-row")];
-  // Declara variável local.
-  const normalizar = (s) =>
-    String(s || "")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .trim();
-  // Declara variável local.
-  let catalogo = [];
-  // Inicia execução protegida.
+  // Registra evento interativo.
+  const linhas = [...document.querySelectorAll(".stock-product-row")]; // Seleciona elementos HTML.
+  const normalizar = (
+    s, // Declara variável local.
+  ) =>
+    String(s || "") // Combina condições.
+      .normalize("NFD") // Encadeia normalize.
+      .replace(/[\u0300-\u036f]/g, "") // Encadeia replace.
+      .toLowerCase() // Encadeia toLowerCase.
+      .trim(); // Encadeia trim.
+  let catalogo = []; // Declara variável local.
   try {
-    const r = await fetch("/api/cardapio");
-    if (!r.ok) throw new Error("Falha na API");
-    catalogo = await r.json();
+    // Inicia execução protegida.
+    const r = await pixelFetch("/api/cardapio"); // Envia requisição.
+    if (!r.ok) throw new Error("Falha na API"); // Verifica condição.
+    catalogo = await r.json(); // Processa JSON.
   } catch (e) {
-    // Trata falha encontrada.
-    console.error(e);
-    alert("Não foi possível carregar a disponibilidade dos produtos.");
-    return;
-  }
-  // Percorre valores repetidos.
+    // Trata erro.
+    console.error(e); // Trata falha encontrada.
+    alert("Não foi possível carregar a disponibilidade dos produtos."); // Continua instrução.
+    return; // Retorna resultado.
+  } // Fecha estrutura.
   for (const linha of linhas) {
-    // Seleciona elemento HTML.
-    const nome = linha
-      .querySelector(".stock-product-name")
-      ?.textContent?.trim();
-    // Localiza elemento desejado.
-    const p = catalogo.find((x) => normalizar(x.nome) === normalizar(nome));
-    // Verifica condição lógica.
+    // Percorre valores repetidos.
+    const nome = linha // Seleciona elemento HTML.
+      .querySelector(".stock-product-name") // Seleciona elemento.
+      ?.textContent?.trim(); // Seleciona valor.
+    const p = catalogo.find((x) => normalizar(x.nome) === normalizar(nome)); // Localiza elemento desejado.
     if (!p) {
-      linha.hidden = true;
-      continue;
-    }
-    // Executa instrução definida.
-    linha.dataset.id = p.id;
-    // Define função executável.
+      // Verifica condição lógica.
+      linha.hidden = true; // Controla visibilidade.
+      continue; // Pula iteração.
+    } // Fecha estrutura.
+    linha.dataset.id = p.id; // Executa instrução definida.
     function pintar() {
-      // Seleciona elementos HTML.
-      const acoes = linha.querySelectorAll("button.stock-action");
-      // Atualiza classes visuais.
+      // Define função executável.
+      const acoes = linha.querySelectorAll("button.stock-action"); // Seleciona elementos HTML.
       acoes.forEach((b, i) => {
-        const ativo = i === 0 ? Boolean(p.disponivel) : !Boolean(p.disponivel);
-        b.classList.toggle("is-selected", ativo);
-        b.setAttribute("aria-pressed", String(ativo));
-      });
-      // Seleciona elemento HTML.
-      const est = linha.querySelector(".stock-current-status");
-      if (est) est.textContent = p.disponivel ? "Disponível" : "Esgotado";
-      // Encerra bloco atual.
-    }
-    // Executa instrução definida.
-    pintar();
-    // Seleciona elementos HTML.
-    const btns = linha.querySelectorAll("button.stock-action");
-    // Registra evento interativo.
-    btns.forEach((botao, i) =>
-      botao.addEventListener("click", async () => {
-        // Declara variável local.
-        const anterior = p.disponivel;
-        p.disponivel = i === 0;
-        // Inicia execução protegida.
-        try {
-          // Envia requisição HTTP.
-          const resposta = await fetch(`/api/cardapio/${p.id}`, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              nome: p.nome,
-              preco: Number(p.preco),
-              disponivel: p.disponivel,
-            }),
-          });
-          // Verifica condição lógica.
-          if (!resposta.ok)
-            throw new Error((await resposta.json()).erro || "Falha na API");
-          pintar();
-          // Trata falha encontrada.
-        } catch (e) {
-          p.disponivel = anterior;
-          alert("Falha ao alterar disponibilidade: " + e.message);
-          pintar();
-        }
-        // Finaliza estrutura atual.
-      }),
-    );
-    // Encerra bloco atual.
-  }
-  // Finaliza estrutura atual.
-});
+        // Atualiza classes visuais.
+        const ativo = i === 0 ? Boolean(p.disponivel) : !Boolean(p.disponivel); // Define ativo.
+        b.classList.toggle("is-selected", ativo); // Altera classes.
+        b.setAttribute("aria-pressed", String(ativo)); // Continua instrução.
+      }); // Fecha estrutura.
+      const est = linha.querySelector(".stock-current-status"); // Seleciona elemento HTML.
+      if (est) est.textContent = p.disponivel ? "Disponível" : "Esgotado"; // Verifica condição.
+    } // Encerra bloco atual.
+    pintar(); // Executa instrução definida.
+    const btns = linha.querySelectorAll("button.stock-action"); // Seleciona elementos HTML.
+    btns.forEach(
+      (
+        botao,
+        i, // Registra evento interativo.
+      ) =>
+        botao.addEventListener("click", async () => {
+          // Registra evento.
+          const anterior = p.disponivel; // Declara variável local.
+          p.disponivel = i === 0; // Atualiza valor.
+          try {
+            // Inicia execução protegida.
+            const resposta = await pixelFetch(`/api/cardapio/${p.id}`, {
+              // Envia requisição HTTP.
+              method: "PUT", // Define method.
+              headers: { "Content-Type": "application/json" }, // Define headers.
+              body: JSON.stringify({
+                // Serializa JSON.
+                nome: p.nome, // Define nome.
+                preco: Number(p.preco), // Define preco.
+                disponivel: p.disponivel, // Define disponivel.
+              }), // Fecha estrutura.
+            }); // Fecha estrutura.
+            if (!resposta.ok)
+              // Verifica condição lógica.
+              throw new Error((await resposta.json()).erro || "Falha na API"); // Lança erro.
+            pintar(); // Continua instrução.
+          } catch (e) {
+            // Trata falha encontrada.
+            p.disponivel = anterior; // Atualiza valor.
+            alert("Falha ao alterar disponibilidade: " + e.message); // Continua instrução.
+            pintar(); // Continua instrução.
+          } // Fecha estrutura.
+        }), // Finaliza estrutura atual.
+    ); // Fecha estrutura.
+  } // Encerra bloco atual.
+}); // Finaliza estrutura atual.

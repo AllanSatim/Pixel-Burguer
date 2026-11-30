@@ -1,0 +1,15 @@
+<!doctype html>  <%# Declara HTML. %>
+<html lang="pt-BR">  <%# Define html. %>
+  <head>  <%# Define head. %>
+    <meta charset="utf-8" />  <%# Define metadados. %>
+    <meta name="csrf-token" content="<%= typeof csrfToken === "undefined" ? "" : csrfToken %>">  <%# Define metadados. %>
+    <script src="/js/seguranca.js"></script>  <%# Carrega script. %>
+    <meta name="viewport" content="width=device-width, initial-scale=<%= escala %>" />  <%# Define metadados. %>
+    <title><%= titulo %></title>  <%# Define title. %>
+    <% if (icone) { %><link rel="icon" type="image/png" href="/images/LogoPixelBurguer1.png" /><% } %>  <%# Verifica condição. %>
+    <% if (descricao) { %><meta name="description" content="<%= descricao %>" /><% } %>  <%# Exibe dado escapado. %>
+    <% for (const estilo of estilos) { %>  <%# Percorre elementos. %>
+    <link rel="stylesheet" href="<%= estilo %>" />  <%# Carrega recurso. %>
+    <% } %>  <%# Processa template. %>
+  </head>  <%# Fecha elemento. %>
+  <body<% if (classe) { %> class="<%= classe %>"<% } %>>  <%# Define body. %>

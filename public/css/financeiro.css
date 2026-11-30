@@ -1,334 +1,409 @@
-/* Dashboard financeira: usa a mesma paleta do painel gamer. */
 .fin-page {
-  display: grid;
-  gap: 20px;
-  padding-bottom: 40px;
+  /* Estiliza seletor. */
+  display: grid; /* Define exibição. */
+  gap: 20px; /* Define espaçamento. */
+  padding-bottom: 40px; /* Define padding-bottom. */
 }
 .fin-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-  flex-wrap: wrap;
+  /* Estiliza seletor. */
+  display: flex; /* Define exibição. */
+  justify-content: space-between; /* Distribui elementos. */
+  align-items: flex-start; /* Alinha elementos. */
+  gap: 16px; /* Define espaçamento. */
+  flex-wrap: wrap; /* Define flex-wrap. */
 }
 .fin-head h1 {
-  font-size: clamp(27px, 4vw, 38px);
-  margin: 0;
-  color: var(--text-main);
+  /* Estiliza seletor. */
+  font-size: clamp(27px, 4vw, 38px); /* Dimensiona texto. */
+  margin: 0; /* Define margem. */
+  color: var(--text-main); /* Define cor. */
 }
 .fin-head p,
 .fin-muted {
-  color: var(--text-muted);
-  font-size: 15px;
+  /* Estiliza seletor. */
+  color: var(--text-muted); /* Define cor. */
+  font-size: 15px; /* Dimensiona texto. */
 }
 .fin-eyebrow {
-  color: var(--neon-cyan);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 13px;
+  /* Estiliza seletor. */
+  color: var(--neon-cyan); /* Define cor. */
+  font-weight: 700; /* Define peso tipográfico. */
+  text-transform: uppercase; /* Define text-transform. */
+  letter-spacing: 0.12em; /* Define letter-spacing. */
+  font-size: 13px; /* Dimensiona texto. */
 }
 .fin-controls {
-  display: flex;
-  gap: 12px;
-  align-items: end;
-  flex-wrap: wrap;
+  /* Estiliza seletor. */
+  display: flex; /* Define exibição. */
+  gap: 12px; /* Define espaçamento. */
+  align-items: end; /* Alinha elementos. */
+  flex-wrap: wrap; /* Define flex-wrap. */
 }
 .fin-controls label,
 .fin-form label {
-  display: grid;
-  gap: 5px;
-  color: var(--text-muted);
-  font-weight: 600;
+  /* Estiliza seletor. */
+  display: grid; /* Define exibição. */
+  gap: 5px; /* Define espaçamento. */
+  color: var(--text-muted); /* Define cor. */
+  font-weight: 600; /* Define peso tipográfico. */
 }
 .fin-controls input,
 .fin-form input,
 .fin-form select {
-  background: var(--bg-input);
-  border: 1px solid var(--border-light);
-  color: var(--text-main);
-  color-scheme: dark;
-  border-radius: 8px;
-  min-height: 42px;
-  padding: 8px 12px;
-  font: inherit;
-  width: 100%;
-  min-width: 0;
+  /* Estiliza seletor. */
+  background: var(--bg-input); /* Define fundo. */
+  border: 1px solid var(--border-light); /* Define border. */
+  color: var(--text-main); /* Define cor. */
+  color-scheme: dark; /* Define color-scheme. */
+  border-radius: 8px; /* Arredonda bordas. */
+  min-height: 42px; /* Define min-height. */
+  padding: 8px 12px; /* Define espaçamento interno. */
+  font: inherit; /* Define font. */
+  width: 100%; /* Define largura. */
+  min-width: 0; /* Define min-width. */
 }
 .fin-controls input {
-  width: auto;
+  /* Estiliza seletor. */
+  width: auto; /* Define largura. */
 }
 .fin-notice {
-  background: var(--neon-cyan-light);
-  border: 1px solid var(--border-glow-cyan);
-  color: var(--text-main);
-  border-radius: 10px;
-  padding: 12px 16px;
-  font-size: 14px;
+  /* Estiliza seletor. */
+  background: var(--neon-cyan-light); /* Define fundo. */
+  border: 1px solid var(--border-glow-cyan); /* Define border. */
+  color: var(--text-main); /* Define cor. */
+  border-radius: 10px; /* Arredonda bordas. */
+  padding: 12px 16px; /* Define espaçamento interno. */
+  font-size: 14px; /* Dimensiona texto. */
 }
 .fin-error {
-  color: #ffc0ce;
-  background: #341422;
-  border: 1px solid var(--danger);
-  padding: 12px;
-  border-radius: 8px;
+  /* Estiliza seletor. */
+  color: #ffc0ce; /* Define cor. */
+  background: #341422; /* Define fundo. */
+  border: 1px solid var(--danger); /* Define border. */
+  padding: 12px; /* Define espaçamento interno. */
+  border-radius: 8px; /* Arredonda bordas. */
 }
 .fin-periods {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  /* Estiliza seletor. */
+  display: grid; /* Define exibição. */
+  grid-template-columns: repeat(
+    4,
+    minmax(0, 1fr)
+  ); /* Define grid-template-columns. */
+  gap: 12px; /* Define espaçamento. */
 }
 .fin-period {
-  display: grid;
-  gap: 6px;
-  text-align: left;
-  padding: 16px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-light);
-  border-radius: 12px;
-  color: var(--text-main);
-  font: inherit;
-  cursor: pointer;
-  min-width: 0;
+  /* Estiliza seletor. */
+  display: grid; /* Define exibição. */
+  gap: 6px; /* Define espaçamento. */
+  text-align: left; /* Define text-align. */
+  padding: 16px; /* Define espaçamento interno. */
+  background: var(--bg-card); /* Define fundo. */
+  border: 1px solid var(--border-light); /* Define border. */
+  border-radius: 12px; /* Arredonda bordas. */
+  color: var(--text-main); /* Define cor. */
+  font: inherit; /* Define font. */
+  cursor: pointer; /* Define cursor. */
+  min-width: 0; /* Define min-width. */
 }
 .fin-period[aria-pressed="true"] {
-  border-color: var(--neon-cyan);
-  box-shadow: 0 0 0 1px var(--neon-cyan);
+  /* Estiliza seletor. */
+  border-color: var(--neon-cyan); /* Define border-color. */
+  box-shadow: 0 0 0 1px var(--neon-cyan); /* Define sombra. */
 }
 .fin-period strong {
-  font-size: clamp(20px, 2.6vw, 29px);
-  overflow-wrap: anywhere;
-  font-variant-numeric: tabular-nums;
+  /* Estiliza seletor. */
+  font-size: clamp(20px, 2.6vw, 29px); /* Dimensiona texto. */
+  overflow-wrap: anywhere; /* Define overflow-wrap. */
+  font-variant-numeric: tabular-nums; /* Define font-variant-numeric. */
 }
 .fin-period span {
-  color: var(--text-muted);
-  font-size: 14px;
+  /* Estiliza seletor. */
+  color: var(--text-muted); /* Define cor. */
+  font-size: 14px; /* Dimensiona texto. */
 }
 .fin-period .fin-title {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--neon-cyan);
+  /* Estiliza seletor. */
+  font-size: 16px; /* Dimensiona texto. */
+  font-weight: 700; /* Define peso tipográfico. */
+  color: var(--neon-cyan); /* Define cor. */
 }
 .fin-detail-heading {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  align-items: center;
-  flex-wrap: wrap;
+  /* Estiliza seletor. */
+  display: flex; /* Define exibição. */
+  justify-content: space-between; /* Distribui elementos. */
+  gap: 12px; /* Define espaçamento. */
+  align-items: center; /* Alinha elementos. */
+  flex-wrap: wrap; /* Define flex-wrap. */
 }
 .fin-detail-heading h2,
 .fin-panel h2 {
-  font-size: 21px;
-  margin: 0 0 6px;
+  /* Estiliza seletor. */
+  font-size: 21px; /* Dimensiona texto. */
+  margin: 0 0 6px; /* Define margem. */
 }
 .fin-kpis {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  /* Estiliza seletor. */
+  display: grid; /* Define exibição. */
+  grid-template-columns: repeat(
+    4,
+    minmax(0, 1fr)
+  ); /* Define grid-template-columns. */
+  gap: 12px; /* Define espaçamento. */
 }
 .fin-kpi,
 .fin-panel {
-  background: var(--bg-card);
-  border: 1px solid var(--border-light);
-  border-radius: 12px;
-  padding: 17px;
-  min-width: 0;
+  /* Estiliza seletor. */
+  background: var(--bg-card); /* Define fundo. */
+  border: 1px solid var(--border-light); /* Define border. */
+  border-radius: 12px; /* Arredonda bordas. */
+  padding: 17px; /* Define espaçamento interno. */
+  min-width: 0; /* Define min-width. */
 }
 .fin-kpi {
-  display: grid;
-  gap: 5px;
+  /* Estiliza seletor. */
+  display: grid; /* Define exibição. */
+  gap: 5px; /* Define espaçamento. */
 }
 .fin-kpi span {
-  color: var(--text-muted);
-  font-size: 14px;
+  /* Estiliza seletor. */
+  color: var(--text-muted); /* Define cor. */
+  font-size: 14px; /* Dimensiona texto. */
 }
 .fin-kpi strong {
-  font-size: clamp(20px, 2.3vw, 29px);
-  overflow-wrap: anywhere;
+  /* Estiliza seletor. */
+  font-size: clamp(20px, 2.3vw, 29px); /* Dimensiona texto. */
+  overflow-wrap: anywhere; /* Define overflow-wrap. */
 }
 .fin-positive {
-  color: var(--neon-green) !important;
+  /* Estiliza seletor. */
+  color: var(--neon-green) !important; /* Define cor. */
 }
 .fin-negative {
-  color: #ff8ba5 !important;
+  /* Estiliza seletor. */
+  color: #ff8ba5 !important; /* Define cor. */
 }
 .fin-split {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 16px;
+  /* Estiliza seletor. */
+  display: grid; /* Define exibição. */
+  grid-template-columns: 1.3fr 1fr; /* Define grid-template-columns. */
+  gap: 16px; /* Define espaçamento. */
 }
 .fin-chart {
-  display: grid;
-  gap: 10px;
-  max-height: 340px;
-  overflow: auto;
-  padding-right: 4px;
+  /* Estiliza seletor. */
+  display: grid; /* Define exibição. */
+  gap: 10px; /* Define espaçamento. */
+  max-height: 340px; /* Define max-height. */
+  overflow: auto; /* Controla transbordamento. */
+  padding-right: 4px; /* Define padding-right. */
 }
 .fin-chart-row {
-  display: grid;
-  grid-template-columns: 65px 1fr;
-  align-items: center;
-  gap: 10px;
+  /* Estiliza seletor. */
+  display: grid; /* Define exibição. */
+  grid-template-columns: 65px 1fr; /* Define grid-template-columns. */
+  align-items: center; /* Alinha elementos. */
+  gap: 10px; /* Define espaçamento. */
 }
 .fin-chart-row > span {
-  font-size: 13px;
-  color: var(--text-muted);
+  /* Estiliza seletor. */
+  font-size: 13px; /* Dimensiona texto. */
+  color: var(--text-muted); /* Define cor. */
 }
 .fin-bars {
-  display: grid;
-  gap: 3px;
+  /* Estiliza seletor. */
+  display: grid; /* Define exibição. */
+  gap: 3px; /* Define espaçamento. */
 }
 .fin-bar-line {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 6px;
-  min-height: 18px;
+  /* Estiliza seletor. */
+  display: grid; /* Define exibição. */
+  grid-template-columns: minmax(0, 1fr) auto; /* Define grid-template-columns. */
+  align-items: center; /* Alinha elementos. */
+  gap: 6px; /* Define espaçamento. */
+  min-height: 18px; /* Define min-height. */
 }
 .fin-track {
-  height: 9px;
-  background: var(--bg-input);
-  border-radius: 4px;
-  overflow: hidden;
+  /* Estiliza seletor. */
+  height: 9px; /* Define altura. */
+  background: var(--bg-input); /* Define fundo. */
+  border-radius: 4px; /* Arredonda bordas. */
+  overflow: hidden; /* Controla transbordamento. */
 }
 .fin-fill {
-  height: 100%;
-  border-radius: 4px;
-  background: var(--neon-green);
+  /* Estiliza seletor. */
+  height: 100%; /* Define altura. */
+  border-radius: 4px; /* Arredonda bordas. */
+  background: var(--neon-green); /* Define fundo. */
 }
 .fin-fill.expense {
-  background: var(--neon-amber);
+  /* Estiliza seletor. */
+  background: var(--neon-amber); /* Define fundo. */
 }
 .fin-bar-line small {
-  font-size: 12px;
-  white-space: nowrap;
+  /* Estiliza seletor. */
+  font-size: 12px; /* Dimensiona texto. */
+  white-space: nowrap; /* Define white-space. */
 }
 .fin-legend {
-  display: flex;
-  gap: 16px;
-  margin: 8px 0 14px;
-  font-size: 13px;
-  color: var(--text-muted);
+  /* Estiliza seletor. */
+  display: flex; /* Define exibição. */
+  gap: 16px; /* Define espaçamento. */
+  margin: 8px 0 14px; /* Define margem. */
+  font-size: 13px; /* Dimensiona texto. */
+  color: var(--text-muted); /* Define cor. */
 }
 .fin-legend i {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-  margin-right: 6px;
-  background: var(--neon-green);
+  /* Estiliza seletor. */
+  display: inline-block; /* Define exibição. */
+  width: 10px; /* Define largura. */
+  height: 10px; /* Define altura. */
+  border-radius: 3px; /* Arredonda bordas. */
+  margin-right: 6px; /* Define margin-right. */
+  background: var(--neon-green); /* Define fundo. */
 }
 .fin-legend i.expense {
-  background: var(--neon-amber);
+  /* Estiliza seletor. */
+  background: var(--neon-amber); /* Define fundo. */
 }
 .fin-methods {
-  display: grid;
-  gap: 13px;
-  margin-top: 16px;
+  /* Estiliza seletor. */
+  display: grid; /* Define exibição. */
+  gap: 13px; /* Define espaçamento. */
+  margin-top: 16px; /* Define margin-top. */
 }
 .fin-method {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 8px;
+  /* Estiliza seletor. */
+  display: flex; /* Define exibição. */
+  justify-content: space-between; /* Distribui elementos. */
+  gap: 8px; /* Define espaçamento. */
+  border-bottom: 1px solid var(--border); /* Define border-bottom. */
+  padding-bottom: 8px; /* Define padding-bottom. */
 }
 .fin-table-wrap {
-  overflow: auto;
-  max-height: 380px;
+  /* Estiliza seletor. */
+  overflow: auto; /* Controla transbordamento. */
+  max-height: 380px; /* Define max-height. */
 }
 .fin-table {
-  border-collapse: collapse;
-  width: 100%;
-  font-size: 14px;
-  text-align: left;
-  white-space: nowrap;
+  /* Estiliza seletor. */
+  border-collapse: collapse; /* Define border-collapse. */
+  width: 100%; /* Define largura. */
+  font-size: 14px; /* Dimensiona texto. */
+  text-align: left; /* Define text-align. */
+  white-space: nowrap; /* Define white-space. */
 }
 .fin-table th,
 .fin-table td {
-  padding: 10px 8px;
-  border-bottom: 1px solid var(--border);
-  text-align: left;
+  /* Estiliza seletor. */
+  padding: 10px 8px; /* Define espaçamento interno. */
+  border-bottom: 1px solid var(--border); /* Define border-bottom. */
+  text-align: left; /* Define text-align. */
 }
 .fin-table th {
-  color: var(--text-muted);
-  font-weight: 600;
-  position: sticky;
-  top: 0;
-  background: var(--bg-card);
+  /* Estiliza seletor. */
+  color: var(--text-muted); /* Define cor. */
+  font-weight: 600; /* Define peso tipográfico. */
+  position: sticky; /* Define posição. */
+  top: 0; /* Define top. */
+  background: var(--bg-card); /* Define fundo. */
 }
 .fin-table td:first-child {
-  white-space: normal;
-  min-width: 100px;
+  /* Estiliza seletor. */
+  white-space: normal; /* Define white-space. */
+  min-width: 100px; /* Define min-width. */
 }
 .fin-form {
-  display: grid;
-  grid-template-columns: 2fr 1.2fr 1fr 1fr auto;
-  align-items: end;
-  gap: 10px;
-  margin: 16px 0;
+  /* Estiliza seletor. */
+  display: grid; /* Define exibição. */
+  grid-template-columns: 2fr 1.2fr 1fr 1fr auto; /* Define grid-template-columns. */
+  align-items: end; /* Alinha elementos. */
+  gap: 10px; /* Define espaçamento. */
+  margin: 16px 0; /* Define margem. */
 }
 .fin-page button:disabled {
-  opacity: 0.55;
-  cursor: wait;
+  /* Estiliza seletor. */
+  opacity: 0.55; /* Define opacidade. */
+  cursor: wait; /* Define cursor. */
 }
 .fin-small-btn {
-  border: 1px solid var(--border-light);
-  border-radius: 6px;
-  color: #ff8ba5;
-  background: transparent;
-  padding: 5px 10px;
-  font: inherit;
-  cursor: pointer;
+  /* Estiliza seletor. */
+  border: 1px solid var(--border-light); /* Define border. */
+  border-radius: 6px; /* Arredonda bordas. */
+  color: #ff8ba5; /* Define cor. */
+  background: transparent; /* Define fundo. */
+  padding: 5px 10px; /* Define espaçamento interno. */
+  font: inherit; /* Define font. */
+  cursor: pointer; /* Define cursor. */
 }
 .fin-msg {
-  font-size: 14px;
-  color: var(--neon-green);
-  min-height: 20px;
+  /* Estiliza seletor. */
+  font-size: 14px; /* Dimensiona texto. */
+  color: var(--neon-green); /* Define cor. */
+  min-height: 20px; /* Define min-height. */
 }
 .fin-summary {
-  display: grid;
-  gap: 16px;
+  /* Estiliza seletor. */
+  display: grid; /* Define exibição. */
+  gap: 16px; /* Define espaçamento. */
 }
 .fin-page [hidden] {
-  display: none !important;
+  /* Estiliza seletor. */
+  display: none !important; /* Define exibição. */
 }
 .fin-empty {
-  text-align: center;
-  color: var(--text-muted);
-  padding: 20px !important;
+  /* Estiliza seletor. */
+  text-align: center; /* Define text-align. */
+  color: var(--text-muted); /* Define cor. */
+  padding: 20px !important; /* Define espaçamento interno. */
 }
 @media (max-width: 1150px) {
+  /* Adapta resolução. */
   .fin-kpis,
   .fin-periods {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Estiliza seletor. */
+    grid-template-columns: repeat(
+      2,
+      minmax(0, 1fr)
+    ); /* Define grid-template-columns. */
   }
   .fin-form {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Estiliza seletor. */
+    grid-template-columns: repeat(
+      2,
+      minmax(0, 1fr)
+    ); /* Define grid-template-columns. */
   }
   .fin-form button {
-    justify-self: start;
+    /* Estiliza seletor. */
+    justify-self: start; /* Define justify-self. */
   }
 }
 @media (max-width: 800px) {
+  /* Adapta resolução. */
   .fin-split {
-    grid-template-columns: 1fr;
+    /* Estiliza seletor. */
+    grid-template-columns: 1fr; /* Define grid-template-columns. */
   }
 }
 @media (max-width: 470px) {
+  /* Adapta resolução. */
   .fin-period,
   .fin-kpi,
   .fin-panel {
-    padding: 12px;
+    /* Estiliza seletor. */
+    padding: 12px; /* Define espaçamento interno. */
   }
   .fin-form {
-    grid-template-columns: 1fr;
+    /* Estiliza seletor. */
+    grid-template-columns: 1fr; /* Define grid-template-columns. */
   }
   .fin-kpi strong,
   .fin-period strong {
-    font-size: 20px;
+    /* Estiliza seletor. */
+    font-size: 20px; /* Dimensiona texto. */
   }
   .fin-controls {
-    width: 100%;
+    /* Estiliza seletor. */
+    width: 100%; /* Define largura. */
   }
 }

@@ -1,68 +1,65 @@
-// Ativa modo estrito.
-"use strict";
-// Registra evento interativo.
+"use strict"; // Ativa modo estrito.
 document.addEventListener("DOMContentLoaded", async () => {
-  // Seleciona elemento HTML.
-  const tbody = document.querySelector("#history-table-body");
-  if (!tbody) return;
-  // Declara variável local.
-  const formatar = (n) =>
+  // Registra evento interativo.
+  const tbody = document.querySelector("#history-table-body"); // Seleciona elemento HTML.
+  if (!tbody) return; // Verifica condição.
+  const formatar = (
+    n, // Declara variável local.
+  ) =>
     Number(n || 0).toLocaleString("pt-BR", {
-      style: "currency",
-      currency: "BRL",
-    });
-  // Inicia execução protegida.
+      // Combina condições.
+      style: "currency", // Define style.
+      currency: "BRL", // Define currency.
+    }); // Fecha estrutura.
   try {
-    // Envia requisição HTTP.
-    const r = await fetch("/api/pedidos");
-    if (!r.ok) throw new Error("Não foi possível carregar histórico");
-    // Converte dados JSON.
-    const pedidos = (await r.json()).filter((p) => p.status === "Finalizado");
-    tbody.replaceChildren();
-    // Percorre valores repetidos.
+    // Inicia execução protegida.
+    const r = await pixelFetch("/api/pedidos"); // Envia requisição HTTP.
+    if (!r.ok) throw new Error("Não foi possível carregar histórico"); // Verifica condição.
+    const pedidos = (await r.json()).filter((p) => p.status === "Finalizado"); // Converte dados JSON.
+    tbody.replaceChildren(); // Continua instrução.
     for (const p of pedidos) {
-      const tr = document.createElement("tr");
-      // Declara variável local.
-      const textos = [
-        `#${p.id}`,
-        new Date(p.data).toLocaleString("pt-BR"),
-        p.mesa || "Balcão",
-        p.cliente || p.nome_usuario || "Cliente",
-        // Transforma elementos listados.
-        (p.itens || [])
-          .map((i) => `${i.quantidade}x ${i.nome || i.produto || "Produto"}`)
-          .join(", "),
-        formatar(
-          p.total ??
-            (p.itens || []).reduce(
-              (n, i) => n + i.preco_unitario * i.quantidade,
-              0,
-            ),
-        ),
-        p.pagamento || "Não informado",
-      ];
       // Percorre valores repetidos.
+      const tr = document.createElement("tr"); // Cria elemento.
+      const textos = [
+        // Declara variável local.
+        `#${p.id}`, // Define texto.
+        new Date(p.data).toLocaleString("pt-BR"), // Continua instrução.
+        p.mesa || "Balcão", // Combina condições.
+        p.cliente || p.nome_usuario || "Cliente", // Combina condições.
+        (p.itens || []) // Transforma elementos listados.
+          .map((i) => `${i.quantidade}x ${i.nome || i.produto || "Produto"}`) // Transforma elementos.
+          .join(", "), // Encadeia join.
+        formatar(
+          // Continua instrução.
+          p.total ?? // Continua instrução.
+            (p.itens || []).reduce(
+              // Acumula valores.
+              (n, i) => n + i.preco_unitario * i.quantidade, // Define callback.
+              0, // Continua instrução.
+            ), // Fecha estrutura.
+        ), // Fecha estrutura.
+        p.pagamento || "Não informado", // Combina condições.
+      ]; // Fecha estrutura.
       for (const t of textos) {
-        const td = document.createElement("td");
-        td.textContent = t;
-        tr.appendChild(td);
-      }
-      tbody.appendChild(tr);
-      // Encerra bloco atual.
-    }
-    // Verifica condição lógica.
+        // Percorre valores repetidos.
+        const td = document.createElement("td"); // Cria elemento.
+        td.textContent = t; // Atualiza texto.
+        tr.appendChild(td); // Insere elemento.
+      } // Fecha estrutura.
+      tbody.appendChild(tr); // Insere elemento.
+    } // Encerra bloco atual.
     if (!pedidos.length) {
-      const tr = document.createElement("tr"),
-        td = document.createElement("td");
-      td.colSpan = 7;
-      td.textContent = "Nenhum pedido finalizado ainda.";
-      tr.appendChild(td);
-      tbody.appendChild(tr);
-    }
-    // Trata falha encontrada.
+      // Verifica condição lógica.
+      const tr = document.createElement("tr"), // Cria elemento.
+        td = document.createElement("td"); // Cria elemento.
+      td.colSpan = 7; // Atualiza valor.
+      td.textContent = "Nenhum pedido finalizado ainda."; // Atualiza texto.
+      tr.appendChild(td); // Insere elemento.
+      tbody.appendChild(tr); // Insere elemento.
+    } // Fecha estrutura.
   } catch (e) {
-    console.error(e);
-    tbody.textContent = "Erro ao consultar histórico.";
-  }
-  // Finaliza estrutura atual.
-});
+    // Trata falha encontrada.
+    console.error(e); // Registra diagnóstico.
+    tbody.textContent = "Erro ao consultar histórico."; // Atualiza texto.
+  } // Fecha estrutura.
+}); // Finaliza estrutura atual.

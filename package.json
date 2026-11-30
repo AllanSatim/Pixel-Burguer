@@ -1,8 +1,8 @@
 {
   "name": "pixel-burguer-mvc",
-  "version": "2.0.0",
+  "version": "2.2.0",
   "private": true,
-  "description": "Pixel Burguer — MVC com HTML, pasta public unica e APIs integradas",
+  "description": "Pixel Burguer \u2014 MVC com EJS, componentes reutiliz\u00e1veis e APIs integradas",
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
@@ -14,7 +14,9 @@
   },
   "dependencies": {
     "dotenv": "^18.0.0",
+    "ejs": "6.0.1",
     "express": "^5.1.0",
-    "mysql2": "^3.14.0"
+    "mysql2": "^3.14.0",
+    "bcryptjs": "3.0.3"
   }
 }

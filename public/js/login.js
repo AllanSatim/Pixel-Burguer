@@ -1,15 +1,10 @@
-// Ativa modo estrito.
-"use strict";
-// Registra evento interativo.
+"use strict"; // Ativa modo estrito.
 document.addEventListener("DOMContentLoaded", () => {
-  // Declara variável local.
-  const query = new URLSearchParams(location.search);
-  // Verifica condição lógica.
+  // Registra evento interativo.
+  const query = new URLSearchParams(location.search); // Declara variável local.
   if (query.get("erro") === "admin") {
-    // Seleciona elemento HTML.
-    const tab = document.querySelector("#auth-tab-admin");
-    if (tab) tab.checked = true;
-    // Encerra bloco atual.
-  }
-  // Finaliza estrutura atual.
-});
+    // Verifica condição lógica.
+    const tab = document.querySelector("#auth-tab-admin"); // Seleciona elemento HTML.
+    if (tab) tab.checked = true; // Verifica condição.
+  } // Encerra bloco atual.
+}); // Finaliza estrutura atual.

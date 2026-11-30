@@ -1,0 +1,1492 @@
+<%- include("partials/head", {"titulo": "Controle de Estoque — Pixel Burguer", "descricao": "Disponibilidade de produtos no cardápio.", "escala": "1.0", "estilos": ["/css/style.css", "/css/pixel-ui.css"], "icone": true, "classe": "pixel-admin"}) %>  <%# Inclui head. %>
+    <%- include("partials/skip-link") %>  <%# Cria ligação navegável. %>
+    <div class="app-layout">  <%# Agrupa elementos visuais. %>
+      <%- include("partials/sidebar-admin", { pagina }) %>  <%# Define barra lateral. %>
+      <div class="main-content">  <%# Agrupa elementos visuais. %>
+        <main<%# Inicia conteúdo principal. %>
+          class="page-container"<%# Define class. %>
+          id="conteudo-principal"<%# Define id. %>
+          style="padding-top: 28px"<%# Define style. %>
+        >  <%# Fecha marcação. %>
+          <header class="admin-top-bar">  <%# Inicia cabeçalho visual. %>
+            <div class="admin-title-area">  <%# Agrupa elementos visuais. %>
+              <h1>Controle de Estoque</h1>  <%# Exibe título principal. %>
+              <p>  <%# Exibe parágrafo informativo. %>
+                <i<%# Exibe ícone visual. %>
+                  aria-hidden="true"<%# Define aria-hidden. %>
+                  class="fa-solid fa-gamepad"<%# Define class. %>
+                  style="color: var(--neon-cyan)"<%# Define style. %>
+                ></i>  <%# Exibe conteúdo. %>
+                <span>Disponibilidade de produtos no cardápio.</span>  <%# Exibe texto auxiliar. %>
+              </p>  <%# Encerra elemento HTML. %>
+            </div>  <%# Encerra elemento HTML. %>
+            <div<%# Agrupa elementos visuais. %>
+              style="<%# Define style. %>
+                display: flex;<%# Exibe conteúdo. %>
+                align-items: center;<%# Exibe conteúdo. %>
+                gap: 16px;<%# Exibe conteúdo. %>
+                flex-wrap: wrap;<%# Exibe conteúdo. %>
+              "<%# Exibe conteúdo. %>
+            >  <%# Fecha marcação. %>
+              <div class="admin-user-profile">  <%# Agrupa elementos visuais. %>
+                <div class="admin-avatar">T</div>  <%# Agrupa elementos visuais. %>
+                <div class="admin-user-info">  <%# Agrupa elementos visuais. %>
+                  <span class="admin-user-name">Teste</span>  <%# Exibe texto auxiliar. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </div>  <%# Encerra elemento HTML. %>
+            </div>  <%# Encerra elemento HTML. %>
+          </header>  <%# Encerra elemento HTML. %>
+
+          <%- include("partials/admin-tabs", { pagina }) %>  <%# Define navegação principal. %>
+          <section<%# Inicia seção temática. %>
+            aria-labelledby="stock-title"<%# Define aria-labelledby. %>
+            class="stock-view"<%# Define class. %>
+            id="view-estoque"<%# Define id. %>
+          >  <%# Fecha marcação. %>
+            <header class="stock-heading">  <%# Inicia cabeçalho visual. %>
+              <div>  <%# Agrupa elementos visuais. %>
+                <span class="stock-kicker"<%# Exibe texto auxiliar. %>
+                  ><i aria-hidden="true" class="fa-solid fa-gamepad"></i>  <%# Exibe conteúdo. %>
+                  CENTRAL DE MENU</span<%# Exibe conteúdo. %>
+                >  <%# Fecha marcação. %>
+                <h2 id="stock-title">Controle de Estoque</h2>  <%# Exibe título secundário. %>
+                <p>  <%# Exibe parágrafo informativo. %>
+                  Gerencie a disponibilidade dos produtos exibidos no cardápio.<%# Exibe conteúdo. %>
+                </p>  <%# Fecha elemento. %>
+              </div>  <%# Encerra elemento HTML. %>
+              <span class="stock-demo-note"<%# Exibe texto auxiliar. %>
+                ><i aria-hidden="true" class="fa-solid fa-circle-info"></i>  <%# Exibe conteúdo. %>
+                Exemplo visual • sem integração</span<%# Exibe conteúdo. %>
+              >  <%# Fecha marcação. %>
+            </header>  <%# Encerra elemento HTML. %>
+            <div<%# Agrupa elementos visuais. %>
+              aria-label="Resumo ilustrativo do estoque"<%# Define aria-label. %>
+              class="stock-summary"<%# Define class. %>
+            >  <%# Fecha marcação. %>
+              <div class="stock-summary-card">  <%# Agrupa elementos visuais. %>
+                <span class="stock-summary-icon"<%# Exibe texto auxiliar. %>
+                  ><i aria-hidden="true" class="fa-solid fa-box-open"></i<%# Exibe conteúdo. %>
+                ></span>  <%# Exibe conteúdo. %>
+                <span class="stock-summary-label">Produtos no cardápio</span>  <%# Exibe texto auxiliar. %>
+                <strong>46</strong>  <%# Destaca texto importante. %>
+              </div>  <%# Encerra elemento HTML. %>
+              <div class="stock-summary-card is-available">  <%# Agrupa elementos visuais. %>
+                <span class="stock-summary-icon"<%# Exibe texto auxiliar. %>
+                  ><i aria-hidden="true" class="fa-solid fa-circle-check"></i<%# Exibe conteúdo. %>
+                ></span>  <%# Exibe conteúdo. %>
+                <span class="stock-summary-label">Disponíveis</span>  <%# Exibe texto auxiliar. %>
+                <strong>46</strong>  <%# Destaca texto importante. %>
+              </div>  <%# Encerra elemento HTML. %>
+              <div class="stock-summary-card is-unavailable">  <%# Agrupa elementos visuais. %>
+                <span class="stock-summary-icon"<%# Exibe texto auxiliar. %>
+                  ><i aria-hidden="true" class="fa-solid fa-circle-xmark"></i<%# Exibe conteúdo. %>
+                ></span>  <%# Exibe conteúdo. %>
+                <span class="stock-summary-label">Esgotados</span>  <%# Exibe texto auxiliar. %>
+                <strong>0</strong>  <%# Destaca texto importante. %>
+              </div>  <%# Encerra elemento HTML. %>
+            </div>  <%# Encerra elemento HTML. %>
+            <div class="stock-legend">  <%# Agrupa elementos visuais. %>
+              <span<%# Exibe texto auxiliar. %>
+                ><i aria-hidden="true" class="fa-solid fa-circle-check"></i>  <%# Exibe conteúdo. %>
+                Disponível para pedidos</span<%# Exibe conteúdo. %>
+              >  <%# Fecha marcação. %>
+              <span<%# Exibe texto auxiliar. %>
+                ><i aria-hidden="true" class="fa-solid fa-circle-xmark"></i>  <%# Exibe conteúdo. %>
+                Esgotado no momento</span<%# Exibe conteúdo. %>
+              >  <%# Fecha marcação. %>
+            </div>  <%# Encerra elemento HTML. %>
+            <div class="stock-categories">  <%# Agrupa elementos visuais. %>
+              <section aria-labelledby="stock-burgers" class="stock-category">  <%# Inicia seção temática. %>
+                <header class="stock-category-heading">  <%# Inicia cabeçalho visual. %>
+                  <h3 id="stock-burgers">  <%# Exibe subtítulo informativo. %>
+                    <i aria-hidden="true" class="fa-solid fa-burger"></i>  <%# Exibe ícone. %>
+                    Hambúrgueres artesanais<%# Exibe conteúdo. %>
+                  </h3>  <%# Fecha elemento. %>
+                  <span>8 produtos</span>  <%# Exibe texto auxiliar. %>
+                </header>  <%# Encerra elemento HTML. %>
+                <ul class="stock-product-list">  <%# Inicia lista visual. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-burger"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name"<%# Exibe conteúdo. %>
+                      >Cheeseburger Clássico</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Cheeseburger Clássico"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-burger"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name">Bacon Burger</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Bacon Burger"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-burger"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name">Smash Burger Duplo</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Smash Burger Duplo"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-burger"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name">Trufado Artesanal</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Trufado Artesanal"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-burger"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name">Pixel Smash</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Pixel Smash"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-burger"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name">Boss Bacon</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Boss Bacon"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-burger"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name">XP Chicken</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de XP Chicken"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-burger"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name">Double Respawn</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Double Respawn"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                </ul>  <%# Encerra elemento HTML. %>
+              </section>  <%# Encerra elemento HTML. %>
+              <section aria-labelledby="stock-combos" class="stock-category">  <%# Inicia seção temática. %>
+                <header class="stock-category-heading">  <%# Inicia cabeçalho visual. %>
+                  <h3 id="stock-combos">  <%# Exibe subtítulo informativo. %>
+                    <i aria-hidden="true" class="fa-solid fa-box-archive"></i>  <%# Exibe ícone. %>
+                    Combos completos<%# Exibe conteúdo. %>
+                  </h3>  <%# Fecha elemento. %>
+                  <span>4 produtos</span>  <%# Exibe texto auxiliar. %>
+                </header>  <%# Encerra elemento HTML. %>
+                <ul class="stock-product-list">  <%# Inicia lista visual. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-box"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name">Combo Player 1</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Combo Player 1"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-box"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name">Combo Duplo Clássico</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Combo Duplo Clássico"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-box"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name">Combo Co-op</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Combo Co-op"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-box"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name">Combo Bacon Lovers</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Combo Bacon Lovers"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                </ul>  <%# Encerra elemento HTML. %>
+              </section>  <%# Encerra elemento HTML. %>
+              <section aria-labelledby="stock-sides" class="stock-category">  <%# Inicia seção temática. %>
+                <header class="stock-category-heading">  <%# Inicia cabeçalho visual. %>
+                  <h3 id="stock-sides">  <%# Exibe subtítulo informativo. %>
+                    <i aria-hidden="true" class="fa-solid fa-bowl-food"></i>  <%# Exibe ícone. %>
+                    Acompanhamentos<%# Exibe conteúdo. %>
+                  </h3>  <%# Fecha elemento. %>
+                  <span>8 produtos</span>  <%# Exibe texto auxiliar. %>
+                </header>  <%# Encerra elemento HTML. %>
+                <ul class="stock-product-list">  <%# Inicia lista visual. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-utensils"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name"<%# Exibe conteúdo. %>
+                      >Batata Frita Crocante</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Batata Frita Crocante"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-utensils"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name">Onion Rings Especial</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Onion Rings Especial"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-utensils"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name"<%# Exibe conteúdo. %>
+                      >Nuggets Artesanais (8 un)</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Nuggets Artesanais"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-utensils"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name"<%# Exibe conteúdo. %>
+                      >Batata Cheddar &amp; Bacon</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Batata Cheddar e Bacon"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-utensils"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name"<%# Exibe conteúdo. %>
+                      >XP Fries — Batata Rústica</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de XP Fries"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-utensils"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name"<%# Exibe conteúdo. %>
+                      >Chicken Bites Crocantes (8 un)</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Chicken Bites Crocantes"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-utensils"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name"<%# Exibe conteúdo. %>
+                      >Cheese Balls — Esferas de Queijo (8 un)</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Cheese Balls"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-utensils"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name"<%# Exibe conteúdo. %>
+                      >Boss Fries — Batata Suprema</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Boss Fries"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                </ul>  <%# Encerra elemento HTML. %>
+              </section>  <%# Encerra elemento HTML. %>
+              <section aria-labelledby="stock-drinks" class="stock-category">  <%# Inicia seção temática. %>
+                <header class="stock-category-heading">  <%# Inicia cabeçalho visual. %>
+                  <h3 id="stock-drinks">  <%# Exibe subtítulo informativo. %>
+                    <i aria-hidden="true" class="fa-solid fa-wine-bottle"></i>  <%# Exibe ícone. %>
+                    Bebidas<%# Exibe conteúdo. %>
+                  </h3>  <%# Fecha elemento. %>
+                  <span>6 produtos</span>  <%# Exibe texto auxiliar. %>
+                </header>  <%# Encerra elemento HTML. %>
+                <ul class="stock-product-list">  <%# Inicia lista visual. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-bottle-water"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name">Coca-Cola Lata 350ml</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Coca-Cola Lata 350ml"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-bottle-water"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name">Sprite Lata 350ml</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Sprite Lata 350ml"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-bottle-water"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name"<%# Exibe conteúdo. %>
+                      >Guaraná Antarctica 350ml</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Guaraná Antarctica 350ml"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-bottle-water"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name">Água Mineral 500 ml</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Água Mineral"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-glass-water"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name"<%# Exibe conteúdo. %>
+                      >Suco Natural de Laranja 400 ml</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Suco Natural de Laranja"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-bottle-water"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name"<%# Exibe conteúdo. %>
+                      >Coca-Cola Original 2 Litros</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Coca-Cola Original 2 Litros"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                </ul>  <%# Encerra elemento HTML. %>
+              </section>  <%# Encerra elemento HTML. %>
+              <section aria-labelledby="stock-desserts" class="stock-category">  <%# Inicia seção temática. %>
+                <header class="stock-category-heading">  <%# Inicia cabeçalho visual. %>
+                  <h3 id="stock-desserts">  <%# Exibe subtítulo informativo. %>
+                    <i aria-hidden="true" class="fa-solid fa-ice-cream"></i>  <%# Exibe ícone. %>
+                    Sobremesas<%# Exibe conteúdo. %>
+                  </h3>  <%# Fecha elemento. %>
+                  <span>4 produtos</span>  <%# Exibe texto auxiliar. %>
+                </header>  <%# Encerra elemento HTML. %>
+                <ul class="stock-product-list">  <%# Inicia lista visual. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-ice-cream"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name">Brownie com Sorvete</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Brownie com Sorvete"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-glass-water"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name"<%# Exibe conteúdo. %>
+                      >Milkshake 8-Bit — Chocolate com Oreo</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Milkshake 8-Bit"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-cookie-bite"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name"<%# Exibe conteúdo. %>
+                      >Cookie XP — Cookie com Sorvete</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Cookie XP"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-cookie-bite"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name"<%# Exibe conteúdo. %>
+                      >Churros XP — Churros com Doce de Leite</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Churros XP"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                </ul>  <%# Encerra elemento HTML. %>
+              </section>  <%# Encerra elemento HTML. %>
+              <section aria-labelledby="stock-kids" class="stock-category">  <%# Inicia seção temática. %>
+                <header class="stock-category-heading">  <%# Inicia cabeçalho visual. %>
+                  <h3 id="stock-kids">  <%# Exibe subtítulo informativo. %>
+                    <i aria-hidden="true" class="fa-solid fa-puzzle-piece"></i>  <%# Exibe ícone. %>
+                    Área Kids · Lanches<%# Exibe conteúdo. %>
+                  </h3>  <%# Fecha elemento. %>
+                  <span>8 produtos</span>  <%# Exibe texto auxiliar. %>
+                </header>  <%# Encerra elemento HTML. %>
+                <ul class="stock-product-list">  <%# Inicia lista visual. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-burger"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name">Bloco Craft</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Bloco Craft"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-box"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name">Combo Creeper Crunch</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Combo Creeper Crunch"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-burger"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name">X-Player Verde</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de X-Player Verde"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-burger"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name">Play Power Azul</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Play Power Azul"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-burger"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name">Super Hero Smash</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Super Hero Smash"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-burger"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name">Aranha Burger</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Aranha Burger"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-burger"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name">Kart Turbo</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Kart Turbo"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-box"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name">Combo Mini Boss</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Combo Mini Boss"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                </ul>  <%# Encerra elemento HTML. %>
+              </section>  <%# Encerra elemento HTML. %>
+              <section<%# Inicia seção temática. %>
+                aria-labelledby="stock-kids-desserts"<%# Define aria-labelledby. %>
+                class="stock-category"<%# Define class. %>
+              >  <%# Fecha marcação. %>
+                <header class="stock-category-heading">  <%# Inicia cabeçalho visual. %>
+                  <h3 id="stock-kids-desserts">  <%# Exibe subtítulo informativo. %>
+                    <i aria-hidden="true" class="fa-solid fa-puzzle-piece"></i>  <%# Exibe ícone. %>
+                    Área Kids · Sobremesas<%# Exibe conteúdo. %>
+                  </h3>  <%# Fecha elemento. %>
+                  <span>8 produtos</span>  <%# Exibe texto auxiliar. %>
+                </header>  <%# Encerra elemento HTML. %>
+                <ul class="stock-product-list">  <%# Inicia lista visual. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-cookie-bite"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name"<%# Exibe conteúdo. %>
+                      >Creeper Brownie — Explosão de Chocolate</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Creeper Brownie"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-ice-cream"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name"<%# Exibe conteúdo. %>
+                      >Poção de Vida — Sundae HP+</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Poção de Vida"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-cookie-bite"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name"<%# Exibe conteúdo. %>
+                      >PlayStation Choco Buttons</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de PlayStation Choco Buttons"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-glass-water"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name">Xbox Green Shake</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Xbox Green Shake"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-cookie-bite"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name"<%# Exibe conteúdo. %>
+                      >Super Hero Waffle — Poder Supremo</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Super Hero Waffle"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-cookie-bite"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name"<%# Exibe conteúdo. %>
+                      >Aranha Choco Web — Teia de Chocolate</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Aranha Choco Web"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-cookie-bite"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name">Kart Turbo Donuts</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Kart Turbo Donuts"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                  <li class="stock-product-row">  <%# Define item listado. %>
+                    <span class="stock-product-icon"<%# Exibe texto. %>
+                      ><i class="fa-solid fa-gift"></i></span<%# Exibe conteúdo. %>
+                    ><span class="stock-product-name"<%# Exibe conteúdo. %>
+                      >Baú do Tesouro — Loot Box Doce</span<%# Exibe conteúdo. %>
+                    ><span class="stock-current-status"<%# Exibe conteúdo. %>
+                      ><i class="fa-solid fa-circle-check"></i> Disponível</span<%# Exibe conteúdo. %>
+                    >  <%# Fecha marcação. %>
+                    <div<%# Agrupa conteúdo. %>
+                      aria-label="Disponibilidade de Baú do Tesouro"<%# Define aria-label. %>
+                      class="stock-actions"<%# Define class. %>
+                      role="group"<%# Define role. %>
+                    >  <%# Fecha marcação. %>
+                      <button<%# Cria botão. %>
+                        aria-pressed="true"<%# Define aria-pressed. %>
+                        class="stock-action is-selected"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-check"></i<%# Exibe ícone. %>
+                        ><span>Disponível</span></button<%# Exibe conteúdo. %>
+                      ><button<%# Exibe conteúdo. %>
+                        aria-pressed="false"<%# Define aria-pressed. %>
+                        class="stock-action"<%# Define class. %>
+                        type="button"<%# Define type. %>
+                      >  <%# Fecha marcação. %>
+                        <i class="fa-solid fa-xmark"></i><span>Esgotado</span>  <%# Exibe ícone. %>
+                      </button>  <%# Fecha elemento. %>
+                    </div>  <%# Fecha elemento. %>
+                  </li>  <%# Fecha elemento. %>
+                </ul>  <%# Encerra elemento HTML. %>
+              </section>  <%# Encerra elemento HTML. %>
+            </div>  <%# Encerra elemento HTML. %>
+          </section>  <%# Encerra elemento HTML. %>
+        </main>  <%# Encerra elemento HTML. %>
+      </div>  <%# Encerra elemento HTML. %>
+    </div>  <%# Encerra elemento HTML. %>
+    <%- include("partials/footer", {"scripts": ["/js/estoque.js"]}) %>  <%# Inclui footer. %>

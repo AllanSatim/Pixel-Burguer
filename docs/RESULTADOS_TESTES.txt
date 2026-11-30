@@ -1,0 +1,117 @@
+Versão 2.2.0 — revisão de comentários inline
+Node.js v22.16.0
+Comando: node --test tests/seguranca.test.js tests/auth-seguranca.test.js tests/cardapioController.test.js
+TAP version 13
+# Subtest: conta: senha válida usa ID persistente e não aceita ID enviado pelo cliente
+ok 1 - conta: senha válida usa ID persistente e não aceita ID enviado pelo cliente
+  ---
+  duration_ms: 193.257835
+  type: 'test'
+  ...
+# Subtest: recuperação administrativa não consulta banco sem autorização vinculada ao navegador
+ok 2 - recuperação administrativa não consulta banco sem autorização vinculada ao navegador
+  ---
+  duration_ms: 1.451425
+  type: 'test'
+  ...
+# Subtest: check-in visitante mantém identificador aleatório, sem permitir elevação de privilégio
+ok 3 - check-in visitante mantém identificador aleatório, sem permitir elevação de privilégio
+  ---
+  duration_ms: 0.250155
+  type: 'test'
+  ...
+# Subtest: API de sessão não expõe identificador interno nem hash
+ok 4 - API de sessão não expõe identificador interno nem hash
+  ---
+  duration_ms: 0.875901
+  type: 'test'
+  ...
+# Subtest: listar devolve os produtos com status 200
+ok 5 - listar devolve os produtos com status 200
+  ---
+  duration_ms: 1.274185
+  type: 'test'
+  ...
+# Subtest: buscar rejeita ID inválido antes de consultar o Model
+ok 6 - buscar rejeita ID inválido antes de consultar o Model
+  ---
+  duration_ms: 0.3561
+  type: 'test'
+  ...
+# Subtest: buscar responde 404 quando o produto não existe
+ok 7 - buscar responde 404 quando o produto não existe
+  ---
+  duration_ms: 0.504063
+  type: 'test'
+  ...
+# Subtest: criar rejeita preço negativo sem chamar o Model
+ok 8 - criar rejeita preço negativo sem chamar o Model
+  ---
+  duration_ms: 0.231483
+  type: 'test'
+  ...
+# Subtest: criar normaliza os dados e responde 201
+ok 9 - criar normaliza os dados e responde 201
+  ---
+  duration_ms: 0.22362
+  type: 'test'
+  ...
+# Subtest: atualizar permite alterar somente a disponibilidade
+ok 10 - atualizar permite alterar somente a disponibilidade
+  ---
+  duration_ms: 2.549395
+  type: 'test'
+  ...
+# Subtest: atualizar e excluir respondem 404 quando o produto não existe
+ok 11 - atualizar e excluir respondem 404 quando o produto não existe
+  ---
+  duration_ms: 0.296586
+  type: 'test'
+  ...
+# Subtest: CSRF: token assinado, HttpOnly, formulário e API válidos; rejeita ausência, falsificação e origem externa
+ok 12 - CSRF: token assinado, HttpOnly, formulário e API válidos; rejeita ausência, falsificação e origem externa
+  ---
+  duration_ms: 3.122773
+  type: 'test'
+  ...
+# Subtest: limite de tentativas: 10 passam, 11ª recebe 429 e janela expira
+ok 13 - limite de tentativas: 10 passam, 11ª recebe 429 e janela expira
+  ---
+  duration_ms: 0.629306
+  type: 'test'
+  ...
+# Subtest: sessão: cookie malformado não causa 500; autenticação rotaciona e logout invalida
+ok 14 - sessão: cookie malformado não causa 500; autenticação rotaciona e logout invalida
+  ---
+  duration_ms: 3.48885
+  type: 'test'
+  ...
+# Subtest: API administrativa rejeita visitante e cliente e aceita admin
+ok 15 - API administrativa rejeita visitante e cliente e aceita admin
+  ---
+  duration_ms: 2.263888
+  type: 'test'
+  ...
+# Subtest: cabeçalhos impedem framing e execução de scripts externos/inline
+ok 16 - cabeçalhos impedem framing e execução de scripts externos/inline
+  ---
+  duration_ms: 0.634812
+  type: 'test'
+  ...
+# Subtest: Scrypt legado continua válido; senha incorreta e hash inválido são rejeitados
+ok 17 - Scrypt legado continua válido; senha incorreta e hash inválido são rejeitados
+  ---
+  duration_ms: 281.309768
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 386.659165
+
+Pendentes: testes que exigem dependências externas, renderização EJS real, integração MySQL e navegador.

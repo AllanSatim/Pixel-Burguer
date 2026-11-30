@@ -1,20 +1,20 @@
+"use strict"; // Ativa modo estrito.
 
-"use strict";
-
-const router = require("express").Router();
+const router = require("express").Router(); // Importa dependência.
 
 const {
-  criarContatoController
-} = require("../controllers/contatoController");
+  // Extrai valores.
+  criarContatoController, // Continua instrução.
+} = require("../controllers/contatoController"); // Continua instrução.
 
-const Contato = require("../models/ContatoMemoria");
+const Contato = require("../models/ContatoMemoria"); // Importa dependência.
 
-const c = criarContatoController(Contato);
+const c = criarContatoController(Contato); // Define c.
 
-const { exigirAdminApi } = require("../middlewares/auth");
+const { exigirAdminApi } = require("../middlewares/auth"); // Importa dependência.
 
-router.post("/", c.enviar);
+router.post("/", c.enviar); // Registra POST.
 
-router.get("/", exigirAdminApi, c.listar);
+router.get("/", exigirAdminApi, c.listar); // Registra GET.
 
-module.exports = router;
+module.exports = router; // Exporta módulo.

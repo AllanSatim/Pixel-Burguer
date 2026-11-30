@@ -1,180 +1,170 @@
-// Ativa modo estrito.
-"use strict";
-// Registra evento interativo.
+"use strict"; // Ativa modo estrito.
 document.addEventListener("DOMContentLoaded", () => {
-  // Seleciona elemento HTML.
+  // Registra evento interativo.
   const colunas = {
-    Recebido: document.querySelector("#kanban-col-recebidos-cards"),
-    "Em Preparo": document.querySelector("#kanban-col-preparo-cards"),
-    Pronto: document.querySelector("#kanban-col-prontos-cards"),
-    Finalizado: document.querySelector("#kanban-col-finalizados-cards"),
-  };
-  // Declara variável local.
+    // Seleciona elemento HTML.
+    Recebido: document.querySelector("#kanban-col-recebidos-cards"), // Seleciona elemento.
+    "Em Preparo": document.querySelector("#kanban-col-preparo-cards"), // Seleciona elemento.
+    Pronto: document.querySelector("#kanban-col-prontos-cards"), // Seleciona elemento.
+    Finalizado: document.querySelector("#kanban-col-finalizados-cards"), // Seleciona elemento.
+  }; // Fecha estrutura.
   const kpis = {
-    Recebido: "kpi-val-recebidos",
-    "Em Preparo": "kpi-val-preparo",
-    Pronto: "kpi-val-prontos",
-    Finalizado: "kpi-val-finalizados",
-  };
-  // Declara variável local.
-  const badge = {
-    Recebido: "badge-col-recebidos",
-    "Em Preparo": "badge-col-preparo",
-    Pronto: "badge-col-prontos",
-    Finalizado: "badge-col-finalizados",
-  };
-  // Declara variável local.
-  const proximo = {
-    Recebido: "Em Preparo",
-    "Em Preparo": "Pronto",
-    Pronto: "Finalizado",
-  };
-  // Declara variável local.
-  const formatar = (n) =>
-    Number(n || 0).toLocaleString("pt-BR", {
-      style: "currency",
-      currency: "BRL",
-    });
-  // Declara variável local.
-  const escapar = (s) =>
-    String(s ?? "").replace(
-      /[&<>"']/g,
-      (c) =>
-        ({
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#39;",
-        })[c],
-    );
-  // Declara variável local.
-  let pedidos = [];
-  // Envia requisição HTTP.
-  async function api(url, op) {
-    const r = await fetch(url, op);
-    const json = r.status === 204 ? {} : await r.json();
-    if (!r.ok) throw new Error(json.erro || "Erro na API");
-    return json;
-  }
-  // Exibe interface atualizada.
-  function renderizar() {
-    // Seleciona elemento HTML.
-    const filtro =
-      document.querySelector('input[name="order-status-filter"]:checked')?.id ||
-      "filter-all";
-    // Seleciona elemento HTML.
-    const campo =
-      document.querySelector("#admin-search-field")?.value?.toLowerCase() || "";
     // Declara variável local.
+    Recebido: "kpi-val-recebidos", // Define Recebido.
+    "Em Preparo": "kpi-val-preparo", // Define texto.
+    Pronto: "kpi-val-prontos", // Define Pronto.
+    Finalizado: "kpi-val-finalizados", // Define Finalizado.
+  }; // Fecha estrutura.
+  const badge = {
+    // Declara variável local.
+    Recebido: "badge-col-recebidos", // Define Recebido.
+    "Em Preparo": "badge-col-preparo", // Define texto.
+    Pronto: "badge-col-prontos", // Define Pronto.
+    Finalizado: "badge-col-finalizados", // Define Finalizado.
+  }; // Fecha estrutura.
+  const proximo = {
+    // Declara variável local.
+    Recebido: "Em Preparo", // Define Recebido.
+    "Em Preparo": "Pronto", // Define texto.
+    Pronto: "Finalizado", // Define Pronto.
+  }; // Fecha estrutura.
+  const formatar = (
+    n, // Declara variável local.
+  ) =>
+    Number(n || 0).toLocaleString("pt-BR", {
+      // Combina condições.
+      style: "currency", // Define style.
+      currency: "BRL", // Define currency.
+    }); // Fecha estrutura.
+  const escapar = (
+    s, // Declara variável local.
+  ) =>
+    String(s ?? "").replace(
+      // Continua instrução.
+      /[&<>"']/g, // Continua instrução.
+      (
+        c, // Define callback.
+      ) =>
+        ({
+          // Continua instrução.
+          "&": "&amp;", // Define texto.
+          "<": "&lt;", // Define texto.
+          ">": "&gt;", // Define texto.
+          '"': "&quot;", // Define texto.
+          "'": "&#39;", // Define texto.
+        })[c], // Continua instrução.
+    ); // Fecha estrutura.
+  let pedidos = []; // Declara variável local.
+  async function api(url, op) {
+    // Envia requisição HTTP.
+    const r = await pixelFetch(url, op); // Envia requisição.
+    const json = r.status === 204 ? {} : await r.json(); // Processa JSON.
+    if (!r.ok) throw new Error(json.erro || "Erro na API"); // Verifica condição.
+    return json; // Retorna resultado.
+  } // Fecha estrutura.
+  function renderizar() {
+    // Exibe interface atualizada.
+    const filtro = // Seleciona elemento HTML.
+      document.querySelector('input[name="order-status-filter"]:checked')?.id || // Seleciona elemento.
+      "filter-all"; // Define texto.
+    const campo = // Seleciona elemento HTML.
+      document.querySelector("#admin-search-field")?.value?.toLowerCase() || ""; // Seleciona elemento.
     const filtros = {
-      "filter-recebidos": "Recebido",
-      "filter-preparo": "Em Preparo",
-      "filter-prontos": "Pronto",
-      "filter-finalizados": "Finalizado",
-    };
-    // Percorre valores repetidos.
+      // Declara variável local.
+      "filter-recebidos": "Recebido", // Define texto.
+      "filter-preparo": "Em Preparo", // Define texto.
+      "filter-prontos": "Pronto", // Define texto.
+      "filter-finalizados": "Finalizado", // Define texto.
+    }; // Fecha estrutura.
     for (const [status, container] of Object.entries(colunas)) {
-      // Verifica condição lógica.
-      if (!container) continue;
-      container.replaceChildren();
-      // Filtra elementos existentes.
-      const subset = pedidos.filter((p) => p.status === status);
-      // Seleciona elemento HTML.
-      const kpi = document.getElementById(kpis[status]);
-      if (kpi) kpi.textContent = subset.length;
-      // Seleciona elemento HTML.
-      const b = document.getElementById(badge[status]);
-      if (b) b.textContent = `${subset.length} pedido(s)`;
       // Percorre valores repetidos.
+      if (!container) continue; // Verifica condição lógica.
+      container.replaceChildren(); // Continua instrução.
+      const subset = pedidos.filter((p) => p.status === status); // Filtra elementos existentes.
+      const kpi = document.getElementById(kpis[status]); // Seleciona elemento HTML.
+      if (kpi) kpi.textContent = subset.length; // Verifica condição.
+      const b = document.getElementById(badge[status]); // Seleciona elemento HTML.
+      if (b) b.textContent = `${subset.length} pedido(s)`; // Verifica condição.
       for (const p of subset) {
-        // Verifica condição lógica.
-        if (filtros[filtro] && status !== filtros[filtro]) continue;
-        // Verifica condição lógica.
+        // Percorre valores repetidos.
+        if (filtros[filtro] && status !== filtros[filtro]) continue; // Verifica condição lógica.
         if (
-          campo &&
-          !`${p.id} ${p.cliente || p.nome_usuario || ""} ${p.mesa || ""}`
-            .toLowerCase()
-            .includes(campo)
+          // Verifica condição lógica.
+          campo && // Combina condições.
+          !`${p.id} ${p.cliente || p.nome_usuario || ""} ${p.mesa || ""}` // Combina condições.
+            .toLowerCase() // Encadeia toLowerCase.
+            .includes(campo) // Encadeia includes.
         )
-          continue;
-        // Transforma elementos listados.
-        const itens = (p.itens || [])
+          // Fecha estrutura.
+          continue; // Pula iteração.
+        const itens = (p.itens || []) // Transforma elementos listados.
           .map(
-            (i) =>
-              `<div class="order-item-line"><span>${escapar(i.quantidade)}x ${escapar(i.nome || i.produto || "Produto")}</span><span>${formatar(i.preco_unitario * i.quantidade)}</span></div>`,
-          )
-          .join("");
-        // Declara variável local.
-        const card = document.createElement("article");
-        card.className = "order-card";
-        card.dataset.id = p.id;
-        // Atualiza conteúdo HTML.
+            // Transforma elementos.
+            (
+              i, // Define callback.
+            ) =>
+              `<div class="order-item-line"><span>${escapar(i.quantidade)}x ${escapar(i.nome || i.produto || "Produto")}</span><span>${formatar(i.preco_unitario * i.quantidade)}</span></div>`, // Define texto.
+          ) // Fecha estrutura.
+          .join(""); // Encadeia join.
+        const card = document.createElement("article"); // Declara variável local.
+        card.className = "order-card"; // Atualiza valor.
+        card.dataset.id = p.id; // Atualiza valor.
         card.innerHTML = `<div class="order-header-row"><span class="order-id">#${escapar(p.id)}</span><span class="order-time">${escapar(new Date(p.data).toLocaleString("pt-BR"))}</span></div>
       <div class="order-customer-row"><div class="order-customer"><i class="fa-regular fa-user"></i> ${escapar(p.cliente || p.nome_usuario || "Cliente")}</div></div>
       <div class="order-modality-block"><span class="status-tag tag-table">${escapar(p.mesa || "Balcão")}</span></div>
       <div class="order-items-list">${itens || "Sem itens detalhados"}</div>
       <div class="order-notes-box">${escapar(p.observacoes || "Sem observações")}</div>
       <div class="order-footer-info"><span class="order-total-price">${formatar(p.total ?? (p.itens || []).reduce((s, i) => s + i.preco_unitario * i.quantidade, 0))}</span><span class="order-payment-method">${escapar({ pix: "Pix (demo)", cash: "Dinheiro", credit: "Crédito", debit: "Débito" }[p.pagamento] || "Pagamento não informado")}</span></div>
-      <div class="order-card-actions">${proximo[status] ? `<button type="button" data-next="${proximo[status]}" class="btn-card-action btn-action-primary">${escapar(proximo[status])}</button>` : ""}<button type="button" data-remove class="btn-card-action btn-action-danger" aria-label="Excluir pedido">Excluir</button></div>`;
-        // Executa instrução definida.
-        container.appendChild(card);
-        // Encerra bloco atual.
-      }
-      // Encerra bloco atual.
-    }
-    // Encerra bloco atual.
-  }
-  // Recupera dados solicitados.
+      <div class="order-card-actions">${proximo[status] ? `<button type="button" data-next="${proximo[status]}" class="btn-card-action btn-action-primary">${escapar(proximo[status])}</button>` : ""}<button type="button" data-remove class="btn-card-action btn-action-danger" aria-label="Excluir pedido">Excluir</button></div>`; // Atualiza conteúdo HTML.
+        container.appendChild(card); // Executa instrução definida.
+      } // Encerra bloco atual.
+    } // Encerra bloco atual.
+  } // Encerra bloco atual.
   async function carregar() {
+    // Recupera dados solicitados.
     try {
-      pedidos = await api("/api/pedidos");
-      renderizar();
+      // Tenta operação.
+      pedidos = await api("/api/pedidos"); // Aguarda operação.
+      renderizar(); // Continua instrução.
     } catch (e) {
-      console.error(e);
-      alert("Não foi possível carregar pedidos: " + e.message);
-    }
-  }
-  // Registra evento interativo.
+      // Trata erro.
+      console.error(e); // Registra diagnóstico.
+      alert("Não foi possível carregar pedidos: " + e.message); // Continua instrução.
+    } // Fecha estrutura.
+  } // Fecha estrutura.
   document.addEventListener("click", async (e) => {
-    // Declara variável local.
-    const btn = e.target.closest("[data-next],[data-remove]");
-    if (!btn) return;
-    // Declara variável local.
-    const id = btn.closest(".order-card")?.dataset.id;
-    if (!id) return;
-    // Inicia execução protegida.
+    // Registra evento interativo.
+    const btn = e.target.closest("[data-next],[data-remove]"); // Declara variável local.
+    if (!btn) return; // Verifica condição.
+    const id = btn.closest(".order-card")?.dataset.id; // Declara variável local.
+    if (!id) return; // Verifica condição.
     try {
-      // Verifica condição lógica.
+      // Inicia execução protegida.
       if (btn.dataset.remove !== undefined) {
-        if (!confirm(`Excluir pedido #${id}?`)) return;
-        await api(`/api/pedidos/${id}`, { method: "DELETE" });
-      }
+        // Verifica condição lógica.
+        if (!confirm(`Excluir pedido #${id}?`)) return; // Verifica condição.
+        await api(`/api/pedidos/${id}`, { method: "DELETE" }); // Aguarda operação.
+      } // Fecha estrutura.
       // Trata alternativa lógica.
       else
         await api(`/api/pedidos/${id}/status`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ status: btn.dataset.next }),
-        });
-      // Executa operação assíncrona.
-      await carregar();
-      // Trata falha encontrada.
+          // Aguarda operação.
+          method: "PATCH", // Define method.
+          headers: { "Content-Type": "application/json" }, // Define headers.
+          body: JSON.stringify({ status: btn.dataset.next }), // Serializa JSON.
+        }); // Fecha estrutura.
+      await carregar(); // Executa operação assíncrona.
     } catch (err) {
-      alert(err.message);
-    }
-    // Finaliza estrutura atual.
-  });
-  // Seleciona elemento HTML.
-  document
-    .querySelector("#admin-search-field")
-    ?.addEventListener("input", renderizar);
-  // Seleciona elementos HTML.
-  document
-    .querySelectorAll('input[name="order-status-filter"]')
-    .forEach((e) => e.addEventListener("change", renderizar));
-  // Executa instrução definida.
-  carregar();
-  setInterval(carregar, 15000);
-  // Finaliza estrutura atual.
-});
+      // Trata falha encontrada.
+      alert(err.message); // Continua instrução.
+    } // Fecha estrutura.
+  }); // Finaliza estrutura atual.
+  document // Seleciona elemento HTML.
+    .querySelector("#admin-search-field") // Seleciona elemento.
+    ?.addEventListener("input", renderizar); // Registra evento.
+  document // Seleciona elementos HTML.
+    .querySelectorAll('input[name="order-status-filter"]') // Seleciona elemento.
+    .forEach((e) => e.addEventListener("change", renderizar)); // Registra evento.
+  carregar(); // Executa instrução definida.
+  setInterval(carregar, 15000); // Continua instrução.
+}); // Finaliza estrutura atual.

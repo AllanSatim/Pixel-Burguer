@@ -1,0 +1,191 @@
+<%- include("partials/head", {"titulo": "Check-in do Jogador — Pixel Burguer", "descricao": "Conecte sua mesa para fazer pedidos sem complicação na Pixel Burguer.", "escala": "1.0", "estilos": ["/css/style.css", "/css/tema-gamer.css", "/css/pixel-ui.css"], "icone": true, "classe": ""}) %>  <%# Inclui head. %>
+    <%- include("partials/skip-link") %>  <%# Cria ligação navegável. %>
+
+    <input<%# Define campo editável. %>
+      checked=""<%# Define checked. %>
+      class="auth-toggle-radios"<%# Define class. %>
+      id="auth-tab-client"<%# Define id. %>
+      name="auth-mode"<%# Define name. %>
+      type="radio"<%# Define type. %>
+    />  <%# Fecha marcação. %>
+    <input<%# Define campo editável. %>
+      class="auth-toggle-radios"<%# Define class. %>
+      id="auth-tab-admin"<%# Define id. %>
+      name="auth-mode"<%# Define name. %>
+      type="radio"<%# Define type. %>
+    />  <%# Fecha marcação. %>
+    <main class="auth-wrapper" id="conteudo-principal">  <%# Inicia conteúdo principal. %>
+      <div class="auth-card">  <%# Agrupa elementos visuais. %>
+        <%- include("partials/auth-header", {"tituloLink": "Voltar para a página inicial", "tituloAuth": "Portal Gamer", "subtitulo": "Selecione seu tipo de acesso para continuar"}) %>  <%# Inicia cabeçalho visual. %>
+
+        <nav aria-label="Tipo de Acesso" class="auth-nav-tabs">  <%# Define navegação principal. %>
+          <label<%# Identifica campo formulário. %>
+            class="auth-tab-btn"<%# Define class. %>
+            for="auth-tab-client"<%# Define for. %>
+            id="tab-label-client"<%# Define id. %>
+            title="Login de cliente sem senha"<%# Define title. %>
+          >  <%# Fecha marcação. %>
+            <i aria-hidden="true" class="fa-solid fa-gamepad"></i>  <%# Exibe ícone visual. %>
+            <span>Cliente na Mesa</span>  <%# Exibe texto auxiliar. %>
+          </label>  <%# Finaliza elemento atual. %>
+          <label<%# Identifica campo formulário. %>
+            class="auth-tab-btn"<%# Define class. %>
+            for="auth-tab-admin"<%# Define for. %>
+            id="tab-label-admin"<%# Define id. %>
+            title="Login de administrador com senha"<%# Define title. %>
+          >  <%# Fecha marcação. %>
+            <i aria-hidden="true" class="fa-solid fa-shield-halved"></i>  <%# Exibe ícone visual. %>
+            <span>Painel Admin</span>  <%# Exibe texto auxiliar. %>
+          </label>  <%# Finaliza elemento atual. %>
+        </nav>  <%# Encerra elemento HTML. %>
+
+        <section id="section-client-login">  <%# Inicia seção temática. %>
+          <div class="gamer-banner-notice">  <%# Agrupa elementos visuais. %>
+            <i aria-hidden="true" class="fa-solid fa-bolt"></i>  <%# Exibe ícone visual. %>
+            <div>  <%# Agrupa elementos visuais. %>
+              <strong>Acesso rápido sem senha!</strong>  <%# Destaca texto importante. %>
+              <span<%# Exibe texto auxiliar. %>
+                >Basta colocar seu nome e o número da sua mesa para abrir o<%# Exibe conteúdo. %>
+                cardápio e pedir.</span<%# Exibe conteúdo. %>
+              >  <%# Fecha marcação. %>
+            </div>  <%# Encerra elemento HTML. %>
+          </div>  <%# Encerra elemento HTML. %>
+          <form action="/auth/cliente" class="auth-form" method="post">  <%# Inicia formulário interativo. %>
+              <%- include("partials/csrf-field") %>  <%# Inclui csrf-field. %>
+            <div class="form-group">  <%# Agrupa elementos visuais. %>
+              <label class="form-label" for="client-name">  <%# Identifica campo formulário. %>
+                <span>Seu Nome ou Gamer Tag *</span>  <%# Exibe texto auxiliar. %>
+                <span class="label-badge">Player</span>  <%# Exibe texto auxiliar. %>
+              </label>  <%# Finaliza elemento atual. %>
+              <div class="input-icon-group">  <%# Agrupa elementos visuais. %>
+                <i aria-hidden="true" class="fa-solid fa-user-ninja"></i>  <%# Exibe ícone visual. %>
+                <input<%# Define campo editável. %>
+                  autocomplete="name"<%# Define autocomplete. %>
+                  class="form-input"<%# Define class. %>
+                  id="client-name"<%# Define id. %>
+                  name="cliente_nome"<%# Define name. %>
+                  placeholder="Ex: Vitor, Lucas, Gamer01..."<%# Define placeholder. %>
+                  required=""<%# Define required. %>
+                  type="text"<%# Define type. %>
+                />  <%# Fecha marcação. %>
+              </div>  <%# Encerra elemento HTML. %>
+            </div>  <%# Encerra elemento HTML. %>
+
+            <div class="form-group">  <%# Agrupa elementos visuais. %>
+              <label class="form-label" for="client-table">  <%# Identifica campo formulário. %>
+                <span>Número da sua Mesa ou Balcão *</span>  <%# Exibe texto auxiliar. %>
+                <span class="label-badge">Mesa</span>  <%# Exibe texto auxiliar. %>
+              </label>  <%# Finaliza elemento atual. %>
+              <div class="input-icon-group">  <%# Agrupa elementos visuais. %>
+                <i aria-hidden="true" class="fa-solid fa-chair"></i>  <%# Exibe ícone visual. %>
+                <input<%# Define campo editável. %>
+                  class="form-input"<%# Define class. %>
+                  id="client-table"<%# Define id. %>
+                  name="numero_mesa"<%# Define name. %>
+                  placeholder="Ex: Mesa 04 (ou Balcão 02)"<%# Define placeholder. %>
+                  required=""<%# Define required. %>
+                  type="text"<%# Define type. %>
+                />  <%# Fecha marcação. %>
+              </div>  <%# Encerra elemento HTML. %>
+            </div>  <%# Encerra elemento HTML. %>
+
+            <button<%# Adiciona botão interativo. %>
+              class="btn btn-gamer-cyan btn-block btn-lg"<%# Define class. %>
+              style="margin-top: 14px"<%# Define style. %>
+              type="submit"<%# Define type. %>
+            >  <%# Fecha marcação. %>
+              <i aria-hidden="true" class="fa-solid fa-gamepad"></i>  <%# Exibe ícone visual. %>
+              <span>Conectar na Mesa &amp; Abrir Cardápio</span>  <%# Exibe texto auxiliar. %>
+            </button>  <%# Encerra elemento HTML. %>
+          </form>  <%# Encerra elemento HTML. %>
+          <details style="margin-top:18px">  <%# Define details. %>
+            <summary style="cursor:pointer">Já tem cadastro? Entrar com a conta</summary>  <%# Define summary. %>
+            <form action="/auth/conta" class="auth-form" method="post" style="margin-top:12px">  <%# Define formulário. %>
+              <%- include("partials/csrf-field") %>  <%# Inclui csrf-field. %>
+              <label class="form-label" for="conta-email">E-mail</label>  <%# Identifica campo. %>
+              <input class="form-input" id="conta-email" name="email" type="email" maxlength="254" autocomplete="email" required>  <%# Define campo. %>
+              <label class="form-label" for="conta-senha">Senha</label>  <%# Identifica campo. %>
+              <input class="form-input" id="conta-senha" name="password" type="password" maxlength="512" autocomplete="current-password" required>  <%# Define campo. %>
+              <label class="form-label" for="conta-mesa">Mesa ou balcão</label>  <%# Identifica campo. %>
+              <input class="form-input" id="conta-mesa" name="numero_mesa" maxlength="25" required>  <%# Define campo. %>
+              <button class="btn btn-gamer-cyan btn-block btn-lg" type="submit">Entrar com minha conta</button>  <%# Cria botão. %>
+            </form>  <%# Fecha elemento. %>
+          </details>  <%# Fecha elemento. %>
+
+        </section>  <%# Encerra elemento HTML. %>
+
+        <section id="section-admin-login" style="display: none">  <%# Inicia seção temática. %>
+          <div class="admin-banner-notice">  <%# Agrupa elementos visuais. %>
+            <i aria-hidden="true" class="fa-solid fa-shield-halved"></i>  <%# Exibe ícone visual. %>
+            <div>  <%# Agrupa elementos visuais. %>
+              <strong>Acesso Restrito ao Administrador</strong>  <%# Destaca texto importante. %>
+              <span<%# Exibe texto auxiliar. %>
+                >Área restrita. Entre com seu usuário e senha de<%# Exibe conteúdo. %>
+                administrador.</span<%# Exibe conteúdo. %>
+              >  <%# Fecha marcação. %>
+            </div>  <%# Encerra elemento HTML. %>
+          </div>  <%# Encerra elemento HTML. %>
+          <form action="/auth/admin" class="auth-form" method="post">  <%# Inicia formulário interativo. %>
+              <%- include("partials/csrf-field") %>  <%# Inclui csrf-field. %>
+            <div class="form-group">  <%# Agrupa elementos visuais. %>
+              <label class="form-label" for="admin-user-input"<%# Identifica campo formulário. %>
+                >Usuário ou E-mail Admin</label<%# Exibe conteúdo. %>
+              >  <%# Fecha marcação. %>
+              <div class="input-icon-group">  <%# Agrupa elementos visuais. %>
+                <i aria-hidden="true" class="fa-solid fa-user-shield"></i>  <%# Exibe ícone visual. %>
+                <input<%# Define campo editável. %>
+                  class="form-input"<%# Define class. %>
+                  id="admin-user-input"<%# Define id. %>
+                  name="admin_user"<%# Define name. %>
+                  required=""<%# Define required. %>
+                  type="text"<%# Define type. %>
+                  value="admin"<%# Define value. %>
+                />  <%# Fecha marcação. %>
+              </div>  <%# Encerra elemento HTML. %>
+            </div>  <%# Encerra elemento HTML. %>
+
+            <div class="form-group">  <%# Agrupa elementos visuais. %>
+              <label class="form-label" for="admin-pass-input">  <%# Identifica campo formulário. %>
+                <span>Senha do Administrador *</span>  <%# Exibe texto auxiliar. %>
+                <span class="label-badge badge-lock"<%# Exibe texto auxiliar. %>
+                  ><i class="fa-solid fa-lock"></i> Requer Senha</span<%# Exibe conteúdo. %>
+                >  <%# Fecha marcação. %>
+              </label>  <%# Finaliza elemento atual. %>
+              <div class="input-icon-group">  <%# Agrupa elementos visuais. %>
+                <i aria-hidden="true" class="fa-solid fa-key"></i>  <%# Exibe ícone visual. %>
+                <input<%# Define campo editável. %>
+                  class="form-input"<%# Define class. %>
+                  id="admin-pass-input"<%# Define id. %>
+                  name="admin_password"<%# Define name. %>
+                  placeholder="Digite sua senha..."<%# Define placeholder. %>
+                  required=""<%# Define required. %>
+                  type="password"<%# Define type. %>
+                />  <%# Fecha marcação. %>
+              <div style="display:flex; justify-content:flex-end; margin-top:8px; margin-bottom:4px;">  <%# Agrupa conteúdo. %>
+                <a href="/recuperar-senha" style="font-size:12px; color:#b9a2ff; text-decoration:none; font-weight:600;">  <%# Cria link. %>
+                  Esqueceu sua senha?<%# Exibe conteúdo. %>
+                </a>  <%# Fecha elemento. %>
+              </div>  <%# Fecha elemento. %>
+              </div>  <%# Encerra elemento HTML. %>
+            </div>  <%# Encerra elemento HTML. %>
+
+            <button<%# Adiciona botão interativo. %>
+              class="btn btn-gamer-purple btn-block btn-lg"<%# Define class. %>
+              style="margin-top: 14px"<%# Define style. %>
+              type="submit"<%# Define type. %>
+            >  <%# Fecha marcação. %>
+              <i aria-hidden="true" class="fa-solid fa-unlock-keyhole"></i>  <%# Exibe ícone visual. %>
+              <span>Entrar no Painel Admin</span>  <%# Exibe texto auxiliar. %>
+            </button>  <%# Encerra elemento HTML. %>
+          </form>  <%# Encerra elemento HTML. %>
+        </section>  <%# Encerra elemento HTML. %>
+      </div>  <%# Encerra elemento HTML. %>
+
+      <div class="auth-back-home">  <%# Agrupa elementos visuais. %>
+        <a class="auth-back-link" href="/">  <%# Cria ligação navegável. %>
+          <i aria-hidden="true" class="fa-solid fa-arrow-left"></i>  <%# Exibe ícone visual. %>
+          <span>Voltar para o Salão Principal</span>  <%# Exibe texto auxiliar. %>
+        </a>  <%# Encerra elemento HTML. %>
+      </div>  <%# Encerra elemento HTML. %>
+    </main>  <%# Encerra elemento HTML. %>
+    <%- include("partials/footer", {"scripts": ["/js/comum.js", "/js/login.js"]}) %>  <%# Inclui footer. %>

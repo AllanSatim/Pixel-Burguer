@@ -1,182 +1,121 @@
-// Registra evento interativo.
 document.addEventListener("DOMContentLoaded", () => {
-  // Seleciona elemento HTML.
-  const formulario = document.querySelector(".contato-form-card form");
-
-  // Verifica condição lógica.
-  if (!formulario) {
-    // Registra falha técnica.
-    console.error("Formulário de contato não encontrado.");
-    // Retorna resultado calculado.
-    return;
-    // Encerra bloco atual.
-  }
-
-  // Seleciona elemento HTML.
-  const campoNome = document.querySelector("#contact-name");
-  // Seleciona elemento HTML.
-  const campoEmail = document.querySelector("#contact-email");
-  // Seleciona elemento HTML.
-  const campoTelefone = document.querySelector("#contact-phone");
-  // Seleciona elemento HTML.
-  const campoAssunto = document.querySelector("#contact-subject");
-  // Seleciona elemento HTML.
-  const campoMensagem = document.querySelector("#contact-message");
-
-  // Verifica condição lógica.
-  if (campoTelefone) {
-    // Registra evento interativo.
-    campoTelefone.addEventListener("input", () => {
-      // Consulta valor informado.
-      let telefone = campoTelefone.value.replace(/\D/g, "");
-
-      // Atualiza valor existente.
-      telefone = telefone.substring(0, 11);
-
-      // Verifica condição lógica.
-      if (telefone.length > 10) {
-        // Atualiza valor existente.
-        telefone = telefone.replace(
-          // Executa instrução definida.
-          /^(\d{2})(\d{5})(\d{4})$/,
-          // Define conteúdo textual.
-          "($1) $2-$3",
-          // Finaliza estrutura atual.
-        );
-        // Trata alternativa lógica.
-      } else if (telefone.length > 6) {
-        // Atualiza valor existente.
-        telefone = telefone.replace(
-          // Executa instrução definida.
-          /^(\d{2})(\d{4})(\d{0,4})$/,
-          // Define conteúdo textual.
-          "($1) $2-$3",
-          // Finaliza estrutura atual.
-        );
-        // Trata alternativa lógica.
-      } else if (telefone.length > 2) {
-        // Atualiza valor existente.
-        telefone = telefone.replace(
-          // Executa instrução definida.
-          /^(\d{2})(\d{0,5})$/,
-          // Define conteúdo textual.
-          "($1) $2",
-          // Finaliza estrutura atual.
-        );
-        // Encerra bloco atual.
-      }
-
-      // Consulta valor informado.
-      campoTelefone.value = telefone;
-      // Finaliza estrutura atual.
-    });
-    // Encerra bloco atual.
-  }
-
   // Registra evento interativo.
+  const formulario = document.querySelector(".contato-form-card form"); // Seleciona elemento HTML.
+
+  if (!formulario) {
+    // Verifica condição lógica.
+    console.error("Formulário de contato não encontrado."); // Registra falha técnica.
+    return; // Retorna resultado calculado.
+  } // Encerra bloco atual.
+
+  const campoNome = document.querySelector("#contact-name"); // Seleciona elemento HTML.
+  const campoEmail = document.querySelector("#contact-email"); // Seleciona elemento HTML.
+  const campoTelefone = document.querySelector("#contact-phone"); // Seleciona elemento HTML.
+  const campoAssunto = document.querySelector("#contact-subject"); // Seleciona elemento HTML.
+  const campoMensagem = document.querySelector("#contact-message"); // Seleciona elemento HTML.
+
+  if (campoTelefone) {
+    // Verifica condição lógica.
+    campoTelefone.addEventListener("input", () => {
+      // Registra evento interativo.
+      let telefone = campoTelefone.value.replace(/\D/g, ""); // Consulta valor informado.
+
+      telefone = telefone.substring(0, 11); // Atualiza valor existente.
+
+      if (telefone.length > 10) {
+        // Verifica condição lógica.
+        telefone = telefone.replace(
+          // Atualiza valor existente.
+          /^(\d{2})(\d{5})(\d{4})$/, // Executa instrução definida.
+          "($1) $2-$3", // Define conteúdo textual.
+        ); // Finaliza estrutura atual.
+      } else if (telefone.length > 6) {
+        // Trata alternativa lógica.
+        telefone = telefone.replace(
+          // Atualiza valor existente.
+          /^(\d{2})(\d{4})(\d{0,4})$/, // Executa instrução definida.
+          "($1) $2-$3", // Define conteúdo textual.
+        ); // Finaliza estrutura atual.
+      } else if (telefone.length > 2) {
+        // Trata alternativa lógica.
+        telefone = telefone.replace(
+          // Atualiza valor existente.
+          /^(\d{2})(\d{0,5})$/, // Executa instrução definida.
+          "($1) $2", // Define conteúdo textual.
+        ); // Finaliza estrutura atual.
+      } // Encerra bloco atual.
+
+      campoTelefone.value = telefone; // Consulta valor informado.
+    }); // Finaliza estrutura atual.
+  } // Encerra bloco atual.
+
   formulario.addEventListener("submit", async (evento) => {
-    // Executa instrução definida.
-    evento.preventDefault();
+    // Registra evento interativo.
+    evento.preventDefault(); // Executa instrução definida.
 
-    // Consulta valor informado.
-    const nome = campoNome.value.trim();
-    // Consulta valor informado.
-    const email = campoEmail.value.trim();
-    // Consulta valor informado.
-    const telefone = campoTelefone.value.trim();
-    // Consulta valor informado.
-    const assunto = campoAssunto.value;
-    // Consulta valor informado.
-    const mensagem = campoMensagem.value.trim();
+    const nome = campoNome.value.trim(); // Consulta valor informado.
+    const email = campoEmail.value.trim(); // Consulta valor informado.
+    const telefone = campoTelefone.value.trim(); // Consulta valor informado.
+    const assunto = campoAssunto.value; // Consulta valor informado.
+    const mensagem = campoMensagem.value.trim(); // Consulta valor informado.
 
-    // Verifica condição lógica.
     if (!nome || !email || !mensagem) {
-      // Executa instrução definida.
-      alert("Preencha todos os campos obrigatórios.");
-      // Retorna resultado calculado.
-      return;
-      // Encerra bloco atual.
-    }
+      // Verifica condição lógica.
+      alert("Preencha todos os campos obrigatórios."); // Executa instrução definida.
+      return; // Retorna resultado calculado.
+    } // Encerra bloco atual.
 
-    // Verifica condição lógica.
     if (!campoEmail.checkValidity()) {
-      // Executa instrução definida.
-      alert("Informe um endereço de e-mail válido.");
-      // Executa instrução definida.
-      campoEmail.focus();
-      // Retorna resultado calculado.
-      return;
-      // Encerra bloco atual.
-    }
+      // Verifica condição lógica.
+      alert("Informe um endereço de e-mail válido."); // Executa instrução definida.
+      campoEmail.focus(); // Executa instrução definida.
+      return; // Retorna resultado calculado.
+    } // Encerra bloco atual.
 
-    // Verifica condição lógica.
     if (telefone) {
-      // Declara variável local.
-      const numerosTelefone = telefone.replace(/\D/g, "");
-
       // Verifica condição lógica.
+      const numerosTelefone = telefone.replace(/\D/g, ""); // Declara variável local.
+
       if (numerosTelefone.length !== 10 && numerosTelefone.length !== 11) {
-        // Executa instrução definida.
-        alert("Informe um telefone válido com DDD.");
-        // Executa instrução definida.
-        campoTelefone.focus();
-        // Retorna resultado calculado.
-        return;
-        // Encerra bloco atual.
-      }
-      // Encerra bloco atual.
-    }
+        // Verifica condição lógica.
+        alert("Informe um telefone válido com DDD."); // Executa instrução definida.
+        campoTelefone.focus(); // Executa instrução definida.
+        return; // Retorna resultado calculado.
+      } // Encerra bloco atual.
+    } // Encerra bloco atual.
 
-    // Declara variável local.
     const mensagemEnviada = {
-      // Define propriedade interna.
-      nome: nome,
-      // Define propriedade interna.
-      email: email,
-      // Define propriedade interna.
-      telefone: telefone,
-      // Define propriedade interna.
-      assunto: assunto,
-      // Define propriedade interna.
-      mensagem: mensagem,
-      // Define propriedade interna.
-      data: new Date().toLocaleString("pt-BR"),
-      // Encerra bloco atual.
-    };
+      // Declara variável local.
+      nome: nome, // Define propriedade interna.
+      email: email, // Define propriedade interna.
+      telefone: telefone, // Define propriedade interna.
+      assunto: assunto, // Define propriedade interna.
+      mensagem: mensagem, // Define propriedade interna.
+      data: new Date().toLocaleString("pt-BR"), // Define propriedade interna.
+    }; // Encerra bloco atual.
 
-    // Inicia execução protegida.
     try {
-      // Envia requisição HTTP.
-      const resposta = await fetch("/api/contato", {
-        // Define propriedade interna.
-        method: "POST",
-        // Define propriedade interna.
-        headers: { "Content-Type": "application/json" },
-        // Converte dados JSON.
-        body: JSON.stringify(mensagemEnviada),
-        // Finaliza estrutura atual.
-      });
-      // Converte dados JSON.
-      const dados = await resposta.json();
-      // Verifica condição lógica.
+      // Inicia execução protegida.
+      const resposta = await pixelFetch("/api/contato", {
+        // Envia requisição HTTP.
+        method: "POST", // Define propriedade interna.
+        headers: { "Content-Type": "application/json" }, // Define propriedade interna.
+        body: JSON.stringify(mensagemEnviada), // Converte dados JSON.
+      }); // Finaliza estrutura atual.
+      const dados = await resposta.json(); // Converte dados JSON.
       if (!resposta.ok)
-        throw new Error(dados.erro || "Não foi possível enviar a mensagem.");
-      // Executa instrução definida.
+        // Verifica condição lógica.
+        throw new Error(dados.erro || "Não foi possível enviar a mensagem."); // Lança erro.
       alert(
-        "Mensagem registrada no servidor de demonstração! Não há envio de e-mail configurado.",
-      );
-      // Trata falha encontrada.
+        // Executa instrução definida.
+        "Mensagem registrada no servidor de demonstração! Não há envio de e-mail configurado.", // Define texto.
+      ); // Fecha estrutura.
     } catch (erro) {
-      // Executa instrução definida.
-      alert(erro.message);
-      // Retorna resultado calculado.
-      return;
-      // Encerra bloco atual.
-    }
+      // Trata falha encontrada.
+      alert(erro.message); // Executa instrução definida.
+      return; // Retorna resultado calculado.
+    } // Encerra bloco atual.
 
-    // Executa instrução definida.
-    formulario.reset();
-    // Finaliza estrutura atual.
-  });
-  // Finaliza estrutura atual.
-});
+    formulario.reset(); // Executa instrução definida.
+  }); // Finaliza estrutura atual.
+}); // Finaliza estrutura atual.

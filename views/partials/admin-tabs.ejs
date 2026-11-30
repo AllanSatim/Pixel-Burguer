@@ -1,0 +1,21 @@
+<nav aria-label="Seções Administrativas" class="admin-view-tabs">  <%# Define navegação. %>
+            <a class="admin-tab-btn<%= pagina === "admin" ? " active" : "" %>" href="/admin"<%# Cria link. %>
+              <% if (pagina === "admin") { %> aria-current="page"<% } %>><span aria-hidden="true" class="pixel-icon icon-pedidos"></span<%# Verifica condição. %>
+              ><span>Fila de Pedidos</span></a<%# Exibe conteúdo. %>
+            >  <%# Fecha marcação. %>
+            <a class="admin-tab-btn<%= pagina === "financeiro" ? " active" : "" %>" href="/financeiro"<%# Cria link. %>
+              <% if (pagina === "financeiro") { %> aria-current="page"<% } %>><span<%# Verifica condição. %>
+                aria-hidden="true"<%# Define aria-hidden. %>
+                class="pixel-icon icon-financeiro"<%# Define class. %>
+              ></span<%# Exibe conteúdo. %>
+              ><span>Financeiro</span></a<%# Exibe conteúdo. %>
+            >  <%# Fecha marcação. %>
+            <a class="admin-tab-btn<%= pagina === "historico" ? " active" : "" %>" href="/historico"<%# Cria link. %>
+              <% if (pagina === "historico") { %> aria-current="page"<% } %>><span aria-hidden="true" class="pixel-icon icon-historico"></span<%# Verifica condição. %>
+              ><span>Histórico</span></a<%# Exibe conteúdo. %>
+            >  <%# Fecha marcação. %>
+            <a class="admin-tab-btn<%= pagina === "estoque" ? " active" : "" %>" href="/estoque"<%# Cria link. %>
+              <% if (pagina === "estoque") { %> aria-current="page"<% } %>><span aria-hidden="true" class="pixel-icon icon-estoque"></span<%# Verifica condição. %>
+              ><span>Controle de Estoque</span></a<%# Exibe conteúdo. %>
+            >  <%# Fecha marcação. %>
+          </nav>  <%# Fecha elemento. %>

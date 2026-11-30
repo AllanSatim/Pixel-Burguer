@@ -1,88 +1,102 @@
-/* Pix demonstrativo, integrado ao tema atual do checkout. */
 .pix-dialog h2 {
-  color: var(--neon-cyan);
-  margin: 0 0 8px;
-  font-size: 23px;
+  /* Estiliza seletor. */
+  color: var(--neon-cyan); /* Define cor. */
+  margin: 0 0 8px; /* Define margem. */
+  font-size: 23px; /* Dimensiona texto. */
 }
 .pix-dialog p {
-  color: var(--text-muted);
-  font-size: 15px;
-  margin: 8px 0;
+  /* Estiliza seletor. */
+  color: var(--text-muted); /* Define cor. */
+  font-size: 15px; /* Dimensiona texto. */
+  margin: 8px 0; /* Define margem. */
 }
 .pix-layout {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
-  margin-top: 14px;
+  /* Estiliza seletor. */
+  display: flex; /* Define exibição. */
+  align-items: center; /* Alinha elementos. */
+  gap: 18px; /* Define espaçamento. */
+  flex-wrap: wrap; /* Define flex-wrap. */
+  margin-top: 14px; /* Define margin-top. */
 }
 .pix-qr {
-  display: block;
-  width: 148px;
-  height: 148px;
-  object-fit: contain;
-  background: white;
-  border-radius: 8px;
-  padding: 6px;
-  image-rendering: pixelated;
+  /* Estiliza seletor. */
+  display: block; /* Define exibição. */
+  width: 148px; /* Define largura. */
+  height: 148px; /* Define altura. */
+  object-fit: contain; /* Define object-fit. */
+  background: white; /* Define fundo. */
+  border-radius: 8px; /* Arredonda bordas. */
+  padding: 6px; /* Define espaçamento interno. */
+  image-rendering: pixelated; /* Define image-rendering. */
 }
 .pix-data {
-  display: grid;
-  gap: 8px;
-  min-width: 0;
-  flex: 1;
+  /* Estiliza seletor. */
+  display: grid; /* Define exibição. */
+  gap: 8px; /* Define espaçamento. */
+  min-width: 0; /* Define min-width. */
+  flex: 1; /* Define flex. */
 }
 .pix-data strong {
-  font-size: 22px;
-  color: var(--neon-green);
+  /* Estiliza seletor. */
+  font-size: 22px; /* Dimensiona texto. */
+  color: var(--neon-green); /* Define cor. */
 }
 .pix-key {
-  color: var(--text-main);
-  overflow-wrap: anywhere;
-  font-size: 16px;
-  background: var(--bg-input);
-  border: 1px solid var(--border-light);
-  padding: 9px;
-  border-radius: 6px;
+  /* Estiliza seletor. */
+  color: var(--text-main); /* Define cor. */
+  overflow-wrap: anywhere; /* Define overflow-wrap. */
+  font-size: 16px; /* Dimensiona texto. */
+  background: var(--bg-input); /* Define fundo. */
+  border: 1px solid var(--border-light); /* Define border. */
+  padding: 9px; /* Define espaçamento interno. */
+  border-radius: 6px; /* Arredonda bordas. */
 }
 .pix-dialog {
-  max-width: 510px;
-  width: calc(100% - 24px);
-  max-height: 90vh;
-  overflow: auto;
-  margin: auto;
-  background: var(--bg-card);
-  color: var(--text-main);
-  border: 1px solid var(--neon-cyan);
-  border-radius: 14px;
-  padding: 24px;
-  box-shadow: 0 16px 50px #0009;
+  /* Estiliza seletor. */
+  max-width: 510px; /* Define max-width. */
+  width: calc(100% - 24px); /* Define largura. */
+  max-height: 90vh; /* Define max-height. */
+  overflow: auto; /* Controla transbordamento. */
+  margin: auto; /* Define margem. */
+  background: var(--bg-card); /* Define fundo. */
+  color: var(--text-main); /* Define cor. */
+  border: 1px solid var(--neon-cyan); /* Define border. */
+  border-radius: 14px; /* Arredonda bordas. */
+  padding: 24px; /* Define espaçamento interno. */
+  box-shadow: 0 16px 50px #0009; /* Define sombra. */
 }
 .pix-dialog::backdrop {
-  background: #000c;
+  /* Estiliza seletor. */
+  background: #000c; /* Define fundo. */
 }
 .pix-dialog .pix-qr {
-  width: 180px;
-  height: 180px;
-  margin: 0 auto;
+  /* Estiliza seletor. */
+  width: 180px; /* Define largura. */
+  height: 180px; /* Define altura. */
+  margin: 0 auto; /* Define margem. */
 }
 .pix-dialog .pix-layout {
-  justify-content: center;
+  /* Estiliza seletor. */
+  justify-content: center; /* Distribui elementos. */
 }
 .pix-dialog .pix-data {
-  min-width: 180px;
+  /* Estiliza seletor. */
+  min-width: 180px; /* Define min-width. */
 }
 .pix-dialog-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 18px;
+  /* Estiliza seletor. */
+  display: flex; /* Define exibição. */
+  flex-wrap: wrap; /* Define flex-wrap. */
+  gap: 10px; /* Define espaçamento. */
+  margin-top: 18px; /* Define margin-top. */
 }
 .pix-copy-status {
-  min-height: 18px;
-  color: var(--neon-green) !important;
-  font-size: 13px !important;
+  /* Estiliza seletor. */
+  min-height: 18px; /* Define min-height. */
+  color: var(--neon-green) !important; /* Define cor. */
+  font-size: 13px !important; /* Dimensiona texto. */
 }
 .pix-dialog:focus {
-  outline: none;
+  /* Estiliza seletor. */
+  outline: none; /* Define outline. */
 }

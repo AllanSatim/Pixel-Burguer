@@ -1,0 +1,56 @@
+<%- include("partials/head", {"titulo": "Recuperação de Senha — Pixel Burguer", "descricao": "", "escala": "1", "estilos": ["/css/style.css", "/css/tema-gamer.css", "/css/pixel-ui.css"], "icone": true, "classe": ""}) %>  <%# Inclui head. %>
+  <main class="auth-wrapper" id="conteudo-principal">  <%# Define conteúdo principal. %>
+    <div class="auth-card-recovery">  <%# Agrupa conteúdo. %>
+      <%- include("partials/auth-header", {"tituloLink": "Página inicial", "tituloAuth": "Central de Recuperação", "subtitulo": "Recupere o acesso administrativo do Pixel Burguer através do procedimento interno de segurança."}) %>  <%# Inclui auth-header. %>
+
+      <div class="auth-alert-area">  <%# Agrupa conteúdo. %>
+        <div class="alert-box alert-success" role="status">  <%# Agrupa conteúdo. %>
+          <span>  <%# Exibe texto. %>
+            A recuperação será realizada neste sistema.<%# Exibe conteúdo. %>
+            Informe um dos e-mails autorizados para iniciar a recuperação.<%# Exibe conteúdo. %>
+          </span>  <%# Fecha elemento. %>
+        </div>  <%# Fecha elemento. %>
+      </div>  <%# Fecha elemento. %>
+
+      <form<%# Define formulário. %>
+        action="/auth/recuperar-senha"<%# Define action. %>
+        method="post"<%# Define method. %>
+        class="auth-form"<%# Define class. %>
+      >  <%# Fecha marcação. %>
+              <%- include("partials/csrf-field") %>  <%# Inclui csrf-field. %>
+        <div class="form-group">  <%# Agrupa conteúdo. %>
+          <label class="form-label" for="email-recuperacao">  <%# Identifica campo. %>
+            E-mail autorizado<%# Exibe conteúdo. %>
+          </label>  <%# Fecha elemento. %>
+
+          <div class="input-icon-group">  <%# Agrupa conteúdo. %>
+            <input<%# Define campo. %>
+              class="form-input"<%# Define class. %>
+              id="email-recuperacao"<%# Define id. %>
+              name="email"<%# Define name. %>
+              type="email"<%# Define type. %>
+              placeholder="Digite seu e-mail autorizado"<%# Define placeholder. %>
+              autocomplete="email"<%# Define autocomplete. %>
+              maxlength="254"<%# Define maxlength. %>
+              required<%# Exibe conteúdo. %>
+            >  <%# Fecha marcação. %>
+          </div>  <%# Fecha elemento. %>
+        </div>  <%# Fecha elemento. %>
+
+        <button<%# Cria botão. %>
+          class="btn btn-primary btn-block btn-lg"<%# Define class. %>
+          style="margin-top: 10px"<%# Define style. %>
+          type="submit"<%# Define type. %>
+        >  <%# Fecha marcação. %>
+          Solicitar recuperação<%# Exibe conteúdo. %>
+        </button>  <%# Fecha elemento. %>
+      </form>  <%# Fecha elemento. %>
+
+      <footer class="auth-footer">  <%# Define rodapé. %>
+        <a class="btn-back-login" href="/login">  <%# Cria link. %>
+          Voltar ao login<%# Exibe conteúdo. %>
+        </a>  <%# Fecha elemento. %>
+      </footer>  <%# Fecha elemento. %>
+    </div>  <%# Fecha elemento. %>
+  </main>  <%# Fecha elemento. %>
+    <%- include("partials/footer", {"scripts": ["/js/comum.js"]}) %>  <%# Inclui footer. %>

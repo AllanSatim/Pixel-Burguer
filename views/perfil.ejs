@@ -1,0 +1,91 @@
+<%- include("partials/head", {"titulo": "Meu Perfil — Pixel Burguer", "descricao": "Consulte os dados da sua mesa, seu carrinho e os últimos pedidos na Pixel Burguer.", "escala": "1.0", "estilos": ["/css/style.css", "/css/tema-gamer.css", "/css/pixel-ui.css"], "icone": true, "classe": ""}) %>  <%# Inclui head. %>
+    <%- include("partials/skip-link") %>  <%# Cria ligação navegável. %>
+    <div class="app-layout">  <%# Agrupa elementos visuais. %>
+      <%- include("partials/sidebar-cliente", { pagina }) %>  <%# Define barra lateral. %>
+      <div class="main-content">  <%# Agrupa elementos visuais. %>
+        <%- include("partials/top-header", { pagina }) %>  <%# Inicia cabeçalho visual. %>
+        <main class="page-container profile-page" id="conteudo-principal">  <%# Inicia conteúdo principal. %>
+          <header class="profile-page-heading">  <%# Inicia cabeçalho visual. %>
+            <span class="profile-kicker">PIXEL BURGUER · PLAYER</span>  <%# Exibe texto auxiliar. %>
+            <h1>Meu Perfil</h1>  <%# Exibe título principal. %>
+            <p>  <%# Exibe parágrafo informativo. %>
+              Seus dados da mesa, seu pedido atual e seu histórico em um só<%# Exibe conteúdo. %>
+              lugar.<%# Exibe conteúdo. %>
+            </p>  <%# Fecha elemento. %>
+          </header>  <%# Encerra elemento HTML. %>
+          <section aria-label="Informações do perfil" class="profile-panel">  <%# Inicia seção temática. %>
+            <div class="profile-identity">  <%# Agrupa elementos visuais. %>
+              <div aria-hidden="true" class="profile-avatar">  <%# Agrupa elementos visuais. %>
+                <i class="fa-solid fa-user-astronaut"></i>  <%# Exibe ícone visual. %>
+              </div>  <%# Encerra elemento HTML. %>
+              <div class="profile-identity-copy">  <%# Agrupa elementos visuais. %>
+                <span class="profile-label">Conta temporária</span>  <%# Exibe texto auxiliar. %>
+                <h2 id="profile-name">Carregando perfil...</h2>  <%# Exibe título secundário. %>
+                <p id="profile-table"></p>  <%# Exibe parágrafo informativo. %>
+                <span class="profile-id" id="profile-id"></span>  <%# Exibe texto auxiliar. %>
+              </div>  <%# Encerra elemento HTML. %>
+            </div>  <%# Encerra elemento HTML. %>
+            <div class="profile-guest" hidden="" id="profile-guest">  <%# Agrupa elementos visuais. %>
+              <p>Você ainda não iniciou uma sessão nesta mesa.</p>  <%# Exibe parágrafo informativo. %>
+              <a class="btn btn-primary" href="/login">  <%# Cria ligação navegável. %>
+                <i aria-hidden="true" class="fa-solid fa-gamepad"></i>  <%# Exibe ícone visual. %>
+                <span>Conectar na mesa</span>  <%# Exibe texto auxiliar. %>
+              </a>  <%# Encerra elemento HTML. %>
+            </div>  <%# Encerra elemento HTML. %>
+          </section>  <%# Encerra elemento HTML. %>
+          <div class="profile-content" id="profile-content">  <%# Agrupa elementos visuais. %>
+            <section<%# Inicia seção temática. %>
+              aria-labelledby="profile-current-title"<%# Define aria-labelledby. %>
+              class="profile-section"<%# Define class. %>
+            >  <%# Fecha marcação. %>
+              <div class="profile-section-heading">  <%# Agrupa elementos visuais. %>
+                <span aria-hidden="true" class="profile-section-icon"<%# Exibe texto auxiliar. %>
+                  ><i class="fa-solid fa-bag-shopping"></i<%# Exibe conteúdo. %>
+                ></span>  <%# Exibe conteúdo. %>
+                <div>  <%# Agrupa elementos visuais. %>
+                  <h2 id="profile-current-title">No carrinho agora</h2>  <%# Exibe título secundário. %>
+                  <p>Itens que você ainda não enviou para a comanda.</p>  <%# Exibe parágrafo informativo. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </div>  <%# Encerra elemento HTML. %>
+              <div class="profile-order-list" id="profile-current-order"></div>  <%# Agrupa elementos visuais. %>
+              <a class="profile-section-link" href="/pedido">  <%# Cria ligação navegável. %>
+                Ver minha comanda<%# Exibe conteúdo. %>
+                <i aria-hidden="true" class="fa-solid fa-arrow-right"></i>  <%# Exibe ícone. %>
+              </a>  <%# Encerra elemento HTML. %>
+            </section>  <%# Encerra elemento HTML. %>
+            <section<%# Inicia seção temática. %>
+              aria-labelledby="profile-history-title"<%# Define aria-labelledby. %>
+              class="profile-section"<%# Define class. %>
+            >  <%# Fecha marcação. %>
+              <div class="profile-section-heading">  <%# Agrupa elementos visuais. %>
+                <span aria-hidden="true" class="profile-section-icon"<%# Exibe texto auxiliar. %>
+                  ><i class="fa-solid fa-clock-rotate-left"></i<%# Exibe conteúdo. %>
+                ></span>  <%# Exibe conteúdo. %>
+                <div>  <%# Agrupa elementos visuais. %>
+                  <h2 id="profile-history-title">Últimos pedidos</h2>  <%# Exibe título secundário. %>
+                  <p>Seus três pedidos finalizados mais recentes nesta mesa.</p>  <%# Exibe parágrafo informativo. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </div>  <%# Encerra elemento HTML. %>
+              <div<%# Agrupa elementos visuais. %>
+                class="profile-order-history"<%# Define class. %>
+                id="profile-order-history"<%# Define id. %>
+              ></div>  <%# Exibe conteúdo. %>
+            </section>  <%# Encerra elemento HTML. %>
+          </div>  <%# Encerra elemento HTML. %>
+          <div class="profile-actions">  <%# Agrupa elementos visuais. %>
+            <a class="btn btn-outline" href="/cardapio">  <%# Cria ligação navegável. %>
+              <i aria-hidden="true" class="fa-solid fa-burger"></i>  <%# Exibe ícone visual. %>
+              <span>Voltar ao cardápio</span>  <%# Exibe texto auxiliar. %>
+            </a>  <%# Encerra elemento HTML. %>
+            <button class="profile-logout" id="profile-logout" type="button">  <%# Adiciona botão interativo. %>
+              <i<%# Exibe ícone visual. %>
+                aria-hidden="true"<%# Define aria-hidden. %>
+                class="fa-solid fa-arrow-right-from-bracket"<%# Define class. %>
+              ></i>  <%# Exibe conteúdo. %>
+              Sair da conta<%# Exibe conteúdo. %>
+            </button>  <%# Encerra elemento HTML. %>
+          </div>  <%# Encerra elemento HTML. %>
+        </main>  <%# Encerra elemento HTML. %>
+      </div>  <%# Encerra elemento HTML. %>
+    </div>  <%# Encerra elemento HTML. %>
+    <%- include("partials/footer", {"scripts": ["/js/comum.js", "/js/perfil.js"]}) %>  <%# Inclui footer. %>

@@ -1,0 +1,160 @@
+<%- include("partials/head", {"titulo": "Dashboard Financeira — Pixel Burguer", "descricao": "", "escala": "1", "estilos": ["/css/style.css", "/css/financeiro.css", "/css/pixel-ui.css"], "icone": true, "classe": "pixel-admin"}) %>  <%# Inclui head. %>
+    <%- include("partials/skip-link") %>  <%# Inclui skip-link. %>
+    <div class="app-layout">  <%# Agrupa conteúdo. %>
+      <%- include("partials/sidebar-admin", { pagina }) %>  <%# Inclui sidebar-admin. %>
+      <div class="main-content">  <%# Agrupa conteúdo. %>
+        <main<%# Define conteúdo principal. %>
+          id="conteudo-principal"<%# Define id. %>
+          class="page-container fin-page"<%# Define class. %>
+          style="padding-top: 28px"<%# Define style. %>
+        >  <%# Fecha marcação. %>
+          <header class="fin-head">  <%# Define cabeçalho. %>
+            <div>  <%# Agrupa conteúdo. %>
+              <h1>Dashboard Financeira</h1>  <%# Exibe título. %>
+              <p>  <%# Exibe parágrafo. %>
+                <i<%# Exibe ícone. %>
+                  aria-hidden="true"<%# Define aria-hidden. %>
+                  class="fa-solid fa-gamepad"<%# Define class. %>
+                  style="color: var(--neon-cyan)"<%# Define style. %>
+                ></i>  <%# Exibe conteúdo. %>
+                <span<%# Exibe texto. %>
+                  >Controle de vendas, despesas e resultados da<%# Exibe conteúdo. %>
+                  hamburgueria.</span<%# Exibe conteúdo. %>
+                >  <%# Fecha marcação. %>
+              </p>  <%# Fecha elemento. %>
+            </div>  <%# Fecha elemento. %>
+            <div class="fin-controls">  <%# Agrupa conteúdo. %>
+              <label for="fin-date"<%# Identifica campo. %>
+                >Data de referência<input id="fin-date" type="date" /></label<%# Exibe conteúdo. %>
+              ><button type="button" class="btn btn-secondary" id="fin-refresh">  <%# Exibe conteúdo. %>
+                <i class="fa-solid fa-rotate" aria-hidden="true"></i> Atualizar<%# Exibe ícone. %>
+              </button>  <%# Fecha elemento. %>
+            </div>  <%# Fecha elemento. %>
+          </header>  <%# Fecha elemento. %>
+          <%- include("partials/admin-tabs", { pagina }) %>  <%# Inclui admin-tabs. %>
+          <p class="fin-notice" id="fin-mode">  <%# Exibe parágrafo. %>
+            Consultando a API financeira...<%# Exibe conteúdo. %>
+          </p>  <%# Fecha elemento. %>
+          <p id="fin-error" class="fin-error" role="alert" hidden></p>  <%# Exibe parágrafo. %>
+          <div id="fin-summary" class="fin-summary" hidden>  <%# Agrupa conteúdo. %>
+            <section<%# Organiza seção. %>
+              aria-label="Resumo por período"<%# Define aria-label. %>
+              class="fin-periods"<%# Define class. %>
+              id="fin-periods"<%# Define id. %>
+            ></section>  <%# Exibe conteúdo. %>
+            <div class="fin-detail-heading">  <%# Agrupa conteúdo. %>
+              <h2 id="fin-selected">Detalhes do dia</h2>  <%# Exibe subtítulo. %>
+              <span class="fin-muted" id="fin-range"></span>  <%# Exibe texto. %>
+            </div>  <%# Fecha elemento. %>
+            <section<%# Organiza seção. %>
+              class="fin-kpis"<%# Define class. %>
+              aria-label="Indicadores financeiros"<%# Define aria-label. %>
+              id="fin-kpis"<%# Define id. %>
+            ></section>  <%# Exibe conteúdo. %>
+            <div class="fin-split">  <%# Agrupa conteúdo. %>
+              <section class="fin-panel">  <%# Organiza seção. %>
+                <h2>Vendas e despesas</h2>  <%# Exibe subtítulo. %>
+                <p class="fin-muted">  <%# Exibe parágrafo. %>
+                  Comparativo ao longo do período selecionado.<%# Exibe conteúdo. %>
+                </p>  <%# Fecha elemento. %>
+                <div class="fin-legend">  <%# Agrupa conteúdo. %>
+                  <span><i></i>Vendas finalizadas</span<%# Exibe texto. %>
+                  ><span><i class="expense"></i>Despesas</span>  <%# Exibe conteúdo. %>
+                </div>  <%# Fecha elemento. %>
+                <div id="fin-chart" class="fin-chart"></div>  <%# Agrupa conteúdo. %>
+              </section>  <%# Fecha elemento. %>
+              <section class="fin-panel">  <%# Organiza seção. %>
+                <h2>Formas de pagamento</h2>  <%# Exibe subtítulo. %>
+                <p class="fin-muted">  <%# Exibe parágrafo. %>
+                  Valores dos pedidos finalizados por forma selecionada. Pix<%# Exibe conteúdo. %>
+                  apenas demonstrativo.<%# Exibe conteúdo. %>
+                </p>  <%# Fecha elemento. %>
+                <div id="fin-methods" class="fin-methods"></div>  <%# Agrupa conteúdo. %>
+              </section>  <%# Fecha elemento. %>
+            </div>  <%# Fecha elemento. %>
+            <section class="fin-panel">  <%# Organiza seção. %>
+              <h2>Produtos vendidos</h2>  <%# Exibe subtítulo. %>
+              <p class="fin-muted">  <%# Exibe parágrafo. %>
+                Lanches incluem hambúrgueres, combos e lanches Kids<%# Exibe conteúdo. %>
+                identificados; cada combo conta como uma unidade.<%# Exibe conteúdo. %>
+              </p>  <%# Fecha elemento. %>
+              <div class="fin-table-wrap">  <%# Agrupa conteúdo. %>
+                <table class="fin-table">  <%# Define tabela. %>
+                  <thead>  <%# Define thead. %>
+                    <tr>  <%# Define linha. %>
+                      <th>Produto</th>  <%# Define cabeçalho. %>
+                      <th>Quantidade</th>  <%# Define cabeçalho. %>
+                      <th>Valor vendido</th>  <%# Define cabeçalho. %>
+                    </tr>  <%# Fecha elemento. %>
+                  </thead>  <%# Fecha elemento. %>
+                  <tbody id="fin-products"></tbody>  <%# Define tbody. %>
+                </table>  <%# Fecha elemento. %>
+              </div>  <%# Fecha elemento. %>
+              <p id="fin-classification" class="fin-muted"></p>  <%# Exibe parágrafo. %>
+            </section>  <%# Fecha elemento. %>
+            <section class="fin-panel">  <%# Organiza seção. %>
+              <h2>Controle de despesas</h2>  <%# Exibe subtítulo. %>
+              <p class="fin-muted">  <%# Exibe parágrafo. %>
+                Registre os gastos reais com ingredientes, embalagens, equipe e<%# Exibe conteúdo. %>
+                outras despesas. Não há cálculo automático de custo de<%# Exibe conteúdo. %>
+                ingredientes.<%# Exibe conteúdo. %>
+              </p>  <%# Fecha elemento. %>
+              <form id="fin-form" class="fin-form">  <%# Define formulário. %>
+                <label<%# Identifica campo. %>
+                  >Descrição<input<%# Exibe conteúdo. %>
+                    name="descricao"<%# Define name. %>
+                    placeholder="Ex.: compra de pão"<%# Define placeholder. %>
+                    required<%# Exibe conteúdo. %>
+                    maxlength="120" /></label<%# Define maxlength. %>
+                ><label<%# Exibe conteúdo. %>
+                  >Categoria<select name="categoria" required>  <%# Exibe conteúdo. %>
+                    <option>Ingredientes</option>  <%# Define opção. %>
+                    <option>Embalagens</option>  <%# Define opção. %>
+                    <option>Contas e aluguel</option>  <%# Define opção. %>
+                    <option>Equipe</option>  <%# Define opção. %>
+                    <option>Outros</option>  <%# Define opção. %>
+                  </select></label<%# Fecha elemento. %>
+                ><label>Data<input name="data" type="date" required /></label<%# Exibe conteúdo. %>
+                ><label<%# Exibe conteúdo. %>
+                  >Valor (R$)<input<%# Exibe conteúdo. %>
+                    name="valor"<%# Define name. %>
+                    type="number"<%# Define type. %>
+                    min="0.01"<%# Define min. %>
+                    max="9999999.99"<%# Define max. %>
+                    step="0.01"<%# Define step. %>
+                    placeholder="0,00"<%# Define placeholder. %>
+                    required /></label<%# Exibe conteúdo. %>
+                ><button type="submit" class="btn btn-primary">  <%# Exibe conteúdo. %>
+                  Registrar despesa<%# Exibe conteúdo. %>
+                </button>  <%# Fecha elemento. %>
+              </form>  <%# Fecha elemento. %>
+              <p class="fin-msg" id="fin-form-msg" role="status"></p>  <%# Exibe parágrafo. %>
+              <div class="fin-table-wrap">  <%# Agrupa conteúdo. %>
+                <table class="fin-table">  <%# Define tabela. %>
+                  <thead>  <%# Define thead. %>
+                    <tr>  <%# Define linha. %>
+                      <th>Descrição</th>  <%# Define cabeçalho. %>
+                      <th>Categoria</th>  <%# Define cabeçalho. %>
+                      <th>Data</th>  <%# Define cabeçalho. %>
+                      <th>Valor</th>  <%# Define cabeçalho. %>
+                      <th>Ação</th>  <%# Define cabeçalho. %>
+                    </tr>  <%# Fecha elemento. %>
+                  </thead>  <%# Fecha elemento. %>
+                  <tbody id="fin-expenses"></tbody>  <%# Define tbody. %>
+                </table>  <%# Fecha elemento. %>
+              </div>  <%# Fecha elemento. %>
+            </section>  <%# Fecha elemento. %>
+            <p class="fin-muted">  <%# Exibe parágrafo. %>
+              Critério: data da finalização dos pedidos (data de criação para<%# Exibe conteúdo. %>
+              registros antigos sem essa informação) e status atual Finalizado.<%# Exibe conteúdo. %>
+              Pedidos em andamento usam a data de criação. Semana de<%# Exibe conteúdo. %>
+              segunda-feira até a referência. Mês e ano acumulados até a<%# Exibe conteúdo. %>
+              referência. Pedidos cancelados e excluídos não entram no cálculo.<%# Exibe conteúdo. %>
+              Saldo = faturamento dos pedidos finalizados menos despesas<%# Define Saldo. %>
+              registradas; não é lucro contábil ou confirmação de recebimento.<%# Exibe conteúdo. %>
+            </p>  <%# Fecha elemento. %>
+          </div>  <%# Fecha elemento. %>
+        </main>  <%# Fecha elemento. %>
+      </div>  <%# Fecha elemento. %>
+    </div>  <%# Fecha elemento. %>
+    <%- include("partials/footer", {"scripts": ["/js/comum.js", "/js/financeiro.js"]}) %>  <%# Inclui footer. %>

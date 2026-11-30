@@ -1,515 +1,586 @@
-// Ativa modo estrito.
-"use strict";
-// Importa módulo necessário.
-const crypto = require("node:crypto");
-// Importa módulo necessário.
-const Usuario = require("../models/Usuario");
-// Importa módulo necessário.
-const { gerarHash, conferirSenha } = require("../utils/senhas");
-const { invalidarSessoesAdmin } = require('../middlewares/sessao');
-// Define função executável.
+"use strict"; // Ativa modo estrito.
+const crypto = require("node:crypto"); // Importa módulo necessário.
+const Usuario = require("../models/Usuario"); // Importa módulo necessário.
+const {
+  gerarHash,
+  conferirSenha,
+  senhaNovaValida,
+} = require("../utils/senhas"); // Importa módulo necessário.
+const { invalidarSessoesAdmin } = require("../middlewares/sessao"); // Importa dependência.
+const { iguais } = require("../middlewares/seguranca"); // Importa dependência.
+const autorizacoes = new Map(); // Define autorizacoes.
 function limpa(v) {
-  return typeof v === "string" ? v.trim() : "";
-}
-// Define código HTTP.
+  // Define função executável.
+  return typeof v === "string" ? v.trim() : ""; // Retorna resultado.
+} // Fecha estrutura.
 function voltar(res, url, msg, codigo = 400) {
-  return res
-    .status(codigo)
-    .send(
-      `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Pixel Burguer</title><link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/pixel-ui.css"><main style="max-width:600px;margin:80px auto;padding:35px"><h1>Pixel Burguer</h1><p>${msg}</p><a href="${url}" class="btn btn-primary">Voltar</a></main></html>`,
-    );
-}
-// Autentica usuário informado.
+  // Define código HTTP.
+  return res // Retorna resultado.
+    .status(codigo) // Define status HTTP.
+    .render("mensagem", { mensagem: msg, voltarUrl: url }); // Renderiza página.
+} // Fecha estrutura.
 function loginCliente(req, res) {
-  // Extrai dados recebidos.
-  const nome = limpa(req.body.cliente_nome),
-    mesa = limpa(req.body.numero_mesa);
-  // Verifica condição lógica.
+  // Autentica usuário informado.
+  const nome = limpa(req.body.cliente_nome), // Extrai dados recebidos.
+    mesa = limpa(req.body.numero_mesa); // Atualiza valor.
   if (!nome || !mesa || nome.length > 60 || mesa.length > 25)
-    return voltar(res, "/login", "Informe seu nome e sua mesa.");
-  // Executa instrução definida.
+    // Verifica condição lógica.
+    return voltar(res, "/login", "Informe seu nome e sua mesa."); // Retorna resultado.
   req.autenticar({
-    tipo: "cliente",
-    nome,
-    mesa,
-    identificador: crypto.randomUUID(),
-  });
-  // Retorna resultado calculado.
-  return res.redirect("/cardapio");
-  // Encerra bloco atual.
-}
-// Autentica usuário informado.
+    // Executa instrução definida.
+    tipo: "cliente", // Define tipo.
+    nome, // Continua instrução.
+    mesa, // Continua instrução.
+    identificador: crypto.randomUUID(), // Define identificador.
+  }); // Fecha estrutura.
+  return res.redirect("/cardapio"); // Retorna resultado calculado.
+} // Encerra bloco atual.
 async function loginAdmin(req, res) {
-  const nome = limpa(req.body.admin_user);
-  const senha = req.body.admin_password;
+  // Autentica usuário informado.
+  const nome = limpa(req.body.admin_user); // Define nome.
+  const senha = req.body.admin_password; // Define senha.
 
-  if (!nome || typeof senha !== "string") {
-    return voltar(res, "/login?erro=admin", "Preencha usuário e senha.", 401);
-  }
+  if (
+    !nome ||
+    nome.length > 254 ||
+    typeof senha !== "string" ||
+    Buffer.byteLength(senha, "utf8") > 512
+  ) {
+    // Verifica condição.
+    return voltar(res, "/login?erro=admin", "Preencha usuário e senha.", 401); // Retorna resultado.
+  } // Fecha estrutura.
 
   try {
+    // Tenta operação.
     if (nome !== process.env.ADMIN_USER) {
-      return voltar(res, "/login?erro=admin", "Usuário ou senha incorretos.", 401);
-    }
+      // Verifica condição.
+      return voltar(
+        res,
+        "/login?erro=admin",
+        "Usuário ou senha incorretos.",
+        401,
+      ); // Retorna resultado.
+    } // Fecha estrutura.
 
-    const db = req.app.locals.db;
+    const db = req.app.locals.db; // Define db.
 
     const [registros] = await db.execute(
+      // Consulta banco.
       `SELECT senha_hash
        FROM admin_credenciais
        WHERE usuario_admin = ?
-       LIMIT 1`,
-      [nome],
-    );
+       LIMIT 1`, // Continua instrução.
+      [nome], // Continua instrução.
+    ); // Fecha estrutura.
 
-    const hashArmazenado =
-      registros.length > 0
-        ? registros[0].senha_hash
-        : process.env.ADMIN_SENHA_HASH || "";
+    const hashArmazenado = // Define hashArmazenado.
+      registros.length > 0 // Continua instrução.
+        ? registros[0].senha_hash // Seleciona valor.
+        : process.env.ADMIN_SENHA_HASH || ""; // Seleciona valor.
 
-    const senhaCorreta = await conferirSenha(senha, hashArmazenado);
+    const senhaCorreta = await conferirSenha(senha, hashArmazenado); // Aguarda operação.
 
     if (!senhaCorreta) {
-      return voltar(res, "/login?erro=admin", "Usuário ou senha incorretos.", 401);
-    }
+      // Verifica condição.
+      return voltar(
+        res,
+        "/login?erro=admin",
+        "Usuário ou senha incorretos.",
+        401,
+      ); // Retorna resultado.
+    } // Fecha estrutura.
 
     req.autenticar({
-      tipo: "admin",
-      nome: "Administrador",
-      identificador: "admin",
-    });
+      // Continua instrução.
+      tipo: "admin", // Define tipo.
+      nome: "Administrador", // Define nome.
+      identificador: "admin", // Define identificador.
+    }); // Fecha estrutura.
 
-    return res.redirect("/admin");
+    return res.redirect("/admin"); // Envia resposta.
   } catch (err) {
-    console.error("Falha no login admin:", err);
-    return voltar(res, "/login", "Erro no login.", 500);
-  }
-}
+    // Trata erro.
+    console.error("Falha no login admin:", err.code || err.name); // Registra diagnóstico.
+    return voltar(res, "/login", "Erro no login.", 500); // Retorna resultado.
+  } // Fecha estrutura.
+} // Fecha estrutura.
+
+async function loginConta(req, res) {
+  // Define loginConta.
+  const email = limpa(req.body?.email).toLowerCase(); // Define email.
+  const senha = req.body?.password; // Define senha.
+  const mesa = limpa(req.body?.numero_mesa); // Define mesa.
+  const falha = () =>
+    voltar(res, "/login", "E-mail, senha ou mesa inválidos.", 401); // Define falha.
+  if (
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+    email.length > 254 ||
+    !mesa ||
+    mesa.length > 25 ||
+    typeof senha !== "string" ||
+    Buffer.byteLength(senha, "utf8") > 512
+  )
+    return falha(); // Verifica condição.
+  try {
+    // Tenta operação.
+    const usuario = await Usuario.buscarPorEmail(email); // Aguarda operação.
+    if (
+      !usuario ||
+      !(await conferirSenha(senha, usuario.senhaHash ?? usuario.senha_hash))
+    )
+      return falha(); // Verifica condição.
+    if (!Number.isSafeInteger(Number(usuario.id)) || Number(usuario.id) <= 0)
+      return falha(); // Verifica condição.
+    req.autenticar({
+      tipo: "cliente",
+      id: Number(usuario.id),
+      nome: usuario.nome,
+      mesa,
+      identificador: `usuario:${usuario.id}`,
+    }); // Continua instrução.
+    return res.redirect("/cardapio"); // Envia resposta.
+  } catch (e) {
+    // Trata erro.
+    console.error("Falha no login da conta:", e.code || e.name); // Registra diagnóstico.
+    return voltar(res, "/login", "Não foi possível entrar na conta.", 500); // Retorna resultado.
+  } // Fecha estrutura.
+} // Fecha estrutura.
 
 async function cadastrar(req, res) {
-  // Extrai dados recebidos.
-  const nome = limpa(req.body.fullname),
-    email = limpa(req.body.email).toLowerCase(),
-    telefone = limpa(req.body.phone);
-  // Extrai dados recebidos.
-  const senha = req.body.password,
-    confirmacao = req.body.confirm_password;
-  // Verifica condição lógica.
+  // Define cadastrar.
+  const nome = limpa(req.body.fullname), // Extrai dados recebidos.
+    email = limpa(req.body.email).toLowerCase(), // Atualiza valor.
+    telefone = limpa(req.body.phone); // Atualiza valor.
+  const senha = req.body.password, // Extrai dados recebidos.
+    confirmacao = req.body.confirm_password; // Atualiza valor.
   if (
-    !nome ||
-    nome.length > 100 ||
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-    !telefone ||
-    typeof senha !== "string" ||
-    senha.length < 8 ||
-    senha !== confirmacao ||
-    !req.body.terms
-  )
-    // Retorna resultado calculado.
-    return voltar(
-      res,
-      "/cadastro",
-      "Preencha os campos corretamente e use uma senha de pelo menos 8 caracteres.",
-    );
-  // Inicia execução protegida.
-  try {
     // Verifica condição lógica.
+    !nome || // Combina condições.
+    nome.length > 100 || // Combina condições.
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || // Combina condições.
+    !telefone ||
+    telefone.length > 30 ||
+    email.length > 254 || // Combina condições.
+    !senhaNovaValida(senha) || // Combina condições.
+    senha !== confirmacao || // Combina condições.
+    !req.body.terms // Continua instrução.
+  )
+    // Fecha estrutura.
+    return voltar(
+      // Retorna resultado calculado.
+      res, // Continua instrução.
+      "/cadastro", // Define texto.
+      "Preencha os campos corretamente e use uma senha de pelo menos 8 caracteres e até 72 bytes.", // Define texto.
+    ); // Fecha estrutura.
+  try {
+    // Inicia execução protegida.
     if (await Usuario.buscarPorEmail(email))
-      return voltar(res, "/cadastro", "Esse e-mail já está cadastrado.", 409);
-    // Executa operação assíncrona.
+      // Verifica condição lógica.
+      return voltar(res, "/cadastro", "Esse e-mail já está cadastrado.", 409); // Retorna resultado.
     await Usuario.criar({
-      nome,
-      email,
-      telefone,
-      senhaHash: await gerarHash(senha),
-    });
-    // Retorna resultado calculado.
+      // Executa operação assíncrona.
+      nome, // Continua instrução.
+      email, // Continua instrução.
+      telefone, // Continua instrução.
+      senhaHash: await gerarHash(senha), // Aguarda operação.
+    }); // Fecha estrutura.
     return voltar(
-      res,
-      "/login",
-      "Cadastro realizado! Para fazer pedidos na mesa, informe seu nome e o número da mesa.",
-      201,
-    );
-    // Trata falha encontrada.
+      // Retorna resultado calculado.
+      res, // Continua instrução.
+      "/login", // Define texto.
+      "Cadastro realizado! Entre com seu e-mail, senha e número da mesa na opção Conta cadastrada.", // Define texto.
+      201, // Continua instrução.
+    ); // Fecha estrutura.
   } catch (e) {
-    console.error("Falha no cadastro:", e);
+    // Trata falha encontrada.
+    console.error("Falha no cadastro:", e.code || e.name); // Registra diagnóstico.
     return voltar(
-      res,
-      "/cadastro",
-      "Não foi possível realizar o cadastro.",
-      500,
-    );
-  }
-  // Encerra bloco atual.
-}
-// Define função executável.
+      // Retorna resultado.
+      res, // Continua instrução.
+      "/cadastro", // Define texto.
+      "Não foi possível realizar o cadastro.", // Define texto.
+      500, // Continua instrução.
+    ); // Fecha estrutura.
+  } // Fecha estrutura.
+} // Encerra bloco atual.
 async function recuperarSenha(req, res) {
-  const email = String(req.body.email || "").trim().toLowerCase();
-  const emailsPermitidos = (process.env.ADMIN_RECUPERACAO_EMAILS || "")
-    .split(",")
-    .map((item) => item.trim().toLowerCase())
-    .filter(Boolean);
+  // Define função executável.
+  const email = String(req.body.email || "")
+    .trim()
+    .toLowerCase(); // Define email.
+  const emailsPermitidos = (process.env.ADMIN_RECUPERACAO_EMAILS || "") // Define emailsPermitidos.
+    .split(",") // Encadeia split.
+    .map((item) => item.trim().toLowerCase()) // Transforma elementos.
+    .filter(Boolean); // Filtra elementos.
 
   if (
-    !email ||
-    email.length > 254 ||
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-    !emailsPermitidos.includes(email) ||
-    !process.env.ADMIN_USER
+    // Verifica condição.
+    !email || // Combina condições.
+    email.length > 254 || // Combina condições.
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || // Combina condições.
+    !emailsPermitidos.includes(email) || // Combina condições.
+    !process.env.ADMIN_USER // Continua instrução.
   ) {
+    // Continua instrução.
     return voltar(
-      res,
-      "/recuperar-senha",
-      "Nao foi possivel registrar a solicitacao com os dados informados.",
-      400,
-    );
-  }
+      // Retorna resultado.
+      res, // Continua instrução.
+      "/recuperar-senha", // Define texto.
+      "Nao foi possivel registrar a solicitacao com os dados informados.", // Define texto.
+      400, // Continua instrução.
+    ); // Fecha estrutura.
+  } // Fecha estrutura.
 
   try {
-    const db = req.app.locals.db;
-    const protocolo = crypto.randomUUID();
+    // Tenta operação.
+    const db = req.app.locals.db; // Define db.
+    const protocolo = crypto.randomUUID(); // Define protocolo.
 
     await db.execute(
+      // Consulta banco.
       `INSERT INTO recuperacao_senha_admin
         (protocolo, usuario_admin, status, expira_em)
-       VALUES (?, ?, 'pendente', DATE_ADD(NOW(), INTERVAL 15 MINUTE))`,
-      [protocolo, process.env.ADMIN_USER],
-    );
+       VALUES (?, ?, 'pendente', DATE_ADD(NOW(), INTERVAL 15 MINUTE))`, // Continua instrução.
+      [protocolo, process.env.ADMIN_USER], // Continua instrução.
+    ); // Fecha estrutura.
 
-    res.set("Cache-Control", "no-store");
+    res.set("Cache-Control", "no-store"); // Define valor.
 
-    return res.status(201).send(`
-      <!doctype html>
-      <html lang="pt-BR">
-      <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Protocolo de Recuperacao - Pixel Burguer</title>
-        <link rel="stylesheet" href="/css/style.css">
-        <link rel="stylesheet" href="/css/pixel-ui.css">
-      </head>
-      <body>
-        <main class="auth-wrapper">
-          <section class="auth-card-recovery">
-            <h1 class="auth-title">Solicitacao registrada</h1>
-            <p class="auth-subtitle">
-              O e-mail informado foi aceito. Guarde o protocolo abaixo
-              para continuar a recuperacao.
-            </p>
-            <p><strong>Protocolo:</strong></p>
-            <p style="word-break:break-all;font-weight:bold">
-              ${protocolo}
-            </p>
-            <p>Validade: 15 minutos.</p>
-            <p>Informe a chave interna para autorizar a recuperacao:</p>
-            <form action="/auth/recuperar-senha/autorizar" method="post">
-              <input type="hidden" name="protocolo" value="${protocolo}">
-              <label>Chave interna
-                <input type="password" name="chave" autocomplete="off" required>
-              </label>
-              <button class="btn btn-primary" type="submit">Autorizar recuperação</button>
-            </form>
-            <a class="btn btn-primary" href="/recuperar-senha">
-              Voltar
-            </a>
-          </section>
-        </main>
-      </body>
-      </html>
-    `);
+    return res.status(201).render("recuperacao-protocolo", { protocolo }); // Envia resposta.
   } catch (err) {
-    console.error("Falha ao registrar recuperacao administrativa:", err);
+    // Trata erro.
+    console.error(
+      "Falha ao registrar recuperacao administrativa:",
+      err.code || err.name,
+    ); // Registra diagnóstico.
+    return voltar(
+      // Retorna resultado.
+      res, // Continua instrução.
+      "/recuperar-senha", // Define texto.
+      "Nao foi possivel registrar a solicitacao. Verifique o banco de dados.", // Define texto.
+      500, // Continua instrução.
+    ); // Fecha estrutura.
+  } // Fecha estrutura.
+} // Fecha estrutura.
+
+async function autorizarRecuperacao(req, res) {
+  // Define autorizarRecuperacao.
+  const protocolo = limpa(req.body.protocolo); // Define protocolo.
+  const chave = req.body.chave; // Define chave.
+  const protocoloValido =
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+      protocolo,
+    ); // Define protocoloValido.
+
+  if (
+    !protocoloValido ||
+    typeof chave !== "string" ||
+    !chave ||
+    chave.length > 512
+  ) {
+    // Verifica condição.
     return voltar(
       res,
       "/recuperar-senha",
-      "Nao foi possivel registrar a solicitacao. Verifique o banco de dados.",
-      500,
-    );
-  }
-}async function autorizarRecuperacao(req, res) {
-  const protocolo = limpa(req.body.protocolo);
-  const chave = req.body.chave;
-  const protocoloValido = /^[0-9a-f-]{36}$/i.test(protocolo);
+      "Informe o protocolo e a chave interna.",
+    ); // Retorna resultado.
+  } // Fecha estrutura.
 
-  if (!protocoloValido || typeof chave !== "string" || !chave) {
-    return voltar(res, "/recuperar-senha", "Informe o protocolo e a chave interna.");
-  }
+  const chaveConfigurada = process.env.ADMIN_RECUPERACAO_CHAVE || ""; // Define chaveConfigurada.
+  const chaveBuffer = Buffer.from(chave, "utf8"); // Define chaveBuffer.
+  const configuradaBuffer = Buffer.from(chaveConfigurada, "utf8"); // Define configuradaBuffer.
 
-  const chaveConfigurada = process.env.ADMIN_RECUPERACAO_CHAVE || "";
-  const chaveBuffer = Buffer.from(chave, "utf8");
-  const configuradaBuffer = Buffer.from(chaveConfigurada, "utf8");
+  const chaveCorreta = // Define chaveCorreta.
+    configuradaBuffer.length >= 32 && // Combina condições.
+    chaveBuffer.length === configuradaBuffer.length && // Atualiza valor.
+    crypto.timingSafeEqual(chaveBuffer, configuradaBuffer); // Continua instrução.
 
-  const chaveCorreta =
-    configuradaBuffer.length > 0 &&
-    chaveBuffer.length === configuradaBuffer.length &&
-    crypto.timingSafeEqual(chaveBuffer, configuradaBuffer);
-
-  const db = req.app.locals.db;
-  let conexao;
+  const db = req.app.locals.db; // Define db.
+  let conexao; // Define conexao.
 
   try {
-    conexao = await db.getConnection();
-    await conexao.beginTransaction();
+    // Tenta operação.
+    conexao = await db.getConnection(); // Aguarda operação.
+    await conexao.beginTransaction(); // Inicia transação.
 
     const [linhas] = await conexao.execute(
+      // Consulta banco.
       `SELECT usuario_admin, status, tentativas,
               (expira_em > NOW()) AS vigente
        FROM recuperacao_senha_admin
        WHERE protocolo = ?
-       FOR UPDATE`,
-      [protocolo],
-    );
+       FOR UPDATE`, // Continua instrução.
+      [protocolo], // Continua instrução.
+    ); // Fecha estrutura.
 
-    const solicitacao = linhas[0];
+    const solicitacao = linhas[0]; // Define solicitacao.
 
     if (
-      !solicitacao ||
-      solicitacao.status !== "pendente" ||
-      Number(solicitacao.vigente) !== 1 ||
-      solicitacao.usuario_admin !== process.env.ADMIN_USER
+      // Verifica condição.
+      !solicitacao || // Combina condições.
+      solicitacao.status !== "pendente" || // Combina condições.
+      Number(solicitacao.vigente) !== 1 || // Combina condições.
+      solicitacao.usuario_admin !== process.env.ADMIN_USER // Continua instrução.
     ) {
-      await conexao.rollback();
+      // Continua instrução.
+      await conexao.rollback(); // Desfaz transação.
       return voltar(
-        res,
-        "/recuperar-senha",
-        "Protocolo inválido, expirado ou já utilizado.",
-        400,
-      );
-    }
+        // Retorna resultado.
+        res, // Continua instrução.
+        "/recuperar-senha", // Define texto.
+        "Protocolo inválido, expirado ou já utilizado.", // Define texto.
+        400, // Continua instrução.
+      ); // Fecha estrutura.
+    } // Fecha estrutura.
 
     if (!chaveCorreta) {
+      // Verifica condição.
       await conexao.execute(
+        // Consulta banco.
         `UPDATE recuperacao_senha_admin
          SET status = CASE WHEN tentativas >= 4 THEN 'recusada' ELSE status END,
              tentativas = tentativas + 1
-         WHERE protocolo = ? AND status = 'pendente'`,
-        [protocolo],
-      );
+         WHERE protocolo = ? AND status = 'pendente'`, // Continua instrução.
+        [protocolo], // Continua instrução.
+      ); // Fecha estrutura.
 
-      await conexao.commit();
+      await conexao.commit(); // Confirma transação.
 
+      return voltar(
+        // Retorna resultado.
+        res, // Continua instrução.
+        "/recuperar-senha", // Define texto.
+        "Chave interna incorreta. Confira os dados e tente novamente.", // Define texto.
+        403, // Continua instrução.
+      ); // Fecha estrutura.
+    } // Fecha estrutura.
+
+    await conexao.execute(
+      // Consulta banco.
+      `UPDATE recuperacao_senha_admin
+       SET status = 'aprovada'
+       WHERE protocolo = ? AND status = 'pendente'`, // Continua instrução.
+      [protocolo], // Continua instrução.
+    ); // Fecha estrutura.
+
+    await conexao.commit(); // Confirma transação.
+
+    res.set("Cache-Control", "no-store"); // Define valor.
+
+    for (const [id, item] of autorizacoes)
+      if (item.expira <= Date.now()) autorizacoes.delete(id); // Percorre elementos.
+    if (autorizacoes.size >= 10000)
       return voltar(
         res,
         "/recuperar-senha",
-        "Chave interna incorreta. Confira os dados e tente novamente.",
-        403,
-      );
-    }
-
-    await conexao.execute(
-      `UPDATE recuperacao_senha_admin
-       SET status = 'aprovada'
-       WHERE protocolo = ? AND status = 'pendente'`,
-      [protocolo],
-    );
-
-    await conexao.commit();
-
-    res.set("Cache-Control", "no-store");
-
-    return res.send(`
-      <!doctype html>
-      <html lang="pt-BR">
-      <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Nova senha - Pixel Burguer</title>
-        <link rel="stylesheet" href="/css/style.css">
-        <link rel="stylesheet" href="/css/pixel-ui.css">
-      </head>
-      <body>
-        <main class="auth-wrapper">
-          <section class="auth-card-recovery">
-            <h1 class="auth-title">Autorização confirmada</h1>
-            <p class="auth-subtitle">Cadastre sua nova senha administrativa.</p>
-            <form action="/auth/recuperar-senha/redefinir" method="post">
-              <input type="hidden" name="protocolo" value="${protocolo}">
-              <label>Nova senha
-                <input type="password" name="senha" minlength="12"
-                  maxlength="128" autocomplete="new-password" required>
-              </label>
-              <label>Confirmar nova senha
-                <input type="password" name="confirmar" minlength="12"
-                  maxlength="128" autocomplete="new-password" required>
-              </label>
-              <button class="btn btn-primary" type="submit">
-                Salvar nova senha
-              </button>
-            </form>
-          </section>
-        </main>
-      </body>
-      </html>
-    `);
+        "Muitas solicitações. Inicie novamente mais tarde.",
+        503,
+      ); // Verifica condição.
+    autorizacoes.set(protocolo, {
+      token: req.csrfToken,
+      expira: Date.now() + 15 * 60 * 1000,
+    }); // Define valor.
+    return res.render("recuperacao-autorizada", { protocolo }); // Envia resposta.
   } catch (err) {
-    if (conexao) await conexao.rollback();
-    console.error("Falha na autorizacao da recuperacao administrativa:", err);
+    // Trata erro.
+    if (conexao) await conexao.rollback(); // Verifica condição.
+    console.error(
+      "Falha na autorizacao da recuperacao administrativa:",
+      err.code || err.name,
+    ); // Registra diagnóstico.
     return voltar(
-      res,
-      "/recuperar-senha",
-      "Nao foi possivel autorizar a recuperacao.",
-      500,
-    );
+      // Retorna resultado.
+      res, // Continua instrução.
+      "/recuperar-senha", // Define texto.
+      "Nao foi possivel autorizar a recuperacao.", // Define texto.
+      500, // Continua instrução.
+    ); // Fecha estrutura.
   } finally {
-    if (conexao) conexao.release();
-  }
-}
+    // Finaliza operação.
+    if (conexao) conexao.release(); // Verifica condição.
+  } // Fecha estrutura.
+} // Fecha estrutura.
 
 async function concluirRecuperacao(req, res) {
-  const protocolo = limpa(req.body.protocolo);
-  const senha = req.body.senha;
-  const confirmar = req.body.confirmar;
+  // Define concluirRecuperacao.
+  const protocolo = limpa(req.body.protocolo); // Define protocolo.
+  const senha = req.body.senha; // Define senha.
+  const confirmar = req.body.confirmar; // Define confirmar.
 
   if (
-    !/^[0-9a-f-]{36}$/i.test(protocolo) ||
-    typeof senha !== "string" ||
-    senha.length < 12 ||
-    senha.length > 128 ||
-    senha !== confirmar
+    // Verifica condição.
+    !/^[0-9a-f-]{36}$/i.test(protocolo) || // Combina condições.
+    !senhaNovaValida(senha, 12) || // Combina condições.
+    senha !== confirmar // Continua instrução.
   ) {
+    // Continua instrução.
+    return voltar(
+      // Retorna resultado.
+      res, // Continua instrução.
+      "/recuperar-senha", // Define texto.
+      "Use uma senha de pelo menos 12 caracteres e até 72 bytes e confirme corretamente.", // Define texto.
+      400, // Continua instrução.
+    ); // Fecha estrutura.
+  } // Fecha estrutura.
+
+  const autorizacao = autorizacoes.get(protocolo); // Consulta valor.
+  if (
+    !autorizacao ||
+    autorizacao.expira <= Date.now() ||
+    !iguais(autorizacao.token, req.csrfToken)
+  ) {
+    // Verifica condição.
     return voltar(
       res,
       "/recuperar-senha",
-      "Use uma senha de 12 a 128 caracteres e confirme corretamente.",
-      400,
-    );
-  }
+      "Autorização inválida neste navegador. Inicie novamente.",
+      403,
+    ); // Retorna resultado.
+  } // Fecha estrutura.
 
-  const db = req.app.locals.db;
-  let conexao;
+  const db = req.app.locals.db; // Define db.
+  let conexao; // Define conexao.
 
   try {
-    conexao = await db.getConnection();
-    await conexao.beginTransaction();
+    // Tenta operação.
+    conexao = await db.getConnection(); // Aguarda operação.
+    await conexao.beginTransaction(); // Inicia transação.
 
     const [linhas] = await conexao.execute(
+      // Consulta banco.
       `SELECT usuario_admin
        FROM recuperacao_senha_admin
        WHERE protocolo = ?
          AND status = 'aprovada'
          AND expira_em > NOW()
-       FOR UPDATE`,
-      [protocolo],
-    );
+       FOR UPDATE`, // Continua instrução.
+      [protocolo], // Continua instrução.
+    ); // Fecha estrutura.
 
-    const solicitacao = linhas[0];
+    const solicitacao = linhas[0]; // Define solicitacao.
 
     if (
-      !solicitacao ||
-      solicitacao.usuario_admin !== process.env.ADMIN_USER
+      // Verifica condição.
+      !solicitacao || // Combina condições.
+      solicitacao.usuario_admin !== process.env.ADMIN_USER // Continua instrução.
     ) {
-      await conexao.rollback();
+      // Continua instrução.
+      await conexao.rollback(); // Desfaz transação.
       return voltar(
-        res,
-        "/recuperar-senha",
-        "Autorizacao invalida ou expirada. Inicie uma nova solicitacao.",
-        400,
-      );
-    }
+        // Retorna resultado.
+        res, // Continua instrução.
+        "/recuperar-senha", // Define texto.
+        "Autorizacao invalida ou expirada. Inicie uma nova solicitacao.", // Define texto.
+        400, // Continua instrução.
+      ); // Fecha estrutura.
+    } // Fecha estrutura.
 
-    const hash = await gerarHash(senha);
+    const hash = await gerarHash(senha); // Aguarda operação.
 
     await conexao.execute(
+      // Consulta banco.
       `INSERT INTO admin_credenciais (usuario_admin, senha_hash)
        VALUES (?, ?)
-       ON DUPLICATE KEY UPDATE senha_hash = VALUES(senha_hash)`,
-      [solicitacao.usuario_admin, hash],
-    );
+       ON DUPLICATE KEY UPDATE senha_hash = VALUES(senha_hash)`, // Continua instrução.
+      [solicitacao.usuario_admin, hash], // Continua instrução.
+    ); // Fecha estrutura.
 
     await conexao.execute(
+      // Consulta banco.
       `UPDATE recuperacao_senha_admin
        SET status = 'concluida', concluido_em = NOW()
-       WHERE protocolo = ? AND status = 'aprovada'`,
-      [protocolo],
-    );
+       WHERE protocolo = ? AND status = 'aprovada'`, // Continua instrução.
+      [protocolo], // Continua instrução.
+    ); // Fecha estrutura.
 
-    await conexao.commit();
+    await conexao.commit(); // Confirma transação.
 
-    invalidarSessoesAdmin();
+    autorizacoes.delete(protocolo); // Continua instrução.
+    invalidarSessoesAdmin(); // Continua instrução.
 
     return voltar(
-      res,
-      "/login",
-      "Senha administrativa alterada com sucesso. Entre com a nova senha.",
-      200,
-    );
+      // Retorna resultado.
+      res, // Continua instrução.
+      "/login", // Define texto.
+      "Senha administrativa alterada com sucesso. Entre com a nova senha.", // Define texto.
+      200, // Continua instrução.
+    ); // Fecha estrutura.
   } catch (err) {
-    if (conexao) await conexao.rollback();
-    console.error("Falha ao concluir recuperacao administrativa:", err);
+    // Trata erro.
+    if (conexao) await conexao.rollback(); // Verifica condição.
+    console.error(
+      "Falha ao concluir recuperacao administrativa:",
+      err.code || err.name,
+    ); // Registra diagnóstico.
     return voltar(
-      res,
-      "/recuperar-senha",
-      "Nao foi possivel salvar a nova senha.",
-      500,
-    );
+      // Retorna resultado.
+      res, // Continua instrução.
+      "/recuperar-senha", // Define texto.
+      "Nao foi possivel salvar a nova senha.", // Define texto.
+      500, // Continua instrução.
+    ); // Fecha estrutura.
   } finally {
-    if (conexao) conexao.release();
-  }
-}
+    // Finaliza operação.
+    if (conexao) conexao.release(); // Verifica condição.
+  } // Fecha estrutura.
+} // Fecha estrutura.
 async function redefinirSenha(req, res) {
-  // Extrai dados recebidos.
-  const token = req.params.token,
-    usuario = await Usuario.buscarPorToken?.(token);
-  // Verifica condição lógica.
+  // Define redefinirSenha.
+  const token = req.params.token, // Extrai dados recebidos.
+    usuario = await Usuario.buscarPorToken?.(token); // Aguarda operação.
   if (!usuario)
-    return voltar(res, "/recuperar-senha", "Link inválido ou expirado.", 400);
-  // Extrai dados recebidos.
-  const senha = req.body.senha,
-    confirmar = req.body.confirmar;
-  // Verifica condição lógica.
-  if (typeof senha !== "string" || senha.length < 8 || senha !== confirmar)
+    // Verifica condição lógica.
+    return voltar(res, "/recuperar-senha", "Link inválido ou expirado.", 400); // Retorna resultado.
+  const senha = req.body.senha, // Extrai dados recebidos.
+    confirmar = req.body.confirmar; // Atualiza valor.
+  if (!senhaNovaValida(senha) || senha !== confirmar)
+    // Verifica condição lógica.
     return voltar(
-      res,
-      "/recuperar-senha",
-      "Use senha de pelo menos 8 caracteres e confirme corretamente.",
-    );
-  // Executa operação assíncrona.
-  await Usuario.atualizarSenha(usuario.id, await gerarHash(senha));
-  // Retorna resultado calculado.
+      // Retorna resultado.
+      res, // Continua instrução.
+      "/recuperar-senha", // Define texto.
+      "Use senha de pelo menos 8 caracteres e confirme corretamente.", // Define texto.
+    ); // Fecha estrutura.
+  await Usuario.atualizarSenha(usuario.id, await gerarHash(senha)); // Executa operação assíncrona.
   return voltar(
-    res,
-    "/login",
-    "Senha redefinida no modo de demonstração.",
-    200,
-  );
-  // Encerra bloco atual.
-}
-// Define função executável.
+    // Retorna resultado calculado.
+    res, // Continua instrução.
+    "/login", // Define texto.
+    "Senha redefinida no modo de demonstração.", // Define texto.
+    200, // Continua instrução.
+  ); // Fecha estrutura.
+} // Encerra bloco atual.
 async function paginaRedefinir(req, res) {
-  // Extrai dados recebidos.
-  const u = await Usuario.buscarPorToken?.(req.params.token);
-  // Verifica condição lógica.
+  // Define função executável.
+  const u = await Usuario.buscarPorToken?.(req.params.token); // Extrai dados recebidos.
   if (!u)
-    return voltar(res, "/recuperar-senha", "Link inválido ou expirado.", 400);
-  // Retorna resultado calculado.
-  return res.send(
-    `<html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/pixel-ui.css"><main style="max-width:520px;margin:90px auto"><h1>Redefinir senha</h1><form action="/redefinir-senha/${req.params.token}" method="post"><label>Nova senha<input type="password" name="senha" minlength="8" required></label><label>Confirmar senha<input type="password" name="confirmar" minlength="8" required></label><button class="btn btn-primary">Salvar senha</button></form></main></html>`,
-  );
-  // Encerra bloco atual.
-}
-// Redireciona página solicitada.
+    // Verifica condição lógica.
+    return voltar(res, "/recuperar-senha", "Link inválido ou expirado.", 400); // Retorna resultado.
+  return res.render("redefinir-senha", { token: req.params.token }); // Retorna resultado calculado.
+} // Encerra bloco atual.
 function logout(req, res) {
-  req.encerrarSessao();
-  res.redirect("/login");
-}
-// Converte dados JSON.
+  // Redireciona página solicitada.
+  req.encerrarSessao(); // Continua instrução.
+  res.redirect("/login"); // Redireciona acesso.
+} // Fecha estrutura.
 function sessaoAtual(req, res) {
-  res.json({ usuario: req.usuario || null });
-}
-// Exporta funcionalidades disponíveis.
+  // Converte dados JSON.
+  const u = req.usuario; // Define u.
+  res.json({
+    usuario: u ? { tipo: u.tipo, nome: u.nome, mesa: u.mesa } : null,
+  }); // Processa JSON.
+} // Fecha estrutura.
 module.exports = {
-  loginCliente,
-  loginAdmin,
-  cadastrar,
-  recuperarSenha,
-  autorizarRecuperacao,
-  concluirRecuperacao,
-  redefinirSenha,
-  paginaRedefinir,
-  logout,
-  sessaoAtual,
-};
-
-
-
-
+  // Exporta funcionalidades disponíveis.
+  loginCliente, // Continua instrução.
+  loginConta, // Continua instrução.
+  loginAdmin, // Continua instrução.
+  cadastrar, // Continua instrução.
+  recuperarSenha, // Continua instrução.
+  autorizarRecuperacao, // Continua instrução.
+  concluirRecuperacao, // Continua instrução.
+  redefinirSenha, // Continua instrução.
+  paginaRedefinir, // Continua instrução.
+  logout, // Continua instrução.
+  sessaoAtual, // Continua instrução.
+}; // Fecha estrutura.

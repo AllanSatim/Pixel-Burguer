@@ -1,24 +1,15 @@
-// Ativa modo estrito.
-"use strict";
-// Importa módulo necessário.
-const banco = require("./UsuarioOriginal");
-// Exporta funcionalidades disponíveis.
+"use strict"; // Ativa modo estrito.
+const banco = require("./UsuarioOriginal"); // Importa módulo necessário.
 module.exports = {
-  // Executa operação assíncrona.
+  // Exporta funcionalidades disponíveis.
   async buscarPorEmail(email) {
-    // Aguarda resultado assíncrono.
-    const u = await banco.buscarPorEmail(email);
-    // Retorna resultado calculado.
-    return u ? { ...u, senhaHash: u.senha_hash } : null;
-    // Encerra bloco atual.
-  },
-  // Executa operação assíncrona.
+    // Executa operação assíncrona.
+    const u = await banco.buscarPorEmail(email); // Aguarda resultado assíncrono.
+    return u ? { ...u, senhaHash: u.senha_hash } : null; // Retorna resultado calculado.
+  }, // Encerra bloco atual.
   async criar({ nome, email, telefone, senhaHash }) {
-    // Aguarda resultado assíncrono.
-    const id = await banco.criar({ nome, email, senha_hash: senhaHash });
-    // Retorna resultado calculado.
-    return { id, nome, email, telefone };
-    // Encerra bloco atual.
-  },
-  // Encerra bloco atual.
-};
+    // Executa operação assíncrona.
+    const id = await banco.criar({ nome, email, senha_hash: senhaHash }); // Aguarda resultado assíncrono.
+    return { id, nome, email, telefone }; // Retorna resultado calculado.
+  }, // Encerra bloco atual.
+}; // Encerra bloco atual.

@@ -1,0 +1,308 @@
+<%- include("partials/head", {"titulo": "Central de Comando da Cozinha — Pixel Burguer", "descricao": "Registro de pedidos", "escala": "1.0", "estilos": ["/css/style.css", "/css/pixel-ui.css"], "icone": true, "classe": "pixel-admin"}) %>  <%# Inclui head. %>
+    <%- include("partials/skip-link") %>  <%# Cria ligação navegável. %>
+    <input<%# Define campo editável. %>
+      checked=""<%# Define checked. %>
+      class="order-filter-radio"<%# Define class. %>
+      id="filter-all"<%# Define id. %>
+      name="order-status-filter"<%# Define name. %>
+      type="radio"<%# Define type. %>
+    />  <%# Fecha marcação. %>
+    <input<%# Define campo editável. %>
+      class="order-filter-radio"<%# Define class. %>
+      id="filter-recebidos"<%# Define id. %>
+      name="order-status-filter"<%# Define name. %>
+      type="radio"<%# Define type. %>
+    />  <%# Fecha marcação. %>
+    <input<%# Define campo editável. %>
+      class="order-filter-radio"<%# Define class. %>
+      id="filter-preparo"<%# Define id. %>
+      name="order-status-filter"<%# Define name. %>
+      type="radio"<%# Define type. %>
+    />  <%# Fecha marcação. %>
+    <input<%# Define campo editável. %>
+      class="order-filter-radio"<%# Define class. %>
+      id="filter-prontos"<%# Define id. %>
+      name="order-status-filter"<%# Define name. %>
+      type="radio"<%# Define type. %>
+    />  <%# Fecha marcação. %>
+    <input<%# Define campo editável. %>
+      class="order-filter-radio"<%# Define class. %>
+      id="filter-finalizados"<%# Define id. %>
+      name="order-status-filter"<%# Define name. %>
+      type="radio"<%# Define type. %>
+    />  <%# Fecha marcação. %>
+    <div class="app-layout">  <%# Agrupa elementos visuais. %>
+      <%- include("partials/sidebar-admin", { pagina }) %>  <%# Define barra lateral. %>
+      <div class="main-content">  <%# Agrupa elementos visuais. %>
+        <main<%# Inicia conteúdo principal. %>
+          class="page-container"<%# Define class. %>
+          id="conteudo-principal"<%# Define id. %>
+          style="padding-top: 28px"<%# Define style. %>
+        >  <%# Fecha marcação. %>
+          <header class="admin-top-bar">  <%# Inicia cabeçalho visual. %>
+            <div class="admin-title-area">  <%# Agrupa elementos visuais. %>
+              <h1>Central de Comando da Cozinha</h1>  <%# Exibe título principal. %>
+              <p>  <%# Exibe parágrafo informativo. %>
+                <i<%# Exibe ícone visual. %>
+                  aria-hidden="true"<%# Define aria-hidden. %>
+                  class="fa-solid fa-gamepad"<%# Define class. %>
+                  style="color: var(--neon-cyan)"<%# Define style. %>
+                ></i>  <%# Exibe conteúdo. %>
+                <span>Registro de Pedidos</span>  <%# Exibe texto auxiliar. %>
+              </p>  <%# Encerra elemento HTML. %>
+            </div>  <%# Encerra elemento HTML. %>
+            <div<%# Agrupa elementos visuais. %>
+              style="<%# Define style. %>
+                display: flex;<%# Exibe conteúdo. %>
+                align-items: center;<%# Exibe conteúdo. %>
+                gap: 16px;<%# Exibe conteúdo. %>
+                flex-wrap: wrap;<%# Exibe conteúdo. %>
+              "<%# Exibe conteúdo. %>
+            >  <%# Fecha marcação. %>
+              <div class="admin-user-profile">  <%# Agrupa elementos visuais. %>
+                <div class="admin-avatar">T</div>  <%# Agrupa elementos visuais. %>
+                <div class="admin-user-info">  <%# Agrupa elementos visuais. %>
+                  <span class="admin-user-name">Teste</span>  <%# Exibe texto auxiliar. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </div>  <%# Encerra elemento HTML. %>
+            </div>  <%# Encerra elemento HTML. %>
+          </header>  <%# Encerra elemento HTML. %>
+
+          <%- include("partials/admin-tabs", { pagina }) %>  <%# Define navegação principal. %>
+          <div<%# Agrupa elementos visuais. %>
+            class="admin-tab-view"<%# Define class. %>
+            id="view-visao-geral"<%# Define id. %>
+            style="display: block"<%# Define style. %>
+          >  <%# Fecha marcação. %>
+            <section<%# Inicia seção temática. %>
+              aria-label="Indicadores de Pedidos"<%# Define aria-label. %>
+              class="kpi-indicators-grid"<%# Define class. %>
+            >  <%# Fecha marcação. %>
+              <label<%# Identifica campo formulário. %>
+                class="kpi-card kpi-recebidos"<%# Define class. %>
+                for="filter-recebidos"<%# Define for. %>
+                title="Clique para filtrar apenas pedidos Recebidos"<%# Define title. %>
+              >  <%# Fecha marcação. %>
+                <div class="kpi-info">  <%# Agrupa elementos visuais. %>
+                  <span class="kpi-label">Pedidos Recebidos</span>  <%# Exibe texto auxiliar. %>
+                  <span class="kpi-value" id="kpi-val-recebidos">0</span>  <%# Exibe texto auxiliar. %>
+                  <span class="kpi-sub">Novos pedidos nas mesas</span>  <%# Exibe texto auxiliar. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div aria-hidden="true" class="kpi-icon-box">  <%# Agrupa elementos visuais. %>
+                  <i class="fa-solid fa-bell"></i>  <%# Exibe ícone visual. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </label>  <%# Finaliza elemento atual. %>
+
+              <label<%# Identifica campo formulário. %>
+                class="kpi-card kpi-preparo"<%# Define class. %>
+                for="filter-preparo"<%# Define for. %>
+                title="Clique para filtrar apenas pedidos Em Preparo"<%# Define title. %>
+              >  <%# Fecha marcação. %>
+                <div class="kpi-info">  <%# Agrupa elementos visuais. %>
+                  <span class="kpi-label">Em Preparo na Chapa</span>  <%# Exibe texto auxiliar. %>
+                  <span class="kpi-value" id="kpi-val-preparo">0</span>  <%# Exibe texto auxiliar. %>
+                  <span class="kpi-sub">Cozinha montando</span>  <%# Exibe texto auxiliar. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div aria-hidden="true" class="kpi-icon-box">  <%# Agrupa elementos visuais. %>
+                  <i class="fa-solid fa-fire-burner"></i>  <%# Exibe ícone visual. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </label>  <%# Finaliza elemento atual. %>
+
+              <label<%# Identifica campo formulário. %>
+                class="kpi-card kpi-prontos"<%# Define class. %>
+                for="filter-prontos"<%# Define for. %>
+                title="Clique para filtrar apenas pedidos Prontos"<%# Define title. %>
+              >  <%# Fecha marcação. %>
+                <div class="kpi-info">  <%# Agrupa elementos visuais. %>
+                  <span class="kpi-label">Prontos para Servir</span>  <%# Exibe texto auxiliar. %>
+                  <span class="kpi-value" id="kpi-val-prontos">0</span>  <%# Exibe texto auxiliar. %>
+                  <span class="kpi-sub">Levar à mesa do cliente</span>  <%# Exibe texto auxiliar. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div aria-hidden="true" class="kpi-icon-box">  <%# Agrupa elementos visuais. %>
+                  <i class="fa-solid fa-bell-concierge"></i>  <%# Exibe ícone visual. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </label>  <%# Finaliza elemento atual. %>
+
+              <label<%# Identifica campo formulário. %>
+                class="kpi-card kpi-finalizados"<%# Define class. %>
+                for="filter-finalizados"<%# Define for. %>
+                title="Clique para filtrar apenas pedidos Encerrados"<%# Define title. %>
+              >  <%# Fecha marcação. %>
+                <div class="kpi-info">  <%# Agrupa elementos visuais. %>
+                  <span class="kpi-label">Encerrados (Conta Paga)</span>  <%# Exibe texto auxiliar. %>
+                  <span class="kpi-value" id="kpi-val-finalizados">0</span>  <%# Exibe texto auxiliar. %>
+                  <span class="kpi-sub">Contas fechadas hoje</span>  <%# Exibe texto auxiliar. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div aria-hidden="true" class="kpi-icon-box">  <%# Agrupa elementos visuais. %>
+                  <i class="fa-solid fa-circle-check"></i>  <%# Exibe ícone visual. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </label>  <%# Finaliza elemento atual. %>
+            </section>  <%# Encerra elemento HTML. %>
+
+            <section<%# Inicia seção temática. %>
+              aria-label="Filtros e Ações de Pedidos"<%# Define aria-label. %>
+              class="admin-filters-bar"<%# Define class. %>
+            >  <%# Fecha marcação. %>
+              <div class="filter-groups">  <%# Agrupa elementos visuais. %>
+                <label<%# Identifica campo formulário. %>
+                  class="filter-btn filter-label-all"<%# Define class. %>
+                  for="filter-all"<%# Define for. %>
+                  title="Exibir todos os pedidos em todas as etapas"<%# Define title. %>
+                >  <%# Fecha marcação. %>
+                  <i aria-hidden="true" class="fa-solid fa-layer-group"></i>  <%# Exibe ícone visual. %>
+                  <span>Todos</span>  <%# Exibe texto auxiliar. %>
+                </label>  <%# Finaliza elemento atual. %>
+                <label<%# Identifica campo formulário. %>
+                  class="filter-btn filter-label-recebidos"<%# Define class. %>
+                  for="filter-recebidos"<%# Define for. %>
+                  title="Exibir apenas pedidos recebidos"<%# Define title. %>
+                >  <%# Fecha marcação. %>
+                  <i<%# Exibe ícone visual. %>
+                    aria-hidden="true"<%# Define aria-hidden. %>
+                    class="fa-solid fa-bell"<%# Define class. %>
+                    style="color: #ffaa16"<%# Define style. %>
+                  ></i>  <%# Exibe conteúdo. %>
+                  <span>Recebidos</span>  <%# Exibe texto auxiliar. %>
+                </label>  <%# Finaliza elemento atual. %>
+                <label<%# Identifica campo formulário. %>
+                  class="filter-btn filter-label-preparo"<%# Define class. %>
+                  for="filter-preparo"<%# Define for. %>
+                  title="Exibir apenas pedidos em preparo"<%# Define title. %>
+                >  <%# Fecha marcação. %>
+                  <i<%# Exibe ícone visual. %>
+                    aria-hidden="true"<%# Define aria-hidden. %>
+                    class="fa-solid fa-fire-burner"<%# Define class. %>
+                    style="color: #00f0ff"<%# Define style. %>
+                  ></i>  <%# Exibe conteúdo. %>
+                  <span>Em preparo</span>  <%# Exibe texto auxiliar. %>
+                </label>  <%# Finaliza elemento atual. %>
+                <label<%# Identifica campo formulário. %>
+                  class="filter-btn filter-label-prontos"<%# Define class. %>
+                  for="filter-prontos"<%# Define for. %>
+                  title="Exibir apenas pedidos prontos para servir"<%# Define title. %>
+                >  <%# Fecha marcação. %>
+                  <i<%# Exibe ícone visual. %>
+                    aria-hidden="true"<%# Define aria-hidden. %>
+                    class="fa-solid fa-bell-concierge"<%# Define class. %>
+                    style="color: #00ff88"<%# Define style. %>
+                  ></i>  <%# Exibe conteúdo. %>
+                  <span>Prontos</span>  <%# Exibe texto auxiliar. %>
+                </label>  <%# Finaliza elemento atual. %>
+                <label<%# Identifica campo formulário. %>
+                  class="filter-btn filter-label-finalizados"<%# Define class. %>
+                  for="filter-finalizados"<%# Define for. %>
+                  title="Exibir apenas pedidos encerrados"<%# Define title. %>
+                >  <%# Fecha marcação. %>
+                  <i<%# Exibe ícone visual. %>
+                    aria-hidden="true"<%# Define aria-hidden. %>
+                    class="fa-solid fa-circle-check"<%# Define class. %>
+                    style="color: #bd00ff"<%# Define style. %>
+                  ></i>  <%# Exibe conteúdo. %>
+                  <span>Encerrados</span>  <%# Exibe texto auxiliar. %>
+                </label>  <%# Finaliza elemento atual. %>
+              </div>  <%# Encerra elemento HTML. %>
+              <div class="admin-toolbar-actions">  <%# Agrupa elementos visuais. %>
+                <div class="admin-search-input">  <%# Agrupa elementos visuais. %>
+                  <i<%# Exibe ícone visual. %>
+                    aria-hidden="true"<%# Define aria-hidden. %>
+                    class="fa-solid fa-magnifying-glass"<%# Define class. %>
+                  ></i>  <%# Exibe conteúdo. %>
+                  <input<%# Define campo editável. %>
+                    aria-label="Buscar pedidos"<%# Define aria-label. %>
+                    id="admin-search-field"<%# Define id. %>
+                    placeholder="Buscar por mesa, comanda ou cliente..."<%# Define placeholder. %>
+                    type="search"<%# Define type. %>
+                  />  <%# Fecha marcação. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </div>  <%# Encerra elemento HTML. %>
+            </section>  <%# Encerra elemento HTML. %>
+
+            <section<%# Inicia seção temática. %>
+              aria-label="Fila de Produção e Pedidos"<%# Define aria-label. %>
+              class="kanban-board"<%# Define class. %>
+            >  <%# Fecha marcação. %>
+              <div class="kanban-column col-recebidos">  <%# Agrupa elementos visuais. %>
+                <div class="kanban-col-header">  <%# Agrupa elementos visuais. %>
+                  <div class="kanban-col-title">  <%# Agrupa elementos visuais. %>
+                    <i<%# Exibe ícone visual. %>
+                      aria-hidden="true"<%# Define aria-hidden. %>
+                      class="fa-solid fa-bell"<%# Define class. %>
+                      style="color: #ffaa16"<%# Define style. %>
+                    ></i>  <%# Exibe conteúdo. %>
+                    <span>Recebidos</span>  <%# Exibe texto auxiliar. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                  <span class="col-badge" id="badge-col-recebidos"<%# Exibe texto auxiliar. %>
+                    >0 na fila</span<%# Exibe conteúdo. %>
+                  >  <%# Fecha marcação. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div<%# Agrupa elementos visuais. %>
+                  class="kanban-cards-container"<%# Define class. %>
+                  id="kanban-col-recebidos-cards"<%# Define id. %>
+                ></div>  <%# Exibe conteúdo. %>
+              </div>  <%# Encerra elemento HTML. %>
+
+              <div class="kanban-column col-preparo">  <%# Agrupa elementos visuais. %>
+                <div class="kanban-col-header">  <%# Agrupa elementos visuais. %>
+                  <div class="kanban-col-title">  <%# Agrupa elementos visuais. %>
+                    <i<%# Exibe ícone visual. %>
+                      aria-hidden="true"<%# Define aria-hidden. %>
+                      class="fa-solid fa-fire-burner"<%# Define class. %>
+                      style="color: #00f0ff"<%# Define style. %>
+                    ></i>  <%# Exibe conteúdo. %>
+                    <span>Em preparo</span>  <%# Exibe texto auxiliar. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                  <span class="col-badge" id="badge-col-preparo"<%# Exibe texto auxiliar. %>
+                    >0 na fila</span<%# Exibe conteúdo. %>
+                  >  <%# Fecha marcação. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div<%# Agrupa elementos visuais. %>
+                  class="kanban-cards-container"<%# Define class. %>
+                  id="kanban-col-preparo-cards"<%# Define id. %>
+                ></div>  <%# Exibe conteúdo. %>
+              </div>  <%# Encerra elemento HTML. %>
+
+              <div class="kanban-column col-prontos">  <%# Agrupa elementos visuais. %>
+                <div class="kanban-col-header">  <%# Agrupa elementos visuais. %>
+                  <div class="kanban-col-title">  <%# Agrupa elementos visuais. %>
+                    <i<%# Exibe ícone visual. %>
+                      aria-hidden="true"<%# Define aria-hidden. %>
+                      class="fa-solid fa-bell-concierge"<%# Define class. %>
+                      style="color: #00ff88"<%# Define style. %>
+                    ></i>  <%# Exibe conteúdo. %>
+                    <span>Prontos para Servir</span>  <%# Exibe texto auxiliar. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                  <span class="col-badge" id="badge-col-prontos"<%# Exibe texto auxiliar. %>
+                    >0 na fila</span<%# Exibe conteúdo. %>
+                  >  <%# Fecha marcação. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div<%# Agrupa elementos visuais. %>
+                  class="kanban-cards-container"<%# Define class. %>
+                  id="kanban-col-prontos-cards"<%# Define id. %>
+                ></div>  <%# Exibe conteúdo. %>
+              </div>  <%# Encerra elemento HTML. %>
+
+              <div class="kanban-column col-finalizados">  <%# Agrupa elementos visuais. %>
+                <div class="kanban-col-header">  <%# Agrupa elementos visuais. %>
+                  <div class="kanban-col-title">  <%# Agrupa elementos visuais. %>
+                    <i<%# Exibe ícone visual. %>
+                      aria-hidden="true"<%# Define aria-hidden. %>
+                      class="fa-solid fa-circle-check"<%# Define class. %>
+                      style="color: #bd00ff"<%# Define style. %>
+                    ></i>  <%# Exibe conteúdo. %>
+                    <span>Conta Paga &amp; Encerrado</span>  <%# Exibe texto auxiliar. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                  <span class="col-badge" id="badge-col-finalizados"<%# Exibe texto auxiliar. %>
+                    >0 na fila</span<%# Exibe conteúdo. %>
+                  >  <%# Fecha marcação. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div<%# Agrupa elementos visuais. %>
+                  class="kanban-cards-container"<%# Define class. %>
+                  id="kanban-col-finalizados-cards"<%# Define id. %>
+                ></div>  <%# Exibe conteúdo. %>
+              </div>  <%# Encerra elemento HTML. %>
+            </section>  <%# Encerra elemento HTML. %>
+          </div>  <%# Encerra elemento HTML. %>
+        </main>  <%# Encerra elemento HTML. %>
+      </div>  <%# Encerra elemento HTML. %>
+    </div>  <%# Encerra elemento HTML. %>
+    <%- include("partials/footer", {"scripts": ["/js/comum.js", "/js/admin.js"]}) %>  <%# Inclui footer. %>

@@ -1,24 +1,14 @@
-// Ativa modo estrito.
-"use strict";
-// Importa módulo necessário.
-const router = require("express").Router();
-// Importa módulo necessário.
+"use strict"; // Ativa modo estrito.
+const router = require("express").Router(); // Importa módulo necessário.
 const {
-  criarCardapioController,
-} = require("../controllers/cardapioController");
-// Importa módulo necessário.
-const c = criarCardapioController(require("../models/Produto"));
-// Importa módulo necessário.
-const { exigirAdminApi } = require("../middlewares/auth");
-// Registra rota GET.
-router.get("/", c.listar);
-// Registra rota GET.
-router.get("/:id", c.buscar);
-// Registra rota POST.
-router.post("/", exigirAdminApi, c.criar);
-// Registra rota PUT.
-router.put("/:id", exigirAdminApi, c.atualizar);
-// Registra rota DELETE.
-router.delete("/:id", exigirAdminApi, c.excluir);
-// Exporta funcionalidades disponíveis.
-module.exports = router;
+  // Importa módulo necessário.
+  criarCardapioController, // Continua instrução.
+} = require("../controllers/cardapioController"); // Continua instrução.
+const c = criarCardapioController(require("../models/Produto")); // Importa módulo necessário.
+const { exigirAdminApi } = require("../middlewares/auth"); // Importa módulo necessário.
+router.get("/", c.listar); // Registra rota GET.
+router.get("/:id", c.buscar); // Registra rota GET.
+router.post("/", exigirAdminApi, c.criar); // Registra rota POST.
+router.put("/:id", exigirAdminApi, c.atualizar); // Registra rota PUT.
+router.delete("/:id", exigirAdminApi, c.excluir); // Registra rota DELETE.
+module.exports = router; // Exporta funcionalidades disponíveis.

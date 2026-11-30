@@ -1,113 +1,77 @@
-// Ativa modo estrito.
-"use strict";
+"use strict"; // Ativa modo estrito.
 
-// Importa módulo necessário.
-const pool = require("../config/db");
+const pool = require("../config/db"); // Importa módulo necessário.
 
-// Lista registros existentes.
 async function listar() {
-  // Executa consulta SQL.
-  const [linhas] = await pool.query("SELECT id, nome, email FROM usuarios");
+  // Lista registros existentes.
+  const [linhas] = await pool.query("SELECT id, nome, email FROM usuarios"); // Executa consulta SQL.
 
-  // Retorna resultado calculado.
-  return linhas;
-  // Encerra bloco atual.
-}
+  return linhas; // Retorna resultado calculado.
+} // Encerra bloco atual.
 
-// Recupera dados solicitados.
 async function buscarPorId(id) {
-  // Executa consulta SQL.
+  // Recupera dados solicitados.
   const [linhas] = await pool.execute(
-    // Define conteúdo textual.
-    "SELECT id, nome, email FROM usuarios WHERE id = ?",
-    // Executa instrução definida.
-    [id],
-    // Finaliza estrutura atual.
-  );
+    // Executa consulta SQL.
+    "SELECT id, nome, email FROM usuarios WHERE id = ?", // Define conteúdo textual.
+    [id], // Executa instrução definida.
+  ); // Finaliza estrutura atual.
 
-  // Retorna resultado calculado.
-  return linhas[0] || null;
-  // Encerra bloco atual.
-}
+  return linhas[0] || null; // Retorna resultado calculado.
+} // Encerra bloco atual.
 
-// Recupera dados solicitados.
 async function buscarPorEmail(email) {
-  // Executa consulta SQL.
+  // Recupera dados solicitados.
   const [linhas] = await pool.execute(
-    // Define conteúdo textual.
-    "SELECT id, nome, email, senha_hash FROM usuarios WHERE email = ?",
-    // Executa instrução definida.
-    [email],
-    // Finaliza estrutura atual.
-  );
+    // Executa consulta SQL.
+    "SELECT id, nome, email, senha_hash FROM usuarios WHERE email = ?", // Define conteúdo textual.
+    [email], // Executa instrução definida.
+  ); // Finaliza estrutura atual.
 
-  // Retorna resultado calculado.
-  return linhas[0] || null;
-  // Encerra bloco atual.
-}
+  return linhas[0] || null; // Retorna resultado calculado.
+} // Encerra bloco atual.
 
-// Cria registro novo.
 async function criar(dados) {
-  // Executa consulta SQL.
+  // Cria registro novo.
   const [resultado] = await pool.execute(
-    // Define conteúdo textual.
+    // Executa consulta SQL.
     `INSERT INTO usuarios (nome, email, senha_hash)
-         VALUES (?, ?, ?)`,
-    // Executa instrução definida.
-    [dados.nome, dados.email, dados.senha_hash],
-    // Finaliza estrutura atual.
-  );
+         VALUES (?, ?, ?)`, // Define conteúdo textual.
+    [dados.nome, dados.email, dados.senha_hash], // Executa instrução definida.
+  ); // Finaliza estrutura atual.
 
-  // Retorna resultado calculado.
-  return resultado.insertId;
-  // Encerra bloco atual.
-}
+  return resultado.insertId; // Retorna resultado calculado.
+} // Encerra bloco atual.
 
-// Atualiza informações existentes.
 async function atualizar(id, dados) {
-  // Executa consulta SQL.
+  // Atualiza informações existentes.
   const [resultado] = await pool.execute(
-    // Define conteúdo textual.
+    // Executa consulta SQL.
     `UPDATE usuarios
          SET nome = ?, email = ?
-         WHERE id = ?`,
-    // Executa instrução definida.
-    [dados.nome, dados.email, id],
-    // Finaliza estrutura atual.
-  );
+         WHERE id = ?`, // Define conteúdo textual.
+    [dados.nome, dados.email, id], // Executa instrução definida.
+  ); // Finaliza estrutura atual.
 
-  // Retorna resultado calculado.
-  return resultado.affectedRows;
-  // Encerra bloco atual.
-}
+  return resultado.affectedRows; // Retorna resultado calculado.
+} // Encerra bloco atual.
 
-// Exclui registro selecionado.
 async function excluir(id) {
-  // Executa consulta SQL.
+  // Exclui registro selecionado.
   const [resultado] = await pool.execute("DELETE FROM usuarios WHERE id = ?", [
-    // Executa instrução definida.
-    id,
-    // Encerra bloco atual.
-  ]);
+    // Executa consulta SQL.
+    id, // Executa instrução definida.
+  ]); // Encerra bloco atual.
 
-  // Retorna resultado calculado.
-  return resultado.affectedRows;
-  // Encerra bloco atual.
-}
+  return resultado.affectedRows; // Retorna resultado calculado.
+} // Encerra bloco atual.
 
-// Exporta funcionalidades disponíveis.
 module.exports = {
-  // Executa instrução definida.
-  listar,
-  // Executa instrução definida.
-  buscarPorId,
-  // Executa instrução definida.
-  buscarPorEmail,
-  // Executa instrução definida.
-  criar,
-  // Executa instrução definida.
-  atualizar,
-  // Executa instrução definida.
-  excluir,
-  // Encerra bloco atual.
-};
+  // Exporta funcionalidades disponíveis.
+  listar, // Executa instrução definida.
+  buscarPorId, // Executa instrução definida.
+  buscarPorEmail, // Executa instrução definida.
+  criar, // Executa instrução definida.
+  atualizar, // Executa instrução definida.
+  excluir, // Executa instrução definida.
+}; // Encerra bloco atual.

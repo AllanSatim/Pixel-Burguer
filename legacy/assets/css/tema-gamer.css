@@ -1,0 +1,903 @@
+
+:root {  /* Estiliza seletor. */
+  --bg-main: #10121b;  /* Define --bg-main. */
+  --bg-sidebar: #0b0d15;  /* Define --bg-sidebar. */
+  --bg-card: #1a1e2b;  /* Define --bg-card. */
+  --bg-card-hover: #222837;  /* Define --bg-card-hover. */
+  --bg-input: #131823;  /* Define --bg-input. */
+  --primary: #e6ae70;  /* Define --primary. */
+  --primary-hover: #f4c68b;  /* Define --primary-hover. */
+  --primary-light: rgba(230, 174, 112, 0.13);  /* Define --primary-light. */
+  --primary-glow: rgba(230, 174, 112, 0.18);  /* Define --primary-glow. */
+  --neon-cyan: #80b6b6;  /* Define --neon-cyan. */
+  --neon-cyan-hover: #a1cfcd;  /* Define --neon-cyan-hover. */
+  --neon-cyan-glow: rgba(128, 182, 182, 0.2);  /* Define --neon-cyan-glow. */
+  --neon-cyan-light: rgba(128, 182, 182, 0.11);  /* Define --neon-cyan-light. */
+  --neon-purple: #9890b7;  /* Define --neon-purple. */
+  --neon-purple-hover: #b1a8ca;  /* Define --neon-purple-hover. */
+  --neon-purple-glow: rgba(152, 144, 183, 0.16);  /* Define --neon-purple-glow. */
+  --neon-purple-light: rgba(152, 144, 183, 0.09);  /* Define --neon-purple-light. */
+  --neon-green: #9eba99;  /* Define --neon-green. */
+  --neon-green-glow: rgba(158, 186, 153, 0.15);  /* Define --neon-green-glow. */
+  --neon-green-light: rgba(158, 186, 153, 0.1);  /* Define --neon-green-light. */
+  --neon-amber: #e6ae70;  /* Define --neon-amber. */
+  --neon-amber-glow: rgba(230, 174, 112, 0.17);  /* Define --neon-amber-glow. */
+  --neon-red: #d7827c;  /* Define --neon-red. */
+  --neon-red-glow: rgba(215, 130, 124, 0.16);  /* Define --neon-red-glow. */
+  --text-main: #f5f1e9;  /* Define --text-main. */
+  --text-muted: #b3b6c4;  /* Define --text-muted. */
+  --text-dim: #9298a7;  /* Define --text-dim. */
+  --text-dark: #151922;  /* Define --text-dark. */
+  --border: rgba(183, 193, 218, 0.13);  /* Define --border. */
+  --border-light: rgba(183, 193, 218, 0.23);  /* Define --border-light. */
+  --border-glow-cyan: rgba(128, 182, 182, 0.23);  /* Define --border-glow-cyan. */
+  --border-glow-purple: rgba(152, 144, 183, 0.2);  /* Define --border-glow-purple. */
+  --success: #9eba99;  /* Define --success. */
+  --success-bg: rgba(158, 186, 153, 0.12);  /* Define --success-bg. */
+  --warning: #e6ae70;  /* Define --warning. */
+  --warning-bg: rgba(230, 174, 112, 0.11);  /* Define --warning-bg. */
+  --danger: #d7827c;  /* Define --danger. */
+  --danger-bg: rgba(215, 130, 124, 0.12);  /* Define --danger-bg. */
+  --info: #80b6b6;  /* Define --info. */
+  --info-bg: rgba(128, 182, 182, 0.12);  /* Define --info-bg. */
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;  /* Define --font-sans. */
+  --font-display: "Rajdhani", "Trebuchet MS", "Arial Narrow", sans-serif;  /* Define --font-display. */
+  --radius-sm: 9px;  /* Define --radius-sm. */
+  --radius-md: 13px;  /* Define --radius-md. */
+  --radius-lg: 18px;  /* Define --radius-lg. */
+  --radius-xl: 24px;  /* Define --radius-xl. */
+  --shadow-card: 0 14px 45px rgba(0, 0, 0, 0.23);  /* Define --shadow-card. */
+  --shadow-glow: 0 0 24px rgba(128, 182, 182, 0.1);  /* Define --shadow-glow. */
+  --shadow-input: 0 0 0 3px rgba(128, 182, 182, 0.23);  /* Define --shadow-input. */
+}
+
+body,
+.app-layout,
+.main-content {  /* Estiliza seletor. */
+  background-color: var(--bg-main);  /* Define fundo. */
+}
+body {  /* Estiliza seletor. */
+  background-image:
+    radial-gradient(
+      ellipse at 90% 0%,
+      rgba(128, 182, 182, 0.073),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 10% 95%,
+      rgba(230, 174, 112, 0.048),
+      transparent 46%
+    ),
+    linear-gradient(rgba(229, 235, 248, 0.012) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(229, 235, 248, 0.012) 1px, transparent 1px);  /* Define background-image. */
+  background-size:
+    auto,
+    auto,
+    52px 52px,
+    52px 52px;  /* Define background-size. */
+}
+:where(button, a, input, select, textarea):focus-visible {  /* Estiliza seletor. */
+  outline: 2px solid var(--neon-cyan);  /* Define outline. */
+  outline-offset: 3px;  /* Define outline-offset. */
+}
+::selection {  /* Estiliza seletor. */
+  background: rgba(128, 182, 182, 0.33);  /* Define fundo. */
+  color: #fff;  /* Define cor. */
+}
+::-webkit-scrollbar-track {  /* Estiliza seletor. */
+  background: var(--bg-sidebar);  /* Define fundo. */
+}
+::-webkit-scrollbar-thumb {  /* Estiliza seletor. */
+  background: #384151;  /* Define fundo. */
+}
+::-webkit-scrollbar-thumb:hover {  /* Estiliza interação. */
+  background: var(--neon-cyan);  /* Define fundo. */
+  box-shadow: none;  /* Define sombra. */
+}
+
+.sidebar {  /* Estiliza seletor. */
+  background: linear-gradient(170deg, #10131e 0%, #0a0c14 82%);  /* Define fundo. */
+  border-right-color: rgba(230, 174, 112, 0.13);  /* Define border-right-color. */
+  padding: 30px 17px 24px;  /* Define espaçamento interno. */
+}
+.sidebar-brand {  /* Estiliza seletor. */
+  justify-content: center;  /* Distribui elementos. */
+  width: 100%;  /* Define largura. */
+  padding: 0 0 24px;  /* Define espaçamento interno. */
+}
+.sidebar-brand .logo-img {  /* Estiliza seletor. */
+  width: 132px;  /* Define largura. */
+  max-height: 132px;  /* Define max-height. */
+  object-fit: contain;  /* Define object-fit. */
+}
+.sidebar-nav {  /* Estiliza seletor. */
+  gap: 7px;  /* Define espaçamento. */
+}
+.nav-link {  /* Estiliza seletor. */
+  color: #aeb4c1;  /* Define cor. */
+  border: 1px solid transparent;  /* Define border. */
+  border-left: 3px solid transparent;  /* Define border-left. */
+  border-radius: 12px;  /* Arredonda bordas. */
+  font-weight: 650;  /* Define peso tipográfico. */
+  letter-spacing: 0.05px;  /* Define letter-spacing. */
+}
+.nav-link:hover {  /* Estiliza interação. */
+  color: var(--text-main);  /* Define cor. */
+  background: rgba(128, 182, 182, 0.07);  /* Define fundo. */
+  border-color: rgba(128, 182, 182, 0.1);  /* Define border-color. */
+}
+.nav-link:hover i {  /* Estiliza interação. */
+  color: var(--neon-cyan);  /* Define cor. */
+}
+.nav-link.active {  /* Estiliza seletor. */
+  border-color: rgba(230, 174, 112, 0.18);  /* Define border-color. */
+  border-left-color: var(--primary);  /* Define border-left-color. */
+  color: var(--text-main);  /* Define cor. */
+  background: linear-gradient(
+    90deg,
+    rgba(230, 174, 112, 0.14),
+    rgba(230, 174, 112, 0.025)
+  );  /* Define fundo. */
+}
+.nav-link.active i {  /* Estiliza seletor. */
+  color: var(--primary);  /* Define cor. */
+}
+.nav-link-admin,
+.nav-link-admin:hover {  /* Estiliza interação. */
+  border: 1px dashed rgba(152, 144, 183, 0.28);  /* Define border. */
+  background: rgba(152, 144, 183, 0.065);  /* Define fundo. */
+  color: #c4bfda;  /* Define cor. */
+}
+.nav-link-admin i,
+.nav-link-admin .nav-badge-pill {  /* Estiliza seletor. */
+  color: #b3a9d0;  /* Define cor. */
+}
+.nav-badge-pill {  /* Estiliza seletor. */
+  background: rgba(152, 144, 183, 0.15);  /* Define fundo. */
+}
+.sidebar-footer {  /* Estiliza seletor. */
+  gap: 12px;  /* Define espaçamento. */
+}
+.sidebar-footer .footer-icon {  /* Estiliza seletor. */
+  width: 42px;  /* Define largura. */
+  height: 42px;  /* Define altura. */
+  flex: 0 0 42px;  /* Define flex. */
+  object-fit: contain;  /* Define object-fit. */
+}
+.sidebar-footer .accent-line {  /* Estiliza seletor. */
+  background: linear-gradient(90deg, var(--primary), var(--neon-cyan));  /* Define fundo. */
+  width: 62px;  /* Define largura. */
+  height: 3px;  /* Define altura. */
+}
+
+.top-header {  /* Estiliza seletor. */
+  background: rgba(15, 18, 27, 0.94);  /* Define fundo. */
+  border-bottom: 1px solid var(--border);  /* Define border-bottom. */
+  backdrop-filter: blur(16px);  /* Define backdrop-filter. */
+  min-height: 76px;  /* Define min-height. */
+}
+.search-bar input,
+.cardapio-search-box input,
+.admin-search-input {  /* Estiliza seletor. */
+  background: #171d29;  /* Define fundo. */
+  border-color: var(--border);  /* Define border-color. */
+}
+.search-bar input:focus,
+.cardapio-search-box input:focus,
+.form-input:focus,
+.form-textarea:focus,
+.admin-search-input:focus {  /* Estiliza seletor. */
+  border-color: var(--neon-cyan);  /* Define border-color. */
+  box-shadow: var(--shadow-input);  /* Define sombra. */
+}
+.header-icon-btn {  /* Estiliza seletor. */
+  border-color: var(--border);  /* Define border-color. */
+  background: #1b202c;  /* Define fundo. */
+}
+.header-icon-btn:hover {  /* Estiliza interação. */
+  background: #2a303e;  /* Define fundo. */
+  border-color: var(--primary);  /* Define border-color. */
+  color: var(--primary);  /* Define cor. */
+}
+.badge-count {  /* Estiliza seletor. */
+  background: var(--primary);  /* Define fundo. */
+  color: #1c1820;  /* Define cor. */
+  box-shadow: none;  /* Define sombra. */
+}
+.page-container {  /* Estiliza seletor. */
+  max-width: 1740px;  /* Define max-width. */
+  width: 100%;  /* Define largura. */
+  margin-inline: auto;  /* Define margin-inline. */
+}
+
+.hero-banner {  /* Estiliza seletor. */
+  min-height: 280px;  /* Define min-height. */
+  background:
+    radial-gradient(
+      circle at 64% 32%,
+      rgba(230, 174, 112, 0.09),
+      transparent 35%
+    ),
+    linear-gradient(120deg, #202332 0%, #1b202d 55%, #26222d 100%);  /* Define fundo. */
+  border: 1px solid rgba(230, 174, 112, 0.2);  /* Define border. */
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.21);  /* Define sombra. */
+  isolation: isolate;  /* Define isolation. */
+}
+.hero-banner::after {  /* Estiliza seletor. */
+  content: "01 / PLAYER ONE";  /* Define content. */
+  position: absolute;  /* Define posição. */
+  top: 22px;  /* Define top. */
+  right: 24px;  /* Define right. */
+  z-index: 5;  /* Define empilhamento. */
+  font: 700 11px/1 var(--font-display);  /* Define font. */
+  letter-spacing: 2px;  /* Define letter-spacing. */
+  color: #ead8bc;  /* Define cor. */
+  background: rgba(15, 18, 27, 0.78);  /* Define fundo. */
+  border: 1px solid rgba(230, 174, 112, 0.23);  /* Define border. */
+  padding: 9px 13px;  /* Define espaçamento interno. */
+  border-radius: 7px;  /* Arredonda bordas. */
+}
+.hero-content {  /* Estiliza seletor. */
+  flex: 0 0 53%;  /* Define flex. */
+  max-width: 760px;  /* Define max-width. */
+  padding: 18px 20px 20px 42px;  /* Define espaçamento interno. */
+}
+.hero-subtitle {  /* Estiliza seletor. */
+  color: #e7bc88;  /* Define cor. */
+  font-weight: 800;  /* Define peso tipográfico. */
+  letter-spacing: 1.9px;  /* Define letter-spacing. */
+  font-size: 11px;  /* Dimensiona texto. */
+}
+.hero-accent-line {  /* Estiliza seletor. */
+  background: var(--primary);  /* Define fundo. */
+  height: 3px;  /* Define altura. */
+  width: 27px;  /* Define largura. */
+}
+.hero-title {  /* Estiliza seletor. */
+  font-size: clamp(2.4rem, 3.7vw, 4.2rem);  /* Dimensiona texto. */
+  letter-spacing: -0.8px;  /* Define letter-spacing. */
+  line-height: 1.02;  /* Define line-height. */
+  font-weight: 800;  /* Define peso tipográfico. */
+  margin: 12px 0;  /* Define margem. */
+}
+.hero-title .highlight {  /* Estiliza seletor. */
+  color: #e6ae70;  /* Define cor. */
+  max-width: 590px;  /* Define max-width. */
+}
+.hero-text {  /* Estiliza seletor. */
+  font-size: 15px;  /* Dimensiona texto. */
+  line-height: 1.75;  /* Define line-height. */
+  max-width: 500px;  /* Define max-width. */
+  color: #bbc0cc;  /* Define cor. */
+  margin-bottom: 18px;  /* Define margin-bottom. */
+}
+.hero-image-wrapper {  /* Estiliza seletor. */
+  width: 47%;  /* Define largura. */
+  flex: 1 1 47%;  /* Define flex. */
+  align-self: stretch;  /* Define align-self. */
+  height: auto;  /* Define altura. */
+  min-height: 280px;  /* Define min-height. */
+  overflow: hidden;  /* Controla transbordamento. */
+}
+.hero-img {  /* Estiliza seletor. */
+  object-fit: cover;  /* Define object-fit. */
+  object-position: center;  /* Define object-position. */
+  filter: saturate(0.91);  /* Define filter. */
+}
+.hero-image-wrapper::before {  /* Estiliza seletor. */
+  width: 105px;  /* Define largura. */
+  background: linear-gradient(90deg, #1d2230 0%, transparent);  /* Define fundo. */
+}
+.hero-image-wrapper::after {  /* Estiliza seletor. */
+  content: "";  /* Define content. */
+  position: absolute;  /* Define posição. */
+  inset: 0;  /* Define inset. */
+  background: linear-gradient(0deg, rgba(16, 18, 27, 0.1), transparent 38%);  /* Define fundo. */
+  pointer-events: none;  /* Define pointer-events. */
+}
+
+.btn-primary,
+.btn-gamer-cyan,
+.hero-btn {  /* Estiliza seletor. */
+  background: var(--primary);  /* Define fundo. */
+  color: #171923;  /* Define cor. */
+  border: 1px solid rgba(255, 220, 171, 0.48);  /* Define border. */
+  box-shadow: 0 5px 18px rgba(230, 174, 112, 0.12);  /* Define sombra. */
+  font-weight: 800;  /* Define peso tipográfico. */
+}
+.btn-primary:hover,
+.btn-gamer-cyan:hover,
+.hero-btn:hover {  /* Estiliza interação. */
+  background: var(--primary-hover);  /* Define fundo. */
+  color: #141820;  /* Define cor. */
+  border-color: #f8d5ab;  /* Define border-color. */
+  box-shadow: 0 6px 24px rgba(230, 174, 112, 0.19);  /* Define sombra. */
+  transform: translateY(-2px);  /* Aplica transformação. */
+}
+.btn-outline,
+.btn-secondary {  /* Estiliza seletor. */
+  border-color: rgba(128, 182, 182, 0.36);  /* Define border-color. */
+  color: #b6d5d5;  /* Define cor. */
+}
+.btn-outline:hover,
+.btn-secondary:hover {  /* Estiliza interação. */
+  border-color: var(--neon-cyan);  /* Define border-color. */
+  background: rgba(128, 182, 182, 0.1);  /* Define fundo. */
+  color: #edf9f7;  /* Define cor. */
+}
+
+.section-title,
+.category-section-title {  /* Estiliza seletor. */
+  font-weight: 800;  /* Define peso tipográfico. */
+  letter-spacing: -0.15px;  /* Define letter-spacing. */
+}
+.section-title::before {  /* Estiliza seletor. */
+  content: "";  /* Define content. */
+  display: inline-block;  /* Define exibição. */
+  vertical-align: middle;  /* Define vertical-align. */
+  width: 5px;  /* Define largura. */
+  height: 23px;  /* Define altura. */
+  border-radius: 4px;  /* Arredonda bordas. */
+  background: var(--primary);  /* Define fundo. */
+  margin-right: 12px;  /* Define margin-right. */
+}
+.section-link {  /* Estiliza seletor. */
+  color: var(--neon-cyan);  /* Define cor. */
+}
+.products-grid,
+.cardapio-grid {  /* Estiliza seletor. */
+  gap: 19px;  /* Define espaçamento. */
+}
+.product-card {  /* Estiliza seletor. */
+  background: #1b202c;  /* Define fundo. */
+  border: 1px solid var(--border);  /* Define border. */
+  border-radius: 18px;  /* Arredonda bordas. */
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);  /* Define sombra. */
+  overflow: hidden;  /* Controla transbordamento. */
+}
+.product-card:hover {  /* Estiliza interação. */
+  border-color: rgba(230, 174, 112, 0.34);  /* Define border-color. */
+  transform: translateY(-4px);  /* Aplica transformação. */
+  box-shadow: 0 22px 32px rgba(0, 0, 0, 0.16);  /* Define sombra. */
+}
+.product-img-wrapper {  /* Estiliza seletor. */
+  background: #211e27;  /* Define fundo. */
+  position: relative;  /* Define posição. */
+  overflow: hidden;  /* Controla transbordamento. */
+}
+.products-grid .product-img-wrapper {  /* Estiliza seletor. */
+  height: 280px;  /* Define altura. */
+}
+.cardapio-grid .product-img-wrapper {  /* Estiliza seletor. */
+  height: 310px;  /* Define altura. */
+}
+.product-img {  /* Estiliza seletor. */
+  object-fit: cover;  /* Define object-fit. */
+  transform: scale(1);  /* Aplica transformação. */
+  transition: transform 0.4s ease;  /* Define transição. */
+}
+.product-card:hover .product-img {  /* Estiliza interação. */
+  transform: scale(1.045);  /* Aplica transformação. */
+}
+.product-content {  /* Estiliza seletor. */
+  padding: 19px 19px 20px;  /* Define espaçamento interno. */
+}
+.product-title {  /* Estiliza seletor. */
+  color: var(--text-main);  /* Define cor. */
+  font-size: 17px;  /* Dimensiona texto. */
+}
+.product-desc {  /* Estiliza seletor. */
+  color: var(--text-muted);  /* Define cor. */
+  line-height: 1.62;  /* Define line-height. */
+}
+.product-price {  /* Estiliza seletor. */
+  color: #f0bd81;  /* Define cor. */
+  font-weight: 800;  /* Define peso tipográfico. */
+  letter-spacing: 0.2px;  /* Define letter-spacing. */
+}
+.qty-selector {  /* Estiliza seletor. */
+  border: 1px solid var(--border);  /* Define border. */
+  background: #121722;  /* Define fundo. */
+}
+.qty-btn:hover {  /* Estiliza interação. */
+  background: rgba(128, 182, 182, 0.12);  /* Define fundo. */
+  color: var(--neon-cyan);  /* Define cor. */
+}
+.btn-add-product {  /* Estiliza seletor. */
+  border: 1px solid rgba(230, 174, 112, 0.34);  /* Define border. */
+  color: #f1c18a;  /* Define cor. */
+  background: rgba(230, 174, 112, 0.1);  /* Define fundo. */
+}
+.btn-add-product:hover {  /* Estiliza interação. */
+  background: var(--primary);  /* Define fundo. */
+  color: #161b24;  /* Define cor. */
+  border-color: var(--primary);  /* Define border-color. */
+}
+.product-badge {  /* Estiliza seletor. */
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.13);  /* Define sombra. */
+}
+.badge-popular,
+.badge-new {  /* Estiliza seletor. */
+  background: var(--primary);  /* Define fundo. */
+  color: #201921;  /* Define cor. */
+}
+.badge-available {  /* Estiliza seletor. */
+  background: #30443f;  /* Define fundo. */
+  color: #bddfd4;  /* Define cor. */
+}
+
+.cardapio-header h1,
+.pedido-header h1,
+.contato-header h1,
+.admin-title-area h1 {  /* Estiliza seletor. */
+  color: var(--text-main);  /* Define cor. */
+}
+.category-pill {  /* Estiliza seletor. */
+  background: #1a1f2c;  /* Define fundo. */
+  border-color: var(--border);  /* Define border-color. */
+  color: #c4c9d4;  /* Define cor. */
+}
+.category-pill:hover,
+.category-pill.active {  /* Estiliza interação. */
+  background: rgba(128, 182, 182, 0.12);  /* Define fundo. */
+  border-color: rgba(128, 182, 182, 0.4);  /* Define border-color. */
+  color: #daf0f0;  /* Define cor. */
+}
+.menu-category-section {  /* Estiliza seletor. */
+  scroll-margin-top: 110px;  /* Define scroll-margin-top. */
+}
+.category-section-header i {  /* Estiliza seletor. */
+  color: var(--primary);  /* Define cor. */
+}
+.cardapio-cart-bar {  /* Estiliza seletor. */
+  background: rgba(23, 30, 41, 0.97);  /* Define fundo. */
+  border-color: rgba(230, 174, 112, 0.36);  /* Define border-color. */
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.4);  /* Define sombra. */
+  backdrop-filter: blur(16px);  /* Define backdrop-filter. */
+}
+.cart-bar-badge {  /* Estiliza seletor. */
+  background: rgba(230, 174, 112, 0.12);  /* Define fundo. */
+  color: var(--primary);  /* Define cor. */
+}
+
+.dining-banner {  /* Estiliza seletor. */
+  background: linear-gradient(125deg, #222a33, #1b222d 64%, #202630);  /* Define fundo. */
+  border-color: rgba(128, 182, 182, 0.2);  /* Define border-color. */
+  box-shadow: var(--shadow-card);  /* Define sombra. */
+}
+.dining-icon {  /* Estiliza seletor. */
+  background: rgba(128, 182, 182, 0.12);  /* Define fundo. */
+  border-color: rgba(128, 182, 182, 0.25);  /* Define border-color. */
+  color: var(--neon-cyan);  /* Define cor. */
+}
+.dining-tag {  /* Estiliza seletor. */
+  color: var(--neon-cyan);  /* Define cor. */
+}
+.dining-right-bg {  /* Estiliza seletor. */
+  opacity: 0.22;  /* Define opacidade. */
+}
+
+.auth-wrapper {  /* Estiliza seletor. */
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(128, 182, 182, 0.085),
+    transparent 55%
+  );  /* Define fundo. */
+}
+.auth-card,
+.auth-card-signup,
+.auth-card-recovery,
+.checkout-card,
+.order-summary-card,
+.contato-info-card,
+.sobre-card,
+.pillar-card {  /* Estiliza seletor. */
+  background: #1a1f2b;  /* Define fundo. */
+  border: 1px solid var(--border);  /* Define border. */
+  box-shadow: var(--shadow-card);  /* Define sombra. */
+}
+.auth-card,
+.auth-card-signup,
+.auth-card-recovery {  /* Estiliza seletor. */
+  border-top: 3px solid var(--primary);  /* Define border-top. */
+}
+.auth-logo-img {  /* Estiliza seletor. */
+  max-width: 155px;  /* Define max-width. */
+}
+.auth-title {  /* Estiliza seletor. */
+  color: var(--text-main);  /* Define cor. */
+}
+.form-input,
+.form-textarea,
+.form-select {  /* Estiliza seletor. */
+  background: #121824;  /* Define fundo. */
+  border: 1px solid var(--border);  /* Define border. */
+  color: var(--text-main);  /* Define cor. */
+}
+.form-label {  /* Estiliza seletor. */
+  color: #dce0e8;  /* Define cor. */
+}
+.form-input::placeholder,
+.form-textarea::placeholder {  /* Estiliza seletor. */
+  color: #8f97a6;  /* Define cor. */
+}
+.payment-method-card {  /* Estiliza seletor. */
+  border-color: var(--border);  /* Define border-color. */
+  background: #131923;  /* Define fundo. */
+}
+.payment-method-card.active,
+.payment-method-card:has(input:checked) {  /* Estiliza seletor. */
+  border-color: var(--primary);  /* Define border-color. */
+  background: rgba(230, 174, 112, 0.095);  /* Define fundo. */
+}
+.order-summary-card {  /* Estiliza seletor. */
+  border-top: 3px solid var(--primary);  /* Define border-top. */
+}
+.summary-total-val {  /* Estiliza seletor. */
+  color: var(--primary);  /* Define cor. */
+}
+.sobre-hero {  /* Estiliza seletor. */
+  background: linear-gradient(120deg, #212632, #1a1f2c);  /* Define fundo. */
+  border: 1px solid rgba(230, 174, 112, 0.19);  /* Define border. */
+}
+.sobre-tag,
+.sobre-hero h1 span {  /* Estiliza seletor. */
+  color: var(--primary);  /* Define cor. */
+}
+
+.kpi-card,
+.kanban-column,
+.admin-filters-bar,
+.admin-user-profile {  /* Estiliza seletor. */
+  background: #1a1f2b;  /* Define fundo. */
+  border-color: var(--border);  /* Define border-color. */
+}
+.kpi-card:hover {  /* Estiliza interação. */
+  border-color: var(--border-light);  /* Define border-color. */
+}
+.kpi-recebidos .kpi-icon-box {  /* Estiliza seletor. */
+  background: rgba(128, 182, 182, 0.11);  /* Define fundo. */
+  color: var(--neon-cyan);  /* Define cor. */
+  border-color: rgba(128, 182, 182, 0.27);  /* Define border-color. */
+}
+.kpi-preparo .kpi-icon-box {  /* Estiliza seletor. */
+  background: rgba(230, 174, 112, 0.1);  /* Define fundo. */
+  color: var(--primary);  /* Define cor. */
+  border-color: rgba(230, 174, 112, 0.23);  /* Define border-color. */
+}
+.kpi-prontos .kpi-icon-box {  /* Estiliza seletor. */
+  background: rgba(158, 186, 153, 0.12);  /* Define fundo. */
+  color: var(--success);  /* Define cor. */
+  border-color: rgba(158, 186, 153, 0.3);  /* Define border-color. */
+}
+.admin-tab-btn.active {  /* Estiliza seletor. */
+  background: var(--primary);  /* Define fundo. */
+  color: #151a22;  /* Define cor. */
+  border-color: var(--primary);  /* Define border-color. */
+}
+.store-status-badge {  /* Estiliza seletor. */
+  background: rgba(158, 186, 153, 0.09);  /* Define fundo. */
+  border-color: rgba(158, 186, 153, 0.29);  /* Define border-color. */
+}
+
+.toast-pixel {  /* Estiliza seletor. */
+  position: fixed;  /* Define posição. */
+  bottom: 25px;  /* Define bottom. */
+  right: 24px;  /* Define right. */
+  z-index: 9999;  /* Define empilhamento. */
+  display: flex;  /* Define exibição. */
+  align-items: center;  /* Alinha elementos. */
+  gap: 11px;  /* Define espaçamento. */
+  background: #26342f;  /* Define fundo. */
+  color: #e7f4ea;  /* Define cor. */
+  border: 1px solid rgba(158, 186, 153, 0.42);  /* Define border. */
+  border-radius: 12px;  /* Arredonda bordas. */
+  padding: 14px 19px;  /* Define espaçamento interno. */
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);  /* Define sombra. */
+  max-width: min(380px, calc(100vw - 30px));  /* Define max-width. */
+  font-size: 14px;  /* Dimensiona texto. */
+  font-weight: 650;  /* Define peso tipográfico. */
+}
+.cart-line {  /* Estiliza seletor. */
+  display: flex;  /* Define exibição. */
+  align-items: center;  /* Alinha elementos. */
+  justify-content: space-between;  /* Distribui elementos. */
+  gap: 18px;  /* Define espaçamento. */
+  padding: 12px 0;  /* Define espaçamento interno. */
+  border-bottom: 1px solid var(--border);  /* Define border-bottom. */
+}
+.cart-line:last-child {  /* Estiliza seletor. */
+  border-bottom: 0;  /* Define border-bottom. */
+}
+.cart-line-info {  /* Estiliza seletor. */
+  flex: 1;  /* Define flex. */
+}
+.cart-line-info strong {  /* Estiliza seletor. */
+  display: block;  /* Define exibição. */
+  color: var(--text-main);  /* Define cor. */
+}
+.cart-line-info small {  /* Estiliza seletor. */
+  color: var(--text-muted);  /* Define cor. */
+}
+.cart-line-actions {  /* Estiliza seletor. */
+  display: flex;  /* Define exibição. */
+  align-items: center;  /* Alinha elementos. */
+  gap: 10px;  /* Define espaçamento. */
+}
+.cart-line-actions button {  /* Estiliza seletor. */
+  background: rgba(128, 182, 182, 0.11);  /* Define fundo. */
+  border: 1px solid rgba(128, 182, 182, 0.23);  /* Define border. */
+  color: var(--text-main);  /* Define cor. */
+  width: 32px;  /* Define largura. */
+  height: 32px;  /* Define altura. */
+  border-radius: 8px;  /* Arredonda bordas. */
+  cursor: pointer;  /* Define cursor. */
+}
+.cart-line-actions button:hover {  /* Estiliza interação. */
+  border-color: var(--primary);  /* Define border-color. */
+}
+.status-note {  /* Estiliza seletor. */
+  display: block;  /* Define exibição. */
+  margin-top: 10px;  /* Define margin-top. */
+  color: var(--text-muted);  /* Define cor. */
+  font-size: 12px;  /* Dimensiona texto. */
+}
+.search-empty {  /* Estiliza seletor. */
+  padding: 30px;  /* Define espaçamento interno. */
+  color: var(--text-muted);  /* Define cor. */
+  text-align: center;  /* Define text-align. */
+  border: 1px dashed var(--border);  /* Define border. */
+  border-radius: 12px;  /* Arredonda bordas. */
+}
+.skip-link {  /* Estiliza seletor. */
+  position: fixed;  /* Define posição. */
+  z-index: 999;  /* Define empilhamento. */
+  left: 15px;  /* Define left. */
+  top: -100px;  /* Define top. */
+  padding: 10px 16px;  /* Define espaçamento interno. */
+  background: var(--primary);  /* Define fundo. */
+  color: #12151d;  /* Define cor. */
+  border-radius: 7px;  /* Arredonda bordas. */
+}
+.skip-link:focus {  /* Estiliza seletor. */
+  top: 12px;  /* Define top. */
+}
+
+@media (max-width: 1200px) {  /* Adapta resolução. */
+  .hero-content {  /* Estiliza seletor. */
+    padding: 36px 28px;  /* Define espaçamento interno. */
+  }
+  .hero-title {  /* Estiliza seletor. */
+    font-size: clamp(2.3rem, 4.3vw, 3.8rem);  /* Dimensiona texto. */
+  }
+}
+@media (max-width: 991px) {  /* Adapta resolução. */
+  .sidebar {  /* Estiliza seletor. */
+    position: relative;  /* Define posição. */
+    width: 100%;  /* Define largura. */
+    height: auto;  /* Define altura. */
+    padding: 14px 18px;  /* Define espaçamento interno. */
+  }
+  .sidebar-brand {  /* Estiliza seletor. */
+    justify-content: flex-start;  /* Distribui elementos. */
+    padding: 0;  /* Define espaçamento interno. */
+  }
+  .sidebar-brand .logo-img {  /* Estiliza seletor. */
+    width: 120px;  /* Define largura. */
+    max-height: 120px;  /* Define max-height. */
+  }
+  .sidebar-nav {  /* Estiliza seletor. */
+    gap: 5px;  /* Define espaçamento. */
+    padding-top: 10px;  /* Define padding-top. */
+  }
+  .nav-link.active {  /* Estiliza seletor. */
+    border-left: 1px solid rgba(230, 174, 112, 0.5);  /* Define border-left. */
+    border-bottom: 2px solid var(--primary);  /* Define border-bottom. */
+  }
+  .hero-banner {  /* Estiliza seletor. */
+    flex-direction: column;  /* Define flex-direction. */
+  }
+  .hero-content {  /* Estiliza seletor. */
+    flex: 1 1 auto;  /* Define flex. */
+    max-width: none;  /* Define max-width. */
+    width: 100%;  /* Define largura. */
+    padding: 42px 36px 28px;  /* Define espaçamento interno. */
+  }
+  .hero-image-wrapper {  /* Estiliza seletor. */
+    width: 100%;  /* Define largura. */
+    min-height: 285px;  /* Define min-height. */
+    max-height: 325px;  /* Define max-height. */
+  }
+  .hero-image-wrapper::before {  /* Estiliza seletor. */
+    display: none;  /* Define exibição. */
+  }
+  .hero-img {  /* Estiliza seletor. */
+    object-position: center 42%;  /* Define object-position. */
+  }
+  .hero-banner::after {  /* Estiliza seletor. */
+    top: auto;  /* Define top. */
+    bottom: 14px;  /* Define bottom. */
+  }
+  .dining-right-bg {  /* Estiliza seletor. */
+    opacity: 0.12;  /* Define opacidade. */
+  }
+}
+@media (max-width: 576px) {  /* Adapta resolução. */
+  .top-header {  /* Estiliza seletor. */
+    min-height: 58px;  /* Define min-height. */
+    padding: 0 14px;  /* Define espaçamento interno. */
+  }
+  .sidebar {  /* Estiliza seletor. */
+    padding: 12px 14px;  /* Define espaçamento interno. */
+  }
+  .sidebar-brand .logo-img {  /* Estiliza seletor. */
+    width: 105px;  /* Define largura. */
+    max-height: 105px;  /* Define max-height. */
+  }
+  .page-container {  /* Estiliza seletor. */
+    padding: 20px 15px 40px;  /* Define espaçamento interno. */
+  }
+  .hero-content {  /* Estiliza seletor. */
+    padding: 34px 22px 24px;  /* Define espaçamento interno. */
+  }
+  .hero-title {  /* Estiliza seletor. */
+    font-size: clamp(2.15rem, 10.8vw, 3.3rem);  /* Dimensiona texto. */
+    margin: 14px 0;  /* Define margem. */
+  }
+  .hero-text {  /* Estiliza seletor. */
+    font-size: 14px;  /* Dimensiona texto. */
+    line-height: 1.6;  /* Define line-height. */
+  }
+  .hero-image-wrapper {  /* Estiliza seletor. */
+    min-height: 210px;  /* Define min-height. */
+    max-height: 230px;  /* Define max-height. */
+  }
+  .hero-banner::after {  /* Estiliza seletor. */
+    right: 12px;  /* Define right. */
+    bottom: 12px;  /* Define bottom. */
+    font-size: 9px;  /* Dimensiona texto. */
+  }
+  .products-grid,
+  .cardapio-grid {  /* Estiliza seletor. */
+    gap: 17px;  /* Define espaçamento. */
+  }
+  .products-grid .product-img-wrapper {  /* Estiliza seletor. */
+    height: 240px;  /* Define altura. */
+  }
+  .cardapio-grid .product-img-wrapper {  /* Estiliza seletor. */
+    height: 300px;  /* Define altura. */
+  }
+  .product-content {  /* Estiliza seletor. */
+    padding: 17px;  /* Define espaçamento interno. */
+  }
+  .section-title {  /* Estiliza seletor. */
+    font-size: 22px;  /* Dimensiona texto. */
+  }
+  .dining-banner {  /* Estiliza seletor. */
+    margin-top: 34px;  /* Define margin-top. */
+  }
+  .toast-pixel {  /* Estiliza seletor. */
+    right: 15px;  /* Define right. */
+    bottom: 15px;  /* Define bottom. */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {  /* Adapta resolução. */
+  *,
+  *::before,
+  *::after {  /* Estiliza seletor. */
+    animation-duration: 0.01ms !important;  /* Define animation-duration. */
+    transition-duration: 0.01ms !important;  /* Define transition-duration. */
+    scroll-behavior: auto !important;  /* Define scroll-behavior. */
+  }
+}
+
+.nav-link i::before,
+.header-icon-btn i::before,
+.search-bar i::before,
+.cardapio-search-box i::before,
+.dining-icon i::before {  /* Estiliza seletor. */
+  font-family: "Segoe UI Symbol", "Arial", sans-serif !important;  /* Define fonte. */
+  font-style: normal;  /* Define font-style. */
+  font-weight: 800;  /* Define peso tipográfico. */
+}
+.fa-house::before {  /* Estiliza seletor. */
+  content: "⌂" !important;  /* Define content. */
+}
+.fa-burger::before {  /* Estiliza seletor. */
+  content: "☰" !important;  /* Define content. */
+}
+.fa-receipt::before {  /* Estiliza seletor. */
+  content: "▤" !important;  /* Define content. */
+}
+.fa-circle-info::before {  /* Estiliza seletor. */
+  content: "ⓘ" !important;  /* Define content. */
+}
+.fa-envelope::before {  /* Estiliza seletor. */
+  content: "✉" !important;  /* Define content. */
+}
+.fa-shield-halved::before {  /* Estiliza seletor. */
+  content: "⛨" !important;  /* Define content. */
+}
+.fa-cart-shopping::before,
+.fa-basket-shopping::before {  /* Estiliza seletor. */
+  content: "▣" !important;  /* Define content. */
+}
+.fa-user::before {  /* Estiliza seletor. */
+  content: "♙" !important;  /* Define content. */
+}
+.fa-magnifying-glass::before {  /* Estiliza seletor. */
+  content: "⌕" !important;  /* Define content. */
+}
+.fa-gamepad::before {  /* Estiliza seletor. */
+  content: "✣" !important;  /* Define content. */
+}
+.fa-arrow-right::before {  /* Estiliza seletor. */
+  content: "→" !important;  /* Define content. */
+}
+.fa-arrow-left::before {  /* Estiliza seletor. */
+  content: "←" !important;  /* Define content. */
+}
+.fa-plus::before {  /* Estiliza seletor. */
+  content: "+" !important;  /* Define content. */
+}
+.fa-clock-rotate-left::before {  /* Estiliza seletor. */
+  content: "↶" !important;  /* Define content. */
+}
+.fa-bell-concierge::before {  /* Estiliza seletor. */
+  content: "✦" !important;  /* Define content. */
+}
+.fa-fire::before,
+.fa-fire-flame-curved::before {  /* Estiliza seletor. */
+  content: "♨" !important;  /* Define content. */
+}
+.fa-box-archive::before {  /* Estiliza seletor. */
+  content: "▥" !important;  /* Define content. */
+}
+.fa-bowl-food::before {  /* Estiliza seletor. */
+  content: "◉" !important;  /* Define content. */
+}
+.fa-ice-cream::before {  /* Estiliza seletor. */
+  content: "♢" !important;  /* Define content. */
+}
+.fa-wine-bottle::before {  /* Estiliza seletor. */
+  content: "♧" !important;  /* Define content. */
+}
+.fa-location-dot::before {  /* Estiliza seletor. */
+  content: "⌖" !important;  /* Define content. */
+}
+.fa-phone::before {  /* Estiliza seletor. */
+  content: "☎" !important;  /* Define content. */
+}
+.fa-chair::before {  /* Estiliza seletor. */
+  content: "▥" !important;  /* Define content. */
+}
+.fa-wallet::before {  /* Estiliza seletor. */
+  content: "▱" !important;  /* Define content. */
+}
+.fa-paper-plane::before {  /* Estiliza seletor. */
+  content: "➤" !important;  /* Define content. */
+}
+.fa-lock::before,
+.fa-key::before {  /* Estiliza seletor. */
+  content: "⚿" !important;  /* Define content. */
+}
+.fa-circle-check::before {  /* Estiliza seletor. */
+  content: "✓" !important;  /* Define content. */
+}
+
+[hidden] {  /* Estiliza seletor. */
+  display: none !important;  /* Define exibição. */
+}
+
+@media (max-width: 576px) {  /* Adapta resolução. */
+  .cart-line {  /* Estiliza seletor. */
+    flex-wrap: wrap;  /* Define flex-wrap. */
+  }
+  .cart-line-info {  /* Estiliza seletor. */
+    flex-basis: 100%;  /* Define flex-basis. */
+  }
+  .cart-line-actions {  /* Estiliza seletor. */
+    flex: 1 1 auto;  /* Define flex. */
+  }
+}

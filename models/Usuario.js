@@ -1,4 +1,2 @@
-// Ativa modo estrito.
-"use strict";
-// Exporta funcionalidades disponíveis.
-module.exports = require("./UsuarioMysql");
+"use strict";  // Ativa modo estrito.
+module.exports = require("./UsuarioMysql");  // Exporta funcionalidades disponíveis.

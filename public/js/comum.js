@@ -1,77 +1,64 @@
-// Ativa modo estrito.
-"use strict";
-// Registra evento interativo.
+"use strict"; // Ativa modo estrito.
 document.addEventListener("DOMContentLoaded", async () => {
-  // Inicia execução protegida.
+  // Registra evento interativo.
   try {
-    // Envia requisição HTTP.
-    const resposta = await fetch("/api/auth/me");
-    // Converte dados JSON.
-    const { usuario } = await resposta.json();
-    // Seleciona elemento HTML.
-    const nome = document.querySelector("#client-name");
-    // Seleciona elemento HTML.
-    const mesa = document.querySelector("#table-number");
-    // Verifica condição lógica.
+    // Inicia execução protegida.
+    const resposta = await pixelFetch("/api/auth/me"); // Envia requisição HTTP.
+    const { usuario } = await resposta.json(); // Converte dados JSON.
+    const nome = document.querySelector("#client-name"); // Seleciona elemento HTML.
+    const mesa = document.querySelector("#table-number"); // Seleciona elemento HTML.
     if (usuario?.tipo === "cliente") {
       // Verifica condição lógica.
       if (nome) {
-        nome.value = usuario.nome;
-        nome.readOnly = true;
-      }
-      // Verifica condição lógica.
+        // Verifica condição lógica.
+        nome.value = usuario.nome; // Atualiza valor.
+        nome.readOnly = true; // Atualiza valor.
+      } // Fecha estrutura.
       if (mesa) {
-        mesa.value = usuario.mesa;
-        mesa.readOnly = true;
-      }
-      // Encerra bloco atual.
-    }
-    // Trata falha encontrada.
+        // Verifica condição lógica.
+        mesa.value = usuario.mesa; // Atualiza valor.
+        mesa.readOnly = true; // Atualiza valor.
+      } // Fecha estrutura.
+    } // Encerra bloco atual.
   } catch (e) {
-    console.warn("Sessão indisponível:", e);
-  }
-  // Seleciona elementos HTML.
+    // Trata falha encontrada.
+    console.warn("Sessão indisponível:", e); // Registra diagnóstico.
+  } // Fecha estrutura.
   const cartoes = [
+    // Seleciona elementos HTML.
     ...document.querySelectorAll(
-      ".product-card[data-product-id], .kids-product[data-product-id]",
-    ),
-  ];
-  // Verifica condição lógica.
-  if (!cartoes.length) return;
-  // Inicia execução protegida.
+      // Seleciona elemento.
+      ".product-card[data-product-id], .kids-product[data-product-id]", // Define texto.
+    ), // Fecha estrutura.
+  ]; // Fecha estrutura.
+  if (!cartoes.length) return; // Verifica condição lógica.
   try {
-    // Envia requisição HTTP.
-    const resposta = await fetch("/api/cardapio");
-    // Verifica condição lógica.
-    if (!resposta.ok) return;
-    // Converte dados JSON.
-    const catalogo = await resposta.json();
-    // Percorre valores repetidos.
+    // Inicia execução protegida.
+    const resposta = await pixelFetch("/api/cardapio"); // Envia requisição HTTP.
+    if (!resposta.ok) return; // Verifica condição lógica.
+    const catalogo = await resposta.json(); // Converte dados JSON.
     for (const card of cartoes) {
-      // Localiza elemento desejado.
+      // Percorre valores repetidos.
       const produto = catalogo.find(
-        (p) => p.id === Number(card.dataset.productId),
-      );
-      // Verifica condição lógica.
+        // Localiza elemento desejado.
+        (p) => p.id === Number(card.dataset.productId), // Define callback.
+      ); // Fecha estrutura.
       if (!produto || !produto.disponivel) {
-        // Controla visibilidade visual.
-        card.hidden = true;
-        continue;
-        // Encerra bloco atual.
-      }
-      // Seleciona elemento HTML.
-      const preco = card.querySelector(".product-price");
-      // Verifica condição lógica.
+        // Verifica condição lógica.
+        card.hidden = true; // Controla visibilidade visual.
+        continue; // Pula iteração.
+      } // Encerra bloco atual.
+      const preco = card.querySelector(".product-price"); // Seleciona elemento HTML.
       if (preco)
+        // Verifica condição lógica.
         preco.textContent = Number(produto.preco).toLocaleString("pt-BR", {
-          style: "currency",
-          currency: "BRL",
-        });
-      // Encerra bloco atual.
-    }
-    // Trata falha encontrada.
+          // Atualiza texto.
+          style: "currency", // Define style.
+          currency: "BRL", // Define currency.
+        }); // Fecha estrutura.
+    } // Encerra bloco atual.
   } catch (e) {
-    console.warn("Não foi possível sincronizar o cardápio:", e);
-  }
-  // Finaliza estrutura atual.
-});
+    // Trata falha encontrada.
+    console.warn("Não foi possível sincronizar o cardápio:", e); // Registra diagnóstico.
+  } // Fecha estrutura.
+}); // Finaliza estrutura atual.

@@ -1,117 +1,107 @@
-// Ativa modo estrito.
-"use strict";
-// Importa módulo necessário.
-const crypto = require("node:crypto");
-// Declara variável local.
-const sessoes = new Map();
-// Declara variável local.
-const DURACAO = 4 * 60 * 60 * 1000;
-// Declara variável local.
-const segredo =
-  process.env.SESSION_SECRET || crypto.randomBytes(32).toString("hex");
-// Declara variável local.
-const producao = process.env.NODE_ENV === "production";
-// Verifica condição lógica.
-if (producao && !process.env.SESSION_SECRET)
-  throw new Error("SESSION_SECRET obrigatório em produção");
-// Define função executável.
+"use strict"; // Ativa modo estrito.
+const crypto = require("node:crypto"); // Importa módulo necessário.
+const sessoes = new Map(); // Declara variável local.
+const DURACAO = 4 * 60 * 60 * 1000; // Declara variável local.
+const segredo = // Declara variável local.
+  process.env.SESSION_SECRET || crypto.randomBytes(32).toString("hex"); // Combina condições.
+const producao = process.env.NODE_ENV === "production"; // Declara variável local.
+if (producao && (process.env.SESSION_SECRET || "").length < 32)
+  // Verifica condição lógica.
+  throw new Error(
+    "SESSION_SECRET de pelo menos 32 caracteres obrigatório em produção",
+  ); // Lança erro.
 function assinatura(id) {
-  return crypto.createHmac("sha256", segredo).update(id).digest("hex");
-}
-// Define função executável.
+  // Define função executável.
+  return crypto.createHmac("sha256", segredo).update(id).digest("hex"); // Retorna resultado.
+} // Fecha estrutura.
 function cookie(res, valor) {
+  // Define função executável.
   res.cookie("pixel.sid", valor, {
-    httpOnly: true,
-    secure: producao,
-    sameSite: "lax",
-    path: "/",
-    maxAge: DURACAO,
-  });
-}
-// Define função executável.
+    // Continua instrução.
+    httpOnly: true, // Define httpOnly.
+    secure: producao, // Define secure.
+    sameSite: "lax", // Define sameSite.
+    path: "/", // Define path.
+    maxAge: DURACAO, // Define maxAge.
+  }); // Fecha estrutura.
+} // Fecha estrutura.
 function lerCookie(req) {
-  // Declara variável local.
-  const cookies = String(req.headers.cookie || "").split(";");
-  // Localiza elemento desejado.
-  const p = cookies.find((x) => x.trim().startsWith("pixel.sid="));
-  // Verifica condição lógica.
-  if (!p) return null;
-  // Declara variável local.
-  const valor = decodeURIComponent(p.trim().substring("pixel.sid=".length));
-  // Declara variável local.
-  const [id, sig] = valor.split(".");
-  // Verifica condição lógica.
+  // Define função executável.
+  const cookies = String(req.headers.cookie || "").split(";"); // Declara variável local.
+  const p = cookies.find((x) => x.trim().startsWith("pixel.sid=")); // Localiza elemento desejado.
+  if (!p) return null; // Verifica condição lógica.
+  let valor; // Declara variável local.
+  try {
+    valor = decodeURIComponent(p.trim().substring("pixel.sid=".length));
+  } catch {
+    return null;
+  } // Tenta operação.
+  const [id, sig, extra] = valor.split("."); // Declara variável local.
   if (
-    !id ||
-    !sig ||
-    !/^[-_a-f\d]{32,}$/i.test(id) ||
-    !/^[a-f\d]{64}$/.test(sig)
+    // Verifica condição lógica.
+    extra !== undefined || // Combina condições.
+    !id || // Combina condições.
+    !sig || // Combina condições.
+    !/^[a-f\d]{48}$/.test(id) || // Combina condições.
+    !/^[a-f\d]{64}$/.test(sig) // Continua instrução.
   )
-    return null;
-  // Verifica condição lógica.
+    // Fecha estrutura.
+    return null; // Retorna resultado.
   if (!crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(assinatura(id))))
-    return null;
-  // Retorna resultado calculado.
-  return id;
-  // Encerra bloco atual.
-}
-// Define função executável.
+    // Verifica condição lógica.
+    return null; // Retorna resultado.
+  return id; // Retorna resultado calculado.
+} // Encerra bloco atual.
 function sessao(req, res, next) {
-  // Declara variável local.
-  const id = lerCookie(req);
-  // Declara variável local.
-  const atual = id ? sessoes.get(id) : null;
-  // Verifica condição lógica.
+  // Define função executável.
+  const id = lerCookie(req); // Declara variável local.
+  const atual = id ? sessoes.get(id) : null; // Declara variável local.
   if (atual && atual.expira > Date.now()) {
-    // Atualiza valor existente.
-    req.usuario = atual.usuario;
-    req.sessaoId = id;
-    // Trata alternativa lógica.
-  } else if (id) sessoes.delete(id);
-  // Atualiza valor existente.
+    // Verifica condição lógica.
+    req.usuario = atual.usuario; // Atualiza valor existente.
+    req.sessaoId = id; // Atualiza valor.
+  } else if (id) sessoes.delete(id); // Trata alternativa lógica.
   req.autenticar = (usuario) => {
-    // Verifica condição lógica.
-    if (req.sessaoId) sessoes.delete(req.sessaoId);
-    // Declara variável local.
-    const novoId = crypto.randomBytes(24).toString("hex");
-    // Declara variável local.
-    const sessao = { usuario, expira: Date.now() + DURACAO };
-    // Executa instrução definida.
-    sessoes.set(novoId, sessao);
-    req.usuario = usuario;
-    req.sessaoId = novoId;
-    // Executa instrução definida.
-    cookie(res, `${novoId}.${assinatura(novoId)}`);
-    // Encerra bloco atual.
-  };
-  // Atualiza valor existente.
-  req.encerrarSessao = () => {
-    // Verifica condição lógica.
-    if (req.sessaoId) sessoes.delete(req.sessaoId);
     // Atualiza valor existente.
-    req.usuario = null;
-    req.sessaoId = null;
-    // Executa instrução definida.
+    if (req.sessaoId) sessoes.delete(req.sessaoId); // Verifica condição lógica.
+    for (const [chave, item] of sessoes)
+      if (item.expira <= Date.now()) sessoes.delete(chave); // Declara variável local.
+    if (sessoes.size >= 10000) {
+      const erro = new Error("Limite de sessões atingido");
+      erro.status = 503;
+      throw erro;
+    } // Verifica condição.
+    const novoId = crypto.randomBytes(24).toString("hex"); // Define novoId.
+    const sessao = { usuario, expira: Date.now() + DURACAO }; // Declara variável local.
+    sessoes.set(novoId, sessao); // Executa instrução definida.
+    req.usuario = usuario; // Atualiza valor.
+    req.sessaoId = novoId; // Atualiza valor.
+    cookie(res, `${novoId}.${assinatura(novoId)}`); // Executa instrução definida.
+  }; // Encerra bloco atual.
+  req.encerrarSessao = () => {
+    // Atualiza valor existente.
+    if (req.sessaoId) sessoes.delete(req.sessaoId); // Verifica condição lógica.
+    req.usuario = null; // Atualiza valor existente.
+    req.sessaoId = null; // Atualiza valor.
     res.clearCookie("pixel.sid", {
-      httpOnly: true,
-      secure: producao,
-      sameSite: "lax",
-      path: "/",
-    });
-    // Encerra bloco atual.
-  };
-  // Encaminha próxima etapa.
-  next();
-  // Encerra bloco atual.
-}
-// Exporta funcionalidades disponíveis.
+      // Executa instrução definida.
+      httpOnly: true, // Define httpOnly.
+      secure: producao, // Define secure.
+      sameSite: "lax", // Define sameSite.
+      path: "/", // Define path.
+    }); // Fecha estrutura.
+  }; // Encerra bloco atual.
+  next(); // Encaminha próxima etapa.
+} // Encerra bloco atual.
 function invalidarSessoesAdmin() {
+  // Exporta funcionalidades disponíveis.
   for (const [id, sessaoAtual] of sessoes) {
+    // Percorre elementos.
     if (sessaoAtual.usuario?.tipo === "admin") {
-      sessoes.delete(id);
-    }
-  }
-}
+      // Verifica condição.
+      sessoes.delete(id); // Continua instrução.
+    } // Fecha estrutura.
+  } // Fecha estrutura.
+} // Fecha estrutura.
 
-module.exports = { sessao, invalidarSessoesAdmin };
-
+module.exports = { sessao, invalidarSessoesAdmin }; // Exporta módulo.

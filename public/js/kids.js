@@ -1,268 +1,180 @@
-// Declara variável local.
-const CHAVE_CARRINHO = "pixelBurguer_pedido";
+const CHAVE_CARRINHO = "pixelBurguer_pedido"; // Declara variável local.
 
-// Seleciona elementos HTML.
 document.querySelectorAll(".kids-product .qty-selector").forEach((selector) => {
-  // Seleciona elemento HTML.
-  const quantidade = selector.querySelector(".qty-number");
   // Seleciona elementos HTML.
-  const botoes = selector.querySelectorAll(".qty-btn");
+  const quantidade = selector.querySelector(".qty-number"); // Seleciona elemento HTML.
+  const botoes = selector.querySelectorAll(".qty-btn"); // Seleciona elementos HTML.
 
-  // Verifica condição lógica.
-  if (!quantidade || botoes.length < 2) return;
+  if (!quantidade || botoes.length < 2) return; // Verifica condição lógica.
 
-  // Registra evento interativo.
   botoes[0].addEventListener("click", () => {
-    // Atualiza texto exibido.
-    const atual = Number(quantidade.textContent) || 0;
-    // Atualiza texto exibido.
-    quantidade.textContent = String(Math.max(0, atual - 1));
-    // Finaliza estrutura atual.
-  });
+    // Registra evento interativo.
+    const atual = Number(quantidade.textContent) || 0; // Atualiza texto exibido.
+    quantidade.textContent = String(Math.max(0, atual - 1)); // Atualiza texto exibido.
+  }); // Finaliza estrutura atual.
 
-  // Registra evento interativo.
   botoes[1].addEventListener("click", () => {
-    // Atualiza texto exibido.
-    const atual = Number(quantidade.textContent) || 0;
-    // Atualiza texto exibido.
-    quantidade.textContent = String(atual + 1);
-    // Finaliza estrutura atual.
-  });
-  // Finaliza estrutura atual.
-});
+    // Registra evento interativo.
+    const atual = Number(quantidade.textContent) || 0; // Atualiza texto exibido.
+    quantidade.textContent = String(atual + 1); // Atualiza texto exibido.
+  }); // Finaliza estrutura atual.
+}); // Finaliza estrutura atual.
 
-// Recupera dados solicitados.
 function obterCarrinhoKids() {
-  // Inicia execução protegida.
+  // Recupera dados solicitados.
   try {
-    // Interpreta dados JSON.
+    // Inicia execução protegida.
     const dados = JSON.parse(
-      // Recupera informação local.
-      localStorage.getItem(CHAVE_CARRINHO) || "[]",
-      // Finaliza estrutura atual.
-    );
+      // Interpreta dados JSON.
+      localStorage.getItem(CHAVE_CARRINHO) || "[]", // Recupera informação local.
+    ); // Finaliza estrutura atual.
 
-    // Verifica condição lógica.
     if (!Array.isArray(dados)) {
-      // Retorna resultado calculado.
-      return [];
-      // Encerra bloco atual.
-    }
+      // Verifica condição lógica.
+      return []; // Retorna resultado calculado.
+    } // Encerra bloco atual.
 
-    // Retorna resultado calculado.
     return dados.filter((item) => {
       // Retorna resultado calculado.
       return (
-        // Executa instrução definida.
-        item &&
-        // Executa instrução definida.
-        typeof item.nome === "string" &&
-        // Executa instrução definida.
-        item.nome.trim() !== "" &&
-        // Executa instrução definida.
-        Number.isFinite(Number(item.preco)) &&
-        // Executa instrução definida.
-        Number(item.preco) >= 0 &&
-        // Executa instrução definida.
-        Number.isInteger(Number(item.quantidade)) &&
-        // Executa instrução definida.
-        Number(item.quantidade) >= 1
-        // Finaliza estrutura atual.
-      );
-      // Finaliza estrutura atual.
-    });
-    // Trata falha encontrada.
+        // Retorna resultado calculado.
+        item && // Executa instrução definida.
+        typeof item.nome === "string" && // Executa instrução definida.
+        item.nome.trim() !== "" && // Executa instrução definida.
+        Number.isFinite(Number(item.preco)) && // Executa instrução definida.
+        Number(item.preco) >= 0 && // Executa instrução definida.
+        Number.isInteger(Number(item.quantidade)) && // Executa instrução definida.
+        Number(item.quantidade) >= 1 // Executa instrução definida.
+      ); // Finaliza estrutura atual.
+    }); // Finaliza estrutura atual.
   } catch (erro) {
-    // Registra falha técnica.
-    console.error("Erro ao ler o carrinho:", erro);
-    // Retorna resultado calculado.
-    return [];
-    // Encerra bloco atual.
-  }
-  // Encerra bloco atual.
-}
+    // Trata falha encontrada.
+    console.error("Erro ao ler o carrinho:", erro); // Registra falha técnica.
+    return []; // Retorna resultado calculado.
+  } // Encerra bloco atual.
+} // Encerra bloco atual.
 
-// Seleciona elementos HTML.
 document.querySelectorAll(".kids-product .btn-add-product").forEach((botao) => {
-  // Registra evento interativo.
+  // Seleciona elementos HTML.
   botao.addEventListener("click", () => {
-    // Declara variável local.
-    const produto = botao.closest(".kids-product");
+    // Registra evento interativo.
+    const produto = botao.closest(".kids-product"); // Declara variável local.
 
-    // Verifica condição lógica.
-    if (!produto) return;
+    if (!produto) return; // Verifica condição lógica.
 
-    // Seleciona elemento HTML.
-    const nomeElemento = produto.querySelector("h3");
-    // Seleciona elemento HTML.
-    const precoElemento = produto.querySelector(".product-price");
-    // Seleciona elemento HTML.
-    const quantidadeElemento = produto.querySelector(".qty-number");
+    const nomeElemento = produto.querySelector("h3"); // Seleciona elemento HTML.
+    const precoElemento = produto.querySelector(".product-price"); // Seleciona elemento HTML.
+    const quantidadeElemento = produto.querySelector(".qty-number"); // Seleciona elemento HTML.
 
-    // Verifica condição lógica.
     if (!nomeElemento || !precoElemento || !quantidadeElemento) {
-      // Executa instrução definida.
-      alert("Não foi possível identificar os dados deste produto.");
-      // Retorna resultado calculado.
-      return;
-      // Encerra bloco atual.
-    }
+      // Verifica condição lógica.
+      alert("Não foi possível identificar os dados deste produto."); // Executa instrução definida.
+      return; // Retorna resultado calculado.
+    } // Encerra bloco atual.
 
-    // Atualiza texto exibido.
-    const nome = nomeElemento.textContent.trim();
+    const nome = nomeElemento.textContent.trim(); // Atualiza texto exibido.
 
-    // Atualiza texto exibido.
-    const textoPreco = precoElemento.textContent
-      // Continua chamada encadeada.
-      .replace(/[^\d,.-]/g, "")
-      // Continua chamada encadeada.
-      .replace(/\./g, "")
-      // Continua chamada encadeada.
-      .replace(",", ".");
+    const textoPreco = precoElemento.textContent // Atualiza texto exibido.
+      .replace(/[^\d,.-]/g, "") // Continua chamada encadeada.
+      .replace(/\./g, "") // Continua chamada encadeada.
+      .replace(",", "."); // Continua chamada encadeada.
 
-    // Declara variável local.
-    const preco = Number(textoPreco);
-    // Atualiza texto exibido.
-    const quantidade = Math.floor(Number(quantidadeElemento.textContent));
+    const preco = Number(textoPreco); // Declara variável local.
+    const quantidade = Math.floor(Number(quantidadeElemento.textContent)); // Atualiza texto exibido.
 
-    // Verifica condição lógica.
     if (
-      // Executa instrução definida.
-      !nome ||
-      // Executa instrução definida.
-      !Number.isFinite(preco) ||
-      // Executa instrução definida.
-      preco < 0 ||
-      // Executa instrução definida.
-      !Number.isInteger(quantidade) ||
-      // Executa instrução definida.
-      quantidade < 1
-      // Encerra bloco atual.
+      // Verifica condição lógica.
+      !nome || // Executa instrução definida.
+      !Number.isFinite(preco) || // Executa instrução definida.
+      preco < 0 || // Executa instrução definida.
+      !Number.isInteger(quantidade) || // Executa instrução definida.
+      quantidade < 1 // Executa instrução definida.
     ) {
-      // Executa instrução definida.
-      alert("Confira o preço e a quantidade do produto.");
-      // Retorna resultado calculado.
-      return;
       // Encerra bloco atual.
-    }
+      alert("Confira o preço e a quantidade do produto."); // Executa instrução definida.
+      return; // Retorna resultado calculado.
+    } // Encerra bloco atual.
 
-    // Declara variável local.
-    const carrinho = obterCarrinhoKids();
+    const carrinho = obterCarrinhoKids(); // Declara variável local.
 
-    // Localiza elemento desejado.
-    const existente = carrinho.find((item) => item.nome === nome);
+    const existente = carrinho.find((item) => item.nome === nome); // Localiza elemento desejado.
 
-    // Verifica condição lógica.
     if (existente) {
-      // Atualiza valor existente.
-      existente.quantidade = (Number(existente.quantidade) || 0) + quantidade;
-      // Trata alternativa lógica.
+      // Verifica condição lógica.
+      existente.quantidade = (Number(existente.quantidade) || 0) + quantidade; // Atualiza valor existente.
     } else {
-      // Adiciona elemento listado.
+      // Trata alternativa lógica.
       carrinho.push({
-        // Define propriedade interna.
-        nome: nome,
-        // Define propriedade interna.
-        produto_id: Number(produto.dataset.productId),
-        // Define propriedade interna.
-        preco: preco,
-        // Define propriedade interna.
-        quantidade: quantidade,
-        // Finaliza estrutura atual.
-      });
-      // Encerra bloco atual.
-    }
+        // Adiciona elemento listado.
+        nome: nome, // Define propriedade interna.
+        produto_id: Number(produto.dataset.productId), // Define propriedade interna.
+        preco: preco, // Define propriedade interna.
+        quantidade: quantidade, // Define propriedade interna.
+      }); // Finaliza estrutura atual.
+    } // Encerra bloco atual.
 
-    // Inicia execução protegida.
     try {
-      // Converte dados JSON.
-      localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(carrinho));
+      // Inicia execução protegida.
+      localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(carrinho)); // Converte dados JSON.
 
-      // Executa instrução definida.
-      alert(`${quantidade}x ${nome} adicionado(s) ao carrinho!`);
+      alert(`${quantidade}x ${nome} adicionado(s) ao carrinho!`); // Executa instrução definida.
 
-      // Atualiza texto exibido.
-      quantidadeElemento.textContent = "0";
-      // Trata falha encontrada.
+      quantidadeElemento.textContent = "0"; // Atualiza texto exibido.
     } catch (erro) {
-      // Registra falha técnica.
-      console.error("Erro ao salvar o carrinho:", erro);
-      // Executa instrução definida.
-      alert("Não foi possível salvar o produto. Tente novamente.");
-      // Encerra bloco atual.
-    }
-    // Finaliza estrutura atual.
-  });
-  // Finaliza estrutura atual.
-});
+      // Trata falha encontrada.
+      console.error("Erro ao salvar o carrinho:", erro); // Registra falha técnica.
+      alert("Não foi possível salvar o produto. Tente novamente."); // Executa instrução definida.
+    } // Encerra bloco atual.
+  }); // Finaliza estrutura atual.
+}); // Finaliza estrutura atual.
 
-// Seleciona elemento HTML.
 const campoPesquisaKids = document.querySelector(
-  // Define conteúdo textual.
-  "#kids-search",
-  // Finaliza estrutura atual.
-);
+  // Seleciona elemento HTML.
+  "#kids-search", // Define conteúdo textual.
+); // Finaliza estrutura atual.
 
-// Verifica condição lógica.
 if (campoPesquisaKids) {
-  // Registra evento interativo.
+  // Verifica condição lógica.
   campoPesquisaKids.addEventListener("input", () => {
-    // Consulta valor informado.
-    const pesquisa = campoPesquisaKids.value
-      // Continua chamada encadeada.
-      .trim()
-      // Continua chamada encadeada.
-      .toLocaleLowerCase("pt-BR");
+    // Registra evento interativo.
+    const pesquisa = campoPesquisaKids.value // Consulta valor informado.
+      .trim() // Continua chamada encadeada.
+      .toLocaleLowerCase("pt-BR"); // Continua chamada encadeada.
 
-    // Seleciona elementos HTML.
-    const produtosKids = document.querySelectorAll(".kids-product");
+    const produtosKids = document.querySelectorAll(".kids-product"); // Seleciona elementos HTML.
 
-    // Percorre coleção existente.
     produtosKids.forEach((produto) => {
-      // Seleciona elemento HTML.
-      const nome = produto.querySelector("h3")?.textContent || "";
-      // Altera estilo visual.
-      produto.style.display = nome.toLocaleLowerCase("pt-BR").includes(pesquisa)
+      // Percorre coleção existente.
+      const nome = produto.querySelector("h3")?.textContent || ""; // Seleciona elemento HTML.
+      produto.style.display = nome.toLocaleLowerCase("pt-BR").includes(pesquisa) // Altera estilo visual.
         ? // Continua condição lógica.
-          ""
+          "" // Define texto.
         : // Executa instrução definida.
-          "none";
-      // Finaliza estrutura atual.
-    });
+          "none"; // Define texto.
+    }); // Finaliza estrutura atual.
 
-    // Seleciona elementos HTML.
     document.querySelectorAll(".kids-catalog").forEach((secao) => {
       // Seleciona elementos HTML.
       const produtosVisiveis = secao.querySelectorAll(
-        // Define conteúdo textual.
-        '.kids-product:not([style*="display: none"])',
-        // Finaliza estrutura atual.
-      );
+        // Seleciona elementos HTML.
+        '.kids-product:not([style*="display: none"])', // Define conteúdo textual.
+      ); // Finaliza estrutura atual.
 
-      // Seleciona elemento HTML.
-      const contador = secao.querySelector(".kids-heading p");
+      const contador = secao.querySelector(".kids-heading p"); // Seleciona elemento HTML.
 
-      // Verifica condição lógica.
       if (contador) {
-        // Declara variável local.
-        const total = produtosVisiveis.length;
-        // Atualiza texto exibido.
-        contador.textContent = pesquisa
+        // Verifica condição lógica.
+        const total = produtosVisiveis.length; // Declara variável local.
+        contador.textContent = pesquisa // Atualiza texto exibido.
           ? // Continua condição lógica.
-            // Define conteúdo textual.
-            `${total} ${total === 1 ? "produto encontrado" : "produtos encontrados"}`
+            `${total} ${total === 1 ? "produto encontrado" : "produtos encontrados"}` // Define conteúdo textual.
           : // Executa instrução definida.
-            // Atualiza valor existente.
-            secao.id === "kids-produtos"
+            secao.id === "kids-produtos" // Atualiza valor existente.
             ? // Continua condição lógica.
-              "8 lanches"
+              "8 lanches" // Define texto.
             : // Executa instrução definida.
-              "8 sobremesas";
-        // Encerra bloco atual.
-      }
-      // Finaliza estrutura atual.
-    });
-    // Finaliza estrutura atual.
-  });
-  // Encerra bloco atual.
-}
+              "8 sobremesas"; // Define texto.
+      } // Encerra bloco atual.
+    }); // Finaliza estrutura atual.
+  }); // Finaliza estrutura atual.
+} // Encerra bloco atual.

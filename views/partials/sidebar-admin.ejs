@@ -1,0 +1,53 @@
+<aside aria-label="Navegação Administrativa" class="sidebar">  <%# Define barra lateral. %>
+        <div>  <%# Agrupa elementos visuais. %>
+          <a<%# Cria ligação navegável. %>
+            class="sidebar-brand"<%# Define class. %>
+            href="/admin"<%# Define href. %>
+            title="Pixel Burguer - Painel Admin"<%# Define title. %>
+          >  <%# Fecha marcação. %>
+            <img<%# Exibe imagem ilustrativa. %>
+              alt="Pixel Burguer"<%# Define alt. %>
+              class="logo-img"<%# Define class. %>
+              src="/images/LogoPixelBurguer1.png"<%# Define src. %>
+            />  <%# Fecha marcação. %>
+          </a>  <%# Encerra elemento HTML. %>
+          <nav class="sidebar-nav" aria-label="Menu administrativo">  <%# Define navegação principal. %>
+            <a class="nav-link<%= pagina === "admin" ? " active" : "" %>" href="/admin"<%# Cria link. %>
+              <% if (pagina === "admin") { %> aria-current="page"<% } %>><span aria-hidden="true" class="pixel-icon icon-pedidos"></span<%# Verifica condição. %>
+              ><span>Fila de Pedidos</span></a<%# Exibe conteúdo. %>
+            >  <%# Fecha marcação. %>
+            <a class="nav-link<%= pagina === "financeiro" ? " active" : "" %>" href="/financeiro"<%# Cria link. %>
+              <% if (pagina === "financeiro") { %> aria-current="page"<% } %>><span<%# Verifica condição. %>
+                aria-hidden="true"<%# Define aria-hidden. %>
+                class="pixel-icon icon-financeiro"<%# Define class. %>
+              ></span<%# Exibe conteúdo. %>
+              ><span>Financeiro</span></a<%# Exibe conteúdo. %>
+            >  <%# Fecha marcação. %>
+            <a class="nav-link<%= pagina === "historico" ? " active" : "" %>" href="/historico"<%# Cria link. %>
+              <% if (pagina === "historico") { %> aria-current="page"<% } %>><span aria-hidden="true" class="pixel-icon icon-historico"></span<%# Verifica condição. %>
+              ><span>Histórico</span></a<%# Exibe conteúdo. %>
+            >  <%# Fecha marcação. %>
+            <a class="nav-link<%= pagina === "estoque" ? " active" : "" %>" href="/estoque"<%# Cria link. %>
+              <% if (pagina === "estoque") { %> aria-current="page"<% } %>><span aria-hidden="true" class="pixel-icon icon-estoque"></span<%# Verifica condição. %>
+              ><span>Controle de Estoque</span></a<%# Exibe conteúdo. %>
+            >  <%# Fecha marcação. %>
+            <form action="/auth/logout" method="post" style="margin:0">  <%# Define formulário. %>
+              <%- include("csrf-field") %>  <%# Inclui componente. %>
+              <button type="submit" class="nav-link nav-logout" style="width:100%;text-align:left;font:inherit;cursor:pointer">  <%# Cria botão. %>
+                <span aria-hidden="true" class="pixel-icon icon-sair"></span><span>Sair do Admin</span>  <%# Exibe texto. %>
+              </button>  <%# Fecha elemento. %>
+            </form>  <%# Fecha elemento. %>
+          </nav>  <%# Fecha elemento. %>
+        </div>  <%# Encerra elemento HTML. %>
+
+        <div class="sidebar-footer">  <%# Agrupa elementos visuais. %>
+          <img<%# Exibe imagem ilustrativa. %>
+            alt=""<%# Define alt. %>
+            aria-hidden="true"<%# Define aria-hidden. %>
+            class="footer-icon"<%# Define class. %>
+            src="/images/LogoPixelBurguer1.png"<%# Define src. %>
+          />  <%# Fecha marcação. %>
+          <p class="footer-text">Central de Produção &amp; Pedidos Gamer</p>  <%# Exibe parágrafo informativo. %>
+          <div aria-hidden="true" class="accent-line"></div>  <%# Agrupa elementos visuais. %>
+        </div>  <%# Encerra elemento HTML. %>
+      </aside>  <%# Finaliza elemento atual. %>

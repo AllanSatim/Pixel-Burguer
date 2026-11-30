@@ -1,262 +1,310 @@
-"use strict";
-// Consome a API administrativa; todos os cálculos de valores são realizados no servidor.
+"use strict"; // Ativa modo estrito.
 (() => {
-  const $ = (id) => document.getElementById(id);
-  const brl = (c) =>
+  // Define callback.
+  const $ = (id) => document.getElementById(id); // Seleciona elemento.
+  const brl = (
+    c, // Define brl.
+  ) =>
     (Number(c) / 100).toLocaleString("pt-BR", {
-      style: "currency",
-      currency: "BRL",
-    });
-  const numero = (n) => Number(n).toLocaleString("pt-BR");
-  const dataBR = (d) => d.split("-").reverse().join("/");
+      // Continua instrução.
+      style: "currency", // Define style.
+      currency: "BRL", // Define currency.
+    }); // Fecha estrutura.
+  const numero = (n) => Number(n).toLocaleString("pt-BR"); // Define numero.
+  const dataBR = (d) => d.split("-").reverse().join("/"); // Define dataBR.
   const labels = {
-    dia: "Diário",
-    semana: "Semanal",
-    mes: "Mensal",
-    ano: "Anual",
-  };
-  let dados,
-    periodo = "dia",
-    carregando = false;
-  const referencia = $("fin-date"),
-    form = $("fin-form");
+    // Define labels.
+    dia: "Diário", // Define dia.
+    semana: "Semanal", // Define semana.
+    mes: "Mensal", // Define mes.
+    ano: "Anual", // Define ano.
+  }; // Fecha estrutura.
+  let dados, // Define dados.
+    periodo = "dia", // Atualiza valor.
+    carregando = false; // Atualiza valor.
+  const referencia = $("fin-date"), // Define referencia.
+    form = $("fin-form"); // Atualiza valor.
   const partes = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "America/Sao_Paulo",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(new Date());
-  const hoje = ["year", "month", "day"]
-    .map((t) => partes.find((p) => p.type === t).value)
-    .join("-");
-  referencia.value = hoje;
-  referencia.max = hoje;
-  form.elements.data.value = hoje;
-  form.elements.data.max = hoje;
+    // Define partes.
+    timeZone: "America/Sao_Paulo", // Define timeZone.
+    year: "numeric", // Define year.
+    month: "2-digit", // Define month.
+    day: "2-digit", // Define day.
+  }).formatToParts(new Date()); // Continua instrução.
+  const hoje = ["year", "month", "day"] // Define hoje.
+    .map((t) => partes.find((p) => p.type === t).value) // Transforma elementos.
+    .join("-"); // Encadeia join.
+  referencia.value = hoje; // Atualiza valor.
+  referencia.max = hoje; // Atualiza valor.
+  form.elements.data.value = hoje; // Atualiza valor.
+  form.elements.data.max = hoje; // Atualiza valor.
   function node(tag, text, classe) {
-    const n = document.createElement(tag);
-    if (text != null) n.textContent = text;
-    if (classe) n.className = classe;
-    return n;
-  }
+    // Define node.
+    const n = document.createElement(tag); // Cria elemento.
+    if (text != null) n.textContent = text; // Verifica condição.
+    if (classe) n.className = classe; // Verifica condição.
+    return n; // Retorna resultado.
+  } // Fecha estrutura.
   async function api(url, options) {
-    const r = await fetch(url, { cache: "no-store", ...options });
-    if (r.status === 204) return null;
-    const body = await r.json();
-    if (!r.ok) throw new Error(body.erro || "Erro na API");
-    return body;
-  }
+    // Define api.
+    const r = await pixelFetch(url, { cache: "no-store", ...options }); // Envia requisição.
+    if (r.status === 204) return null; // Verifica condição.
+    const body = await r.json(); // Processa JSON.
+    if (!r.ok) throw new Error(body.erro || "Erro na API"); // Verifica condição.
+    return body; // Retorna resultado.
+  } // Fecha estrutura.
   function erro(msg) {
-    $("fin-error").textContent = msg;
-    $("fin-error").hidden = !msg;
-  }
+    // Define erro.
+    $("fin-error").textContent = msg; // Atualiza texto.
+    $("fin-error").hidden = !msg; // Controla visibilidade.
+  } // Fecha estrutura.
   function tabela(id, rows, colunas) {
-    const tbody = $(id);
-    tbody.replaceChildren();
+    // Define tabela.
+    const tbody = $(id); // Define tbody.
+    tbody.replaceChildren(); // Continua instrução.
     if (!rows.length) {
-      const tr = node("tr"),
-        td = node("td", "Nenhum registro neste período.", "fin-empty");
-      td.colSpan = colunas;
-      tr.append(td);
-      tbody.append(tr);
-      return;
-    }
+      // Verifica condição.
+      const tr = node("tr"), // Define tr.
+        td = node("td", "Nenhum registro neste período.", "fin-empty"); // Atualiza valor.
+      td.colSpan = colunas; // Atualiza valor.
+      tr.append(td); // Insere elemento.
+      tbody.append(tr); // Insere elemento.
+      return; // Retorna resultado.
+    } // Fecha estrutura.
     for (const cells of rows) {
-      const tr = node("tr");
+      // Percorre elementos.
+      const tr = node("tr"); // Define tr.
       for (const value of cells) {
-        const td = node("td");
-        if (value instanceof HTMLElement) td.append(value);
-        else td.textContent = value;
-        tr.append(td);
-      }
-      tbody.append(tr);
-    }
-  }
+        // Percorre elementos.
+        const td = node("td"); // Define td.
+        if (value instanceof HTMLElement)
+          td.append(value); // Verifica condição.
+        else td.textContent = value; // Executa alternativa.
+        tr.append(td); // Insere elemento.
+      } // Fecha estrutura.
+      tbody.append(tr); // Insere elemento.
+    } // Fecha estrutura.
+  } // Fecha estrutura.
   function render() {
-    if (!dados) return;
-    const res = dados.periodos[periodo];
-    $("fin-periods").replaceChildren();
+    // Define render.
+    if (!dados) return; // Verifica condição.
+    const res = dados.periodos[periodo]; // Define res.
+    $("fin-periods").replaceChildren(); // Continua instrução.
     for (const [key, label] of Object.entries(labels)) {
-      const p = dados.periodos[key],
-        b = node("button", null, "fin-period");
-      b.type = "button";
-      b.setAttribute("aria-pressed", String(key === periodo));
+      // Percorre elementos.
+      const p = dados.periodos[key], // Define p.
+        b = node("button", null, "fin-period"); // Atualiza valor.
+      b.type = "button"; // Atualiza valor.
+      b.setAttribute("aria-pressed", String(key === periodo)); // Continua instrução.
       b.append(
-        node("span", label, "fin-title"),
-        node("span", "Faturamento finalizado"),
-        node("strong", brl(p.faturamento)),
-        node("span", `Despesas: ${brl(p.despesas)}`),
+        // Insere elemento.
+        node("span", label, "fin-title"), // Continua instrução.
+        node("span", "Faturamento finalizado"), // Continua instrução.
+        node("strong", brl(p.faturamento)), // Continua instrução.
+        node("span", `Despesas: ${brl(p.despesas)}`), // Continua instrução.
         node(
-          "span",
-          `Saldo: ${brl(p.saldo)}`,
-          p.saldo < 0 ? "fin-negative" : "fin-positive",
-        ),
+          // Continua instrução.
+          "span", // Define texto.
+          `Saldo: ${brl(p.saldo)}`, // Define texto.
+          p.saldo < 0 ? "fin-negative" : "fin-positive", // Continua instrução.
+        ), // Fecha estrutura.
         node(
-          "span",
-          `${numero(p.lanches)} lanches • ${numero(p.pedidos)} pedidos`,
-        ),
-      );
+          // Continua instrução.
+          "span", // Define texto.
+          `${numero(p.lanches)} lanches • ${numero(p.pedidos)} pedidos`, // Define texto.
+        ), // Fecha estrutura.
+      ); // Fecha estrutura.
       b.addEventListener("click", () => {
-        periodo = key;
-        render();
-        $("fin-periods").children[Object.keys(labels).indexOf(key)].focus();
-      });
-      $("fin-periods").append(b);
-    }
-    $("fin-selected").textContent = `Visão ${labels[periodo].toLowerCase()}`;
-    $("fin-range").textContent = `${dataBR(res.inicio)} a ${dataBR(res.fim)}`;
-    $("fin-kpis").replaceChildren();
+        // Registra evento.
+        periodo = key; // Atualiza valor.
+        render(); // Continua instrução.
+        $("fin-periods").children[Object.keys(labels).indexOf(key)].focus(); // Continua instrução.
+      }); // Fecha estrutura.
+      $("fin-periods").append(b); // Insere elemento.
+    } // Fecha estrutura.
+    $("fin-selected").textContent = `Visão ${labels[periodo].toLowerCase()}`; // Atualiza texto.
+    $("fin-range").textContent = `${dataBR(res.inicio)} a ${dataBR(res.fim)}`; // Atualiza texto.
+    $("fin-kpis").replaceChildren(); // Continua instrução.
     const indicadores = [
-      ["Faturamento", brl(res.faturamento), "fin-positive"],
-      ["Despesas", brl(res.despesas), ""],
+      // Define indicadores.
+      ["Faturamento", brl(res.faturamento), "fin-positive"], // Continua instrução.
+      ["Despesas", brl(res.despesas), ""], // Continua instrução.
       [
-        "Saldo estimado",
-        brl(res.saldo),
-        res.saldo < 0 ? "fin-negative" : "fin-positive",
-      ],
-      ["Lanches vendidos", numero(res.lanches), ""],
-      ["Pedidos finalizados", numero(res.pedidos), ""],
-      ["Unidades de produtos", numero(res.unidades), ""],
-      ["Ticket médio", brl(res.ticketMedio), ""],
+        // Continua instrução.
+        "Saldo estimado", // Define texto.
+        brl(res.saldo), // Continua instrução.
+        res.saldo < 0 ? "fin-negative" : "fin-positive", // Continua instrução.
+      ], // Fecha estrutura.
+      ["Lanches vendidos", numero(res.lanches), ""], // Continua instrução.
+      ["Pedidos finalizados", numero(res.pedidos), ""], // Continua instrução.
+      ["Unidades de produtos", numero(res.unidades), ""], // Continua instrução.
+      ["Ticket médio", brl(res.ticketMedio), ""], // Continua instrução.
       [
-        "Pedidos em andamento",
-        `${numero(res.pendentes)} • ${brl(res.valorPendente)}`,
-        "",
-      ],
-    ];
+        // Continua instrução.
+        "Pedidos em andamento", // Define texto.
+        `${numero(res.pendentes)} • ${brl(res.valorPendente)}`, // Define texto.
+        "", // Define texto.
+      ], // Fecha estrutura.
+    ]; // Fecha estrutura.
     for (const [label, value, cls] of indicadores) {
-      const k = node("div", null, "fin-kpi");
-      k.append(node("span", label), node("strong", value, cls));
-      $("fin-kpis").append(k);
-    }
+      // Percorre elementos.
+      const k = node("div", null, "fin-kpi"); // Define k.
+      k.append(node("span", label), node("strong", value, cls)); // Insere elemento.
+      $("fin-kpis").append(k); // Insere elemento.
+    } // Fecha estrutura.
     const max = Math.max(
-      1,
-      ...res.serie.flatMap((p) => [p.faturamento, p.despesas]),
-    );
-    $("fin-chart").replaceChildren();
+      // Define max.
+      1, // Continua instrução.
+      ...res.serie.flatMap((p) => [p.faturamento, p.despesas]), // Expande dados.
+    ); // Fecha estrutura.
+    $("fin-chart").replaceChildren(); // Continua instrução.
     for (const p of res.serie) {
-      const row = node("div", null, "fin-chart-row");
+      // Percorre elementos.
+      const row = node("div", null, "fin-chart-row"); // Define row.
       row.append(
-        node("span", p.periodo.split("-").slice(1).reverse().join("/")),
-      );
-      const bars = node("div", null, "fin-bars");
+        // Insere elemento.
+        node("span", p.periodo.split("-").slice(1).reverse().join("/")), // Continua instrução.
+      ); // Fecha estrutura.
+      const bars = node("div", null, "fin-bars"); // Define bars.
       for (const [key, cls] of [
-        ["faturamento", ""],
-        ["despesas", "expense"],
+        // Percorre elementos.
+        ["faturamento", ""], // Continua instrução.
+        ["despesas", "expense"], // Continua instrução.
       ]) {
-        const line = node("div", null, "fin-bar-line"),
-          track = node("div", null, "fin-track"),
-          fill = node("div", null, `fin-fill ${cls}`);
-        fill.style.width = `${(p[key] / max) * 100}%`;
-        track.append(fill);
-        line.append(track, node("small", brl(p[key])));
-        bars.append(line);
-      }
-      row.append(bars);
-      $("fin-chart").append(row);
-    }
-    $("fin-methods").replaceChildren();
+        // Continua instrução.
+        const line = node("div", null, "fin-bar-line"), // Define line.
+          track = node("div", null, "fin-track"), // Atualiza valor.
+          fill = node("div", null, `fin-fill ${cls}`); // Atualiza valor.
+        fill.style.width = `${(p[key] / max) * 100}%`; // Atualiza valor.
+        track.append(fill); // Insere elemento.
+        line.append(track, node("small", brl(p[key]))); // Insere elemento.
+        bars.append(line); // Insere elemento.
+      } // Fecha estrutura.
+      row.append(bars); // Insere elemento.
+      $("fin-chart").append(row); // Insere elemento.
+    } // Fecha estrutura.
+    $("fin-methods").replaceChildren(); // Continua instrução.
     for (const [key, label] of Object.entries(dados.metodos)) {
-      const row = node("div", null, "fin-method");
-      row.append(node("span", label), node("strong", brl(res.pagamentos[key])));
-      $("fin-methods").append(row);
-    }
+      // Percorre elementos.
+      const row = node("div", null, "fin-method"); // Define row.
+      row.append(node("span", label), node("strong", brl(res.pagamentos[key]))); // Insere elemento.
+      $("fin-methods").append(row); // Insere elemento.
+    } // Fecha estrutura.
     tabela(
-      "fin-products",
-      res.produtos.map((p) => [p.nome, numero(p.quantidade), brl(p.valor)]),
-      3,
-    );
+      // Continua instrução.
+      "fin-products", // Define texto.
+      res.produtos.map((p) => [p.nome, numero(p.quantidade), brl(p.valor)]), // Transforma elementos.
+      3, // Continua instrução.
+    ); // Fecha estrutura.
     $("fin-classification").textContent = [
-      res.naoClassificados
-        ? `${res.naoClassificados} unidades sem classificação de lanche (incluídas apenas no total de produtos).`
-        : "",
-      res.pedidosSemItens
-        ? `${res.pedidosSemItens} pedidos finalizados sem itens; valores incompletos.`
-        : "",
-    ]
-      .filter(Boolean)
-      .join(" ");
+      // Atualiza texto.
+      res.naoClassificados // Continua instrução.
+        ? `${res.naoClassificados} unidades sem classificação de lanche (incluídas apenas no total de produtos).` // Seleciona valor.
+        : "", // Seleciona valor.
+      res.pedidosSemItens // Continua instrução.
+        ? `${res.pedidosSemItens} pedidos finalizados sem itens; valores incompletos.` // Seleciona valor.
+        : "", // Seleciona valor.
+    ] // Fecha estrutura.
+      .filter(Boolean) // Filtra elementos.
+      .join(" "); // Encadeia join.
     tabela(
-      "fin-expenses",
+      // Continua instrução.
+      "fin-expenses", // Define texto.
       res.gastos.map((g) => {
-        const b = node("button", "Excluir", "fin-small-btn");
-        b.type = "button";
+        // Transforma elementos.
+        const b = node("button", "Excluir", "fin-small-btn"); // Define b.
+        b.type = "button"; // Atualiza valor.
         b.addEventListener("click", async () => {
-          if (!confirm(`Excluir a despesa "${g.descricao}"?`)) return;
-          b.disabled = true;
+          // Registra evento.
+          if (!confirm(`Excluir a despesa "${g.descricao}"?`)) return; // Verifica condição.
+          b.disabled = true; // Atualiza valor.
           try {
-            await api(`/api/financeiro/despesas/${g.id}`, { method: "DELETE" });
-            $("fin-form-msg").textContent = "Despesa excluída.";
-            await carregar();
+            // Tenta operação.
+            await api(`/api/financeiro/despesas/${g.id}`, { method: "DELETE" }); // Aguarda operação.
+            $("fin-form-msg").textContent = "Despesa excluída."; // Atualiza texto.
+            await carregar(); // Aguarda operação.
           } catch (e) {
-            erro(e.message);
-            b.disabled = false;
-          }
-        });
+            // Trata erro.
+            erro(e.message); // Continua instrução.
+            b.disabled = false; // Atualiza valor.
+          } // Fecha estrutura.
+        }); // Fecha estrutura.
         return [
-          g.descricao,
-          g.categoria,
-          dataBR(g.data),
-          brl(g.valor_centavos),
-          b,
-        ];
-      }),
-      5,
-    );
-  }
+          // Retorna resultado.
+          g.descricao, // Continua instrução.
+          g.categoria, // Continua instrução.
+          dataBR(g.data), // Continua instrução.
+          brl(g.valor_centavos), // Continua instrução.
+          b, // Continua instrução.
+        ]; // Fecha estrutura.
+      }), // Fecha estrutura.
+      5, // Continua instrução.
+    ); // Fecha estrutura.
+  } // Fecha estrutura.
   async function carregar() {
-    if (carregando) return;
-    carregando = true;
-    $("fin-refresh").disabled = true;
-    referencia.disabled = true;
-    erro("");
+    // Define carregar.
+    if (carregando) return; // Verifica condição.
+    carregando = true; // Atualiza valor.
+    $("fin-refresh").disabled = true; // Continua instrução.
+    referencia.disabled = true; // Atualiza valor.
+    erro(""); // Continua instrução.
     try {
+      // Tenta operação.
       dados = await api(
-        `/api/financeiro/resumo?data=${encodeURIComponent(referencia.value)}`,
-      );
-      $("fin-mode").textContent =
-        "Fonte: MySQL • Dados dos pedidos e despesas armazenados no banco.";
-      render();
-      $("fin-summary").hidden = false;
+        // Aguarda operação.
+        `/api/financeiro/resumo?data=${encodeURIComponent(referencia.value)}`, // Define texto.
+      ); // Fecha estrutura.
+      $("fin-mode").textContent = // Atualiza texto.
+        "Fonte: MySQL • Dados dos pedidos e despesas armazenados no banco."; // Define texto.
+      render(); // Continua instrução.
+      $("fin-summary").hidden = false; // Controla visibilidade.
     } catch (e) {
-      dados = null;
-      $("fin-summary").hidden = true;
-      $("fin-mode").textContent =
-        "Não foi possível consultar a fonte de dados.";
-      erro(e.message);
+      // Trata erro.
+      dados = null; // Atualiza valor.
+      $("fin-summary").hidden = true; // Controla visibilidade.
+      $("fin-mode").textContent = // Atualiza texto.
+        "Não foi possível consultar a fonte de dados."; // Define texto.
+      erro(e.message); // Continua instrução.
     } finally {
-      carregando = false;
-      $("fin-refresh").disabled = false;
-      referencia.disabled = false;
-    }
-  }
+      // Finaliza operação.
+      carregando = false; // Atualiza valor.
+      $("fin-refresh").disabled = false; // Continua instrução.
+      referencia.disabled = false; // Atualiza valor.
+    } // Fecha estrutura.
+  } // Fecha estrutura.
   form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const b = form.querySelector("button[type=submit]");
-    if (b.disabled) return;
-    b.disabled = true;
-    erro("");
-    $("fin-form-msg").textContent = "";
+    // Registra evento.
+    e.preventDefault(); // Impede ação padrão.
+    const b = form.querySelector("button[type=submit]"); // Seleciona elemento.
+    if (b.disabled) return; // Verifica condição.
+    b.disabled = true; // Atualiza valor.
+    erro(""); // Continua instrução.
+    $("fin-form-msg").textContent = ""; // Atualiza texto.
     try {
+      // Tenta operação.
       await api("/api/financeiro/despesas", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
-      });
-      form.elements.descricao.value = "";
-      form.elements.valor.value = "";
-      $("fin-form-msg").textContent =
-        "Despesa registrada. Os valores foram atualizados.";
-      await carregar();
+        // Aguarda operação.
+        method: "POST", // Define method.
+        headers: { "Content-Type": "application/json" }, // Define headers.
+        body: JSON.stringify(Object.fromEntries(new FormData(form))), // Serializa JSON.
+      }); // Fecha estrutura.
+      form.elements.descricao.value = ""; // Atualiza valor.
+      form.elements.valor.value = ""; // Atualiza valor.
+      $("fin-form-msg").textContent = // Atualiza texto.
+        "Despesa registrada. Os valores foram atualizados."; // Define texto.
+      await carregar(); // Aguarda operação.
     } catch (e) {
-      erro(e.message);
+      // Trata erro.
+      erro(e.message); // Continua instrução.
     } finally {
-      b.disabled = false;
-    }
-  });
-  $("fin-refresh").addEventListener("click", carregar);
+      // Finaliza operação.
+      b.disabled = false; // Atualiza valor.
+    } // Fecha estrutura.
+  }); // Fecha estrutura.
+  $("fin-refresh").addEventListener("click", carregar); // Registra evento.
   referencia.addEventListener("change", () => {
-    if (referencia.value) carregar();
-  });
-  carregar();
-})();
+    // Registra evento.
+    if (referencia.value) carregar(); // Verifica condição.
+  }); // Fecha estrutura.
+  carregar(); // Continua instrução.
+})(); // Executa função.

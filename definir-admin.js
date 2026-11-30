@@ -1,58 +1,48 @@
-// Ativa modo estrito.
-"use strict";
-// Importa módulo necessário.
-const fs = require("node:fs");
-const path = require("node:path");
-const crypto = require("node:crypto");
-// Importa módulo necessário.
-const { gerarHash, conferirSenha } = require("./utils/senhas");
-// Define função callback.
+"use strict"; // Ativa modo estrito.
+const fs = require("node:fs"); // Importa módulo necessário.
+const path = require("node:path"); // Importa dependência.
+const crypto = require("node:crypto"); // Importa dependência.
+const { gerarHash, conferirSenha, senhaNovaValida } = require("./utils/senhas"); // Importa módulo necessário.
 (async () => {
-  // Declara variável local.
-  const senha = process.argv[2],
-    admin = process.argv[3] || "admin";
-  // Verifica condição lógica.
-  if (typeof senha !== "string" || senha.length < 8) {
-    console.error("Use: node definir-admin.js SenhaCom8Caracteres [usuario]");
-    process.exitCode = 1;
-    return;
-  }
-  // Declara variável local.
-  const arquivo = path.join(__dirname, ".env");
-  // Declara variável local.
-  const origem = fs.existsSync(arquivo)
-    ? fs.readFileSync(arquivo, "utf8")
-    : fs.readFileSync(path.join(__dirname, ".env.example"), "utf8");
-  // Transforma elementos listados.
-  const variaveis = new Map(
-    origem
-      .split(/\r?\n/)
-      .filter((l) => /^\w+=/.test(l))
-      .map((l) => [l.slice(0, l.indexOf("=")), l.slice(l.indexOf("=") + 1)]),
-  );
-  // Executa instrução definida.
-  variaveis.set("ADMIN_USER", admin);
-  variaveis.set("ADMIN_SENHA_HASH", await gerarHash(senha));
-  // Verifica condição lógica.
+  // Define função callback.
+  const senha = process.argv[2], // Declara variável local.
+    admin = process.argv[3] || "admin"; // Atualiza valor.
+  if (!senhaNovaValida(senha, 12)) {
+    // Verifica condição lógica.
+    console.error("Use: node definir-admin.js SenhaCom12Caracteres [usuario]"); // Registra diagnóstico.
+    process.exitCode = 1; // Atualiza valor.
+    return; // Retorna resultado.
+  } // Fecha estrutura.
+  const arquivo = path.join(__dirname, ".env"); // Declara variável local.
+  const origem = fs.existsSync(arquivo) // Declara variável local.
+    ? fs.readFileSync(arquivo, "utf8") // Seleciona valor.
+    : fs.readFileSync(path.join(__dirname, ".env.example"), "utf8"); // Seleciona valor.
+  const variaveis = new Map( // Transforma elementos listados.
+    origem // Continua instrução.
+      .split(/\r?\n/) // Encadeia split.
+      .filter((l) => /^\w+=/.test(l)) // Filtra elementos.
+      .map((l) => [l.slice(0, l.indexOf("=")), l.slice(l.indexOf("=") + 1)]), // Transforma elementos.
+  ); // Fecha estrutura.
+  variaveis.set("ADMIN_USER", admin); // Executa instrução definida.
+  variaveis.set("ADMIN_SENHA_HASH", await gerarHash(senha)); // Define valor.
   if (!variaveis.get("SESSION_SECRET"))
-    variaveis.set("SESSION_SECRET", crypto.randomBytes(32).toString("hex"));
-  // Verifica condição lógica.
-  if (fs.existsSync(arquivo)) fs.copyFileSync(arquivo, arquivo + ".bak");
-  // Transforma elementos listados.
+    // Verifica condição lógica.
+    variaveis.set("SESSION_SECRET", crypto.randomBytes(32).toString("hex")); // Define valor.
   fs.writeFileSync(
-    arquivo,
-    [...variaveis].map(([k, v]) => `${k}=${v}`).join("\n") + "\n",
-    { mode: 0o600 },
-  );
-  // Exibe mensagem diagnóstica.
+    // Transforma elementos listados.
+    arquivo, // Continua instrução.
+    [...variaveis].map(([k, v]) => `${k}=${v}`).join("\n") + "\n", // Transforma elementos.
+    { mode: 0o600 }, // Continua instrução.
+  ); // Fecha estrutura.
   console.log(
-    "Administrador configurado:",
-    admin,
-    "| Hash verificado:",
-    await conferirSenha(senha, variaveis.get("ADMIN_SENHA_HASH")),
-  );
-  // Finaliza estrutura atual.
+    // Exibe mensagem diagnóstica.
+    "Administrador configurado:", // Define texto.
+    admin, // Continua instrução.
+    "| Hash verificado:", // Define texto.
+    await conferirSenha(senha, variaveis.get("ADMIN_SENHA_HASH")), // Consulta valor.
+  ); // Fecha estrutura.
 })().catch((e) => {
-  console.error(e);
-  process.exitCode = 1;
-});
+  // Finaliza estrutura atual.
+  console.error(e); // Registra diagnóstico.
+  process.exitCode = 1; // Atualiza valor.
+}); // Fecha estrutura.

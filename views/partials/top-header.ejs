@@ -1,0 +1,31 @@
+<header class="top-header">  <%# Define cabeçalho. %>
+          <% if (pagina !== "kids") { %>  <%# Agrupa elementos visuais. %>
+<div class="search-bar">  <%# Agrupa conteúdo. %>
+            <i aria-hidden="true" class="fa-solid fa-magnifying-glass"></i>  <%# Exibe ícone visual. %>
+            <input<%# Define campo editável. %>
+              aria-label="Buscar produtos no cardápio"<%# Define aria-label. %>
+              placeholder="Buscar no cardápio..."<%# Define placeholder. %>
+              type="search"<%# Define type. %>
+            />  <%# Fecha marcação. %>
+          </div>  <%# Encerra elemento HTML. %>
+<% } %>  <%# Processa template. %>
+          <div class="header-actions">  <%# Agrupa elementos visuais. %>
+            <a<%# Cria ligação navegável. %>
+              aria-label="Carrinho zerado"<%# Define aria-label. %>
+              class="header-icon-btn"<%# Define class. %>
+              href="/pedido"<%# Define href. %>
+              title="Ver pedido da mesa"<%# Define title. %>
+            >  <%# Fecha marcação. %>
+              <i aria-hidden="true" class="fa-solid fa-cart-shopping"></i>  <%# Exibe ícone visual. %>
+              <span class="badge-count">0</span>  <%# Exibe texto auxiliar. %>
+            </a>  <%# Encerra elemento HTML. %>
+            <a<%# Cria ligação navegável. %>
+              aria-label="Meu perfil"<%# Define aria-label. %>
+              class="header-icon-btn"<%# Define class. %>
+              href="/perfil"<%# Define href. %>
+              title="Minha Conta / Entrar"<%# Define title. %>
+            >  <%# Fecha marcação. %>
+              <i aria-hidden="true" class="fa-regular fa-user"></i>  <%# Exibe ícone visual. %>
+            </a>  <%# Encerra elemento HTML. %>
+          </div>  <%# Encerra elemento HTML. %>
+        </header>  <%# Encerra elemento HTML. %>
