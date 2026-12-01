@@ -89,3 +89,27 @@ Consulte [auditoria de segurança](docs/AUDITORIA_SEGURANCA.md) e [guia de integ
 ## Uso de terceiros e IA
 
 A revisão dos comentários, organização e documentação também recebeu auxílio de IA. As dependências Node.js estão declaradas em `package.json`. A interface original importa Google Fonts e Font Awesome; os integrantes devem registrar a origem e licença dos demais recursos de terceiros, inclusive imagens. A migração EJS, as alterações de segurança, testes e documentação receberam auxílio de ChatGPT (OpenAI). O grupo deve revisar, executar e saber explicar cada trecho; a contribuição de cada aluno deve ser registrada em commits reais.
+
+## Evidências de AJAX (C4)
+
+### Teste 1 - Status do pedido
+![Teste de pedidos](docs/evidencias/ajax-pedidos.png)
+![Payload do pedido](docs/evidencias/ajax-pedidos-status.png)
+
+PATCH /api/pedidos/7/status, 200 OK. Payload `{"status":"Em Preparo"}`. O pedido mudou de coluna sem recarregar a página.
+
+### Teste 2 - Disponibilidade do produto
+![Teste de estoque](docs/evidencias/ajax-estoque.png)
+![Payload do estoque](docs/evidencias/ajax-estoque-status.png)
+
+PUT /api/cardapio/4, 200 OK. Payload com `disponivel: false`. A interface marcou o Trufado Artesanal como esgotado sem recarregar a página.
+
+### Teste de falha - servidor desligado
+![Teste de falha](docs/evidencias/ajax-falha.png)
+
+Com o servidor parado, a requisição falhou (`(failed)` no Network) e a tela exibiu "Falha ao alterar disponibilidade: Failed to fetch", sem aparentar sucesso.
+
+### Teste complementar - Consulta do cardápio
+![Consulta do cardápio](docs/evidencias/ajax-cardapio.png)
+
+GET /api/cardapio, 200 OK, com a lista de produtos em JSON.
