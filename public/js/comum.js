@@ -43,11 +43,17 @@ document.addEventListener("DOMContentLoaded", async () => {
         // Localiza elemento desejado.
         (p) => p.id === Number(card.dataset.productId), // Define callback.
       ); // Fecha estrutura.
-      if (!produto || !produto.disponivel) {
+      if (
+        !produto ||
+        (!produto.disponivel &&
+          location.pathname !== "/cardapio" &&
+          location.pathname !== "/cardapio.html")
+      ) {
         // Verifica condição lógica.
         card.hidden = true; // Controla visibilidade visual.
         continue; // Pula iteração.
       } // Encerra bloco atual.
+      card.hidden = false; // Mantém o produto visível.
       const preco = card.querySelector(".product-price"); // Seleciona elemento HTML.
       if (preco)
         // Verifica condição lógica.

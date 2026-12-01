@@ -10751,3 +10751,72 @@ body {
     width: 100%; /* Define largura. */
   }
 }
+
+
+/* Acompanhamento dos pedidos na tela do cliente. */
+.order-tracking-section { margin-top: 24px; }
+.customer-orders-status { display: grid; gap: 14px; }
+.order-tracking-empty {
+  margin: 0; padding: 16px; color: var(--text-muted);
+  background: var(--bg-card-hover); border: 1px dashed var(--border);
+  border-radius: var(--radius-sm); line-height: 1.6;
+}
+.customer-order-card {
+  padding: 16px; background: var(--bg-card-hover);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+}
+.customer-order-heading, .customer-order-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.customer-order-number { color: var(--text-main); }
+.customer-order-table { color: var(--text-muted); font-size: 12px; }
+.customer-order-status {
+  margin-top: 14px; padding: 13px 14px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+}
+.customer-order-status-title { margin: 0 0 4px; color: var(--text-main); font-size: 15px; }
+.customer-order-status-message { margin: 0; color: var(--text-muted); font-size: 13px; line-height: 1.5; }
+.status-em-preparo { border-color: rgba(35, 202, 215, .45); }
+.status-pronto, .status-finalizado { border-color: rgba(46, 204, 113, .5); }
+.status-cancelado { border-color: rgba(231, 76, 60, .5); }
+.order-tracking-steps {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
+  margin: 16px 0; padding: 0; list-style: none;
+}
+.order-tracking-step {
+  display: grid; justify-items: center; gap: 6px; min-width: 0;
+  color: var(--text-dim); text-align: center; font-size: 11px;
+}
+.order-tracking-step-dot {
+  display: grid; width: 25px; height: 25px; place-items: center;
+  border: 1px solid var(--border); border-radius: 50%; font-size: 11px;
+}
+.order-tracking-step.is-complete .order-tracking-step-dot {
+  color: var(--bg-main); background: var(--primary); border-color: var(--primary);
+}
+.order-tracking-step.is-current .order-tracking-step-label { color: var(--text-main); font-weight: 800; }
+.order-tracking-step-label { overflow-wrap: anywhere; }
+.customer-order-summary { padding-top: 11px; border-top: 1px solid var(--border); font-size: 12px; }
+.customer-order-items { color: var(--text-muted); }
+.customer-order-total { color: var(--text-main); white-space: nowrap; }
+.customer-order-cancelled { color: var(--text-muted); font-size: 12px; }
+.order-tracking-refresh { margin: 12px 0 0; color: var(--text-dim); font-size: 11px; text-align: right; }
+@media (max-width: 520px) {
+  .order-tracking-steps { gap: 2px; }
+  .order-tracking-step { font-size: 10px; }
+  .customer-order-card { padding: 12px; }
+}
+
+
+/* Aviso de produto esgotado no cardapio */
+.product-badge.badge-soldout {
+  background: #dc2626;
+  color: #ffffff;
+  border: 1px solid #ef4444;
+  box-shadow: 0 3px 12px rgba(220, 38, 38, 0.35);
+  z-index: 3;
+}
+
+.product-card.is-sold-out .product-actions {
+  display: none !important;
+}

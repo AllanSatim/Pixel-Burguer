@@ -11,8 +11,8 @@
           <header class="pedido-header">  <%# Inicia cabeçalho visual. %>
             <h1>Meu Pedido na Mesa</h1>  <%# Exibe título principal. %>
             <p>  <%# Exibe parágrafo informativo. %>
-              Monte sua comanda, indique sua mesa e simule a finalização. Esta<%# Exibe conteúdo. %>
-              versão ainda não envia pedidos para a cozinha.<%# Exibe conteúdo. %>
+              Monte sua comanda, informe sua mesa e envie seu pedido. Você<%# Exibe conteúdo. %>
+              poderá acompanhar cada etapa do preparo nesta mesma tela.<%# Exibe conteúdo. %>
             </p>  <%# Fecha elemento. %>
           </header>  <%# Encerra elemento HTML. %>
           <form action="#" class="checkout-grid" method="post">  <%# Inicia formulário interativo. %>
@@ -276,6 +276,17 @@
               </aside>  <%# Finaliza elemento atual. %>
             </div>  <%# Encerra elemento HTML. %>
           </form>  <%# Encerra elemento HTML. %>
+
+          <section class="checkout-card order-tracking-section" aria-labelledby="order-tracking-title" id="order-tracking-section">
+            <div class="checkout-card-header">
+              <i aria-hidden="true" class="fa-solid fa-route"></i>
+              <h2 class="checkout-card-title" id="order-tracking-title">Acompanhe seus pedidos</h2>
+            </div>
+            <div id="customer-orders-status" class="customer-orders-status" aria-live="polite" aria-atomic="false">
+              <p class="order-tracking-empty">Carregando seus pedidos...</p>
+            </div>
+            <p class="order-tracking-refresh" id="order-tracking-refresh">Os status são atualizados automaticamente.</p>
+          </section>
         </main>  <%# Encerra elemento HTML. %>
       </div>  <%# Encerra elemento HTML. %>
     </div>  <%# Encerra elemento HTML. %>

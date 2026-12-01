@@ -17,19 +17,34 @@ document.addEventListener("DOMContentLoaded", async () => {
     for (const card of cartoes) {
       // Percorre valores repetidos.
       const p = catalogo.find((x) => x.id === Number(card.dataset.productId)); // Localiza elemento desejado.
-      card.hidden = !p || !p.disponivel; // Controla visibilidade visual.
-      if (!p || !p.disponivel) continue; // Verifica condição lógica.
+      card.hidden = !p; // Controla visibilidade visual.
+      if (!p) continue; // Verifica condição lógica.
       const titulo = card.querySelector(".product-title"), // Seleciona elemento HTML.
         preco = card.querySelector(".product-price"); // Seleciona elemento.
       if (titulo) titulo.textContent = p.nome; // Verifica condição lógica.
       if (preco) preco.textContent = formatar(p.preco); // Verifica condição.
+      const wrapper = card.querySelector(".product-img-wrapper");
+      if (wrapper) {
+        let selo = wrapper.querySelector(".badge-soldout");
+        if (!p.disponivel) {
+          if (!selo) {
+            selo = document.createElement("span");
+            selo.className = "product-badge badge-soldout";
+            selo.textContent = "ESGOTADO";
+            wrapper.appendChild(selo);
+          }
+        } else if (selo) {
+          selo.remove();
+        }
+      }
+      card.classList.toggle("is-sold-out", !p.disponivel);
     } // Encerra bloco atual.
     for (const p of catalogo.filter(
       // Percorre valores repetidos.
       (
         p, // Define callback.
       ) =>
-        p.disponivel && // Combina condições.
+        // Produto pode estar disponivel ou esgotado.
         !cartoes.some((c) => Number(c.dataset.productId) === p.id) && // Combina condições.
         p.categoria !== "kids", // Continua instrução.
     )) {
@@ -41,6 +56,13 @@ document.addEventListener("DOMContentLoaded", async () => {
       article.dataset.productId = p.id; // Atualiza valor.
       article.dataset.category = p.categoria || "outros"; // Atualiza valor.
       article.innerHTML = `<div class="product-img-wrapper"><img class="product-img" loading="lazy" alt=""></div><div class="product-content"><h3 class="product-title"></h3><p class="product-desc">Produto disponível no cardápio.</p><div class="product-price"></div><div class="product-actions"><div class="qty-selector"><button class="qty-btn" type="button" aria-label="Diminuir">−</button><span class="qty-number">0</span><button class="qty-btn" type="button" aria-label="Aumentar">+</button></div><button class="btn-add-product" type="button">Adicionar</button></div></div>`; // Atualiza conteúdo HTML.
+      if (!p.disponivel) {
+        article.classList.add("is-sold-out");
+        const selo = document.createElement("span");
+        selo.className = "product-badge badge-soldout";
+        selo.textContent = "ESGOTADO";
+        article.querySelector(".product-img-wrapper").appendChild(selo);
+      }
       article.querySelector(".product-title").textContent = p.nome; // Seleciona elemento HTML.
       article.querySelector(".product-price").textContent = formatar(p.preco); // Seleciona elemento HTML.
       const img = article.querySelector("img"); // Seleciona elemento HTML.
@@ -80,7 +102,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     const btn = e.target.closest(".qty-btn,.btn-add-product"); // Declara variável local.
     if (!btn) return; // Verifica condição.
     const card = btn.closest(".product-card"); // Controla visibilidade visual.
-    if (!card || card.hidden) return; // Verifica condição.
+    if (!card || card.hidden) return;
+    const produtoClicado = catalogo.find(
+      (x) => x.id === Number(card.dataset.productId)
+    );
+    if (!produtoClicado || !produtoClicado.disponivel) return; // Verifica condição.
     const qty = card.querySelector(".qty-number"); // Seleciona elemento HTML.
     if (!qty) return; // Verifica condição.
     if (btn.classList.contains("qty-btn")) {
@@ -131,7 +157,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         const p = catalogo.find((x) => x.id === Number(card.dataset.productId)); // Localiza elemento desejado.
         card.hidden = // Controla visibilidade visual.
           !p || // Combina condições.
-          !p.disponivel || // Combina condições.
+
           !p.nome.toLocaleLowerCase("pt-BR").includes(busca); // Continua instrução.
       }); // Finaliza estrutura atual.
     }); // Finaliza estrutura atual.

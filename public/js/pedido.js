@@ -476,3 +476,135 @@ document.addEventListener("DOMContentLoaded", () => {
   }); // Finaliza estrutura atual.
   updateCashChangeVisibility(); // Executa instrução definida.
 }); // Finaliza estrutura atual.
+
+
+// Acompanhamento automático dos pedidos desta sessão do cliente.
+document.addEventListener("DOMContentLoaded", () => {
+  const container = document.getElementById("customer-orders-status");
+  const atualizadoEm = document.getElementById("order-tracking-refresh");
+  if (!container) return;
+
+  const etapas = ["Recebido", "Em Preparo", "Pronto", "Finalizado"];
+  const mensagens = {
+    Recebido: {
+      titulo: "Pedido recebido",
+      texto: "Recebemos seu pedido. Ele está aguardando o início do preparo.",
+    },
+    "Em Preparo": {
+      titulo: "Seu lanche está em preparo!",
+      texto: "Nossa equipe está preparando seu pedido com todo cuidado.",
+    },
+    Pronto: {
+      titulo: "Seu pedido está pronto!",
+      texto: "Em instantes, seu pedido será encaminhado à sua mesa.",
+    },
+    Finalizado: {
+      titulo: "Conta paga e pedido encerrado",
+      texto: "Pagamento confirmado! Agradecemos sua preferência.",
+    },
+    Cancelado: {
+      titulo: "Pedido cancelado",
+      texto: "Este pedido foi cancelado. Se precisar, fale com nossa equipe.",
+    },
+  };
+
+  const moeda = (valor) => Number(valor || 0).toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  });
+
+  function criarElemento(tag, classe, texto) {
+    const elemento = document.createElement(tag);
+    if (classe) elemento.className = classe;
+    if (texto !== undefined) elemento.textContent = texto;
+    return elemento;
+  }
+
+  function desenharEtapas(status) {
+    const trilha = criarElemento("ol", "order-tracking-steps");
+    const indiceAtual = etapas.indexOf(status);
+    etapas.forEach((etapa, indice) => {
+      const item = criarElemento("li", "order-tracking-step");
+      if (indiceAtual >= 0 && indice <= indiceAtual) item.classList.add("is-complete");
+      if (indice === indiceAtual) item.classList.add("is-current");
+      item.appendChild(criarElemento("span", "order-tracking-step-dot", String(indice + 1)));
+      item.appendChild(criarElemento("span", "order-tracking-step-label", etapa));
+      trilha.appendChild(item);
+    });
+    return trilha;
+  }
+
+  function desenharPedido(pedido) {
+    const cartao = criarElemento("article", "customer-order-card");
+    const cabecalho = criarElemento("div", "customer-order-heading");
+    cabecalho.appendChild(criarElemento("strong", "customer-order-number", `Pedido #${pedido.id}`));
+    cabecalho.appendChild(criarElemento("span", "customer-order-table", pedido.mesa || "Balcão"));
+    cartao.appendChild(cabecalho);
+
+    const status = mensagens[pedido.status] || {
+      titulo: pedido.status || "Status não informado",
+      texto: "Consulte a equipe para mais informações sobre este pedido.",
+    };
+    const classeStatus = String(pedido.status || "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    const aviso = criarElemento("div", `customer-order-status status-${classeStatus}`);
+    aviso.appendChild(criarElemento("h3", "customer-order-status-title", status.titulo));
+    aviso.appendChild(criarElemento("p", "customer-order-status-message", status.texto));
+    cartao.appendChild(aviso);
+
+    if (pedido.status === "Cancelado") {
+      cartao.appendChild(criarElemento("p", "customer-order-cancelled", "Este pedido não seguirá para as próximas etapas."));
+    } else {
+      cartao.appendChild(desenharEtapas(pedido.status));
+    }
+
+    const resumo = criarElemento("div", "customer-order-summary");
+    const itens = Array.isArray(pedido.itens) ? pedido.itens : [];
+    const descricao = itens.map((item) => `${item.quantidade}x ${item.produto || item.nome || "Item"}`).join(" · ");
+    resumo.appendChild(criarElemento("span", "customer-order-items", descricao || "Itens do pedido"));
+    resumo.appendChild(criarElemento("strong", "customer-order-total", moeda(pedido.total)));
+    cartao.appendChild(resumo);
+    return cartao;
+  }
+
+  let carregando = false;
+  async function atualizarPedidos() {
+    if (carregando) return;
+    carregando = true;
+    try {
+      const resposta = await pixelFetch("/api/pedidos/meus");
+      if (!resposta.ok) {
+        if (resposta.status === 401) {
+          container.replaceChildren(criarElemento("p", "order-tracking-empty", "Entre na sua mesa para acompanhar seus pedidos."));
+          return;
+        }
+        throw new Error(`Falha ao consultar pedidos (${resposta.status}).`);
+      }
+
+      const pedidos = await resposta.json();
+      container.replaceChildren();
+      if (!Array.isArray(pedidos) || pedidos.length === 0) {
+        container.appendChild(criarElemento("p", "order-tracking-empty", "Você ainda não enviou pedidos nesta sessão. Quando fizer um pedido, o acompanhamento aparecerá aqui."));
+      } else {
+        pedidos.slice(0, 5).forEach((pedido) => container.appendChild(desenharPedido(pedido)));
+      }
+      if (atualizadoEm) {
+        atualizadoEm.textContent = `Atualizado às ${new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })} · atualização automática ativa`;
+      }
+    } catch (erro) {
+      console.warn("Não foi possível atualizar o acompanhamento dos pedidos:", erro);
+      if (!container.childElementCount) {
+        container.appendChild(criarElemento("p", "order-tracking-empty", "Não foi possível carregar seus pedidos agora. Vamos tentar novamente automaticamente."));
+      }
+    } finally {
+      carregando = false;
+    }
+  }
+
+  atualizarPedidos();
+  window.setInterval(() => {
+    if (!document.hidden) atualizarPedidos();
+  }, 5000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) atualizarPedidos();
+  });
+});
