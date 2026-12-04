@@ -1,6 +1,6 @@
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", () => { // Registra manipulador de evento.
   // Registra evento interativo.
-  const botaoCardapio = document.querySelector(
+  const botaoCardapio = document.querySelector( // Localiza elemento da página.
     // Seleciona elemento HTML.
     ".sobre-cta-card a[href='cardapio.html']", // Define conteúdo textual.
   ); // Finaliza estrutura atual.
@@ -8,14 +8,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const cardsDiferenciais = document.querySelectorAll(".pillar-card"); // Seleciona elementos HTML.
   const cardsSobre = document.querySelectorAll(".sobre-card"); // Seleciona elementos HTML.
 
-  cardsDiferenciais.forEach((card) => {
+  cardsDiferenciais.forEach((card) => { // Executa ação por elemento.
     // Percorre coleção existente.
     card.style.cursor = "pointer"; // Altera estilo visual.
     card.setAttribute("tabindex", "0"); // Executa instrução definida.
     card.setAttribute("role", "button"); // Executa instrução definida.
     card.setAttribute("aria-pressed", "false"); // Executa instrução definida.
 
-    function alternarDestaque() {
+    function alternarDestaque() { // Define função alternarDestaque.
       // Define função executável.
       const selecionado = card.classList.toggle("diferencial-selecionado"); // Atualiza classes visuais.
 
@@ -24,9 +24,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     card.addEventListener("click", alternarDestaque); // Registra evento interativo.
 
-    card.addEventListener("keydown", (evento) => {
+    card.addEventListener("keydown", (evento) => { // Registra manipulador de evento.
       // Registra evento interativo.
-      if (evento.key === "Enter" || evento.key === " ") {
+      if (evento.key === "Enter" || evento.key === " ") { // Verifica condição antes de executar.
         // Verifica condição lógica.
         evento.preventDefault(); // Executa instrução definida.
         alternarDestaque(); // Executa instrução definida.
@@ -34,11 +34,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }); // Finaliza estrutura atual.
   }); // Finaliza estrutura atual.
 
-  cardsSobre.forEach((card) => {
+  cardsSobre.forEach((card) => { // Executa ação por elemento.
     // Percorre coleção existente.
     const paragrafos = card.querySelectorAll("p"); // Seleciona elementos HTML.
 
-    if (paragrafos.length < 2) {
+    if (paragrafos.length < 2) { // Verifica condição antes de executar.
       // Verifica condição lógica.
       return; // Retorna resultado calculado.
     } // Encerra bloco atual.
@@ -57,7 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     segundoParagrafo.insertAdjacentElement("afterend", botao); // Executa instrução definida.
 
-    botao.addEventListener("click", () => {
+    botao.addEventListener("click", () => { // Registra manipulador de evento.
       // Registra evento interativo.
       const expandido = !segundoParagrafo.hidden; // Controla visibilidade visual.
 
@@ -67,9 +67,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }); // Finaliza estrutura atual.
   }); // Finaliza estrutura atual.
 
-  if (botaoCardapio) {
+  if (botaoCardapio) { // Verifica condição antes de executar.
     // Verifica condição lógica.
-    botaoCardapio.addEventListener("click", () => {
+    botaoCardapio.addEventListener("click", () => { // Registra manipulador de evento.
       // Registra evento interativo.
       console.log("O usuário escolheu acessar o cardápio."); // Exibe mensagem diagnóstica.
     }); // Finaliza estrutura atual.

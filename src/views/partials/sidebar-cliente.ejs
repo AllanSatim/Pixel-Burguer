@@ -1,0 +1,57 @@
+<aside aria-label="Menu Principal" class="sidebar">  <%# Define barra lateral. %>
+        <div>  <%# Agrupa elementos visuais. %>
+          <a class="sidebar-brand" href="/" title="Pixel Burguer - Início">  <%# Cria ligação navegável. %>
+            <img<%# Exibe imagem ilustrativa. %>
+              alt="Pixel Burguer"<%# Define valor de alt. %>
+              class="logo-img"<%# Define valor de class. %>
+              src="/images/LogoPixelBurguer1.png"<%# Define valor de src. %>
+            />  <%# Encerra marcação do elemento. %>
+          </a>  <%# Encerra elemento HTML. %>
+          <nav class="sidebar-nav">  <%# Define navegação principal. %>
+            <a class="nav-link<%= pagina === "index" ? " active" : "" %>" href="/" title="Página Inicial">  <%# Cria ligação navegável. %>
+              <span aria-hidden="true" class="pixel-icon icon-salao"></span>  <%# Exibe ícone visual. %>
+              <span>Início</span>  <%# Exibe texto auxiliar. %>
+            </a>  <%# Encerra elemento HTML. %>
+            <a class="nav-link<%= pagina === "cardapio" ? " active" : "" %>" href="/cardapio" title="<%= ["cardapio", "pedido", "perfil"].includes(pagina) ? "Cardápio Completo" : "Ver Cardápio Completo" %>">  <%# Cria ligação navegável. %>
+              <span aria-hidden="true" class="pixel-icon icon-cardapio"></span>  <%# Exibe ícone visual. %>
+              <span>Cardápio</span>  <%# Exibe texto auxiliar. %>
+            </a>  <%# Encerra elemento HTML. %>
+            <a<%# Cria ligação navegável. %>
+              class="nav-link nav-link-kids<%= pagina === "kids" ? " active" : "" %>"<%# Define valor de class. %>
+              href="/kids"<%# Define valor de href. %>
+              title="<%= pagina === "cardapio" ? "Cardápio infantil gamer" : "Lanches e combos para pequenos gamers" %>"<%# Define valor de title. %>
+            <% if (pagina === "kids") { %> aria-current="page"<% } %>>  <%# Verifica condição de execução. %>
+              <span aria-hidden="true" class="pixel-icon icon-kids"></span>  <%# Exibe ícone visual. %>
+              <span>Área Kids</span<%# Exibe texto auxiliar. %>
+              ><span aria-hidden="true" class="kids-nav-spark">★</span>  <%# Exibe conteúdo na interface. %>
+            </a>  <%# Encerra elemento HTML. %>
+            <a class="nav-link<%= pagina === "pedido" ? " active" : "" %>" href="/pedido" title="Meu Pedido na Mesa">  <%# Cria ligação navegável. %>
+              <span aria-hidden="true" class="pixel-icon icon-pedidos"></span>  <%# Exibe ícone visual. %>
+              <span>Meu Pedido</span>  <%# Exibe texto auxiliar. %>
+            </a>  <%# Encerra elemento HTML. %>
+            <a class="nav-link<%= pagina === "sobre" ? " active" : "" %>" href="/sobre" title="Sobre a Pixel Burguer">  <%# Cria ligação navegável. %>
+              <span aria-hidden="true" class="pixel-icon icon-sobre"></span>  <%# Exibe ícone visual. %>
+              <span>Sobre</span>  <%# Exibe texto auxiliar. %>
+            </a>  <%# Encerra elemento HTML. %>
+            <a class="nav-link<%= pagina === "contato" ? " active" : "" %>" href="/contato" title="<%= pagina === "contato" ? "Contato e localização" : "Nome e endereço" %>">  <%# Cria ligação navegável. %>
+              <span aria-hidden="true" class="pixel-icon icon-salao"></span>  <%# Exibe ícone visual. %>
+              <span>Contato</span>  <%# Exibe texto auxiliar. %>
+            </a>  <%# Encerra elemento HTML. %>
+
+
+          </nav>  <%# Encerra elemento HTML. %>
+        </div>  <%# Encerra elemento HTML. %>
+
+        <div class="sidebar-footer">  <%# Agrupa elementos visuais. %>
+          <img<%# Exibe imagem ilustrativa. %>
+            alt=""<%# Define valor de alt. %>
+            aria-hidden="true"<%# Define valor de aria-hidden. %>
+            class="footer-icon"<%# Define valor de class. %>
+            src="/images/LogoPixelBurguer1.png"<%# Define valor de src. %>
+          />  <%# Encerra marcação do elemento. %>
+          <p class="footer-text">  <%# Exibe parágrafo informativo. %>
+            Sabor, qualidade e aquele toque especial em cada mordida.<%# Exibe conteúdo na interface. %>
+          </p>  <%# Encerra elemento da interface. %>
+          <div aria-hidden="true" class="accent-line"></div>  <%# Agrupa elementos visuais. %>
+        </div>  <%# Encerra elemento HTML. %>
+      </aside>  <%# Finaliza elemento atual. %>

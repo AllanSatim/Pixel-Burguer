@@ -1,23 +1,18 @@
-# Entrega acadêmica — checklist do professor
+# Checklist de entrega — guia do professor
 
-Referência: `projeto-exemplo.pptx`, slides 2, 5, 7–11 e 13. Este guia organiza evidências; não comprova entregas no AVA ou commits do grupo.
+Fonte: `projeto-exemplo.pptx`, slides 2 (escopo e stack), 5 (checkpoints), 7 (MVC/DER), 8 (AJAX/login), 9 (auditoria), 10 (README/deploy), 11 (avaliação), 13 (IA e segredos).
 
-| Checkpoint | Material no projeto | Evidência ainda necessária |
+| Requisito | Implementação | Evidência necessária |
 |---|---|---|
-| C1 — Visão | `docs/VISAO.md` (proposta para o grupo validar) | Confirmar autoria, prazo e envio. |
-| C2 — MVC | `app.js`, `routes`, `controllers`, `models`, `views`; arquitetura | Rodar npm start; conferir commits individuais no GitHub. |
-| C3 — Dados | DER conceitual e contratos em `docs/MODELO_DADOS.md` | Sequelize, schema compatível, relação 1:N e CRUD completo de duas entidades demonstrado. |
-| C4 — AJAX | README identifica as duas funções | Capturar Network de cada operação, mostrar sem recarregar e testar erro. |
-| C5 — Autenticação | Cadastro, login, logout, área restrita e testes | Validar em aba anônima, com MySQL e senhas hash. |
-| C6 — Segurança | Auditoria preliminar, correções e testes | Obter os 12 itens oficiais, completar testes reais e commits. |
-| C7 — Publicação | README, instruções e documentação | Deploy HTTPS, URL pública, usuário de teste, evidências e testes completos. |
+| Express e MVC | Implementado, estrutura `src` equivalente ao exemplo | `npm start` com Sequelize instalado |
+| Sequelize ORM | Implementado no código, dependência declarada | `npm install`, `npm run test:db` |
+| 3 entidades / 1 relação 1:N | 9 entidades e 6 relações mapeadas | Teste DB e DER no README |
+| CRUD de 2 entidades | Produtos + categorias, API e tela admin | Demonstração real de criar, listar, editar e excluir |
+| EJS com layout | Páginas e partials EJS, gestão administrativa | 15 páginas renderizadas em teste; validar aparência no navegador |
+| 2 AJAX com fetch | Estoque e status do pedido | Dois prints atualizados de Network e erro sem servidor |
+| Cadastro/login/logout/área restrita | Autenticação e sessão com ORM | Testar conta/admin em aba anônima e isolamento de histórico |
+| Segurança | Testes unitários/HTTP passaram; checklist proposto | Obter 12 itens oficiais, testar MySQL e browser, npm audit, registrar correções |
+| README, Git e deploy | README, DER e guia; Git e deploy a verificar | URL pública, usuário teste, commits reais de cada membro, evidência AVA |
 
-## Evidências no README
 
-- Integrantes, papéis e contribuições reais.
-- URL pública funcionando em aba anônima; credenciais de teste enviadas ao professor por canal privado.
-- DER final de acordo com as entidades Sequelize.
-- Dois prints da aba Network (Fetch/XHR), com requisições e resultado; ocultar cookies e dados pessoais.
-- Resultados de testes automatizados e auditoria; distinguir pendente de aprovado.
-- Fontes de terceiros e auxílio de IA, sem inventar autoria ou licenças.
-
+A equipe deve registrar os commits próprios, confirmar o checklist oficial completo de segurança, reunir evidências AJAX e informar o endereço publicado e usuário de teste. A documentação técnica não comprova prazos ou entregas no AVA.

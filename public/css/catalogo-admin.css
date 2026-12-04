@@ -1,0 +1,140 @@
+.catalogo-admin { /* Define estilos deste componente. */
+  padding: 28px 16px; /* Configura propriedade padding. */
+} /* Encerra regra de estilo. */
+
+.catalogo-box { /* Define estilos deste componente. */
+  margin: 24px 0; /* Configura propriedade margin. */
+  padding: 20px; /* Configura propriedade padding. */
+  border: 1px solid var(--neon-cyan, #ad9bcb); /* Configura propriedade border. */
+  border-radius: 12px; /* Configura propriedade border-radius. */
+  background: var(--bg-card, #0c1019); /* Configura propriedade background. */
+} /* Encerra regra de estilo. */
+
+.catalogo-box h2 { /* Define estilos deste componente. */
+  margin: 0 0 16px; /* Configura propriedade margin. */
+} /* Encerra regra de estilo. */
+
+.catalogo-box form { /* Define estilos deste componente. */
+  display: grid; /* Configura propriedade display. */
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); /* Configura propriedade grid-template-columns. */
+  gap: 16px; /* Configura propriedade gap. */
+  align-items: end; /* Configura propriedade align-items. */
+  margin: 16px 0 24px; /* Configura propriedade margin. */
+} /* Encerra regra de estilo. */
+
+.catalogo-box label { /* Define estilos deste componente. */
+  display: grid; /* Configura propriedade display. */
+  gap: 6px; /* Configura propriedade gap. */
+  font-weight: 600; /* Configura propriedade font-weight. */
+} /* Encerra regra de estilo. */
+
+.catalogo-box input, .catalogo-box select, .catalogo-box textarea { /* Define estilos deste componente. */
+  padding: 10px; /* Configura propriedade padding. */
+  border: 1px solid #47717a; /* Configura propriedade border. */
+  border-radius: 6px; /* Configura propriedade border-radius. */
+  background: var(--bg-input, #19232d); /* Configura propriedade background. */
+  color: #fff; /* Configura propriedade color. */
+  font: inherit; /* Configura propriedade font. */
+  min-width: 0; /* Configura propriedade min-width. */
+} /* Encerra regra de estilo. */
+
+.catalogo-box button {
+  padding: 8px 12px;
+  border: 1px solid var(--border-light, #3d4352);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted, #b8bdca);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 600;
+  min-width: 0;
+  cursor: pointer;
+  transition: background .18s, border-color .18s, color .18s, transform .18s;
+}
+
+.catalogo-box input:focus-visible, .catalogo-box select:focus-visible, .catalogo-box textarea:focus-visible, .catalogo-box button:focus-visible { /* Define estilos deste componente. */
+  outline: 2px solid var(--neon-cyan, #ad9bcb); /* Configura propriedade outline. */
+} /* Encerra regra de estilo. */
+
+.catalogo-box button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, .05);
+  border-color: var(--border-light, #3d4352);
+  color: var(--text-main, #f5f1e9);
+}
+
+.catalogo-box button:disabled { /* Define estilos deste componente. */
+  opacity: .55; /* Configura propriedade opacity. */
+  cursor: wait; /* Configura propriedade cursor. */
+} /* Encerra regra de estilo. */
+
+.catalogo-box .catalogo-primary { /* Define estilos deste componente. */
+  border-color: rgba(230, 174, 112, .35);
+  background: var(--primary-light, rgba(230, 174, 112, .13));
+  color: var(--primary, #e6ae70);
+} /* Encerra regra de estilo. */
+
+.catalogo-box .catalogo-primary:hover:not(:disabled) {
+  border-color: var(--primary, #e6ae70);
+  background: var(--primary, #e6ae70);
+  color: #171923;
+}
+
+.catalogo-wide { /* Define estilos deste componente. */
+  grid-column: 1 / -1; /* Configura propriedade grid-column. */
+} /* Encerra regra de estilo. */
+
+.catalogo-foto { /* Define estilos deste componente. */
+  padding: 14px; /* Configura propriedade padding. */
+  border: 1px dashed var(--neon-cyan, #ad9bcb); /* Configura propriedade border. */
+  border-radius: 8px; /* Configura propriedade border-radius. */
+} /* Encerra regra de estilo. */
+
+.catalogo-foto p { /* Define estilos deste componente. */
+  font-size: .85rem; /* Configura propriedade font-size. */
+  margin: 8px 0; /* Configura propriedade margin. */
+} /* Encerra regra de estilo. */
+
+.catalogo-foto img { /* Define estilos deste componente. */
+  width: 180px; /* Configura propriedade width. */
+  height: 130px; /* Configura propriedade height. */
+  object-fit: cover; /* Configura propriedade object-fit. */
+  border-radius: 8px; /* Configura propriedade border-radius. */
+} /* Encerra regra de estilo. */
+
+.catalogo-box .catalogo-check { /* Define estilos deste componente. */
+  display: flex; /* Configura propriedade display. */
+  align-items: center; /* Configura propriedade align-items. */
+} /* Encerra regra de estilo. */
+
+.catalogo-acoes { /* Define estilos deste componente. */
+  display: flex; /* Configura propriedade display. */
+  gap: 10px; /* Configura propriedade gap. */
+  flex-wrap: wrap; /* Configura propriedade flex-wrap. */
+} /* Encerra regra de estilo. */
+
+.catalogo-row { /* Define estilos deste componente. */
+  display: flex; /* Configura propriedade display. */
+  align-items: center; /* Configura propriedade align-items. */
+  gap: 10px; /* Configura propriedade gap. */
+  flex-wrap: wrap; /* Configura propriedade flex-wrap. */
+  padding: 10px 0; /* Configura propriedade padding. */
+  border-bottom: 1px solid #40505b; /* Configura propriedade border-bottom. */
+} /* Encerra regra de estilo. */
+
+.catalogo-row span { /* Define estilos deste componente. */
+  flex: 1; /* Configura propriedade flex. */
+  min-width: 160px; /* Configura propriedade min-width. */
+} /* Encerra regra de estilo. */
+
+.catalogo-row img { /* Define estilos deste componente. */
+  width: 60px; /* Configura propriedade width. */
+  height: 50px; /* Configura propriedade height. */
+  object-fit: cover; /* Configura propriedade object-fit. */
+  border-radius: 6px; /* Configura propriedade border-radius. */
+} /* Encerra regra de estilo. */
+
+#catalogo-status { /* Define estilos deste componente. */
+  min-height: 1.5em; /* Configura propriedade min-height. */
+  font-weight: 600; /* Configura propriedade font-weight. */
+} /* Encerra regra de estilo. */
+

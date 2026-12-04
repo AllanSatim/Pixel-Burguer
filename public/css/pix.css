@@ -1,102 +1,203 @@
-.pix-dialog h2 {
+.pix-dialog h2 { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  color: var(--neon-cyan); /* Define cor. */
-  margin: 0 0 8px; /* Define margem. */
+  color: var(--neon-cyan); /* Define valor de cor. */
+  margin: 0 0 8px; /* Define valor de margem. */
   font-size: 23px; /* Dimensiona texto. */
-}
-.pix-dialog p {
+} /* Encerra regra de estilo. */
+.pix-dialog p { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  color: var(--text-muted); /* Define cor. */
+  color: var(--text-muted); /* Define valor de cor. */
   font-size: 15px; /* Dimensiona texto. */
-  margin: 8px 0; /* Define margem. */
-}
-.pix-layout {
+  margin: 8px 0; /* Define valor de margem. */
+} /* Encerra regra de estilo. */
+.pix-layout { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: flex; /* Define exibição. */
+  display: flex; /* Define valor de exibição. */
   align-items: center; /* Alinha elementos. */
-  gap: 18px; /* Define espaçamento. */
-  flex-wrap: wrap; /* Define flex-wrap. */
-  margin-top: 14px; /* Define margin-top. */
-}
-.pix-qr {
+  gap: 18px; /* Define valor de espaçamento. */
+  flex-wrap: wrap; /* Define valor de flex-wrap. */
+  margin-top: 14px; /* Define valor de margin-top. */
+} /* Encerra regra de estilo. */
+.pix-qr { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: block; /* Define exibição. */
-  width: 148px; /* Define largura. */
-  height: 148px; /* Define altura. */
-  object-fit: contain; /* Define object-fit. */
-  background: white; /* Define fundo. */
+  display: block; /* Define valor de exibição. */
+  width: 148px; /* Define valor de largura. */
+  height: 148px; /* Define valor de altura. */
+  object-fit: contain; /* Define valor de object-fit. */
+  background: white; /* Define valor de fundo. */
   border-radius: 8px; /* Arredonda bordas. */
   padding: 6px; /* Define espaçamento interno. */
-  image-rendering: pixelated; /* Define image-rendering. */
-}
-.pix-data {
+  image-rendering: pixelated; /* Define valor de image-rendering. */
+} /* Encerra regra de estilo. */
+.pix-data { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: grid; /* Define exibição. */
-  gap: 8px; /* Define espaçamento. */
-  min-width: 0; /* Define min-width. */
-  flex: 1; /* Define flex. */
-}
-.pix-data strong {
+  display: grid; /* Define valor de exibição. */
+  gap: 8px; /* Define valor de espaçamento. */
+  min-width: 0; /* Define valor de min-width. */
+  flex: 1; /* Define valor de flex. */
+} /* Encerra regra de estilo. */
+.pix-data strong { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
   font-size: 22px; /* Dimensiona texto. */
-  color: var(--neon-green); /* Define cor. */
-}
-.pix-key {
+  color: var(--neon-green); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.pix-key { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  color: var(--text-main); /* Define cor. */
-  overflow-wrap: anywhere; /* Define overflow-wrap. */
+  color: var(--text-main); /* Define valor de cor. */
+  overflow-wrap: anywhere; /* Define valor de overflow-wrap. */
   font-size: 16px; /* Dimensiona texto. */
-  background: var(--bg-input); /* Define fundo. */
-  border: 1px solid var(--border-light); /* Define border. */
+  background: var(--bg-input); /* Define valor de fundo. */
+  border: 1px solid var(--border-light); /* Define valor de border. */
   padding: 9px; /* Define espaçamento interno. */
   border-radius: 6px; /* Arredonda bordas. */
-}
-.pix-dialog {
+} /* Encerra regra de estilo. */
+.pix-dialog { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  max-width: 510px; /* Define max-width. */
-  width: calc(100% - 24px); /* Define largura. */
-  max-height: 90vh; /* Define max-height. */
+  position: fixed; /* Centraliza o modal na janela. */
+  inset: 0; /* Centraliza o modal na janela. */
+  max-width: 510px; /* Define valor de max-width. */
+  width: calc(100% - 24px); /* Define valor de largura. */
+  max-height: 90vh; /* Define valor de max-height. */
   overflow: auto; /* Controla transbordamento. */
-  margin: auto; /* Define margem. */
-  background: var(--bg-card); /* Define fundo. */
-  color: var(--text-main); /* Define cor. */
-  border: 1px solid var(--neon-cyan); /* Define border. */
+  margin: auto; /* Define valor de margem. */
+  background: var(--bg-card); /* Define valor de fundo. */
+  color: var(--text-main); /* Define valor de cor. */
+  border: 1px solid var(--neon-cyan); /* Define valor de border. */
   border-radius: 14px; /* Arredonda bordas. */
   padding: 24px; /* Define espaçamento interno. */
-  box-shadow: 0 16px 50px #0009; /* Define sombra. */
-}
-.pix-dialog::backdrop {
+  box-shadow: 0 16px 50px #0009; /* Define valor de sombra. */
+} /* Encerra regra de estilo. */
+.pix-dialog::backdrop { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  background: #000c; /* Define fundo. */
-}
-.pix-dialog .pix-qr {
+  background: #000c; /* Define valor de fundo. */
+} /* Encerra regra de estilo. */
+.pix-dialog .pix-qr { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  width: 180px; /* Define largura. */
-  height: 180px; /* Define altura. */
-  margin: 0 auto; /* Define margem. */
-}
-.pix-dialog .pix-layout {
+  width: 180px; /* Define valor de largura. */
+  height: 180px; /* Define valor de altura. */
+  margin: 0 auto; /* Define valor de margem. */
+} /* Encerra regra de estilo. */
+.pix-dialog .pix-layout { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
   justify-content: center; /* Distribui elementos. */
-}
-.pix-dialog .pix-data {
+} /* Encerra regra de estilo. */
+.pix-dialog .pix-data { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  min-width: 180px; /* Define min-width. */
-}
-.pix-dialog-actions {
+  min-width: 180px; /* Define valor de min-width. */
+} /* Encerra regra de estilo. */
+.pix-dialog-actions { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: flex; /* Define exibição. */
-  flex-wrap: wrap; /* Define flex-wrap. */
-  gap: 10px; /* Define espaçamento. */
-  margin-top: 18px; /* Define margin-top. */
-}
-.pix-copy-status {
+  display: flex; /* Define valor de exibição. */
+  flex-wrap: wrap; /* Define valor de flex-wrap. */
+  gap: 10px; /* Define valor de espaçamento. */
+  margin-top: 18px; /* Define valor de margin-top. */
+} /* Encerra regra de estilo. */
+.pix-copy-status { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  min-height: 18px; /* Define min-height. */
-  color: var(--neon-green) !important; /* Define cor. */
+  min-height: 18px; /* Define valor de min-height. */
+  color: var(--neon-green) !important; /* Define valor de cor. */
   font-size: 13px !important; /* Dimensiona texto. */
-}
-.pix-dialog:focus {
+} /* Encerra regra de estilo. */
+.pix-dialog:focus { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  outline: none; /* Define outline. */
-}
+  outline: none; /* Define valor de outline. */
+} /* Encerra regra de estilo. */
+
+.order-success-dialog { /* Define estilos dos seletores. */
+  position: fixed; /* Configura posicionamento do elemento. */
+  inset: 0; /* Configura propriedade CSS inset. */
+  margin: auto; /* Define espaçamento externo. */
+  width: min(460px, calc(100% - 32px)); /* Define largura do elemento. */
+  max-height: 90vh; /* Configura propriedade CSS max-height. */
+  padding: 32px 28px 28px; /* Define espaçamento interno. */
+  overflow-y: auto; /* Configura propriedade CSS overflow-y. */
+  color: var(--text-main); /* Define cor do texto. */
+  text-align: center; /* Configura propriedade CSS text-align. */
+  background: var(--bg-card); /* Define fundo do componente. */
+  border: 1px solid var(--neon-green); /* Define contorno do elemento. */
+  border-radius: var(--radius-lg); /* Arredonda cantos do elemento. */
+  box-shadow: 0 16px 50px #000b, 0 0 24px var(--neon-green-light); /* Define sombra do elemento. */
+} /* Encerra regra de estilo. */
+
+.order-success-dialog::backdrop { /* Define estilos dos seletores. */
+  background: rgba(0, 0, 0, 0.72); /* Define fundo do componente. */
+  backdrop-filter: blur(3px); /* Configura propriedade CSS backdrop-filter. */
+} /* Encerra regra de estilo. */
+
+.order-success-dialog h2 { /* Define estilos dos seletores. */
+  margin: 12px 0 6px; /* Define espaçamento externo. */
+  color: var(--neon-green); /* Define cor do texto. */
+  font-size: 24px; /* Define tamanho da fonte. */
+} /* Encerra regra de estilo. */
+
+.order-success-dialog p { /* Define estilos dos seletores. */
+  margin: 0 0 20px; /* Define espaçamento externo. */
+  color: var(--text-muted); /* Define cor do texto. */
+} /* Encerra regra de estilo. */
+
+.order-success-dialog h3 { /* Define estilos dos seletores. */
+  margin: 22px 0 8px; /* Define espaçamento externo. */
+  color: var(--neon-cyan); /* Define cor do texto. */
+  font-size: 18px; /* Define tamanho da fonte. */
+} /* Encerra regra de estilo. */
+
+.order-success-dialog[data-state="pix-payment"] h2, /* Continua configuração de estilo. */
+.order-success-dialog[data-state="pix-payment"] .order-success-icon { /* Define estilos dos seletores. */
+  color: var(--neon-cyan); /* Define cor do texto. */
+} /* Encerra regra de estilo. */
+
+.order-success-dialog > .btn { /* Define estilos dos seletores. */
+  display: flex; /* Configura modo de exibição. */
+  width: 100%; /* Define largura do elemento. */
+  justify-content: center; /* Distribui elementos no eixo principal. */
+} /* Encerra regra de estilo. */
+
+.order-success-dialog .pix-layout { /* Define estilos dos seletores. */
+  align-items: flex-start; /* Alinha elementos no eixo transversal. */
+  margin: 8px 0 20px; /* Define espaçamento externo. */
+} /* Encerra regra de estilo. */
+
+.order-success-dialog .pix-qr { /* Define estilos dos seletores. */
+  width: 140px; /* Define largura do elemento. */
+  height: 140px; /* Define altura do elemento. */
+} /* Encerra regra de estilo. */
+
+.order-success-dialog .pix-data { /* Define estilos dos seletores. */
+  min-width: 160px; /* Configura propriedade CSS min-width. */
+} /* Encerra regra de estilo. */
+
+.order-success-icon { /* Define estilos dos seletores. */
+  display: grid; /* Configura modo de exibição. */
+  width: 52px; /* Define largura do elemento. */
+  height: 52px; /* Define altura do elemento. */
+  margin: 0 auto; /* Define espaçamento externo. */
+  place-items: center; /* Configura propriedade CSS place-items. */
+  color: var(--neon-green); /* Define cor do texto. */
+  background: var(--neon-green-light); /* Define fundo do componente. */
+  border: 1px solid var(--neon-green); /* Define contorno do elemento. */
+  border-radius: 50%; /* Arredonda cantos do elemento. */
+  font-size: 23px; /* Define tamanho da fonte. */
+} /* Encerra regra de estilo. */
+
+.order-dialog-close { /* Define estilos dos seletores. */
+  position: absolute; /* Configura posicionamento do elemento. */
+  top: 10px; /* Configura propriedade CSS top. */
+  right: 10px; /* Configura propriedade CSS right. */
+  display: grid; /* Configura modo de exibição. */
+  width: 34px; /* Define largura do elemento. */
+  height: 34px; /* Define altura do elemento. */
+  place-items: center; /* Configura propriedade CSS place-items. */
+  color: var(--text-muted); /* Define cor do texto. */
+  background: transparent; /* Define fundo do componente. */
+  border: 0; /* Define contorno do elemento. */
+  border-radius: 50%; /* Arredonda cantos do elemento. */
+  cursor: pointer; /* Configura propriedade CSS cursor. */
+  font-size: 18px; /* Define tamanho da fonte. */
+} /* Encerra regra de estilo. */
+
+.order-dialog-close:hover, /* Continua configuração de estilo. */
+.order-dialog-close:focus-visible { /* Define estilos dos seletores. */
+  color: var(--text-main); /* Define cor do texto. */
+  background: var(--bg-card-hover); /* Define fundo do componente. */
+} /* Encerra regra de estilo. */
+

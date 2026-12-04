@@ -1,0 +1,22 @@
+<nav aria-label="Seções Administrativas" class="admin-view-tabs">  <%# Define navegação da interface. %>
+            <a class="admin-tab-btn<%= pagina === "admin" ? " active" : "" %>" href="/admin"<%# Cria link de navegação. %>
+              <% if (pagina === "admin") { %> aria-current="page"<% } %>><span aria-hidden="true" class="pixel-icon icon-pedidos"></span<%# Verifica condição de execução. %>
+              ><span>Fila de Pedidos</span></a<%# Exibe conteúdo na interface. %>
+            >  <%# Encerra marcação do elemento. %>
+            <a class="admin-tab-btn<%= pagina === "financeiro" ? " active" : "" %>" href="/financeiro"<%# Cria link de navegação. %>
+              <% if (pagina === "financeiro") { %> aria-current="page"<% } %>><span<%# Verifica condição de execução. %>
+                aria-hidden="true"<%# Define valor de aria-hidden. %>
+                class="pixel-icon icon-financeiro"<%# Define valor de class. %>
+              ></span<%# Exibe conteúdo na interface. %>
+              ><span>Financeiro</span></a<%# Exibe conteúdo na interface. %>
+            >  <%# Encerra marcação do elemento. %>
+            <a class="admin-tab-btn<%= pagina === "historico" ? " active" : "" %>" href="/historico"<%# Cria link de navegação. %>
+              <% if (pagina === "historico") { %> aria-current="page"<% } %>><span aria-hidden="true" class="pixel-icon icon-historico"></span<%# Verifica condição de execução. %>
+              ><span>Histórico</span></a<%# Exibe conteúdo na interface. %>
+            >  <%# Encerra marcação do elemento. %>
+            <a class="admin-tab-btn<%= pagina === "estoque" ? " active" : "" %>" href="/estoque"<%# Cria link de navegação. %>
+              <% if (pagina === "estoque") { %> aria-current="page"<% } %>><span aria-hidden="true" class="pixel-icon icon-estoque"></span<%# Verifica condição de execução. %>
+              ><span>Controle de Estoque</span></a<%# Exibe conteúdo na interface. %>
+            >  <%# Encerra marcação do elemento. %>
+            <a class="admin-tab-btn<%= pagina === "catalogo-admin" ? " active" : "" %>" href="/catalogo-admin"<% if (pagina === "catalogo-admin") { %> aria-current="page"<% } %>><span aria-hidden="true" class="pixel-icon icon-estoque"></span><span>Cadastrar produtos</span></a>  <%# Abre gestão do catálogo. %>
+          </nav>  <%# Encerra elemento da interface. %>

@@ -1,0 +1,83 @@
+<%- include("partials/head", {"titulo": "Histórico de Vendas — Pixel Burguer", "descricao": "Registro de comandas encerradas e vendas da lanchonete.", "escala": "1.0", "estilos": ["/css/style.css", "/css/pixel-ui.css"], "icone": true, "classe": "pixel-admin"}) %>  <%# Inclui componente head. %>
+    <%- include("partials/skip-link") %>  <%# Cria ligação navegável. %>
+    <div class="app-layout">  <%# Agrupa elementos visuais. %>
+      <%- include("partials/sidebar-admin", { pagina }) %>  <%# Define barra lateral. %>
+      <div class="main-content">  <%# Agrupa elementos visuais. %>
+        <main<%# Inicia conteúdo principal. %>
+          class="page-container"<%# Define valor de class. %>
+          id="conteudo-principal"<%# Define valor de id. %>
+          style="padding-top: 28px"<%# Define valor de style. %>
+        >  <%# Encerra marcação do elemento. %>
+          <header class="admin-top-bar">  <%# Inicia cabeçalho visual. %>
+            <div class="admin-title-area">  <%# Agrupa elementos visuais. %>
+              <h1>Histórico de Vendas</h1>  <%# Exibe título principal. %>
+              <p>  <%# Exibe parágrafo informativo. %>
+                <i<%# Exibe ícone visual. %>
+                  aria-hidden="true"<%# Define valor de aria-hidden. %>
+                  class="fa-solid fa-gamepad"<%# Define valor de class. %>
+                  style="color: var(--neon-cyan)"<%# Define valor de style. %>
+                ></i>  <%# Exibe conteúdo na interface. %>
+                <span<%# Exibe texto auxiliar. %>
+                  >Registro de comandas encerradas e vendas da lanchonete.</span<%# Exibe conteúdo na interface. %>
+                >  <%# Encerra marcação do elemento. %>
+              </p>  <%# Encerra elemento HTML. %>
+            </div>  <%# Encerra elemento HTML. %>
+            <div<%# Agrupa elementos visuais. %>
+              style="<%# Define valor de style. %>
+                display: flex;<%# Exibe conteúdo na interface. %>
+                align-items: center;<%# Exibe conteúdo na interface. %>
+                gap: 16px;<%# Exibe conteúdo na interface. %>
+                flex-wrap: wrap;<%# Exibe conteúdo na interface. %>
+              "<%# Exibe conteúdo na interface. %>
+            >  <%# Encerra marcação do elemento. %>
+              <div class="admin-user-profile">  <%# Agrupa elementos visuais. %>
+                <div class="admin-avatar">A</div>  <%# Agrupa elementos visuais. %>
+                <div class="admin-user-info">  <%# Agrupa elementos visuais. %>
+                  <span class="admin-user-name">Administrador</span>  <%# Exibe texto auxiliar. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </div>  <%# Encerra elemento HTML. %>
+            </div>  <%# Encerra elemento HTML. %>
+          </header>  <%# Encerra elemento HTML. %>
+
+          <%- include("partials/admin-tabs", { pagina }) %>  <%# Define navegação principal. %>
+          <div<%# Agrupa elementos visuais. %>
+            class="admin-tab-view"<%# Define valor de class. %>
+            id="view-historico"<%# Define valor de id. %>
+            style="margin-top: 40px"<%# Define valor de style. %>
+          >  <%# Encerra marcação do elemento. %>
+            <div class="section-header">  <%# Agrupa elementos visuais. %>
+              <div>  <%# Agrupa elementos visuais. %>
+                <h2 class="section-title">Histórico de Comandas Encerradas</h2>  <%# Exibe título secundário. %>
+                <p<%# Exibe parágrafo informativo. %>
+                  style="<%# Define valor de style. %>
+                    color: var(--text-muted);<%# Exibe conteúdo na interface. %>
+                    font-size: 14px;<%# Exibe conteúdo na interface. %>
+                    margin-top: 4px;<%# Exibe conteúdo na interface. %>
+                  "<%# Exibe conteúdo na interface. %>
+                >  <%# Encerra marcação do elemento. %>
+                  Registro completo de todos os pedidos finalizados e contas<%# Exibe conteúdo na interface. %>
+                  pagas na lanchonete.<%# Exibe conteúdo na interface. %>
+                </p>  <%# Encerra elemento HTML. %>
+              </div>  <%# Encerra elemento HTML. %>
+            </div>  <%# Encerra elemento HTML. %>
+            <div class="history-table-wrapper">  <%# Agrupa elementos visuais. %>
+              <table class="history-table">  <%# Inicia tabela informativa. %>
+                <thead>  <%# Cria elemento HTML. %>
+                  <tr>  <%# Cria linha tabela. %>
+                    <th># Pedido</th>  <%# Define cabeçalho tabela. %>
+                    <th>Horário</th>  <%# Define cabeçalho tabela. %>
+                    <th>Mesa</th>  <%# Define cabeçalho tabela. %>
+                    <th>Cliente</th>  <%# Define cabeçalho tabela. %>
+                    <th>Itens Consumidos</th>  <%# Define cabeçalho tabela. %>
+                    <th>Total</th>  <%# Define cabeçalho tabela. %>
+                    <th>Pagamento</th>  <%# Define cabeçalho tabela. %>
+                  </tr>  <%# Encerra elemento HTML. %>
+                </thead>  <%# Finaliza elemento atual. %>
+                <tbody id="history-table-body"></tbody>  <%# Cria elemento HTML. %>
+              </table>  <%# Encerra elemento HTML. %>
+            </div>  <%# Encerra elemento HTML. %>
+          </div>  <%# Encerra elemento HTML. %>
+        </main>  <%# Encerra elemento HTML. %>
+      </div>  <%# Encerra elemento HTML. %>
+    </div>  <%# Encerra elemento HTML. %>
+    <%- include("partials/footer", {"scripts": ["/js/historico.js"]}) %>  <%# Inclui componente footer. %>

@@ -1,0 +1,338 @@
+<%- include("partials/head", {"titulo": "Meu Pedido na Mesa — Pixel Burguer", "descricao": "Atendimento digital da Pixel Burguer. Monte seu pedido, defina a forma de pagamento e receba quentinho na mesa.", "escala": "1.0", "estilos": ["/css/style.css", "/css/tema-gamer.css", "/css/pix.css", "/css/pixel-ui.css"], "icone": true, "classe": ""}) %>  <%# Inclui componente head. %>
+    <%- include("partials/skip-link") %>  <%# Cria ligação navegável. %>
+
+    <div class="app-layout">  <%# Agrupa elementos visuais. %>
+      <%- include("partials/sidebar-cliente", { pagina }) %>  <%# Define barra lateral. %>
+
+      <div class="main-content">  <%# Agrupa elementos visuais. %>
+        <%- include("partials/top-header", { pagina }) %>  <%# Inicia cabeçalho visual. %>
+
+        <main class="page-container" id="conteudo-principal">  <%# Inicia conteúdo principal. %>
+          <header class="pedido-header">  <%# Inicia cabeçalho visual. %>
+            <h1>Meu Pedido na Mesa</h1>  <%# Exibe título principal. %>
+            <p>  <%# Exibe parágrafo informativo. %>
+              Monte sua comanda, informe sua mesa e envie seu pedido. Você<%# Exibe conteúdo na interface. %>
+              poderá acompanhar cada etapa do preparo nesta mesma tela.<%# Exibe conteúdo na interface. %>
+            </p>  <%# Encerra elemento da interface. %>
+          </header>  <%# Encerra elemento HTML. %>
+          <form action="#" class="checkout-grid" method="post">  <%# Inicia formulário interativo. %>
+              <%- include("partials/csrf-field") %>  <%# Inclui componente csrf-field. %>
+            <div class="checkout-main-col">  <%# Agrupa elementos visuais. %>
+              <section aria-label="Itens do Pedido" class="checkout-card">  <%# Inicia seção temática. %>
+                <div class="checkout-card-header">  <%# Agrupa elementos visuais. %>
+                  <i aria-hidden="true" class="fa-solid fa-receipt"></i>  <%# Exibe ícone visual. %>
+                  <h2 class="checkout-card-title">  <%# Exibe título secundário. %>
+                    Itens da Comanda (0 itens)<%# Exibe conteúdo na interface. %>
+                  </h2>  <%# Encerra elemento da interface. %>
+                </div>  <%# Encerra elemento HTML. %>
+
+                <div class="empty-cart-box">  <%# Agrupa elementos visuais. %>
+                  <div aria-hidden="true" class="empty-cart-icon">  <%# Agrupa elementos visuais. %>
+                    <i class="fa-solid fa-basket-shopping"></i>  <%# Exibe ícone visual. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                  <h3 class="empty-cart-title">Sua comanda está vazia</h3>  <%# Exibe subtítulo informativo. %>
+                  <p class="empty-cart-text">  <%# Exibe parágrafo informativo. %>
+                    Você ainda não adicionou nenhum hambúrguer, porção ou<%# Exibe conteúdo na interface. %>
+                    bebida. Acesse o cardápio para escolher o que vai pedir<%# Exibe conteúdo na interface. %>
+                    hoje.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento HTML. %>
+                  <a class="btn btn-primary btn-sm" href="/cardapio">  <%# Cria ligação navegável. %>
+                    <i aria-hidden="true" class="fa-solid fa-utensils"></i>  <%# Exibe ícone visual. %>
+                    <span>Explorar Cardápio</span>  <%# Exibe texto auxiliar. %>
+                  </a>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+
+                <div<%# Agrupa elementos visuais. %>
+                  class="cart-items-list"<%# Define valor de class. %>
+                  hidden=""<%# Define valor de hidden. %>
+                  id="cart-items-container"<%# Define valor de id. %>
+                >  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </section>  <%# Encerra elemento HTML. %>
+
+              <section aria-label="Identificação da Mesa" class="checkout-card">  <%# Inicia seção temática. %>
+                <div class="checkout-card-header">  <%# Agrupa elementos visuais. %>
+                  <i aria-hidden="true" class="fa-solid fa-chair"></i>  <%# Exibe ícone visual. %>
+                  <h2 class="checkout-card-title">  <%# Exibe título secundário. %>
+                    Identificação do seu Atendimento<%# Exibe conteúdo na interface. %>
+                  </h2>  <%# Encerra elemento da interface. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="table-notice-box">  <%# Agrupa elementos visuais. %>
+                  <i aria-hidden="true" class="fa-solid fa-circle-info"></i>  <%# Exibe ícone visual. %>
+                  <span<%# Exibe texto auxiliar. %>
+                    >Este pedido será preparado pela cozinha e servido<%# Exibe conteúdo na interface. %>
+                    diretamente na sua mesa no salão.</span<%# Exibe conteúdo na interface. %>
+                  >  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="table-id-grid">  <%# Agrupa elementos visuais. %>
+                  <div class="form-group">  <%# Agrupa elementos visuais. %>
+                    <label class="form-label" for="table-number"<%# Identifica campo formulário. %>
+                      >Número da Mesa ou Balcão *</label<%# Exibe conteúdo na interface. %>
+                    >  <%# Encerra marcação do elemento. %>
+                    <div class="input-icon-group">  <%# Agrupa elementos visuais. %>
+                      <i aria-hidden="true" class="fa-solid fa-tag"></i>  <%# Exibe ícone visual. %>
+                      <input<%# Define campo editável. %>
+                        class="form-input"<%# Define valor de class. %>
+                        id="table-number"<%# Define valor de id. %>
+                        name="table-number"<%# Define valor de name. %>
+                        placeholder="Ex: Mesa 04 (ou Balcão 02)"<%# Define valor de placeholder. %>
+                        required=""<%# Define valor de required. %>
+                        type="text"<%# Define valor de type. %>
+                      />  <%# Encerra marcação do elemento. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                  <div class="form-group">  <%# Agrupa elementos visuais. %>
+                    <label class="form-label" for="client-name"<%# Identifica campo formulário. %>
+                      >Nome do Cliente *</label<%# Exibe conteúdo na interface. %>
+                    >  <%# Encerra marcação do elemento. %>
+                    <div class="input-icon-group">  <%# Agrupa elementos visuais. %>
+                      <i aria-hidden="true" class="fa-regular fa-user"></i>  <%# Exibe ícone visual. %>
+                      <input<%# Define campo editável. %>
+                        class="form-input"<%# Define valor de class. %>
+                        id="client-name"<%# Define valor de id. %>
+                        name="client-name"<%# Define valor de name. %>
+                        placeholder="Seu nome para a comanda"<%# Define valor de placeholder. %>
+                        required=""<%# Define valor de required. %>
+                        type="text"<%# Define valor de type. %>
+                      />  <%# Encerra marcação do elemento. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </section>  <%# Encerra elemento HTML. %>
+
+              <section<%# Inicia seção temática. %>
+                aria-label="Observações para a cozinha"<%# Define valor de aria-label. %>
+                class="checkout-card"<%# Define valor de class. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="checkout-card-header">  <%# Agrupa elementos visuais. %>
+                  <i aria-hidden="true" class="fa-regular fa-comment-dots"></i>  <%# Exibe ícone visual. %>
+                  <h2 class="checkout-card-title">  <%# Exibe título secundário. %>
+                    Observações para a Cozinha<%# Exibe conteúdo na interface. %>
+                  </h2>  <%# Encerra elemento da interface. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="form-group" style="margin-bottom: 0">  <%# Agrupa elementos visuais. %>
+                  <label class="form-label" for="order-notes">  <%# Identifica campo formulário. %>
+                    Preferências de preparo (opcional)<%# Exibe conteúdo na interface. %>
+                  </label>  <%# Finaliza elemento atual. %>
+                  <textarea<%# Define entrada textual. %>
+                    class="form-textarea"<%# Define valor de class. %>
+                    id="order-notes"<%# Define valor de id. %>
+                    name="order-notes"<%# Define valor de name. %>
+                    placeholder="Ex: Ponto da carne bem passado, tirar a cebola, maionese servida à parte..."<%# Define valor de placeholder. %>
+                    rows="3"<%# Define valor de rows. %>
+                  ></textarea>  <%# Exibe conteúdo na interface. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </section>  <%# Encerra elemento HTML. %>
+
+              <section aria-label="Forma de Pagamento" class="checkout-card">  <%# Inicia seção temática. %>
+                <div class="checkout-card-header">  <%# Agrupa elementos visuais. %>
+                  <i aria-hidden="true" class="fa-solid fa-wallet"></i>  <%# Exibe ícone visual. %>
+                  <h2 class="checkout-card-title">  <%# Exibe título secundário. %>
+                    Forma de Pagamento (Ao Pedir a Conta)<%# Exibe conteúdo na interface. %>
+                  </h2>  <%# Encerra elemento da interface. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="payment-methods-grid">  <%# Agrupa elementos visuais. %>
+                  <label class="payment-method-card">  <%# Identifica campo formulário. %>
+                    <input<%# Define campo editável. %>
+                      checked=""<%# Define valor de checked. %>
+                      name="payment-method"<%# Define valor de name. %>
+                      style="display: none"<%# Define valor de style. %>
+                      type="radio"<%# Define valor de type. %>
+                      value="credit"<%# Define valor de value. %>
+                    />  <%# Encerra marcação do elemento. %>
+                    <i aria-hidden="true" class="fa-regular fa-credit-card"></i>  <%# Exibe ícone visual. %>
+                    <span class="payment-method-title">Cartão Crédito</span>  <%# Exibe texto auxiliar. %>
+                  </label>  <%# Finaliza elemento atual. %>
+                  <label class="payment-method-card">  <%# Identifica campo formulário. %>
+                    <input<%# Define campo editável. %>
+                      name="payment-method"<%# Define valor de name. %>
+                      style="display: none"<%# Define valor de style. %>
+                      type="radio"<%# Define valor de type. %>
+                      value="debit"<%# Define valor de value. %>
+                    />  <%# Encerra marcação do elemento. %>
+                    <i aria-hidden="true" class="fa-solid fa-credit-card"></i>  <%# Exibe ícone visual. %>
+                    <span class="payment-method-title">Cartão Débito</span>  <%# Exibe texto auxiliar. %>
+                  </label>  <%# Finaliza elemento atual. %>
+                  <label class="payment-method-card">  <%# Identifica campo formulário. %>
+                    <input<%# Define campo editável. %>
+                      name="payment-method"<%# Define valor de name. %>
+                      style="display: none"<%# Define valor de style. %>
+                      type="radio"<%# Define valor de type. %>
+                      value="pix"<%# Define valor de value. %>
+                    />  <%# Encerra marcação do elemento. %>
+                    <i aria-hidden="true" class="fa-brands fa-pix"></i>  <%# Exibe ícone visual. %>
+                    <span class="payment-method-title">PIX</span>  <%# Exibe texto auxiliar. %>
+                  </label>  <%# Finaliza elemento atual. %>
+                  <label class="payment-method-card">  <%# Identifica campo formulário. %>
+                    <input<%# Define campo editável. %>
+                      name="payment-method"<%# Define valor de name. %>
+                      style="display: none"<%# Define valor de style. %>
+                      type="radio"<%# Define valor de type. %>
+                      value="cash"<%# Define valor de value. %>
+                    />  <%# Encerra marcação do elemento. %>
+                    <i<%# Exibe ícone visual. %>
+                      aria-hidden="true"<%# Define valor de aria-hidden. %>
+                      class="fa-solid fa-money-bill-wave"<%# Define valor de class. %>
+                    ></i>  <%# Exibe conteúdo na interface. %>
+                    <span class="payment-method-title">Dinheiro</span>  <%# Exibe texto auxiliar. %>
+                  </label>  <%# Finaliza elemento atual. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <fieldset<%# Define valor de fieldset. %>
+                  class="cash-change-options"<%# Define valor de class. %>
+                  hidden=""<%# Define valor de hidden. %>
+                  id="cash-change-options"<%# Define valor de id. %>
+                >  <%# Encerra marcação do elemento. %>
+                  <legend class="form-label">Precisa de troco?</legend>  <%# Cria elemento HTML. %>
+                  <div class="cash-change-choices">  <%# Agrupa elementos visuais. %>
+                    <label>  <%# Identifica campo formulário. %>
+                      <input<%# Define campo editável. %>
+                        name="needs-change"<%# Define valor de name. %>
+                        required=""<%# Define valor de required. %>
+                        type="radio"<%# Define valor de type. %>
+                        value="no"<%# Define valor de value. %>
+                      />  <%# Encerra marcação do elemento. %>
+                      <span>Não</span>  <%# Exibe texto auxiliar. %>
+                    </label>  <%# Finaliza elemento atual. %>
+                    <label>  <%# Identifica campo formulário. %>
+                      <input<%# Define campo editável. %>
+                        name="needs-change"<%# Define valor de name. %>
+                        required=""<%# Define valor de required. %>
+                        type="radio"<%# Define valor de type. %>
+                        value="yes"<%# Define valor de value. %>
+                      />  <%# Encerra marcação do elemento. %>
+                      <span>Sim</span>  <%# Exibe texto auxiliar. %>
+                    </label>  <%# Finaliza elemento atual. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                  <div<%# Agrupa elementos visuais. %>
+                    class="form-group"<%# Define valor de class. %>
+                    hidden=""<%# Define valor de hidden. %>
+                    id="cash-change-amount-group"<%# Define valor de id. %>
+                  >  <%# Encerra marcação do elemento. %>
+                    <label class="form-label" for="cash-change-amount"<%# Identifica campo formulário. %>
+                      >Troco para quanto?</label<%# Exibe conteúdo na interface. %>
+                    >  <%# Encerra marcação do elemento. %>
+                    <div class="input-icon-group">  <%# Agrupa elementos visuais. %>
+                      <i<%# Exibe ícone visual. %>
+                        aria-hidden="true"<%# Define valor de aria-hidden. %>
+                        class="fa-solid fa-money-bill-wave"<%# Define valor de class. %>
+                      ></i>  <%# Exibe conteúdo na interface. %>
+                      <input<%# Define campo editável. %>
+                        class="form-input"<%# Define valor de class. %>
+                        id="cash-change-amount"<%# Define valor de id. %>
+                        inputmode="decimal"<%# Define valor de inputmode. %>
+                        min="0.01"<%# Define valor de min. %>
+                        name="cash-change-amount"<%# Define valor de name. %>
+                        placeholder="Ex.: 50,00"<%# Define valor de placeholder. %>
+                        step="0.01"<%# Define valor de step. %>
+                        type="number"<%# Define valor de type. %>
+                      />  <%# Encerra marcação do elemento. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </fieldset>  <%# Finaliza elemento atual. %>
+                <div class="payment-explanation">  <%# Agrupa elementos visuais. %>
+                  <i aria-hidden="true" class="fa-solid fa-circle-question"></i>  <%# Exibe ícone visual. %>
+                  <span>  <%# Exibe texto auxiliar. %>
+                    <strong>Como funciona:</strong> você seleciona a forma de<%# Destaca texto importante. %>
+                    pagamento agora. Depois que você comer e for pedir a conta,<%# Exibe conteúdo na interface. %>
+                    a equipe já sabe exatamente como você vai pagar, agilizando<%# Exibe conteúdo na interface. %>
+                    seu fechamento na mesa!<%# Exibe conteúdo na interface. %>
+                  </span>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </section>  <%# Encerra elemento HTML. %>
+            </div>  <%# Encerra elemento HTML. %>
+
+            <div class="checkout-side-col">  <%# Agrupa elementos visuais. %>
+              <aside aria-label="Resumo dos Valores" class="order-summary-card">  <%# Define barra lateral. %>
+                <h3 class="summary-header">Resumo da Comanda</h3>  <%# Exibe subtítulo informativo. %>
+                <div class="summary-rows">  <%# Agrupa elementos visuais. %>
+                  <div class="summary-row">  <%# Agrupa elementos visuais. %>
+                    <span>Itens selecionados</span>  <%# Exibe texto auxiliar. %>
+                    <span>0 produtos</span>  <%# Exibe texto auxiliar. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                  <div class="summary-row">  <%# Agrupa elementos visuais. %>
+                    <span>Subtotal</span>  <%# Exibe texto auxiliar. %>
+                    <span>R$ 0,00</span>  <%# Exibe texto auxiliar. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="summary-divider"></div>  <%# Agrupa elementos visuais. %>
+                <div class="summary-total">  <%# Agrupa elementos visuais. %>
+                  <span>Total a pagar</span>  <%# Exibe texto auxiliar. %>
+                  <span class="summary-total-val">R$ 0,00</span>  <%# Exibe texto auxiliar. %>
+                </div>  <%# Encerra elemento HTML. %>
+
+                <div class="summary-buttons">  <%# Agrupa elementos visuais. %>
+                  <button<%# Adiciona botão interativo. %>
+                    class="btn btn-primary btn-block btn-lg"<%# Define valor de class. %>
+                    type="submit"<%# Define valor de type. %>
+                  >  <%# Encerra marcação do elemento. %>
+                    <i aria-hidden="true" class="fa-solid fa-paper-plane"></i>  <%# Exibe ícone visual. %>
+                    <span>Finalizar Pedido</span>  <%# Exibe texto auxiliar. %>
+                  </button>  <%# Encerra elemento HTML. %>
+                  <a class="btn btn-secondary btn-block" href="/cardapio">  <%# Cria ligação navegável. %>
+                    <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                    <span>Escolher no Cardápio</span>  <%# Exibe texto auxiliar. %>
+                  </a>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </aside>  <%# Finaliza elemento atual. %>
+            </div>  <%# Encerra elemento HTML. %>
+          </form>  <%# Encerra elemento HTML. %>
+
+          <section class="checkout-card order-tracking-section" aria-labelledby="order-tracking-title" id="order-tracking-section"><%# Agrupa elementos da interface. %>
+            <div class="checkout-card-header"><%# Agrupa elementos da interface. %>
+              <i aria-hidden="true" class="fa-solid fa-route"></i><%# Exibe conteúdo da página. %>
+              <h2 class="checkout-card-title" id="order-tracking-title">Acompanhe seus pedidos</h2><%# Exibe conteúdo da página. %>
+            </div><%# Encerra contêiner visual. %>
+            <div id="customer-orders-status" class="customer-orders-status" aria-live="polite" aria-atomic="false"><%# Agrupa elementos da interface. %>
+              <p class="order-tracking-empty">Carregando seus pedidos...</p><%# Exibe conteúdo da página. %>
+            </div><%# Encerra contêiner visual. %>
+            <p class="order-tracking-refresh" id="order-tracking-refresh">Os status são atualizados automaticamente.</p><%# Exibe conteúdo da página. %>
+          </section><%# Encerra contêiner visual. %>
+        </main>  <%# Encerra elemento HTML. %>
+      </div>  <%# Encerra elemento HTML. %>
+    </div>  <%# Encerra elemento HTML. %>
+
+    <dialog class="order-success-dialog pix-dialog" id="order-success-dialog" aria-labelledby="order-success-title" aria-describedby="order-success-message"><%# Exibe conteúdo da página. %>
+      <button type="button" class="order-dialog-close" id="order-success-close" aria-label="Fechar confirmação"><%# Oferece ação ao usuário. %>
+        <i aria-hidden="true" class="fa-solid fa-xmark"></i><%# Exibe conteúdo da página. %>
+      </button><%# Encerra marcação do elemento. %>
+      <div class="order-success-icon" id="order-success-icon" aria-hidden="true"><%# Agrupa elementos da interface. %>
+        <i class="fa-solid fa-check"></i><%# Exibe conteúdo da página. %>
+      </div><%# Encerra contêiner visual. %>
+      <h2 id="order-success-title">Pedido concluído!</h2><%# Exibe conteúdo da página. %>
+      <p id="order-success-message"></p><%# Exibe conteúdo da página. %>
+      <section<%# Agrupa elementos da interface. %>
+        id="pix-payment-details"<%# Define atributo do elemento. %>
+        hidden<%# Exibe conteúdo da página. %>
+        aria-labelledby="pix-payment-title"<%# Define atributo do elemento. %>
+        data-pix-key="<%= typeof pixInfo === "undefined" ? "" : pixInfo.chave %>"<%# Define atributo do elemento. %>
+        data-pix-qr="<%= typeof pixInfo === "undefined" ? "" : pixInfo.qrCode %>"<%# Define atributo do elemento. %>
+      ><%# Encerra marcação do elemento. %>
+        <h3 id="pix-payment-title">Pagamento via Pix</h3><%# Exibe conteúdo da página. %>
+        <div class="pix-layout"><%# Agrupa elementos da interface. %>
+          <img<%# Exibe imagem da interface. %>
+            id="pix-confirm-qr"<%# Define atributo do elemento. %>
+            class="pix-qr"<%# Define atributo do elemento. %>
+            src="/images/pix-demonstracao.png"<%# Define atributo do elemento. %>
+            alt="QR Code Pix"<%# Define atributo do elemento. %>
+          /><%# Encerra marcação do elemento. %>
+          <div class="pix-data"><%# Agrupa elementos da interface. %>
+            <span>Total do pedido</span><%# Exibe conteúdo da página. %>
+            <strong id="pix-confirm-total"></strong><%# Exibe conteúdo da página. %>
+            <span>Chave Pix</span><%# Exibe conteúdo da página. %>
+            <code class="pix-key" id="pix-confirm-key"></code><%# Exibe conteúdo da página. %>
+            <button<%# Oferece ação ao usuário. %>
+              class="btn btn-secondary btn-sm"<%# Define atributo do elemento. %>
+              type="button"<%# Define atributo do elemento. %>
+              data-pix-copy="pix-confirm-key"<%# Define atributo do elemento. %>
+            >Copiar chave</button><%# Encerra marcação do elemento. %>
+            <p class="pix-copy-status" role="status"></p><%# Exibe conteúdo da página. %>
+          </div><%# Encerra contêiner visual. %>
+        </div><%# Encerra contêiner visual. %>
+      </section><%# Encerra contêiner visual. %>
+      <button type="button" class="btn btn-primary" id="pix-payment-confirm" hidden><%# Oferece ação ao usuário. %>
+        Confirmar pagamento (simulado)<%# Exibe conteúdo da página. %>
+      </button><%# Encerra marcação do elemento. %>
+      <a href="#order-tracking-section" class="btn btn-secondary" id="order-tracking-link" hidden>Acompanhar pedido</a><%# Define ligação de navegação. %>
+    </dialog><%# Encerra marcação do elemento. %>
+
+    <%- include("partials/footer", {"scripts": ["/js/comum.js", "/js/pedido.js"]}) %>  <%# Inclui componente footer. %>

@@ -1,54 +1,35 @@
-# Guia de testes e diagnóstico
+# Testes e validação
 
-## Revalidação da versão 2.2.0
+## Execução
 
-- Node.js v22.16.0; testes de cardápio e segurança sem dependências externas: **17 aprovados, 0 falhas**. O registro desta execução está em `RESULTADOS_TESTES.txt`.
-- `node --check`: todos os arquivos JavaScript foram analisados sem erro.
-- Comparação de AST com Acorn: instruções e literais dos JS preservados durante a inclusão de comentários. Alterações posteriores deliberadas: caminho de import do teste movido e aliases estáticos do Express.
-- Comparação estrutural CSS com PostCSS: seletores, propriedades, valores e ordem preservados. Templates EJS: conteúdo original comparado excluindo comentários. SQL: comandos e dados iguais após retirar comentários. Imagens duplicadas: conteúdo idêntico confirmado; nomes Unicode preservados.
-- Instalação `npm ci --offline`: bloqueada por pacote ausente no cache (wrappy). Testes que dependem de Express, EJS, bcryptjs e MySQL não foram executados. Não há validação de navegador ou deploy nesta revisão.
+- `npm ci`: instala as dependências do lockfile.
+- `npm test`: executa testes unitários, HTTP isolado, renderização EJS, validações, autenticação, scripts de interface e upload.
+- `npm run test:db`: conecta ao MySQL e verifica entidades, associações, consultas e CRUD em uma transação revertida.
+- `npm start`: inicia o sistema.
 
-## Executar localmente
+## Resultados verificados
 
-```sh
-npm ci
-npm test
-npm start
-```
-
-Configure `.env` e o banco preparado pela equipe antes de iniciar. Se npm ci falhar, conferir rede e versão do Node; não apagar o lockfile automaticamente. Não executar o SQL original sobre dados importantes.
-
-Para rodar somente os testes independentes de bibliotecas externas:
-
-```sh
-node --test tests/seguranca.test.js tests/auth-seguranca.test.js tests/cardapioController.test.js
-```
-
-| Arquivo | Objetivo |
+| Verificação | Resultado |
 |---|---|
-| `tests/cardapioController.test.js` | CRUD, validação e respostas com Model falso. |
-| `tests/auth-seguranca.test.js` | Conta, sessão, recuperação e privacidade com dependências simuladas. |
-| `tests/seguranca.test.js` | CSRF, limite, sessão, permissões e Scrypt. |
-| `tests/bcrypt.test.js` | Hash bcrypt e verificação real. |
-| `tests/seguranca-http.test.js` | Proteção HTTP com Express. |
-| `tests/views-ejs.test.js` | Renderização, escape, navegação e rotas protegidas. |
-| `tests/financeiro.test.js` | Cálculos e operações financeiras. |
+| Suíte Node.js (`npm test`) | 67 aprovados, 0 falhas |
+| Sintaxe dos arquivos JavaScript | Válida |
+| Análise das seis folhas CSS | Válida |
+| Carregamento de Express e Sequelize | Válido, dialeto mysql |
+| Upload HTTP de PNG, JPG e WEBP | Gravação e leitura dos bytes testadas em diretório temporário |
+| Upload sem admin / sem CSRF / formato inválido / acima de 5 MB | Rejeitado nos testes HTTP |
+| Integração com servidor MySQL | Requer servidor em execução; teste local retornou ECONNREFUSED |
+| Navegação real em navegador | Não verificada; ambiente de teste bloqueou a navegação local |
 
-## Testes manuais a registrar
+Os testes HTTP de upload utilizam sessão administrativa simulada e arquivos reais. Testes unitários não substituem a validação integrada com MySQL e navegador.
 
-| Cenário | Resultado esperado | Evidência |
-|---|---|---|
-| Abrir `/admin` sem sessão | Redireciona para login | Print aba anônima |
-| Login, logout e cadastro | Conta válida, sessão encerrada, hash no banco | Resultado sem expor senha |
-| Cliente tenta abrir financeiro | Acesso negado | Status HTTP |
-| Conta A consulta histórico após logout/login | Somente pedidos da conta A | Dois usuários fictícios |
-| Criar, listar, editar e excluir duas entidades | Persistência no MySQL | Demonstração CRUD |
-| Alterar status e disponibilidade | Sem recarregar | Dois prints Network |
-| Servidor desligado | Erro tratado na interface | Print |
-| Login repetidamente incorreto | Limite aplicado | Status 429 |
-| POST sem CSRF | Acesso negado | Status 403 |
-| Abrir páginas e recursos | Nenhum erro de CSS, JS ou imagens | Console e navegação |
-| Comparar `/images/` e `/assets/images/` | Mesma imagem | Duas respostas HTTP |
-| Deploy e usuário de teste | URL pública funciona em aba anônima | URL real |
+## Roteiro de validação funcional
 
-Atualizar a auditoria, README e DER após Sequelize. Não incluir credenciais, cookies, dados pessoais ou prints fabricados.
+1. Execute `npm run test:db`; confira a conexão e o rollback dos registros temporários.
+2. Entre como administrador e acesse **Cadastrar produtos**.
+3. Crie um produto temporário, selecione uma categoria e anexe uma foto válida. Confirme a prévia e salve.
+4. Abra o cardápio ou Kids, conforme a categoria, e confira nome, preço e imagem. Atualize a página se ela já estiver aberta.
+5. Edite preço e disponibilidade sem selecionar outra foto; confira que o caminho permanece. Substitua a foto e confirme a alteração.
+6. Exclua somente o produto de teste sem vínculos. Produtos com pedidos não devem ser excluídos.
+7. Confirme que um visitante não consegue enviar imagens ou alterar produtos; verifique a aba Network e os códigos HTTP.
+
+O banco não precisa sofrer migração para armazenar imagens. Faça backup do banco e da pasta de uploads em conjunto.

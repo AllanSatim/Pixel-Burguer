@@ -1,0 +1,50 @@
+<%- include('partials/head', { titulo: 'Cadastro de catálogo — Pixel Burguer', descricao: 'Gerencie produtos e categorias.', escala: '1.0', estilos: ['/css/style.css','/css/pixel-ui.css','/css/catalogo-admin.css'], icone: true, classe: 'pixel-admin' }) %><%# Carrega estilos e metadados. %>
+<%- include('partials/skip-link') %><%# Inclui atalho de acessibilidade. %>
+<div class="app-layout"><%# Estrutura do painel administrativo. %>
+  <%- include('partials/sidebar-admin', { pagina: 'catalogo-admin' }) %><%# Exibe menu administrativo lateral. %>
+  <div class="main-content"><%# Organiza conteúdo principal. %>
+    <main id="conteudo-principal" class="page-container catalogo-admin"><%# Delimita área do catálogo. %>
+      <header class="admin-top-bar"><%# Exibe cabeçalho do painel. %>
+        <div class="admin-title-area"><h1>Cadastro de produtos</h1><p>Hambúrgueres, combos, bebidas, porções, sobremesas e Kids</p></div><%# Identifica função da página. %>
+        <a href="/estoque">Voltar ao estoque</a><%# Retorna ao controle de estoque. %>
+      </header><%# Encerra cabeçalho administrativo. %>
+      <%- include('partials/admin-tabs', { pagina: 'catalogo-admin' }) %><%# Exibe navegação entre seções. %>
+      <p id="catalogo-status" role="status" aria-live="polite"></p><%# Comunica resultados das operações. %>
+      <section class="catalogo-box" aria-labelledby="produto-titulo"><%# Agrupa formulário de produtos. %>
+        <h2 id="produto-titulo">Adicionar produto</h2><%# Mostra modo de cadastro. %>
+        <form id="produto-form"><%# Recebe informações do produto. %>
+          <input type="hidden" name="id"><%# Guarda identificador durante edição. %>
+          <input type="hidden" name="imagem"><%# Preserva caminho da imagem salva. %>
+          <label>Nome <input name="nome" required maxlength="100" placeholder="Ex.: Smash Burger"></label><%# Recebe nome obrigatório. %>
+          <label>Preço (R$) <input name="preco" type="number" min="0" max="99999999.99" step="0.01" required placeholder="29.90"></label><%# Recebe preço decimal válido. %>
+          <label>Categoria <select name="categoria_id" required></select></label><%# Carrega categorias do banco. %>
+          <label class="catalogo-wide">Descrição <textarea name="descricao" rows="3" maxlength="2000" placeholder="Ingredientes e detalhes do produto"></textarea></label><%# Recebe descrição opcional. %>
+          <div class="catalogo-wide catalogo-foto"><%# Agrupa envio e prévia. %>
+            <label>Foto do produto <input type="file" name="arquivo" accept="image/jpeg,image/png,image/webp"></label><%# Seleciona imagem do computador. %>
+            <p>JPG, PNG ou WEBP, até 5 MB. Ao editar, a foto atual é mantida se nenhuma outra for selecionada.</p><%# Explica formatos e limites. %>
+            <img id="produto-preview" alt="Prévia da foto do produto" hidden><%# Mostra imagem antes de salvar. %>
+          </div><%# Encerra área da foto. %>
+          <label class="catalogo-check"><input name="disponivel" type="checkbox" checked> Disponível no cardápio</label><%# Controla disponibilidade para pedidos. %>
+          <div class="catalogo-wide catalogo-acoes"><%# Agrupa ações do formulário. %>
+            <button type="submit" class="catalogo-primary">Salvar produto</button><%# Envia imagem e dados. %>
+            <button type="reset">Limpar / cancelar edição</button><%# Restaura formulário de cadastro. %>
+          </div><%# Encerra ações do produto. %>
+        </form><%# Finaliza formulário de produtos. %>
+        <h2>Produtos cadastrados</h2><%# Identifica lista de registros. %>
+        <label>Buscar produto <input type="search" id="catalogo-busca" placeholder="Nome ou categoria"></label><%# Filtra lista administrativa. %>
+        <div id="produtos-lista"></div><%# Recebe registros da API. %>
+      </section><%# Encerra seção de produtos. %>
+      <section class="catalogo-box" aria-labelledby="categoria-titulo"><%# Agrupa gestão das categorias. %>
+        <h2 id="categoria-titulo">Categorias</h2><%# Identifica cadastro de categorias. %>
+        <form id="categoria-form"><%# Recebe dados da categoria. %>
+          <input type="hidden" name="id"><%# Guarda identificador em edição. %>
+          <label>Nome <input name="nome" required maxlength="60"></label><%# Recebe nome da categoria. %>
+          <label>Descrição <input name="descricao" maxlength="120"></label><%# Recebe descrição da categoria. %>
+          <div class="catalogo-wide catalogo-acoes"><button type="submit" class="catalogo-primary">Salvar categoria</button><button type="reset">Cancelar edição</button></div><%# Oferece ações de categoria. %>
+        </form><%# Finaliza formulário de categorias. %>
+        <div id="categorias-lista"></div><%# Recebe categorias cadastradas. %>
+      </section><%# Encerra seção de categorias. %>
+    </main><%# Encerra conteúdo principal. %>
+  </div><%# Fecha coluna de conteúdo. %>
+</div><%# Fecha estrutura administrativa. %>
+<%- include('partials/footer', { scripts: ['/js/catalogo-admin.js'] }) %><%# Carrega comportamento do catálogo. %>

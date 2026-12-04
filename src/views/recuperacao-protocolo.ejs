@@ -1,0 +1,28 @@
+<%- include("partials/head", {"titulo": "Protocolo de Recuperacao - Pixel Burguer", "descricao": "", "escala": "1", "estilos": ["/css/style.css", "/css/pixel-ui.css"], "icone": false, "classe": ""}) %>  <%# Inclui componente head. %>
+        <main class="auth-wrapper">  <%# Define conteúdo principal. %>
+          <section class="auth-card-recovery">  <%# Organiza seção. %>
+            <h1 class="auth-title">Solicitacao registrada</h1>  <%# Exibe conteúdo de título. %>
+            <p class="auth-subtitle">  <%# Exibe conteúdo de parágrafo. %>
+              O e-mail informado foi aceito. Guarde o protocolo abaixo<%# Exibe conteúdo na interface. %>
+              para continuar a recuperacao.<%# Exibe conteúdo na interface. %>
+            </p>  <%# Encerra elemento da interface. %>
+            <p><strong>Protocolo:</strong></p>  <%# Exibe conteúdo de parágrafo. %>
+            <p style="word-break:break-all;font-weight:bold">  <%# Exibe conteúdo de parágrafo. %>
+              <%= protocolo %>  <%# Exibe dado escapado. %>
+            </p>  <%# Encerra elemento da interface. %>
+            <p>Validade: 15 minutos.</p>  <%# Exibe conteúdo de parágrafo. %>
+            <p>Informe a chave interna para autorizar a recuperacao:</p>  <%# Exibe conteúdo de parágrafo. %>
+            <form action="/auth/recuperar-senha/autorizar" method="post">  <%# Define formulário da interface. %>
+              <%- include("partials/csrf-field") %>  <%# Inclui componente csrf-field. %>
+              <input type="hidden" name="protocolo" value="<%= protocolo %>">  <%# Define valor de campo. %>
+              <label>Chave interna<%# Identifica campo. %>
+                <input type="password" name="chave" autocomplete="off" required>  <%# Define valor de campo. %>
+              </label>  <%# Encerra elemento da interface. %>
+              <button class="btn btn-primary" type="submit">Autorizar recuperação</button>  <%# Cria botão de ação. %>
+            </form>  <%# Encerra elemento da interface. %>
+            <a class="btn btn-primary" href="/recuperar-senha">  <%# Cria link de navegação. %>
+              Voltar<%# Exibe conteúdo na interface. %>
+            </a>  <%# Encerra elemento da interface. %>
+          </section>  <%# Encerra elemento da interface. %>
+        </main>  <%# Encerra elemento da interface. %>
+    <%- include("partials/footer", {"scripts": []}) %>  <%# Inclui componente footer. %>

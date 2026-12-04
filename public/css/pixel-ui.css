@@ -1,755 +1,758 @@
-:root {
+:root { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  --bg-main: #11131d; /* Define --bg-main. */
-  --bg-sidebar: #0d1018; /* Define --bg-sidebar. */
-  --bg-card: #1a1e2a; /* Define --bg-card. */
-  --bg-card-hover: #232735; /* Define --bg-card-hover. */
-  --bg-input: #141822; /* Define --bg-input. */
-  --primary: #e6ae70; /* Define --primary. */
-  --primary-hover: #f5c68d; /* Define --primary-hover. */
-  --primary-light: rgba(230, 174, 112, 0.13); /* Define --primary-light. */
-  --primary-glow: rgba(230, 174, 112, 0.2); /* Define --primary-glow. */
-  --text-main: #f5f1e9; /* Define --text-main. */
-  --text-muted: #b8bdca; /* Define --text-muted. */
-  --text-dim: #949baa; /* Define --text-dim. */
-  --border: #2b3040; /* Define --border. */
-  --border-light: #3d4352; /* Define --border-light. */
-  --font-sans:
-    "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif; /* Define --font-sans. */
-  --font-display:
-    "Rajdhani", "Trebuchet MS", "Arial Narrow", sans-serif; /* Define --font-display. */
-  --neon-cyan: var(--primary); /* Define --neon-cyan. */
-  --neon-cyan-hover: var(--primary-hover); /* Define --neon-cyan-hover. */
-  --neon-cyan-light: var(--primary-light); /* Define --neon-cyan-light. */
-  --neon-cyan-glow: var(--primary-glow); /* Define --neon-cyan-glow. */
-  --border-glow-cyan: rgba(
-    230,
-    174,
-    112,
-    0.32
-  ); /* Define --border-glow-cyan. */
-  --radius-md: 14px; /* Define --radius-md. */
-  --radius-lg: 20px; /* Define --radius-lg. */
-  --radius-xl: 24px; /* Define --radius-xl. */
-}
-body {
+  --bg-main: #11131d; /* Define valor de --bg-main. */
+  --bg-sidebar: #0d1018; /* Define valor de --bg-sidebar. */
+  --bg-card: #1a1e2a; /* Define valor de --bg-card. */
+  --bg-card-hover: #232735; /* Define valor de --bg-card-hover. */
+  --bg-input: #141822; /* Define valor de --bg-input. */
+  --primary: #e6ae70; /* Define valor de --primary. */
+  --primary-hover: #f5c68d; /* Define valor de --primary-hover. */
+  --primary-light: rgba(230, 174, 112, 0.13); /* Define valor de --primary-light. */
+  --primary-glow: rgba(230, 174, 112, 0.2); /* Define valor de --primary-glow. */
+  --text-main: #f5f1e9; /* Define valor de --text-main. */
+  --text-muted: #b8bdca; /* Define valor de --text-muted. */
+  --text-dim: #949baa; /* Define valor de --text-dim. */
+  --border: #2b3040; /* Define valor de --border. */
+  --border-light: #3d4352; /* Define valor de --border-light. */
+  --font-sans: /* Define variável visual --font-sans. */
+    "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif; /* Define valor de --font-sans. */
+  --font-display: /* Define variável visual --font-display. */
+    "Rajdhani", "Trebuchet MS", "Arial Narrow", sans-serif; /* Define valor de --font-display. */
+  --neon-cyan: var(--primary); /* Define valor de --neon-cyan. */
+  --neon-cyan-hover: var(--primary-hover); /* Define valor de --neon-cyan-hover. */
+  --neon-cyan-light: var(--primary-light); /* Define valor de --neon-cyan-light. */
+  --neon-cyan-glow: var(--primary-glow); /* Define valor de --neon-cyan-glow. */
+  --border-glow-cyan: rgba( /* Define variável visual --border-glow-cyan. */
+    230, /* Continua configuração de estilo. */
+    174, /* Continua configuração de estilo. */
+    112, /* Continua configuração de estilo. */
+    0.32 /* Continua configuração de estilo. */
+  ); /* Define valor de --border-glow-cyan. */
+  --radius-md: 14px; /* Define valor de --radius-md. */
+  --radius-lg: 20px; /* Define valor de --radius-lg. */
+  --radius-xl: 24px; /* Define valor de --radius-xl. */
+} /* Encerra regra de estilo. */
+body { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  font-family: var(--font-sans); /* Define fonte. */
-  color: var(--text-main); /* Define cor. */
-}
-.pixel-icon {
+  font-family: var(--font-sans); /* Define valor de fonte. */
+  color: var(--text-main); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.pixel-icon { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: inline-block; /* Define exibição. */
-  width: 20px; /* Define largura. */
-  height: 20px; /* Define altura. */
-  flex: 0 0 20px; /* Define flex. */
-  background: currentColor; /* Define fundo. */
-  mask: var(--pixel-icon) center/contain no-repeat; /* Define mask. */
-  -webkit-mask: var(--pixel-icon) center/contain no-repeat; /* Define -webkit-mask. */
-  vertical-align: middle; /* Define vertical-align. */
-}
-.icon-pedidos {
+  display: inline-block; /* Define valor de exibição. */
+  width: 20px; /* Define valor de largura. */
+  height: 20px; /* Define valor de altura. */
+  flex: 0 0 20px; /* Define valor de flex. */
+  background: currentColor; /* Define valor de fundo. */
+  mask: var(--pixel-icon) center/contain no-repeat; /* Define valor de mask. */
+  -webkit-mask: var(--pixel-icon) center/contain no-repeat; /* Define valor de -webkit-mask. */
+  vertical-align: middle; /* Define valor de vertical-align. */
+} /* Encerra regra de estilo. */
+.icon-pedidos { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  --pixel-icon: url("/images/icons/pedidos.svg"); /* Define --pixel-icon. */
-}
-.icon-financeiro {
+  --pixel-icon: url("/images/icons/pedidos.svg"); /* Define valor de --pixel-icon. */
+} /* Encerra regra de estilo. */
+.icon-financeiro { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  --pixel-icon: url("/images/icons/financeiro.svg"); /* Define --pixel-icon. */
-}
-.icon-historico {
+  --pixel-icon: url("/images/icons/financeiro.svg"); /* Define valor de --pixel-icon. */
+} /* Encerra regra de estilo. */
+.icon-historico { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  --pixel-icon: url("/images/icons/historico.svg"); /* Define --pixel-icon. */
-}
-.icon-estoque {
+  --pixel-icon: url("/images/icons/historico.svg"); /* Define valor de --pixel-icon. */
+} /* Encerra regra de estilo. */
+.icon-estoque { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  --pixel-icon: url("/images/icons/estoque.svg"); /* Define --pixel-icon. */
-}
-.icon-cardapio {
+  --pixel-icon: url("/images/icons/estoque.svg"); /* Define valor de --pixel-icon. */
+} /* Encerra regra de estilo. */
+.icon-cardapio { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  --pixel-icon: url("/images/icons/cardapio.svg"); /* Define --pixel-icon. */
-}
-.icon-kids {
+  --pixel-icon: url("/images/icons/cardapio.svg"); /* Define valor de --pixel-icon. */
+} /* Encerra regra de estilo. */
+.icon-kids { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  --pixel-icon: url("/images/icons/kids.svg"); /* Define --pixel-icon. */
-}
-.icon-salao {
+  --pixel-icon: url("/images/icons/kids.svg"); /* Define valor de --pixel-icon. */
+} /* Encerra regra de estilo. */
+.icon-salao { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  --pixel-icon: url("/images/icons/salao.svg"); /* Define --pixel-icon. */
-}
-.icon-sair {
+  --pixel-icon: url("/images/icons/salao.svg"); /* Define valor de --pixel-icon. */
+} /* Encerra regra de estilo. */
+.icon-sair { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  --pixel-icon: url("/images/icons/sair.svg"); /* Define --pixel-icon. */
-}
-.icon-perfil {
+  --pixel-icon: url("/images/icons/sair.svg"); /* Define valor de --pixel-icon. */
+} /* Encerra regra de estilo. */
+.icon-perfil { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  --pixel-icon: url("/images/icons/perfil.svg"); /* Define --pixel-icon. */
-}
-.icon-sobre {
+  --pixel-icon: url("/images/icons/perfil.svg"); /* Define valor de --pixel-icon. */
+} /* Encerra regra de estilo. */
+.icon-sobre { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  --pixel-icon: url("/images/icons/sobre.svg"); /* Define --pixel-icon. */
-}
-.icon-buscar {
+  --pixel-icon: url("/images/icons/sobre.svg"); /* Define valor de --pixel-icon. */
+} /* Encerra regra de estilo. */
+.icon-buscar { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  --pixel-icon: url("/images/icons/buscar.svg"); /* Define --pixel-icon. */
-}
-.icon-carrinho {
+  --pixel-icon: url("/images/icons/buscar.svg"); /* Define valor de --pixel-icon. */
+} /* Encerra regra de estilo. */
+.icon-carrinho { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  --pixel-icon: url("/images/icons/carrinho.svg"); /* Define --pixel-icon. */
-}
-.icon-plus {
+  --pixel-icon: url("/images/icons/carrinho.svg"); /* Define valor de --pixel-icon. */
+} /* Encerra regra de estilo. */
+.icon-plus { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  --pixel-icon: url("/images/icons/plus.svg"); /* Define --pixel-icon. */
-}
-.icon-arrow {
+  --pixel-icon: url("/images/icons/plus.svg"); /* Define valor de --pixel-icon. */
+} /* Encerra regra de estilo. */
+.icon-arrow { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  --pixel-icon: url("/images/icons/arrow.svg"); /* Define --pixel-icon. */
-}
-.icon-refresh {
+  --pixel-icon: url("/images/icons/arrow.svg"); /* Define valor de --pixel-icon. */
+} /* Encerra regra de estilo. */
+.icon-refresh { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  --pixel-icon: url("/images/icons/refresh.svg"); /* Define --pixel-icon. */
-}
-.sidebar .nav-link {
+  --pixel-icon: url("/images/icons/refresh.svg"); /* Define valor de --pixel-icon. */
+} /* Encerra regra de estilo. */
+.sidebar .nav-link { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  min-height: 48px; /* Define min-height. */
-  gap: 12px; /* Define espaçamento. */
+  min-height: 48px; /* Define valor de min-height. */
+  gap: 12px; /* Define valor de espaçamento. */
   border-radius: 13px; /* Arredonda bordas. */
-  transition:
-    background 0.18s,
-    border-color 0.18s,
-    color 0.18s; /* Define transição. */
-}
-.sidebar .nav-link .pixel-icon {
+  transition: /* Define transição visual. */
+    background 0.18s, /* Continua configuração de estilo. */
+    border-color 0.18s, /* Continua configuração de estilo. */
+    color 0.18s; /* Define valor de transição. */
+} /* Encerra regra de estilo. */
+.sidebar .nav-link .pixel-icon { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  color: inherit; /* Define cor. */
-}
-.sidebar .nav-link:hover {
+  color: inherit; /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.sidebar .nav-link:hover { /* Define estilos dos seletores. */
   /* Estiliza interação. */
-  background: var(--primary-light); /* Define fundo. */
-  color: var(--text-main); /* Define cor. */
-}
-.sidebar .nav-link.active {
+  background: var(--primary-light); /* Define valor de fundo. */
+  color: var(--text-main); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.sidebar .nav-link.active { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  background: var(--primary-light); /* Define fundo. */
-  color: var(--text-main); /* Define cor. */
-  border-color: rgba(230, 174, 112, 0.35); /* Define border-color. */
-}
-.sidebar .nav-link.active .pixel-icon {
+  background: var(--primary-light); /* Define valor de fundo. */
+  color: var(--text-main); /* Define valor de cor. */
+  border-color: rgba(230, 174, 112, 0.35); /* Define valor de border-color. */
+} /* Encerra regra de estilo. */
+.sidebar .nav-link.active .pixel-icon { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  color: var(--primary); /* Define cor. */
-}
-.sidebar .nav-logout {
+  color: var(--primary); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.sidebar .nav-logout { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  margin-top: 14px; /* Define margin-top. */
-  color: #e18b89; /* Define cor. */
-}
-.sidebar .nav-link-kids {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  margin-top: 14px; /* Define valor de margin-top. */
+  color: var(--text-muted); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.sidebar .nav-link-kids { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  color: var(--primary); /* Define cor. */
-}
-.btn,
-.btn-add-product,
-.btn-add-order,
-.kids-cta {
+  color: var(--primary); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.btn, /* Continua configuração de estilo. */
+.btn-add-product, /* Continua configuração de estilo. */
+.btn-add-order, /* Continua configuração de estilo. */
+.kids-cta { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
   border-radius: 14px; /* Arredonda bordas. */
-  min-height: 46px; /* Define min-height. */
-  transition:
-    background 0.18s,
-    border-color 0.18s,
-    transform 0.18s,
-    box-shadow 0.18s; /* Define transição. */
-}
-.btn-add-product {
+  min-height: 46px; /* Define valor de min-height. */
+  transition: /* Define transição visual. */
+    background 0.18s, /* Continua configuração de estilo. */
+    border-color 0.18s, /* Continua configuração de estilo. */
+    transform 0.18s, /* Continua configuração de estilo. */
+    box-shadow 0.18s; /* Define valor de transição. */
+} /* Encerra regra de estilo. */
+.btn-add-product { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  min-width: 46px; /* Define min-width. */
+  min-width: 46px; /* Define valor de min-width. */
   padding: 10px 14px; /* Define espaçamento interno. */
-  color: #171923; /* Define cor. */
-  background: var(--primary); /* Define fundo. */
-  border: 1px solid var(--primary); /* Define border. */
+  color: #171923; /* Define valor de cor. */
+  background: var(--primary); /* Define valor de fundo. */
+  border: 1px solid var(--primary); /* Define valor de border. */
   font-weight: 800; /* Define peso tipográfico. */
-}
-.btn-add-product:hover {
+} /* Encerra regra de estilo. */
+.btn-add-product:hover { /* Define estilos dos seletores. */
   /* Estiliza interação. */
-  background: var(--primary-hover); /* Define fundo. */
-  color: #171923; /* Define cor. */
-  border-color: var(--primary-hover); /* Define border-color. */
-  box-shadow: 0 5px 16px var(--primary-glow); /* Define sombra. */
-}
-.btn-add-product:active,
-.btn:active,
-.kids-cta:active {
+  background: var(--primary-hover); /* Define valor de fundo. */
+  color: #171923; /* Define valor de cor. */
+  border-color: var(--primary-hover); /* Define valor de border-color. */
+  box-shadow: 0 5px 16px var(--primary-glow); /* Define valor de sombra. */
+} /* Encerra regra de estilo. */
+.btn-add-product:active, /* Continua configuração de estilo. */
+.btn:active, /* Continua configuração de estilo. */
+.kids-cta:active { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
   transform: scale(0.97); /* Aplica transformação. */
-}
-.btn-secondary,
-.btn-outline {
+} /* Encerra regra de estilo. */
+.btn-secondary, /* Continua configuração de estilo. */
+.btn-outline { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  border-color: var(--border-light); /* Define border-color. */
-  color: var(--text-main); /* Define cor. */
-}
-.btn-secondary:hover,
-.btn-outline:hover {
+  border-color: var(--border-light); /* Define valor de border-color. */
+  color: var(--text-main); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.btn-secondary:hover, /* Continua configuração de estilo. */
+.btn-outline:hover { /* Define estilos dos seletores. */
   /* Estiliza interação. */
-  border-color: var(--primary); /* Define border-color. */
-  color: var(--primary); /* Define cor. */
-}
-.qty-selector {
+  border-color: var(--primary); /* Define valor de border-color. */
+  color: var(--primary); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.qty-selector { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
   border-radius: 12px; /* Arredonda bordas. */
-  min-height: 44px; /* Define min-height. */
-}
-.product-card,
-.kids-product {
+  min-height: 44px; /* Define valor de min-height. */
+} /* Encerra regra de estilo. */
+.product-card, /* Continua configuração de estilo. */
+.kids-product { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
   border-radius: 20px; /* Arredonda bordas. */
-  transition:
-    transform 0.2s,
-    border-color 0.2s,
-    box-shadow 0.2s; /* Define transição. */
-}
-@media (hover: hover) {
+  transition: /* Define transição visual. */
+    transform 0.2s, /* Continua configuração de estilo. */
+    border-color 0.2s, /* Continua configuração de estilo. */
+    box-shadow 0.2s; /* Define valor de transição. */
+} /* Encerra regra de estilo. */
+@media (hover: hover) { /* Aplica estilos por resolução. */
   /* Adapta resolução. */
-  .product-card:hover,
-  .kids-product:hover {
+  .product-card:hover, /* Continua configuração de estilo. */
+  .kids-product:hover { /* Define estilos dos seletores. */
     /* Estiliza interação. */
     transform: translateY(-3px); /* Aplica transformação. */
-    border-color: rgba(230, 174, 112, 0.48); /* Define border-color. */
-    box-shadow: 0 12px 28px #0003; /* Define sombra. */
-  }
-}
-:where(a, button, input, select, textarea):focus-visible {
+    border-color: rgba(230, 174, 112, 0.48); /* Define valor de border-color. */
+    box-shadow: 0 12px 28px #0003; /* Define valor de sombra. */
+  } /* Encerra regra de estilo. */
+} /* Encerra regra de estilo. */
+:where(a, button, input, select, textarea):focus-visible { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  outline: 2px solid var(--primary); /* Define outline. */
-  outline-offset: 3px; /* Define outline-offset. */
-}
-.pixel-admin .admin-title-area h1,
-.pixel-admin .fin-head h1 {
+  outline: 2px solid var(--primary); /* Define valor de outline. */
+  outline-offset: 3px; /* Define valor de outline-offset. */
+} /* Encerra regra de estilo. */
+.pixel-admin .admin-title-area h1, /* Continua configuração de estilo. */
+.pixel-admin .fin-head h1 { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  font-family: var(--font-display); /* Define fonte. */
+  font-family: var(--font-display); /* Define valor de fonte. */
   font-size: clamp(28px, 3vw, 38px); /* Dimensiona texto. */
   font-weight: 700; /* Define peso tipográfico. */
-  line-height: 1.15; /* Define line-height. */
-  color: var(--text-main); /* Define cor. */
-}
-.pixel-admin .admin-title-area p,
-.pixel-admin .fin-head p {
+  line-height: 1.15; /* Define valor de line-height. */
+  color: var(--text-main); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.pixel-admin .admin-title-area p, /* Continua configuração de estilo. */
+.pixel-admin .fin-head p { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  font-family: var(--font-sans); /* Define fonte. */
-  color: var(--text-muted); /* Define cor. */
+  font-family: var(--font-sans); /* Define valor de fonte. */
+  color: var(--text-muted); /* Define valor de cor. */
   font-size: 15px; /* Dimensiona texto. */
-}
-.pixel-admin .fin-eyebrow,
-.pixel-admin .pixel-eyebrow {
+} /* Encerra regra de estilo. */
+.pixel-admin .fin-eyebrow, /* Continua configuração de estilo. */
+.pixel-admin .pixel-eyebrow { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  color: var(--primary); /* Define cor. */
-  font-family: var(--font-sans); /* Define fonte. */
+  color: var(--primary); /* Define valor de cor. */
+  font-family: var(--font-sans); /* Define valor de fonte. */
   font-weight: 700; /* Define peso tipográfico. */
-  letter-spacing: 0.1em; /* Define letter-spacing. */
+  letter-spacing: 0.1em; /* Define valor de letter-spacing. */
   font-size: 12px; /* Dimensiona texto. */
-  text-transform: uppercase; /* Define text-transform. */
-  margin: 0 0 6px; /* Define margem. */
-}
-.pixel-admin .admin-view-tabs {
+  text-transform: uppercase; /* Define valor de text-transform. */
+  margin: 0 0 6px; /* Define valor de margem. */
+} /* Encerra regra de estilo. */
+.pixel-admin .admin-view-tabs { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: flex; /* Define exibição. */
-  flex-wrap: wrap; /* Define flex-wrap. */
-  gap: 8px; /* Define espaçamento. */
+  display: flex; /* Define valor de exibição. */
+  flex-wrap: wrap; /* Define valor de flex-wrap. */
+  gap: 8px; /* Define valor de espaçamento. */
   align-items: center; /* Alinha elementos. */
-}
-.pixel-admin .admin-tab-btn {
+} /* Encerra regra de estilo. */
+.pixel-admin .admin-tab-btn { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: inline-flex; /* Define exibição. */
-  gap: 8px; /* Define espaçamento. */
+  display: inline-flex; /* Define valor de exibição. */
+  gap: 8px; /* Define valor de espaçamento. */
   align-items: center; /* Alinha elementos. */
   justify-content: center; /* Distribui elementos. */
   border-radius: 12px; /* Arredonda bordas. */
-  min-height: 44px; /* Define min-height. */
+  min-height: 44px; /* Define valor de min-height. */
   padding: 10px 14px; /* Define espaçamento interno. */
-  color: var(--text-muted); /* Define cor. */
-  font-family: var(--font-sans); /* Define fonte. */
+  color: var(--text-muted); /* Define valor de cor. */
+  font-family: var(--font-sans); /* Define valor de fonte. */
   font-weight: 700; /* Define peso tipográfico. */
-}
-.pixel-admin .admin-tab-btn .pixel-icon {
+} /* Encerra regra de estilo. */
+.pixel-admin .admin-tab-btn .pixel-icon { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  width: 17px; /* Define largura. */
-  height: 17px; /* Define altura. */
-  flex-basis: 17px; /* Define flex-basis. */
-}
-.pixel-admin .admin-tab-btn:hover {
+  width: 17px; /* Define valor de largura. */
+  height: 17px; /* Define valor de altura. */
+  flex-basis: 17px; /* Define valor de flex-basis. */
+} /* Encerra regra de estilo. */
+.pixel-admin .admin-tab-btn:hover { /* Define estilos dos seletores. */
   /* Estiliza interação. */
-  color: var(--primary); /* Define cor. */
-  background: var(--primary-light); /* Define fundo. */
-}
-.pixel-admin .admin-tab-btn.active {
+  color: var(--primary); /* Define valor de cor. */
+  background: var(--primary-light); /* Define valor de fundo. */
+} /* Encerra regra de estilo. */
+.pixel-admin .admin-tab-btn.active { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  background: var(--primary); /* Define fundo. */
-  color: #161922; /* Define cor. */
-}
-.pixel-admin .fin-notice {
+  background: var(--primary); /* Define valor de fundo. */
+  color: #161922; /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.pixel-admin .fin-notice { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  background: var(--bg-card); /* Define fundo. */
-  border: 1px solid var(--border); /* Define border. */
-  color: var(--text-muted); /* Define cor. */
+  background: var(--bg-card); /* Define valor de fundo. */
+  border: 1px solid var(--border); /* Define valor de border. */
+  color: var(--text-muted); /* Define valor de cor. */
   padding: 13px 16px; /* Define espaçamento interno. */
   border-radius: 12px; /* Arredonda bordas. */
   font-size: 14px; /* Dimensiona texto. */
-}
-.pixel-admin .fin-period .fin-title {
+} /* Encerra regra de estilo. */
+.pixel-admin .fin-period .fin-title { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  color: var(--primary); /* Define cor. */
-}
-.pixel-admin .fin-period[aria-pressed="true"] {
+  color: var(--primary); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.pixel-admin .fin-period[aria-pressed="true"] { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  border-color: var(--primary); /* Define border-color. */
-  box-shadow: 0 0 0 1px var(--primary); /* Define sombra. */
-}
-.pixel-admin .fin-period,
-.pixel-admin .fin-kpi,
-.pixel-admin .fin-panel {
+  border-color: var(--primary); /* Define valor de border-color. */
+  box-shadow: 0 0 0 1px var(--primary); /* Define valor de sombra. */
+} /* Encerra regra de estilo. */
+.pixel-admin .fin-period, /* Continua configuração de estilo. */
+.pixel-admin .fin-kpi, /* Continua configuração de estilo. */
+.pixel-admin .fin-panel { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
   border-radius: 17px; /* Arredonda bordas. */
-}
-.pixel-admin .fin-positive {
+} /* Encerra regra de estilo. */
+.pixel-admin .fin-positive { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  color: var(--text-main) !important; /* Define cor. */
-}
-.pixel-admin .fin-fill,
-.pixel-admin .fin-legend i {
+  color: var(--text-main) !important; /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.pixel-admin .fin-fill, /* Continua configuração de estilo. */
+.pixel-admin .fin-legend i { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  background: var(--primary); /* Define fundo. */
-}
-.pixel-admin .fin-fill.expense,
-.pixel-admin .fin-legend i.expense {
+  background: var(--primary); /* Define valor de fundo. */
+} /* Encerra regra de estilo. */
+.pixel-admin .fin-fill.expense, /* Continua configuração de estilo. */
+.pixel-admin .fin-legend i.expense { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  background: #9890b7; /* Define fundo. */
-}
-.pixel-admin .fin-msg {
+  background: #9890b7; /* Define valor de fundo. */
+} /* Encerra regra de estilo. */
+.pixel-admin .fin-msg { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  color: var(--text-main); /* Define cor. */
-}
-.home-spotlights {
+  color: var(--text-main); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.home-spotlights { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: grid; /* Define exibição. */
-  grid-template-columns: minmax(0, 1fr); /* Define grid-template-columns. */
-  gap: 18px; /* Define espaçamento. */
-  margin-bottom: 32px; /* Define margin-bottom. */
+  display: grid; /* Define valor de exibição. */
+  grid-template-columns: minmax(0, 1fr); /* Define valor de grid-template-columns. */
+  gap: 18px; /* Define valor de espaçamento. */
+  margin-bottom: 32px; /* Define valor de margin-bottom. */
   align-items: stretch; /* Alinha elementos. */
-}
-.pixel-home .home-spotlights .hero-banner {
+} /* Encerra regra de estilo. */
+.pixel-home .home-spotlights .hero-banner { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  margin: 0; /* Define margem. */
-  min-height: 340px; /* Define min-height. */
-  height: auto; /* Define altura. */
-  max-height: none; /* Define max-height. */
-  display: grid; /* Define exibição. */
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); /* Define grid-template-columns. */
+  margin: 0; /* Define valor de margem. */
+  min-height: 340px; /* Define valor de min-height. */
+  height: auto; /* Define valor de altura. */
+  max-height: none; /* Define valor de max-height. */
+  display: grid; /* Define valor de exibição. */
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); /* Define valor de grid-template-columns. */
   align-items: stretch; /* Alinha elementos. */
   border-radius: 24px; /* Arredonda bordas. */
   overflow: hidden; /* Controla transbordamento. */
-}
-.pixel-home .hero-content {
+} /* Encerra regra de estilo. */
+.pixel-home .hero-content { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
   padding: clamp(24px, 3vw, 46px); /* Define espaçamento interno. */
-  max-width: none; /* Define max-width. */
-  align-self: center; /* Define align-self. */
-  position: relative; /* Define posição. */
-  z-index: 2; /* Define empilhamento. */
-  min-width: 0; /* Define min-width. */
-}
-.pixel-home .hero-title {
+  max-width: none; /* Define valor de max-width. */
+  align-self: center; /* Define valor de align-self. */
+  position: relative; /* Define valor de posição. */
+  z-index: 2; /* Define valor de empilhamento. */
+  min-width: 0; /* Define valor de min-width. */
+} /* Encerra regra de estilo. */
+.pixel-home .hero-title { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
   font-size: clamp(34px, 3.6vw, 58px); /* Dimensiona texto. */
-  line-height: 1.06; /* Define line-height. */
-  margin: 12px 0 14px; /* Define margem. */
-}
-.pixel-home .hero-title .highlight {
+  line-height: 1.06; /* Define valor de line-height. */
+  margin: 12px 0 14px; /* Define valor de margem. */
+} /* Encerra regra de estilo. */
+.pixel-home .hero-title .highlight { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: block; /* Define exibição. */
-}
-.pixel-home .hero-text {
+  display: block; /* Define valor de exibição. */
+} /* Encerra regra de estilo. */
+.pixel-home .hero-text { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
   font-size: 15px; /* Dimensiona texto. */
-  line-height: 1.65; /* Define line-height. */
-  max-width: 500px; /* Define max-width. */
-  margin-bottom: 22px; /* Define margin-bottom. */
-}
-.pixel-home .hero-image-wrapper {
+  line-height: 1.65; /* Define valor de line-height. */
+  max-width: 500px; /* Define valor de max-width. */
+  margin-bottom: 22px; /* Define valor de margin-bottom. */
+} /* Encerra regra de estilo. */
+.pixel-home .hero-image-wrapper { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  width: 100%; /* Define largura. */
-  height: 100%; /* Define altura. */
-  min-height: 0; /* Define min-height. */
-  max-height: none; /* Define max-height. */
-  position: relative; /* Define posição. */
+  width: 100%; /* Define valor de largura. */
+  height: 100%; /* Define valor de altura. */
+  min-height: 0; /* Define valor de min-height. */
+  max-height: none; /* Define valor de max-height. */
+  position: relative; /* Define valor de posição. */
   overflow: hidden; /* Controla transbordamento. */
-}
-.pixel-home .hero-img {
+} /* Encerra regra de estilo. */
+.pixel-home .hero-img { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  position: absolute; /* Define posição. */
-  inset: 0; /* Define inset. */
-  height: 100%; /* Define altura. */
-  width: 100%; /* Define largura. */
-  object-fit: cover; /* Define object-fit. */
-  object-position: center 52%; /* Define object-position. */
-}
-.pixel-home .hero-banner::after {
+  position: absolute; /* Define valor de posição. */
+  inset: 0; /* Define valor de inset. */
+  height: 100%; /* Define valor de altura. */
+  width: 100%; /* Define valor de largura. */
+  object-fit: cover; /* Define valor de object-fit. */
+  object-position: center 52%; /* Define valor de object-position. */
+} /* Encerra regra de estilo. */
+.pixel-home .hero-banner::after { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: none; /* Define exibição. */
-}
-.pixel-home .kids-home {
+  display: none; /* Define valor de exibição. */
+} /* Encerra regra de estilo. */
+.pixel-home .kids-home { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  margin: 0; /* Define margem. */
+  margin: 0; /* Define valor de margem. */
   padding: 0; /* Define espaçamento interno. */
-  display: grid; /* Define exibição. */
-  grid-template-columns: minmax(180px, 0.36fr) minmax(0, 1fr); /* Define grid-template-columns. */
-  gap: 0; /* Define espaçamento. */
+  display: grid; /* Define valor de exibição. */
+  grid-template-columns: minmax(180px, 0.36fr) minmax(0, 1fr); /* Define valor de grid-template-columns. */
+  gap: 0; /* Define valor de espaçamento. */
   align-items: stretch; /* Alinha elementos. */
   border-radius: 24px; /* Arredonda bordas. */
-  background: linear-gradient(150deg, #292338, #1a202b); /* Define fundo. */
-  border: 1px solid rgba(230, 174, 112, 0.38); /* Define border. */
+  background: linear-gradient(150deg, #292338, #1a202b); /* Define valor de fundo. */
+  border: 1px solid rgba(230, 174, 112, 0.38); /* Define valor de border. */
   overflow: hidden; /* Controla transbordamento. */
-}
-.pixel-home .kids-home-art {
+} /* Encerra regra de estilo. */
+.pixel-home .kids-home-art { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  min-height: 0; /* Define min-height. */
-  height: 100%; /* Define altura. */
-  display: block; /* Define exibição. */
-  position: relative; /* Define posição. */
+  min-height: 0; /* Define valor de min-height. */
+  height: 100%; /* Define valor de altura. */
+  display: block; /* Define valor de exibição. */
+  position: relative; /* Define valor de posição. */
   overflow: hidden; /* Controla transbordamento. */
-}
-.pixel-home .kids-home-art img {
+} /* Encerra regra de estilo. */
+.pixel-home .kids-home-art img { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  position: absolute; /* Define posição. */
-  inset: 0; /* Define inset. */
-  width: 100%; /* Define largura. */
-  height: 100%; /* Define altura. */
-  object-fit: cover; /* Define object-fit. */
-  object-position: center 55%; /* Define object-position. */
-  display: block; /* Define exibição. */
-}
-.pixel-home .kids-home-content {
+  position: absolute; /* Define valor de posição. */
+  inset: 0; /* Define valor de inset. */
+  width: 100%; /* Define valor de largura. */
+  height: 100%; /* Define valor de altura. */
+  object-fit: cover; /* Define valor de object-fit. */
+  object-position: center 55%; /* Define valor de object-position. */
+  display: block; /* Define valor de exibição. */
+} /* Encerra regra de estilo. */
+.pixel-home .kids-home-content { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
   padding: 20px 26px; /* Define espaçamento interno. */
-  display: flex; /* Define exibição. */
-  flex-direction: column; /* Define flex-direction. */
+  display: flex; /* Define valor de exibição. */
+  flex-direction: column; /* Define valor de flex-direction. */
   align-items: flex-start; /* Alinha elementos. */
   justify-content: center; /* Distribui elementos. */
-  min-width: 0; /* Define min-width. */
-}
-.pixel-home .kids-kicker {
+  min-width: 0; /* Define valor de min-width. */
+} /* Encerra regra de estilo. */
+.pixel-home .kids-kicker { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: flex; /* Define exibição. */
-  gap: 8px; /* Define espaçamento. */
+  display: flex; /* Define valor de exibição. */
+  gap: 8px; /* Define valor de espaçamento. */
   align-items: center; /* Alinha elementos. */
   font-size: 11px; /* Dimensiona texto. */
-  letter-spacing: 0.08em; /* Define letter-spacing. */
-  color: var(--primary); /* Define cor. */
+  letter-spacing: 0.08em; /* Define valor de letter-spacing. */
+  color: var(--primary); /* Define valor de cor. */
   font-weight: 800; /* Define peso tipográfico. */
-}
-.pixel-home .kids-home h2 {
+} /* Encerra regra de estilo. */
+.pixel-home .kids-home h2 { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  font-family: var(--font-display); /* Define fonte. */
+  font-family: var(--font-display); /* Define valor de fonte. */
   font-size: clamp(26px, 2.4vw, 36px); /* Dimensiona texto. */
-  margin: 6px 0; /* Define margem. */
-  line-height: 1.1; /* Define line-height. */
-  color: var(--text-main); /* Define cor. */
-}
-.pixel-home .kids-home h2 em {
+  margin: 6px 0; /* Define valor de margem. */
+  line-height: 1.1; /* Define valor de line-height. */
+  color: var(--text-main); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.pixel-home .kids-home h2 em { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  color: var(--primary); /* Define cor. */
-}
-.pixel-home .kids-home p {
+  color: var(--primary); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.pixel-home .kids-home p { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  margin: 0 0 12px; /* Define margem. */
-}
-.pixel-home .kids-home-benefits {
+  margin: 0 0 12px; /* Define valor de margem. */
+} /* Encerra regra de estilo. */
+.pixel-home .kids-home-benefits { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: none; /* Define exibição. */
-}
-.pixel-home .kids-cta {
+  display: none; /* Define valor de exibição. */
+} /* Encerra regra de estilo. */
+.pixel-home .kids-cta { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  margin-top: 0; /* Define margin-top. */
-  background: var(--primary); /* Define fundo. */
-  border: 1px solid var(--primary); /* Define border. */
-  color: #171923; /* Define cor. */
-  display: inline-flex; /* Define exibição. */
+  margin-top: 0; /* Define valor de margin-top. */
+  background: var(--primary); /* Define valor de fundo. */
+  border: 1px solid var(--primary); /* Define valor de border. */
+  color: #171923; /* Define valor de cor. */
+  display: inline-flex; /* Define valor de exibição. */
   align-items: center; /* Alinha elementos. */
   justify-content: center; /* Distribui elementos. */
-  gap: 10px; /* Define espaçamento. */
+  gap: 10px; /* Define valor de espaçamento. */
   padding: 11px 17px; /* Define espaçamento interno. */
   font-weight: 800; /* Define peso tipográfico. */
-}
-.pixel-home .kids-cta:hover {
+} /* Encerra regra de estilo. */
+.pixel-home .kids-cta:hover { /* Define estilos dos seletores. */
   /* Estiliza interação. */
-  background: var(--primary-hover); /* Define fundo. */
-  color: #171923; /* Define cor. */
-}
-@media (max-width: 1200px) {
+  background: var(--primary-hover); /* Define valor de fundo. */
+  color: #171923; /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+@media (max-width: 1200px) { /* Aplica estilos por resolução. */
   /* Adapta resolução. */
-  .pixel-home .home-spotlights .hero-banner {
+  .pixel-home .home-spotlights .hero-banner { /* Define estilos dos seletores. */
     /* Estiliza seletor. */
-    min-height: 320px; /* Define min-height. */
-  }
-  .pixel-home .hero-content {
+    min-height: 320px; /* Define valor de min-height. */
+  } /* Encerra regra de estilo. */
+  .pixel-home .hero-content { /* Define estilos dos seletores. */
     /* Estiliza seletor. */
     padding: 26px; /* Define espaçamento interno. */
-  }
-  .pixel-home .hero-title {
+  } /* Encerra regra de estilo. */
+  .pixel-home .hero-title { /* Define estilos dos seletores. */
     /* Estiliza seletor. */
     font-size: clamp(32px, 4vw, 46px); /* Dimensiona texto. */
-  }
-}
-@media (max-width: 900px) {
+  } /* Encerra regra de estilo. */
+} /* Encerra regra de estilo. */
+@media (max-width: 900px) { /* Aplica estilos por resolução. */
   /* Adapta resolução. */
-  .pixel-home .home-spotlights .hero-banner {
+  .pixel-home .home-spotlights .hero-banner { /* Define estilos dos seletores. */
     /* Estiliza seletor. */
-    grid-template-columns: 1fr; /* Define grid-template-columns. */
-    min-height: 0; /* Define min-height. */
-  }
-  .pixel-home .hero-image-wrapper {
+    grid-template-columns: 1fr; /* Define valor de grid-template-columns. */
+    min-height: 0; /* Define valor de min-height. */
+  } /* Encerra regra de estilo. */
+  .pixel-home .hero-image-wrapper { /* Define estilos dos seletores. */
     /* Estiliza seletor. */
-    height: 230px; /* Define altura. */
-  }
-  .pixel-home .hero-image-wrapper::before {
+    height: 230px; /* Define valor de altura. */
+  } /* Encerra regra de estilo. */
+  .pixel-home .hero-image-wrapper::before { /* Define estilos dos seletores. */
     /* Estiliza seletor. */
-    display: none; /* Define exibição. */
-  }
-  .pixel-home .hero-img {
+    display: none; /* Define valor de exibição. */
+  } /* Encerra regra de estilo. */
+  .pixel-home .hero-img { /* Define estilos dos seletores. */
     /* Estiliza seletor. */
-    object-position: center 54%; /* Define object-position. */
-  }
-}
-@media (max-width: 760px) {
+    object-position: center 54%; /* Define valor de object-position. */
+  } /* Encerra regra de estilo. */
+} /* Encerra regra de estilo. */
+@media (max-width: 760px) { /* Aplica estilos por resolução. */
   /* Adapta resolução. */
-  .home-spotlights {
+  .home-spotlights { /* Define estilos dos seletores. */
     /* Estiliza seletor. */
-    gap: 14px; /* Define espaçamento. */
-  }
-  .pixel-home .hero-title {
+    gap: 14px; /* Define valor de espaçamento. */
+  } /* Encerra regra de estilo. */
+  .pixel-home .hero-title { /* Define estilos dos seletores. */
     /* Estiliza seletor. */
     font-size: 34px; /* Dimensiona texto. */
-  }
-  .pixel-home .hero-content {
+  } /* Encerra regra de estilo. */
+  .pixel-home .hero-content { /* Define estilos dos seletores. */
     /* Estiliza seletor. */
     padding: 22px; /* Define espaçamento interno. */
-  }
-  .pixel-home .hero-image-wrapper {
+  } /* Encerra regra de estilo. */
+  .pixel-home .hero-image-wrapper { /* Define estilos dos seletores. */
     /* Estiliza seletor. */
-    height: 190px; /* Define altura. */
-  }
-  .pixel-home .kids-home {
+    height: 190px; /* Define valor de altura. */
+  } /* Encerra regra de estilo. */
+  .pixel-home .kids-home { /* Define estilos dos seletores. */
     /* Estiliza seletor. */
-    grid-template-columns: 1fr; /* Define grid-template-columns. */
-  }
-  .pixel-home .kids-home-art {
+    grid-template-columns: 1fr; /* Define valor de grid-template-columns. */
+  } /* Encerra regra de estilo. */
+  .pixel-home .kids-home-art { /* Define estilos dos seletores. */
     /* Estiliza seletor. */
-    height: 150px; /* Define altura. */
-  }
-  .pixel-home .kids-home-content {
+    height: 150px; /* Define valor de altura. */
+  } /* Encerra regra de estilo. */
+  .pixel-home .kids-home-content { /* Define estilos dos seletores. */
     /* Estiliza seletor. */
     padding: 18px; /* Define espaçamento interno. */
-  }
-  .pixel-admin .admin-tab-btn {
+  } /* Encerra regra de estilo. */
+  .pixel-admin .admin-tab-btn { /* Define estilos dos seletores. */
     /* Estiliza seletor. */
     padding: 9px 10px; /* Define espaçamento interno. */
     font-size: 13px; /* Dimensiona texto. */
-  }
-}
-@media (prefers-reduced-motion: reduce) {
+  } /* Encerra regra de estilo. */
+} /* Encerra regra de estilo. */
+@media (prefers-reduced-motion: reduce) { /* Aplica estilos por resolução. */
   /* Adapta resolução. */
-  .product-card,
-  .kids-product,
-  .btn,
-  .btn-add-product,
-  .sidebar .nav-link {
+  .product-card, /* Continua configuração de estilo. */
+  .kids-product, /* Continua configuração de estilo. */
+  .btn, /* Continua configuração de estilo. */
+  .btn-add-product, /* Continua configuração de estilo. */
+  .sidebar .nav-link { /* Define estilos dos seletores. */
     /* Estiliza seletor. */
-    transition: none; /* Define transição. */
-  }
-}
+    transition: none; /* Define valor de transição. */
+  } /* Encerra regra de estilo. */
+} /* Encerra regra de estilo. */
 
-.pixel-admin .fin-page {
+.pixel-admin .fin-page { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  align-content: start; /* Define align-content. */
-}
-.pixel-admin .fin-controls .btn {
+  align-content: start; /* Define valor de align-content. */
+} /* Encerra regra de estilo. */
+.pixel-admin .fin-controls .btn { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: inline-flex; /* Define exibição. */
+  display: inline-flex; /* Define valor de exibição. */
   align-items: center; /* Alinha elementos. */
-  gap: 8px; /* Define espaçamento. */
-}
-.pixel-admin .admin-title-area .pixel-eyebrow {
+  gap: 8px; /* Define valor de espaçamento. */
+} /* Encerra regra de estilo. */
+.pixel-admin .admin-title-area .pixel-eyebrow { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  color: var(--primary); /* Define cor. */
+  color: var(--primary); /* Define valor de cor. */
   font-size: 12px; /* Dimensiona texto. */
-}
-.pixel-admin .fin-period:hover {
+} /* Encerra regra de estilo. */
+.pixel-admin .fin-period:hover { /* Define estilos dos seletores. */
   /* Estiliza interação. */
-  border-color: var(--primary); /* Define border-color. */
-}
-i.fa-bell {
+  border-color: var(--primary); /* Define valor de border-color. */
+} /* Encerra regra de estilo. */
+i.fa-bell { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: inline-block; /* Define exibição. */
-  width: 1em; /* Define largura. */
-  height: 1em; /* Define altura. */
-  flex-shrink: 0; /* Define flex-shrink. */
-  background: currentColor; /* Define fundo. */
-  mask: url("/images/icons/bell.svg") center/contain no-repeat; /* Define mask. */
-  -webkit-mask: url("/images/icons/bell.svg") center/contain no-repeat; /* Define -webkit-mask. */
-}
-i.fa-bell::before {
+  display: inline-block; /* Define valor de exibição. */
+  width: 1em; /* Define valor de largura. */
+  height: 1em; /* Define valor de altura. */
+  flex-shrink: 0; /* Define valor de flex-shrink. */
+  background: currentColor; /* Define valor de fundo. */
+  mask: url("/images/icons/bell.svg") center/contain no-repeat; /* Define valor de mask. */
+  -webkit-mask: url("/images/icons/bell.svg") center/contain no-repeat; /* Define valor de -webkit-mask. */
+} /* Encerra regra de estilo. */
+i.fa-bell::before { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  content: "" !important; /* Define content. */
-}
-i.fa-fire-burner {
+  content: "" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+i.fa-fire-burner { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: inline-block; /* Define exibição. */
-  width: 1em; /* Define largura. */
-  height: 1em; /* Define altura. */
-  flex-shrink: 0; /* Define flex-shrink. */
-  background: currentColor; /* Define fundo. */
-  mask: url("/images/icons/fire.svg") center/contain no-repeat; /* Define mask. */
-  -webkit-mask: url("/images/icons/fire.svg") center/contain no-repeat; /* Define -webkit-mask. */
-}
-i.fa-fire-burner::before {
+  display: inline-block; /* Define valor de exibição. */
+  width: 1em; /* Define valor de largura. */
+  height: 1em; /* Define valor de altura. */
+  flex-shrink: 0; /* Define valor de flex-shrink. */
+  background: currentColor; /* Define valor de fundo. */
+  mask: url("/images/icons/fire.svg") center/contain no-repeat; /* Define valor de mask. */
+  -webkit-mask: url("/images/icons/fire.svg") center/contain no-repeat; /* Define valor de -webkit-mask. */
+} /* Encerra regra de estilo. */
+i.fa-fire-burner::before { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  content: "" !important; /* Define content. */
-}
-i.fa-bell-concierge {
+  content: "" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+i.fa-bell-concierge { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: inline-block; /* Define exibição. */
-  width: 1em; /* Define largura. */
-  height: 1em; /* Define altura. */
-  flex-shrink: 0; /* Define flex-shrink. */
-  background: currentColor; /* Define fundo. */
-  mask: url("/images/icons/ready.svg") center/contain no-repeat; /* Define mask. */
-  -webkit-mask: url("/images/icons/ready.svg") center/contain no-repeat; /* Define -webkit-mask. */
-}
-i.fa-bell-concierge::before {
+  display: inline-block; /* Define valor de exibição. */
+  width: 1em; /* Define valor de largura. */
+  height: 1em; /* Define valor de altura. */
+  flex-shrink: 0; /* Define valor de flex-shrink. */
+  background: currentColor; /* Define valor de fundo. */
+  mask: url("/images/icons/ready.svg") center/contain no-repeat; /* Define valor de mask. */
+  -webkit-mask: url("/images/icons/ready.svg") center/contain no-repeat; /* Define valor de -webkit-mask. */
+} /* Encerra regra de estilo. */
+i.fa-bell-concierge::before { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  content: "" !important; /* Define content. */
-}
-i.fa-circle-check {
+  content: "" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+i.fa-circle-check { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: inline-block; /* Define exibição. */
-  width: 1em; /* Define largura. */
-  height: 1em; /* Define altura. */
-  flex-shrink: 0; /* Define flex-shrink. */
-  background: currentColor; /* Define fundo. */
-  mask: url("/images/icons/check.svg") center/contain no-repeat; /* Define mask. */
-  -webkit-mask: url("/images/icons/check.svg") center/contain no-repeat; /* Define -webkit-mask. */
-}
-i.fa-circle-check::before {
+  display: inline-block; /* Define valor de exibição. */
+  width: 1em; /* Define valor de largura. */
+  height: 1em; /* Define valor de altura. */
+  flex-shrink: 0; /* Define valor de flex-shrink. */
+  background: currentColor; /* Define valor de fundo. */
+  mask: url("/images/icons/check.svg") center/contain no-repeat; /* Define valor de mask. */
+  -webkit-mask: url("/images/icons/check.svg") center/contain no-repeat; /* Define valor de -webkit-mask. */
+} /* Encerra regra de estilo. */
+i.fa-circle-check::before { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  content: "" !important; /* Define content. */
-}
-i.fa-layer-group {
+  content: "" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+i.fa-layer-group { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: inline-block; /* Define exibição. */
-  width: 1em; /* Define largura. */
-  height: 1em; /* Define altura. */
-  flex-shrink: 0; /* Define flex-shrink. */
-  background: currentColor; /* Define fundo. */
-  mask: url("/images/icons/layers.svg") center/contain no-repeat; /* Define mask. */
-  -webkit-mask: url("/images/icons/layers.svg") center/contain no-repeat; /* Define -webkit-mask. */
-}
-i.fa-layer-group::before {
+  display: inline-block; /* Define valor de exibição. */
+  width: 1em; /* Define valor de largura. */
+  height: 1em; /* Define valor de altura. */
+  flex-shrink: 0; /* Define valor de flex-shrink. */
+  background: currentColor; /* Define valor de fundo. */
+  mask: url("/images/icons/layers.svg") center/contain no-repeat; /* Define valor de mask. */
+  -webkit-mask: url("/images/icons/layers.svg") center/contain no-repeat; /* Define valor de -webkit-mask. */
+} /* Encerra regra de estilo. */
+i.fa-layer-group::before { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  content: "" !important; /* Define content. */
-}
-i.fa-gamepad {
+  content: "" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+i.fa-gamepad { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: inline-block; /* Define exibição. */
-  width: 1em; /* Define largura. */
-  height: 1em; /* Define altura. */
-  flex-shrink: 0; /* Define flex-shrink. */
-  background: currentColor; /* Define fundo. */
-  mask: url("/images/icons/kids.svg") center/contain no-repeat; /* Define mask. */
-  -webkit-mask: url("/images/icons/kids.svg") center/contain no-repeat; /* Define -webkit-mask. */
-}
-i.fa-gamepad::before {
+  display: inline-block; /* Define valor de exibição. */
+  width: 1em; /* Define valor de largura. */
+  height: 1em; /* Define valor de altura. */
+  flex-shrink: 0; /* Define valor de flex-shrink. */
+  background: currentColor; /* Define valor de fundo. */
+  mask: url("/images/icons/kids.svg") center/contain no-repeat; /* Define valor de mask. */
+  -webkit-mask: url("/images/icons/kids.svg") center/contain no-repeat; /* Define valor de -webkit-mask. */
+} /* Encerra regra de estilo. */
+i.fa-gamepad::before { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  content: "" !important; /* Define content. */
-}
-i.fa-magnifying-glass {
+  content: "" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+i.fa-magnifying-glass { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: inline-block; /* Define exibição. */
-  width: 1em; /* Define largura. */
-  height: 1em; /* Define altura. */
-  flex-shrink: 0; /* Define flex-shrink. */
-  background: currentColor; /* Define fundo. */
-  mask: url("/images/icons/buscar.svg") center/contain no-repeat; /* Define mask. */
-  -webkit-mask: url("/images/icons/buscar.svg") center/contain no-repeat; /* Define -webkit-mask. */
-}
-i.fa-magnifying-glass::before {
+  display: inline-block; /* Define valor de exibição. */
+  width: 1em; /* Define valor de largura. */
+  height: 1em; /* Define valor de altura. */
+  flex-shrink: 0; /* Define valor de flex-shrink. */
+  background: currentColor; /* Define valor de fundo. */
+  mask: url("/images/icons/buscar.svg") center/contain no-repeat; /* Define valor de mask. */
+  -webkit-mask: url("/images/icons/buscar.svg") center/contain no-repeat; /* Define valor de -webkit-mask. */
+} /* Encerra regra de estilo. */
+i.fa-magnifying-glass::before { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  content: "" !important; /* Define content. */
-}
-i.fa-cart-shopping {
+  content: "" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+i.fa-cart-shopping { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: inline-block; /* Define exibição. */
-  width: 1em; /* Define largura. */
-  height: 1em; /* Define altura. */
-  flex-shrink: 0; /* Define flex-shrink. */
-  background: currentColor; /* Define fundo. */
-  mask: url("/images/icons/carrinho.svg") center/contain no-repeat; /* Define mask. */
-  -webkit-mask: url("/images/icons/carrinho.svg") center/contain no-repeat; /* Define -webkit-mask. */
-}
-i.fa-cart-shopping::before {
+  display: inline-block; /* Define valor de exibição. */
+  width: 1em; /* Define valor de largura. */
+  height: 1em; /* Define valor de altura. */
+  flex-shrink: 0; /* Define valor de flex-shrink. */
+  background: currentColor; /* Define valor de fundo. */
+  mask: url("/images/icons/carrinho.svg") center/contain no-repeat; /* Define valor de mask. */
+  -webkit-mask: url("/images/icons/carrinho.svg") center/contain no-repeat; /* Define valor de -webkit-mask. */
+} /* Encerra regra de estilo. */
+i.fa-cart-shopping::before { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  content: "" !important; /* Define content. */
-}
-i.fa-user {
+  content: "" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+i.fa-user { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: inline-block; /* Define exibição. */
-  width: 1em; /* Define largura. */
-  height: 1em; /* Define altura. */
-  flex-shrink: 0; /* Define flex-shrink. */
-  background: currentColor; /* Define fundo. */
-  mask: url("/images/icons/perfil.svg") center/contain no-repeat; /* Define mask. */
-  -webkit-mask: url("/images/icons/perfil.svg") center/contain no-repeat; /* Define -webkit-mask. */
-}
-i.fa-user::before {
+  display: inline-block; /* Define valor de exibição. */
+  width: 1em; /* Define valor de largura. */
+  height: 1em; /* Define valor de altura. */
+  flex-shrink: 0; /* Define valor de flex-shrink. */
+  background: currentColor; /* Define valor de fundo. */
+  mask: url("/images/icons/perfil.svg") center/contain no-repeat; /* Define valor de mask. */
+  -webkit-mask: url("/images/icons/perfil.svg") center/contain no-repeat; /* Define valor de -webkit-mask. */
+} /* Encerra regra de estilo. */
+i.fa-user::before { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  content: "" !important; /* Define content. */
-}
-i.fa-rotate {
+  content: "" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+i.fa-rotate { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: inline-block; /* Define exibição. */
-  width: 1em; /* Define largura. */
-  height: 1em; /* Define altura. */
-  flex-shrink: 0; /* Define flex-shrink. */
-  background: currentColor; /* Define fundo. */
-  mask: url("/images/icons/refresh.svg") center/contain no-repeat; /* Define mask. */
-  -webkit-mask: url("/images/icons/refresh.svg") center/contain no-repeat; /* Define -webkit-mask. */
-}
-i.fa-rotate::before {
+  display: inline-block; /* Define valor de exibição. */
+  width: 1em; /* Define valor de largura. */
+  height: 1em; /* Define valor de altura. */
+  flex-shrink: 0; /* Define valor de flex-shrink. */
+  background: currentColor; /* Define valor de fundo. */
+  mask: url("/images/icons/refresh.svg") center/contain no-repeat; /* Define valor de mask. */
+  -webkit-mask: url("/images/icons/refresh.svg") center/contain no-repeat; /* Define valor de -webkit-mask. */
+} /* Encerra regra de estilo. */
+i.fa-rotate::before { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  content: "" !important; /* Define content. */
-}
-i.fa-plus {
+  content: "" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+i.fa-plus { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: inline-block; /* Define exibição. */
-  width: 1em; /* Define largura. */
-  height: 1em; /* Define altura. */
-  flex-shrink: 0; /* Define flex-shrink. */
-  background: currentColor; /* Define fundo. */
-  mask: url("/images/icons/plus.svg") center/contain no-repeat; /* Define mask. */
-  -webkit-mask: url("/images/icons/plus.svg") center/contain no-repeat; /* Define -webkit-mask. */
-}
-i.fa-plus::before {
+  display: inline-block; /* Define valor de exibição. */
+  width: 1em; /* Define valor de largura. */
+  height: 1em; /* Define valor de altura. */
+  flex-shrink: 0; /* Define valor de flex-shrink. */
+  background: currentColor; /* Define valor de fundo. */
+  mask: url("/images/icons/plus.svg") center/contain no-repeat; /* Define valor de mask. */
+  -webkit-mask: url("/images/icons/plus.svg") center/contain no-repeat; /* Define valor de -webkit-mask. */
+} /* Encerra regra de estilo. */
+i.fa-plus::before { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  content: "" !important; /* Define content. */
-}
-i.fa-arrow-right {
+  content: "" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+i.fa-arrow-right { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: inline-block; /* Define exibição. */
-  width: 1em; /* Define largura. */
-  height: 1em; /* Define altura. */
-  flex-shrink: 0; /* Define flex-shrink. */
-  background: currentColor; /* Define fundo. */
-  mask: url("/images/icons/arrow.svg") center/contain no-repeat; /* Define mask. */
-  -webkit-mask: url("/images/icons/arrow.svg") center/contain no-repeat; /* Define -webkit-mask. */
-}
-i.fa-arrow-right::before {
+  display: inline-block; /* Define valor de exibição. */
+  width: 1em; /* Define valor de largura. */
+  height: 1em; /* Define valor de altura. */
+  flex-shrink: 0; /* Define valor de flex-shrink. */
+  background: currentColor; /* Define valor de fundo. */
+  mask: url("/images/icons/arrow.svg") center/contain no-repeat; /* Define valor de mask. */
+  -webkit-mask: url("/images/icons/arrow.svg") center/contain no-repeat; /* Define valor de -webkit-mask. */
+} /* Encerra regra de estilo. */
+i.fa-arrow-right::before { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  content: "" !important; /* Define content. */
-}
+  content: "" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */

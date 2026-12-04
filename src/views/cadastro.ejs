@@ -1,0 +1,133 @@
+<%- include("partials/head", {"titulo": "Criar Conta — Pixel Burguer", "descricao": "Cadastre-se na Pixel Burguer para acompanhar seus pedidos e aproveitar novidades exclusivas.", "escala": "1.0", "estilos": ["/css/style.css", "/css/tema-gamer.css", "/css/pixel-ui.css"], "icone": true, "classe": ""}) %>  <%# Inclui componente head. %>
+    <%- include("partials/skip-link") %>  <%# Cria ligação navegável. %>
+
+    <main class="auth-wrapper" id="conteudo-principal">  <%# Inicia conteúdo principal. %>
+      <div class="auth-card-signup">  <%# Agrupa elementos visuais. %>
+        <%- include("partials/auth-header", {"tituloLink": "Voltar para a página inicial", "tituloAuth": "Crie sua conta", "subtitulo": "Preencha os dados abaixo para fazer seus pedidos rapidamente"}) %>  <%# Inicia cabeçalho visual. %>
+
+        <div aria-live="polite" class="auth-alert-area" id="signup-feedback">  <%# Agrupa elementos visuais. %>
+          <div class="alert-box alert-info" role="status">  <%# Agrupa elementos visuais. %>
+            <i aria-hidden="true" class="fa-solid fa-circle-info"></i>  <%# Exibe ícone visual. %>
+            <span<%# Exibe texto auxiliar. %>
+              >Todos os campos com asterisco (*) são de preenchimento<%# Exibe conteúdo na interface. %>
+              obrigatório.</span<%# Exibe conteúdo na interface. %>
+            >  <%# Encerra marcação do elemento. %>
+          </div>  <%# Encerra elemento HTML. %>
+        </div>  <%# Encerra elemento HTML. %>
+
+        <form action="/auth/cadastro" class="auth-form" method="post">  <%# Inicia formulário interativo. %>
+              <%- include("partials/csrf-field") %>  <%# Inclui componente csrf-field. %>
+          <div class="form-group">  <%# Agrupa elementos visuais. %>
+            <label class="form-label" for="signup-name">Nome Completo *</label>  <%# Identifica campo formulário. %>
+            <div class="input-icon-group">  <%# Agrupa elementos visuais. %>
+              <i aria-hidden="true" class="fa-regular fa-user"></i>  <%# Exibe ícone visual. %>
+              <input<%# Define campo editável. %>
+                autocomplete="name"<%# Define valor de autocomplete. %>
+                class="form-input"<%# Define valor de class. %>
+                id="signup-name"<%# Define valor de id. %>
+                name="fullname"<%# Define valor de name. %>
+                placeholder="Seu nome completo"<%# Define valor de placeholder. %>
+                required=""<%# Define valor de required. %>
+                type="text"<%# Define valor de type. %>
+              />  <%# Encerra marcação do elemento. %>
+            </div>  <%# Encerra elemento HTML. %>
+          </div>  <%# Encerra elemento HTML. %>
+
+          <div class="form-row">  <%# Agrupa elementos visuais. %>
+            <div class="form-group">  <%# Agrupa elementos visuais. %>
+              <label class="form-label" for="signup-email">E-mail *</label>  <%# Identifica campo formulário. %>
+              <div class="input-icon-group">  <%# Agrupa elementos visuais. %>
+                <i aria-hidden="true" class="fa-regular fa-envelope"></i>  <%# Exibe ícone visual. %>
+                <input<%# Define campo editável. %>
+                  autocomplete="email"<%# Define valor de autocomplete. %>
+                  class="form-input"<%# Define valor de class. %>
+                  id="signup-email"<%# Define valor de id. %>
+                  name="email"<%# Define valor de name. %>
+                  placeholder="seu@email.com"<%# Define valor de placeholder. %>
+                  required=""<%# Define valor de required. %>
+                  type="email"<%# Define valor de type. %>
+                />  <%# Encerra marcação do elemento. %>
+              </div>  <%# Encerra elemento HTML. %>
+            </div>  <%# Encerra elemento HTML. %>
+            <div class="form-group">  <%# Agrupa elementos visuais. %>
+              <label class="form-label" for="signup-phone"<%# Identifica campo formulário. %>
+                >Telefone / WhatsApp *</label<%# Exibe conteúdo na interface. %>
+              >  <%# Encerra marcação do elemento. %>
+              <div class="input-icon-group">  <%# Agrupa elementos visuais. %>
+                <i aria-hidden="true" class="fa-solid fa-phone"></i>  <%# Exibe ícone visual. %>
+                <input<%# Define campo editável. %>
+                  autocomplete="tel"<%# Define valor de autocomplete. %>
+                  class="form-input"<%# Define valor de class. %>
+                  id="signup-phone"<%# Define valor de id. %>
+                  name="phone"<%# Define valor de name. %>
+                  placeholder="(11) 99999-9999"<%# Define valor de placeholder. %>
+                  required=""<%# Define valor de required. %>
+                  type="tel"<%# Define valor de type. %>
+                />  <%# Encerra marcação do elemento. %>
+              </div>  <%# Encerra elemento HTML. %>
+            </div>  <%# Encerra elemento HTML. %>
+          </div>  <%# Encerra elemento HTML. %>
+
+          <div class="form-row">  <%# Agrupa elementos visuais. %>
+            <div class="form-group">  <%# Agrupa elementos visuais. %>
+              <label class="form-label" for="signup-password">Senha *</label>  <%# Identifica campo formulário. %>
+              <div class="input-icon-group">  <%# Agrupa elementos visuais. %>
+                <i aria-hidden="true" class="fa-solid fa-lock"></i>  <%# Exibe ícone visual. %>
+                <input<%# Define campo editável. %>
+                  autocomplete="new-password"<%# Define valor de autocomplete. %>
+                  class="form-input"<%# Define valor de class. %>
+                  id="signup-password"<%# Define valor de id. %>
+                  name="password" minlength="8" maxlength="72"<%# Define valor de name. %>
+                  placeholder="Mínimo 8 caracteres"<%# Define valor de placeholder. %>
+                  required=""<%# Define valor de required. %>
+                  type="password"<%# Define valor de type. %>
+                />  <%# Encerra marcação do elemento. %>
+              </div>  <%# Encerra elemento HTML. %>
+            </div>  <%# Encerra elemento HTML. %>
+            <div class="form-group">  <%# Agrupa elementos visuais. %>
+              <label class="form-label" for="signup-confirm-password"<%# Identifica campo formulário. %>
+                >Confirmar Senha *</label<%# Exibe conteúdo na interface. %>
+              >  <%# Encerra marcação do elemento. %>
+              <div class="input-icon-group">  <%# Agrupa elementos visuais. %>
+                <i aria-hidden="true" class="fa-solid fa-shield-halved"></i>  <%# Exibe ícone visual. %>
+                <input<%# Define campo editável. %>
+                  autocomplete="new-password"<%# Define valor de autocomplete. %>
+                  class="form-input"<%# Define valor de class. %>
+                  id="signup-confirm-password"<%# Define valor de id. %>
+                  name="confirm_password" minlength="8" maxlength="72"<%# Define valor de name. %>
+                  placeholder="Repita a senha"<%# Define valor de placeholder. %>
+                  required=""<%# Define valor de required. %>
+                  type="password"<%# Define valor de type. %>
+                />  <%# Encerra marcação do elemento. %>
+              </div>  <%# Encerra elemento HTML. %>
+            </div>  <%# Encerra elemento HTML. %>
+          </div>  <%# Encerra elemento HTML. %>
+
+          <div class="form-terms">  <%# Agrupa elementos visuais. %>
+            <input id="terms-agree" name="terms" required="" type="checkbox" />  <%# Define campo editável. %>
+            <label for="terms-agree">  <%# Identifica campo formulário. %>
+              Li e concordo com os <a href="#">Termos de Uso</a> e a<%# Exibe conteúdo na interface. %>
+              <a href="#">Política de Privacidade</a> da Pixel Burguer.<%# Cria link de navegação. %>
+            </label>  <%# Finaliza elemento atual. %>
+          </div>  <%# Encerra elemento HTML. %>
+
+          <button class="btn btn-primary btn-block btn-lg" type="submit">  <%# Adiciona botão interativo. %>
+            <span>Cadastrar</span>  <%# Exibe texto auxiliar. %>
+            <i aria-hidden="true" class="fa-solid fa-user-plus"></i>  <%# Exibe ícone visual. %>
+          </button>  <%# Encerra elemento HTML. %>
+        </form>  <%# Encerra elemento HTML. %>
+
+        <footer class="auth-footer">  <%# Inicia rodapé visual. %>
+          <span>Já tem uma conta cadastrada?</span>  <%# Exibe texto auxiliar. %>
+          <a href="/login">Fazer Login</a>  <%# Cria ligação navegável. %>
+        </footer>  <%# Encerra elemento HTML. %>
+      </div>  <%# Encerra elemento HTML. %>
+
+      <div class="auth-back-home">  <%# Agrupa elementos visuais. %>
+        <a class="auth-back-link" href="/">  <%# Cria ligação navegável. %>
+          <i aria-hidden="true" class="fa-solid fa-arrow-left"></i>  <%# Exibe ícone visual. %>
+          <span>Voltar para a página inicial</span>  <%# Exibe texto auxiliar. %>
+        </a>  <%# Encerra elemento HTML. %>
+      </div>  <%# Encerra elemento HTML. %>
+    </main>  <%# Encerra elemento HTML. %>
+    <%- include("partials/footer", {"scripts": ["/js/comum.js", "/js/cadastro.js"]}) %>  <%# Inclui componente footer. %>

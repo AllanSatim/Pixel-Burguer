@@ -29,3 +29,6 @@ Thumbs.db
 # Relatórios testes
 coverage/
 .nyc_output/
+
+# Fotos cadastradas localmente
+public/images/uploads/

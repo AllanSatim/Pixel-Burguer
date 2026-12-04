@@ -1,115 +1,124 @@
-# Pixel Burguer — Projeto Experiência Aplicada
+# Pixel Burguer — MVC + Sequelize
 
-Sistema web de hamburgueria gamer para pedidos na mesa, gerenciamento administrativo, disponibilidade de produtos e acompanhamento financeiro. Versão 2.2.0: EJS, segurança, comentários curtos, organização e documentação.
+Sistema web acadêmico de hamburgueria temática, com interface gamer, cardápio, pedidos por mesa, gestão de produtos, estoque, histórico e financeiro.
 
-## Entrega acadêmica
+**Stack:** Node.js, Express, EJS, Sequelize 6 e MySQL 8.0.34.
 
-- Integrantes e papéis: **preencher pelo grupo com os nomes reais**.
-- URL pública: **pendente de publicação**.
-- Usuário de teste: **criar após a integração do banco**. Enviar a senha ao professor por canal privado, nunca no README.
-- Documento de visão e prazos dos checkpoints: confirmar com o grupo/AVA.
+## Como rodar no computador que já tem o banco
 
-## Tecnologias e estrutura
+1. Abra a pasta do projeto no VS Code.
+2. Configure o arquivo `.env` na raiz (ao lado de `package.json`), usando `.env.example` como referência. Confira `DB_HOST=localhost`, `DB_PORT=3306`, `DB_USER=root`, `DB_NAME=pixel_burguer` e a sua própria `DB_PASSWORD`. Preserve os nomes e valores locais das demais variáveis. O valor de `ADMIN_SENHA_HASH`, se presente, deve estar em uma única linha.
+3. Use Node.js 20 ou superior.
+4. Execute no terminal:
 
-Node.js (20+), Express, EJS, HTML/CSS/JavaScript, fetch, MySQL/MySQL2 e bcryptjs. O Sequelize será integrado pelo responsável por dados; esta versão não afirma cumprir o requisito de ORM.
-
-```text
-app.js                 # servidor e middlewares globais
-routes/                # rotas de páginas, autenticação e APIs
-controllers/           # regras de negócio e validação
-models/                # acesso ao banco (preservado)
-config/                # conexão MySQL
-middlewares/           # autenticação, sessão, CSRF, limites, cabeçalhos
-utils/senhas.js        # bcrypt e leitura de hashes Scrypt legados
-views/                 # 18 views EJS
-views/partials/        # 9 componentes compartilhados
-public/                # JavaScript, CSS, imagens
-legacy/                # código legado, fora do MVC ativo
-migrations/            # migração financeira original
-tests/                 # todos os testes automatizados
-docs/                  # guias, auditoria e evidências
-public/images/         # imagens únicas; URLs antigas compatíveis
+```bash
+npm ci
+npm test
+npm run test:db
+npm start
 ```
 
-## Instalação local
+`npm ci` instala as dependências registradas em `package-lock.json`, incluindo Sequelize.
 
-1. Instale Node.js 20 ou superior e MySQL. Abra no VS Code a pasta que contém `package.json`.
-2. Execute `npm ci` (ou `npm install` se precisar atualizar o lockfile com o registro npm). O pacote bcryptjs é novo nesta versão.
-3. Copie `.env.example` para `.env` (PowerShell: `Copy-Item .env.example .env`). Configure o banco **com suas próprias credenciais**. Se já possui um `.env` funcional, preserve-o e acrescente as variáveis necessárias. Não compartilhe esse arquivo.
-4. Use o banco já preparado pela equipe. **Não execute `database.sql` em um banco com dados importantes:** o script original contém DROP DATABASE e não cria todas as tabelas utilizadas pelos Models. O responsável por dados deverá entregar as migrations/schema completos.
-5. Configure o admin e o segredo de sessão. Para gerar um segredo aleatório: `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`. Copie o resultado para `SESSION_SECRET` no `.env`. Para recuperação, gere outro segredo independente com pelo menos 32 caracteres para `ADMIN_RECUPERACAO_CHAVE`, e configure `ADMIN_RECUPERACAO_EMAILS` (lista de e-mails autorizados separados por vírgula). Não há envio automático de e-mail; trata-se de recuperação interna.
-6. O comando `node definir-admin.js` configura o hash no `.env`; consulte as instruções exibidas pelo próprio script. A senha administrativa cadastrada no banco, se existente, tem prioridade. Não cole uma senha real em um terminal compartilhado. A coluna `senha_hash` deve acomodar hashes atuais e legados (recomendado VARCHAR(255)).
-7. Execute `npm start`. Abra http://localhost:3000. Consulte `/api/status` para verificar a conexão.
-8. Execute `npm test` para testar a aplicação. Para a parte que não depende de bibliotecas externas: `node --test tests/seguranca.test.js tests/auth-seguranca.test.js tests/cardapioController.test.js`.
+Abra http://localhost:3000 e http://localhost:3000/api/status. O campo `banco` deve ser `online`. Se já houver outro processo na porta 3000, encerre o projeto antigo ou altere `PORT` no `.env`.
 
-### Variáveis
+**Para um banco existente, não reimporte o SQL.** O ORM utiliza o banco existente; não há `sync({force:true})`, `sync({alter:true})` ou criação automática de tabelas. O teste `test:db` lê as nove tabelas, verifica consultas do catálogo, pedidos e financeiro, e demonstra CRUD e relações em uma transação revertida. IDs AUTO_INCREMENT podem avançar mesmo após rollback.
 
-Consulte `.env.example` para os nomes. `NODE_ENV=production` exige um `SESSION_SECRET` com no mínimo 32 caracteres e HTTPS para os cookies seguros. `APP_ORIGIN` deve ser a origem HTTPS exata, sem barra final (por exemplo, `https://seu-dominio.example`). `TRUST_PROXY=1` somente quando existir exatamente um proxy confiável à frente do servidor que sobrescreva os cabeçalhos encaminhados. Não use essa opção em um servidor diretamente exposto.
+### Instalação nova (outro computador)
 
-## Funcionalidades e demonstração
+Instale MySQL 8.0.34 e importe `database.sql` somente em um banco vazio. O arquivo contém as nove tabelas e o catálogo (46 produtos, seis categorias), sem contas, protocolos nem pedidos privados. Não possui `DROP TABLE`/`DROP DATABASE`; não execute por cima de um banco existente. Copie `.env.example` para `.env`, preencha credenciais locais e rode `npm ci`.
 
-- Cliente: cardápio, Kids, carrinho, check-in por mesa, cadastro, login com conta, pedidos e histórico individual.
-- Admin: fila de pedidos, mudanças de status, exclusão, estoque (disponibilidade) e financeiro.
-- CRUD de produtos: GET/POST/PUT/DELETE em `/api/cardapio` (escritas administrativas). CRUD de pedidos: POST, GET, PATCH de status e DELETE. O cadastro/edição/exclusão de produtos pela interface completa ainda precisa ser demonstrado ou complementado. As operações dependem de um schema MySQL compatível.
-- Pix demonstrativo, não constitui pagamento real. O formulário de contato não está integrado à API no app original; não é apresentado como funcionalidade validada.
+Para criar ou trocar a senha administrativa, execute `node definir-admin.js` em um terminal privado e siga as instruções. O script grava o hash bcrypt no banco e configura segredos locais se ainda estiverem vazios. A senha digitada fica visível no terminal; não compartilhe a tela. Se o admin já funciona, não precisa redefinir. As senhas do MySQL e do administrador do site são diferentes.
 
-### Duas funções AJAX (C4)
+## Funcionalidades
 
-1. Painel administrativo: mudar o status de um pedido sem recarregar (`PATCH /api/pedidos/:id/status`, `public/js/admin.js`).
-2. Estoque: alterar disponibilidade sem recarregar (`PUT /api/cardapio/:id`, `public/js/estoque.js`).
+- Cardápio e Kids consultam produtos e disponibilidade; pedidos são recalculados no servidor.
+- Painel administrativo: pedidos, mudança de status, estoque, financeiro e histórico.
+- CRUD completo de produtos e categorias: entre como administrador e acesse **Cadastrar produtos** (`/catalogo-admin`). A tela permite criar, listar, editar e excluir registros, selecionar a categoria e enviar uma foto JPG, PNG ou WEBP de até 5 MB. As imagens ficam em `public/images/uploads/`; o banco guarda o caminho na coluna `produtos.imagem`. Produtos/categorias com vínculos não são apagados indevidamente (HTTP 409).
+- Cadastro, login de conta, check-in de visitante, login admin, logout e rotas protegidas.
+- Contato é uma demonstração temporária em memória (sem envio de e-mail). Pix é simulado. Esses dois recursos não devem ser apresentados como integrações reais.
 
-As chamadas usam `pixelFetch`, um wrapper do `fetch` nativo que acrescenta o token CSRF nas escritas. Na apresentação, abrir DevTools → Network → Fetch/XHR, executar as duas ações e capturar prints mostrando método, status e ausência de nova navegação. Também testar servidor desligado e mensagem de erro. **Prints reais pendentes**: não foram fabricados sem a aplicação rodando.
+## Cadastro e imagens
 
-## Modelo de dados
+No menu administrativo, selecione **Cadastrar produtos**. Informe nome, preço, descrição, categoria, disponibilidade e uma foto do computador. Clique em Salvar produto; a imagem é enviada por HTTP, armazenada no servidor e seu caminho é persistido pelo Sequelize. Os produtos aparecem no cardápio correspondente ao abrir ou atualizar a página (a categoria Kids aparece em `/kids`). A edição mantém a foto se não for selecionada outra.
 
-Consulte [modelo de dados de referência](docs/MODELO_DADOS.md). O diagrama é uma proposta baseada nos contratos atuais, não um DER de um schema validado. O responsável por dados deverá atualizar o diagrama após integrar Sequelize.
+O upload exige sessão administrativa e CSRF, limita o tamanho a 5 MB, verifica assinaturas básicas do formato e gera nome aleatório. Não aceita SVG, HTML ou executáveis. Não faz decodificação integral da imagem. Arquivos de imagens substituídas ou de cadastros não concluídos podem ficar no disco; a limpeza deve conferir as referências no banco antes de remover arquivos. Ao transferir o projeto para outro computador, copie também `public/images/uploads/` e o banco, se desejar preservar as fotos cadastradas.
 
-## Segurança e auditoria (C6)
+## Arquitetura
 
-Consulte [auditoria de segurança](docs/AUDITORIA_SEGURANCA.md) e [guia de integração](docs/INTEGRACAO_EQUIPE.md). O checklist de 12 itens é preliminar: o slide do professor exibe apenas 5 itens oficiais numerados, e os demais precisam ser conferidos com a lista oficial. Foram executados 17 testes locais sem dependências externas; testes com EJS, bcryptjs, Express e MySQL ainda requerem o ambiente completo.
+```text
+Pixel-Burguer/
+├── app.js
+├── src/
+│   ├── config/            # conexão Sequelize/MySQL
+│   ├── routes/            # rotas Express
+│   ├── controllers/       # validação e respostas
+│   ├── models/            # operações do ORM
+│   │   └── entities/      # nove entidades e associações
+│   ├── middlewares/       # sessão, autenticação, CSRF
+│   ├── utils/             # senhas e regras financeiras
+│   └── views/             # páginas EJS + partials
+├── public/                # CSS, JS, imagens
+├── tests/                 # testes unitários e HTTP isolado
+├── scripts/               # verificação real do banco
+├── docs/
+├── database.sql
+├── .env.example
+└── package.json
+```
 
-## Deploy (C7) e Git
+Fluxo: navegador → rota Express → controller → model/repositório Sequelize → MySQL → JSON/EJS. O driver `mysql2` continua como dependência interna do Sequelize, não como segunda conexão direta. Veja [modelo de dados e DER](docs/MODELO_DADOS.md) e [rotas da API](docs/API.md).
 
-- Após integrar Sequelize e validar o banco, publicar em uma hospedagem Node.js com MySQL persistente e HTTPS. Configurar variáveis secretas na hospedagem, não em arquivos públicos.
-- Esta versão armazena sessões, limites por IP e autorizações de recuperação em memória. Utilizar apenas uma instância durante a demonstração; reinícios encerram sessões. Para uso real/múltiplas instâncias, migrar para armazenamento compartilhado e aplicar limites distribuídos.
-- Testar a URL pública em aba anônima; criar dados fictícios e usuário de teste. Atualizar README com URL, integrantes e evidências. Registrar commits próprios de cada integrante; verificar histórico e prazos. Não afirmar que o ZIP prova commits ou entregas realizadas.
-- Executar `npm audit` após instalar as dependências; avaliar alertas sem executar correções incompatíveis às cegas.
-- Respeitar a orientação do professor: sem commits nas 24 horas anteriores à apresentação.
+## Modelo de dados / DER
 
-## Guias complementares
+```mermaid
+erDiagram
+    CATEGORIAS ||--o{ PRODUTOS : classifica
+    CATEGORIAS ||--o{ ITENS_CARDAPIO : classifica
+    USUARIOS o|--o{ PEDIDOS : realiza
+    PRODUTOS o|--o{ PEDIDOS : legado
+    PEDIDOS ||--o{ PEDIDO_ITENS : contem
+    PRODUTOS ||--o{ PEDIDO_ITENS : compoe
+    CATEGORIAS { int id PK }
+    PRODUTOS { int id PK
+        int categoria_id FK }
+    USUARIOS { int id PK }
+    PEDIDOS { int id PK
+        int usuario_id FK
+        int produto_id FK }
+    PEDIDO_ITENS { int id PK
+        int pedido_id FK
+        int produto_id FK }
+    ITENS_CARDAPIO { int id PK
+        int categoria_id FK }
+    DESPESAS_FINANCEIRAS { int id PK }
+    ADMIN_CREDENCIAIS { string usuario_admin PK }
+    RECUPERACAO_SENHA_ADMIN { int id PK
+        string protocolo UK }
+```
 
-- [Documento de visão (C1)](docs/VISAO.md) — proposta para a equipe validar.
-- [Arquitetura e mapa de arquivos](docs/ARQUITETURA.md) — organização MVC, fluxo de requisições e responsabilidades.
-- [Referência de rotas](docs/API.md) — endpoints, permissões e CSRF.
-- [Guia de demonstração e checkpoints](docs/ENTREGA_PROFESSOR.md) — evidências reais a coletar, roteiro e pendências.
-- [Guia de testes](docs/TESTES.md) — execução, cenários manuais e diagnóstico.
-- [Histórico de mudanças](docs/CHANGELOG.md) — alterações, compatibilidade e limites.
-- [Notas técnicas preservadas](docs/NOTAS_CODIGO.md) — comentários explicativos longos da versão anterior.
+Relação principal para apresentar: Categoria 1:N Produto. Uma categoria contém vários produtos, e cada produto referencia uma categoria. `hasMany`, `belongsTo` e `include` implementam isso no ORM. O banco tem outras cinco relações de chave estrangeira. Os modelos administrativos são independentes no dump (não inventamos uma FK que não existe).
 
-## Uso de terceiros e IA
+## AJAX (C4)
 
-A revisão dos comentários, organização e documentação também recebeu auxílio de IA. As dependências Node.js estão declaradas em `package.json`. A interface original importa Google Fonts e Font Awesome; os integrantes devem registrar a origem e licença dos demais recursos de terceiros, inclusive imagens. A migração EJS, as alterações de segurança, testes e documentação receberam auxílio de ChatGPT (OpenAI). O grupo deve revisar, executar e saber explicar cada trecho; a contribuição de cada aluno deve ser registrada em commits reais.
+1. Em `/estoque`, altere Disponível/Esgotado: `PUT /api/cardapio/:id` via `fetch`.
+2. Em `/admin`, mude o status de um pedido: `PATCH /api/pedidos/:id/status` via `fetch`.
 
-## Evidências de AJAX (C4)
+Também há consulta do catálogo e CRUD administrativo sem recarregar a página. Antes da entrega, abra F12 → Network → Fetch/XHR e capture os dois exemplos com resposta e status. Teste erro desligando o servidor. Não compartilhe cookies/tokens. 
 
-### Teste 1 - Status do pedido
-![Teste de pedidos](docs/evidencias/ajax-pedidos.png)
-![Payload do pedido](docs/evidencias/ajax-pedidos-status.png)
+## Testes, segurança e publicação
 
-PATCH /api/pedidos/7/status, 200 OK. Payload `{"status":"Em Preparo"}`. O pedido mudou de coluna sem recarregar a página.
+- `npm test`: testes unitários, renderização EJS, HTTP isolado, proteção e upload de arquivos. `npm run test:db`: teste de integração com MySQL em execução. Consulte [testes](docs/TESTES.md) e [checklist](docs/ENTREGA_PROFESSOR.md).
+- Segurança: bcrypt, compatibilidade de leitura com hashes Scrypt antigos, CSRF, escape de dados, limite de requisições, controle de sessão e acesso administrativo. A lista oficial completa de 12 itens do professor não foi fornecida; conferir no AVA. A auditoria não é certificação de segurança.
+- Deploy: escolha hospedagem Node.js e banco MySQL persistente, importe o schema em banco vazio, configure variáveis de ambiente privadamente, use `npm ci` e `npm start`, configure HTTPS e `NODE_ENV=production`, `APP_ORIGIN` e `TRUST_PROXY=1` apenas se houver proxy confiável. Sessões e limites ainda são em memória, então use uma única instância para o trabalho acadêmico. O armazenamento de imagens deve ser persistente e incluído no backup; sessões e contato em memória não sobrevivem ao reinício.
+- **URL pública:** preencher após deploy real.
+- **Usuário de teste:** preencher com conta fictícia; senha deve ir ao professor privadamente.
+- **Integrantes e papéis:** a equipe deve preencher os nomes e contribuições reais, e cada integrante deve fazer os próprios commits no repositório já existente.
 
-### Teste 2 - Disponibilidade do produto
-![Teste de estoque](docs/evidencias/ajax-estoque.png)
-![Payload do estoque](docs/evidencias/ajax-estoque-status.png)
+## Variáveis de ambiente
 
-PUT /api/cardapio/4, 200 OK. Payload com `disponivel: false`. A interface marcou o Trufado Artesanal como esgotado sem recarregar a página.
+Veja `.env.example`. DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME, DB_TIMEZONE, DB_LOG_SQL, PORT, ADMIN_USER, ADMIN_SENHA_HASH (fallback legado), SESSION_SECRET, ADMIN_RECUPERACAO_EMAILS, ADMIN_RECUPERACAO_CHAVE, NODE_ENV, TRUST_PROXY, APP_ORIGIN. Nenhum segredo real deve ser commitado. Rotacione credenciais eventualmente compartilhadas; não reutilize os exemplos em produção.
 
-### Teste de falha - servidor desligado
-![Teste de falha](docs/evidencias/ajax-falha.png)
+## Créditos e auxílio de IA
 
-Com o servidor parado, a requisição falhou (`(failed)` no Network) e a tela exibiu "Falha ao alterar disponibilidade: Failed to fetch", sem aparentar sucesso.
-
-### Teste complementar - Consulta do cardápio
-![Consulta do cardápio](docs/evidencias/ajax-cardapio.png)
-
-GET /api/cardapio, 200 OK, com a lista de produtos em JSON.
+Desenvolvimento: grupo Pixel Burguer, com auxílio do ChatGPT na implementação do Sequelize, catálogo administrativo, comentários, testes e documentação. Cada integrante é responsável por revisar, explicar e registrar suas contribuições reais. Ver [guia de apresentação](docs/SEQUELIZE_APRESENTACAO.md). Documentação técnica de referência: https://sequelize.org/docs/v6/ e https://expressjs.com/ . Recursos gráficos existentes foram preservados; a equipe deve confirmar suas licenças e atribuições.

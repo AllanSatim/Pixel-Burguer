@@ -1,0 +1,56 @@
+<%- include("partials/head", {"titulo": "Recuperação de Senha — Pixel Burguer", "descricao": "", "escala": "1", "estilos": ["/css/style.css", "/css/tema-gamer.css", "/css/pixel-ui.css"], "icone": true, "classe": ""}) %>  <%# Inclui componente head. %>
+  <main class="auth-wrapper" id="conteudo-principal">  <%# Define conteúdo principal. %>
+    <div class="auth-card-recovery">  <%# Agrupa conteúdo. %>
+      <%- include("partials/auth-header", {"tituloLink": "Página inicial", "tituloAuth": "Central de Recuperação", "subtitulo": "Recupere o acesso administrativo do Pixel Burguer através do procedimento interno de segurança."}) %>  <%# Inclui componente auth-header. %>
+
+      <div class="auth-alert-area">  <%# Agrupa conteúdo. %>
+        <div class="alert-box alert-success" role="status">  <%# Agrupa conteúdo. %>
+          <span>  <%# Exibe conteúdo de texto. %>
+            A recuperação será realizada neste sistema.<%# Exibe conteúdo na interface. %>
+            Informe um dos e-mails autorizados para iniciar a recuperação.<%# Exibe conteúdo na interface. %>
+          </span>  <%# Encerra elemento da interface. %>
+        </div>  <%# Encerra elemento da interface. %>
+      </div>  <%# Encerra elemento da interface. %>
+
+      <form<%# Define formulário da interface. %>
+        action="/auth/recuperar-senha"<%# Define valor de action. %>
+        method="post"<%# Define valor de method. %>
+        class="auth-form"<%# Define valor de class. %>
+      >  <%# Encerra marcação do elemento. %>
+              <%- include("partials/csrf-field") %>  <%# Inclui componente csrf-field. %>
+        <div class="form-group">  <%# Agrupa conteúdo. %>
+          <label class="form-label" for="email-recuperacao">  <%# Identifica campo. %>
+            E-mail autorizado<%# Exibe conteúdo na interface. %>
+          </label>  <%# Encerra elemento da interface. %>
+
+          <div class="input-icon-group">  <%# Agrupa conteúdo. %>
+            <input<%# Define valor de campo. %>
+              class="form-input"<%# Define valor de class. %>
+              id="email-recuperacao"<%# Define valor de id. %>
+              name="email"<%# Define valor de name. %>
+              type="email"<%# Define valor de type. %>
+              placeholder="Digite seu e-mail autorizado"<%# Define valor de placeholder. %>
+              autocomplete="email"<%# Define valor de autocomplete. %>
+              maxlength="254"<%# Define valor de maxlength. %>
+              required<%# Exibe conteúdo na interface. %>
+            >  <%# Encerra marcação do elemento. %>
+          </div>  <%# Encerra elemento da interface. %>
+        </div>  <%# Encerra elemento da interface. %>
+
+        <button<%# Cria botão de ação. %>
+          class="btn btn-primary btn-block btn-lg"<%# Define valor de class. %>
+          style="margin-top: 10px"<%# Define valor de style. %>
+          type="submit"<%# Define valor de type. %>
+        >  <%# Encerra marcação do elemento. %>
+          Solicitar recuperação<%# Exibe conteúdo na interface. %>
+        </button>  <%# Encerra elemento da interface. %>
+      </form>  <%# Encerra elemento da interface. %>
+
+      <footer class="auth-footer">  <%# Define valor de rodapé. %>
+        <a class="btn-back-login" href="/login">  <%# Cria link de navegação. %>
+          Voltar ao login<%# Exibe conteúdo na interface. %>
+        </a>  <%# Encerra elemento da interface. %>
+      </footer>  <%# Encerra elemento da interface. %>
+    </div>  <%# Encerra elemento da interface. %>
+  </main>  <%# Encerra elemento da interface. %>
+    <%- include("partials/footer", {"scripts": ["/js/comum.js"]}) %>  <%# Inclui componente footer. %>

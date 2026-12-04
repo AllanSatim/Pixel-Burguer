@@ -1,0 +1,160 @@
+<%- include("partials/head", {"titulo": "Dashboard Financeira — Pixel Burguer", "descricao": "", "escala": "1", "estilos": ["/css/style.css", "/css/financeiro.css", "/css/pixel-ui.css"], "icone": true, "classe": "pixel-admin"}) %>  <%# Inclui componente head. %>
+    <%- include("partials/skip-link") %>  <%# Inclui componente skip-link. %>
+    <div class="app-layout">  <%# Agrupa conteúdo. %>
+      <%- include("partials/sidebar-admin", { pagina }) %>  <%# Inclui componente sidebar-admin. %>
+      <div class="main-content">  <%# Agrupa conteúdo. %>
+        <main<%# Define conteúdo principal. %>
+          id="conteudo-principal"<%# Define valor de id. %>
+          class="page-container fin-page"<%# Define valor de class. %>
+          style="padding-top: 28px"<%# Define valor de style. %>
+        >  <%# Encerra marcação do elemento. %>
+          <header class="fin-head">  <%# Define valor de cabeçalho. %>
+            <div>  <%# Agrupa conteúdo. %>
+              <h1>Dashboard Financeira</h1>  <%# Exibe conteúdo de título. %>
+              <p>  <%# Exibe conteúdo de parágrafo. %>
+                <i<%# Exibe conteúdo de ícone. %>
+                  aria-hidden="true"<%# Define valor de aria-hidden. %>
+                  class="fa-solid fa-gamepad"<%# Define valor de class. %>
+                  style="color: var(--neon-cyan)"<%# Define valor de style. %>
+                ></i>  <%# Exibe conteúdo na interface. %>
+                <span<%# Exibe conteúdo de texto. %>
+                  >Controle de vendas, despesas e resultados da<%# Exibe conteúdo na interface. %>
+                  hamburgueria.</span<%# Exibe conteúdo na interface. %>
+                >  <%# Encerra marcação do elemento. %>
+              </p>  <%# Encerra elemento da interface. %>
+            </div>  <%# Encerra elemento da interface. %>
+            <div class="fin-controls">  <%# Agrupa conteúdo. %>
+              <label for="fin-date"<%# Identifica campo. %>
+                >Data de referência<input id="fin-date" type="date" /></label<%# Exibe conteúdo na interface. %>
+              ><button type="button" class="btn btn-secondary" id="fin-refresh">  <%# Exibe conteúdo na interface. %>
+                <i class="fa-solid fa-rotate" aria-hidden="true"></i> Atualizar<%# Exibe conteúdo de ícone. %>
+              </button>  <%# Encerra elemento da interface. %>
+            </div>  <%# Encerra elemento da interface. %>
+          </header>  <%# Encerra elemento da interface. %>
+          <%- include("partials/admin-tabs", { pagina }) %>  <%# Inclui componente admin-tabs. %>
+          <p class="fin-notice" id="fin-mode">  <%# Exibe conteúdo de parágrafo. %>
+            Consultando a API financeira...<%# Exibe conteúdo na interface. %>
+          </p>  <%# Encerra elemento da interface. %>
+          <p id="fin-error" class="fin-error" role="alert" hidden></p>  <%# Exibe conteúdo de parágrafo. %>
+          <div id="fin-summary" class="fin-summary" hidden>  <%# Agrupa conteúdo. %>
+            <section<%# Organiza seção. %>
+              aria-label="Resumo por período"<%# Define valor de aria-label. %>
+              class="fin-periods"<%# Define valor de class. %>
+              id="fin-periods"<%# Define valor de id. %>
+            ></section>  <%# Exibe conteúdo na interface. %>
+            <div class="fin-detail-heading">  <%# Agrupa conteúdo. %>
+              <h2 id="fin-selected">Detalhes do dia</h2>  <%# Exibe conteúdo de subtítulo. %>
+              <span class="fin-muted" id="fin-range"></span>  <%# Exibe conteúdo de texto. %>
+            </div>  <%# Encerra elemento da interface. %>
+            <section<%# Organiza seção. %>
+              class="fin-kpis"<%# Define valor de class. %>
+              aria-label="Indicadores financeiros"<%# Define valor de aria-label. %>
+              id="fin-kpis"<%# Define valor de id. %>
+            ></section>  <%# Exibe conteúdo na interface. %>
+            <div class="fin-split">  <%# Agrupa conteúdo. %>
+              <section class="fin-panel">  <%# Organiza seção. %>
+                <h2>Vendas e despesas</h2>  <%# Exibe conteúdo de subtítulo. %>
+                <p class="fin-muted">  <%# Exibe conteúdo de parágrafo. %>
+                  Comparativo ao longo do período selecionado.<%# Exibe conteúdo na interface. %>
+                </p>  <%# Encerra elemento da interface. %>
+                <div class="fin-legend">  <%# Agrupa conteúdo. %>
+                  <span><i></i>Vendas finalizadas</span<%# Exibe conteúdo de texto. %>
+                  ><span><i class="expense"></i>Despesas</span>  <%# Exibe conteúdo na interface. %>
+                </div>  <%# Encerra elemento da interface. %>
+                <div id="fin-chart" class="fin-chart"></div>  <%# Agrupa conteúdo. %>
+              </section>  <%# Encerra elemento da interface. %>
+              <section class="fin-panel">  <%# Organiza seção. %>
+                <h2>Formas de pagamento</h2>  <%# Exibe conteúdo de subtítulo. %>
+                <p class="fin-muted">  <%# Exibe conteúdo de parágrafo. %>
+                  Valores dos pedidos finalizados por forma selecionada. Pix<%# Exibe conteúdo na interface. %>
+                  apenas demonstrativo.<%# Exibe conteúdo na interface. %>
+                </p>  <%# Encerra elemento da interface. %>
+                <div id="fin-methods" class="fin-methods"></div>  <%# Agrupa conteúdo. %>
+              </section>  <%# Encerra elemento da interface. %>
+            </div>  <%# Encerra elemento da interface. %>
+            <section class="fin-panel">  <%# Organiza seção. %>
+              <h2>Produtos vendidos</h2>  <%# Exibe conteúdo de subtítulo. %>
+              <p class="fin-muted">  <%# Exibe conteúdo de parágrafo. %>
+                Lanches incluem hambúrgueres, combos e lanches Kids<%# Exibe conteúdo na interface. %>
+                identificados; cada combo conta como uma unidade.<%# Exibe conteúdo na interface. %>
+              </p>  <%# Encerra elemento da interface. %>
+              <div class="fin-table-wrap">  <%# Agrupa conteúdo. %>
+                <table class="fin-table">  <%# Define valor de tabela. %>
+                  <thead>  <%# Define valor de thead. %>
+                    <tr>  <%# Define valor de linha. %>
+                      <th>Produto</th>  <%# Define valor de cabeçalho. %>
+                      <th>Quantidade</th>  <%# Define valor de cabeçalho. %>
+                      <th>Valor vendido</th>  <%# Define valor de cabeçalho. %>
+                    </tr>  <%# Encerra elemento da interface. %>
+                  </thead>  <%# Encerra elemento da interface. %>
+                  <tbody id="fin-products"></tbody>  <%# Define valor de tbody. %>
+                </table>  <%# Encerra elemento da interface. %>
+              </div>  <%# Encerra elemento da interface. %>
+              <p id="fin-classification" class="fin-muted"></p>  <%# Exibe conteúdo de parágrafo. %>
+            </section>  <%# Encerra elemento da interface. %>
+            <section class="fin-panel">  <%# Organiza seção. %>
+              <h2>Controle de despesas</h2>  <%# Exibe conteúdo de subtítulo. %>
+              <p class="fin-muted">  <%# Exibe conteúdo de parágrafo. %>
+                Registre os gastos reais com ingredientes, embalagens, equipe e<%# Exibe conteúdo na interface. %>
+                outras despesas. Não há cálculo automático de custo de<%# Exibe conteúdo na interface. %>
+                ingredientes.<%# Exibe conteúdo na interface. %>
+              </p>  <%# Encerra elemento da interface. %>
+              <form id="fin-form" class="fin-form">  <%# Define formulário da interface. %>
+                <label<%# Identifica campo. %>
+                  >Descrição<input<%# Exibe conteúdo na interface. %>
+                    name="descricao"<%# Define valor de name. %>
+                    placeholder="Ex.: compra de pão"<%# Define valor de placeholder. %>
+                    required<%# Exibe conteúdo na interface. %>
+                    maxlength="120" /></label<%# Define valor de maxlength. %>
+                ><label<%# Exibe conteúdo na interface. %>
+                  >Categoria<select name="categoria" required>  <%# Exibe conteúdo na interface. %>
+                    <option>Ingredientes</option>  <%# Define valor de opção. %>
+                    <option>Embalagens</option>  <%# Define valor de opção. %>
+                    <option>Contas e aluguel</option>  <%# Define valor de opção. %>
+                    <option>Equipe</option>  <%# Define valor de opção. %>
+                    <option>Outros</option>  <%# Define valor de opção. %>
+                  </select></label<%# Encerra elemento da interface. %>
+                ><label>Data<input name="data" type="date" required /></label<%# Exibe conteúdo na interface. %>
+                ><label<%# Exibe conteúdo na interface. %>
+                  >Valor (R$)<input<%# Exibe conteúdo na interface. %>
+                    name="valor"<%# Define valor de name. %>
+                    type="number"<%# Define valor de type. %>
+                    min="0.01"<%# Define valor de min. %>
+                    max="9999999.99"<%# Define valor de max. %>
+                    step="0.01"<%# Define valor de step. %>
+                    placeholder="0,00"<%# Define valor de placeholder. %>
+                    required /></label<%# Exibe conteúdo na interface. %>
+                ><button type="submit" class="btn btn-primary">  <%# Exibe conteúdo na interface. %>
+                  Registrar despesa<%# Exibe conteúdo na interface. %>
+                </button>  <%# Encerra elemento da interface. %>
+              </form>  <%# Encerra elemento da interface. %>
+              <p class="fin-msg" id="fin-form-msg" role="status"></p>  <%# Exibe conteúdo de parágrafo. %>
+              <div class="fin-table-wrap">  <%# Agrupa conteúdo. %>
+                <table class="fin-table">  <%# Define valor de tabela. %>
+                  <thead>  <%# Define valor de thead. %>
+                    <tr>  <%# Define valor de linha. %>
+                      <th>Descrição</th>  <%# Define valor de cabeçalho. %>
+                      <th>Categoria</th>  <%# Define valor de cabeçalho. %>
+                      <th>Data</th>  <%# Define valor de cabeçalho. %>
+                      <th>Valor</th>  <%# Define valor de cabeçalho. %>
+                      <th>Ação</th>  <%# Define valor de cabeçalho. %>
+                    </tr>  <%# Encerra elemento da interface. %>
+                  </thead>  <%# Encerra elemento da interface. %>
+                  <tbody id="fin-expenses"></tbody>  <%# Define valor de tbody. %>
+                </table>  <%# Encerra elemento da interface. %>
+              </div>  <%# Encerra elemento da interface. %>
+            </section>  <%# Encerra elemento da interface. %>
+            <p class="fin-muted">  <%# Exibe conteúdo de parágrafo. %>
+              Critério: data da finalização dos pedidos (data de criação para<%# Exibe conteúdo na interface. %>
+              registros antigos sem essa informação) e status atual Finalizado.<%# Exibe conteúdo na interface. %>
+              Pedidos em andamento usam a data de criação. Semana de<%# Exibe conteúdo na interface. %>
+              segunda-feira até a referência. Mês e ano acumulados até a<%# Exibe conteúdo na interface. %>
+              referência. Pedidos cancelados e excluídos não entram no cálculo.<%# Exibe conteúdo na interface. %>
+              Saldo = faturamento dos pedidos finalizados menos despesas<%# Define valor de Saldo. %>
+              registradas; não é lucro contábil ou confirmação de recebimento.<%# Exibe conteúdo na interface. %>
+            </p>  <%# Encerra elemento da interface. %>
+          </div>  <%# Encerra elemento da interface. %>
+        </main>  <%# Encerra elemento da interface. %>
+      </div>  <%# Encerra elemento da interface. %>
+    </div>  <%# Encerra elemento da interface. %>
+    <%- include("partials/footer", {"scripts": ["/js/comum.js", "/js/financeiro.js"]}) %>  <%# Inclui componente footer. %>

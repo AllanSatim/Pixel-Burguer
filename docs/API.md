@@ -13,13 +13,21 @@ Base local: `http://localhost:3000`. APIs devolvem JSON; formulários de autenti
 | POST | `/auth/recuperar-senha` | Início da recuperação. |
 | POST | `/auth/recuperar-senha/autorizar` | Autoriza recuperação interna. |
 | POST | `/auth/recuperar-senha/redefinir` | Redefine senha administrativa. |
-| GET / POST | `/redefinir-senha/:token` | Fluxo legado de cliente; não habilitar sem Model seguro. |
+| GET / POST | `/redefinir-senha/:token` | Link legado desativado; encaminha ao fluxo de recuperação atual. |
 | POST | `/auth/logout` | Encerra sessão; GET rejeitado (405). |
 | GET | `/api/cardapio` | Lista produtos. |
 | GET | `/api/cardapio/:id` | Consulta produto. |
 | POST | `/api/cardapio` | Admin cria produto. |
 | PUT | `/api/cardapio/:id` | Admin atualiza produto/disponibilidade. |
 | DELETE | `/api/cardapio/:id` | Admin exclui produto. |
+| POST | `/api/imagens` | Admin; corpo binário JPG/PNG/WEBP, até 5 MB; devolve `{ imagem: "/images/uploads/…" }` com HTTP 201. |
+| GET | `/api/categorias` | Público, lista categorias. |
+| GET | `/api/categorias/:id` | Público, consulta categoria. |
+| POST | `/api/categorias` | Admin cria categoria. |
+| PUT | `/api/categorias/:id` | Admin atualiza categoria. |
+| DELETE | `/api/categorias/:id` | Admin exclui categoria sem vínculos. |
+| POST | `/api/contato` | Público com CSRF e limite de tentativas; registro temporário. |
+| GET | `/api/contato` | Admin lista mensagens temporárias. |
 | GET | `/api/pedidos/meus` | Autenticado; histórico do próprio identificador. |
 | GET | `/api/pedidos` | Admin lista pedidos. |
 | GET | `/api/pedidos/:id` | Admin consulta pedido. |
@@ -30,11 +38,11 @@ Base local: `http://localhost:3000`. APIs devolvem JSON; formulários de autenti
 | POST | `/api/financeiro/despesas` | Admin cadastra despesa. |
 | DELETE | `/api/financeiro/despesas/:id` | Admin exclui despesa. |
 
-`/api/produtos` é alias de `/api/cardapio`. As rotas de contato ainda não são montadas; não fazem parte da API ativa.
+`/api/produtos` é alias de `/api/cardapio`. As rotas de contato estão montadas e mantêm até 1.000 mensagens em memória; não enviam e-mail nem persistem após reinício.
 
 ## Páginas
 
-Públicas: `/`, `/sobre`, `/contato`, `/cardapio`, `/kids`, `/login`, `/cadastro`, `/recuperar-senha`. Autenticadas: `/pedido`, `/perfil`. Admin: `/admin`, `/estoque`, `/historico`, `/financeiro`. URLs `.html` redirecionam para as rotas equivalentes.
+Públicas: `/`, `/sobre`, `/contato`, `/cardapio`, `/kids`, `/login`, `/cadastro`, `/recuperar-senha`. Autenticadas: `/pedido`, `/perfil`. Admin: `/admin`, `/estoque`, `/historico`, `/financeiro`, `/catalogo-admin`. URLs `.html` redirecionam para as rotas equivalentes.
 
 ## AJAX e segurança
 
@@ -42,3 +50,7 @@ Públicas: `/`, `/sobre`, `/contato`, `/cardapio`, `/kids`, `/login`, `/cadastro
 - Não confiar no ID de cliente, preço ou permissão recebido do navegador. O servidor obtém identidade da sessão e consulta os valores do banco.
 - Em caso de 401/403, revisar autenticação, permissão e token; 429 indica limite de tentativas; não desabilitar proteções para fazer testes passarem.
 - No deploy, usar HTTPS e configurar `APP_ORIGIN` conforme o README.
+
+## Upload de produto
+
+O cliente envia a foto por `pixelFetch` com o tipo MIME da imagem e o token CSRF. O servidor valida assinatura e tamanho, grava o arquivo em `public/images/uploads/` e retorna o caminho. Em seguida, `POST /api/produtos` ou `PUT /api/produtos/:id` grava o caminho no model Produto. Status 403: acesso negado; 413: tamanho excedido; 415: formato não aceito.

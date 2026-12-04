@@ -1,13 +1,14 @@
 {
   "name": "pixel-burguer-mvc",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "private": true,
-  "description": "Pixel Burguer \u2014 MVC com EJS, componentes reutiliz\u00e1veis e APIs integradas",
+  "description": "Pixel Burguer — MVC com EJS, componentes reutilizáveis e APIs integradas",
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
     "dev": "node --watch app.js",
-    "test": "node --test"
+    "test": "node --test",
+    "test:db": "node scripts/verificar-banco.js"
   },
   "engines": {
     "node": ">=20"
@@ -17,6 +18,7 @@
     "ejs": "6.0.1",
     "express": "^5.1.0",
     "mysql2": "^3.14.0",
-    "bcryptjs": "3.0.3"
+    "bcryptjs": "3.0.3",
+    "sequelize": "^6.37.7"
   }
 }

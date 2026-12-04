@@ -1,0 +1,23 @@
+<%- include("partials/head", {"titulo": "Nova senha - Pixel Burguer", "descricao": "", "escala": "1", "estilos": ["/css/style.css", "/css/pixel-ui.css"], "icone": false, "classe": ""}) %>  <%# Inclui componente head. %>
+        <main class="auth-wrapper">  <%# Define conteúdo principal. %>
+          <section class="auth-card-recovery">  <%# Organiza seção. %>
+            <h1 class="auth-title">Autorização confirmada</h1>  <%# Exibe conteúdo de título. %>
+            <p class="auth-subtitle">Cadastre sua nova senha administrativa.</p>  <%# Exibe conteúdo de parágrafo. %>
+            <form action="/auth/recuperar-senha/redefinir" method="post">  <%# Define formulário da interface. %>
+              <%- include("partials/csrf-field") %>  <%# Inclui componente csrf-field. %>
+              <input type="hidden" name="protocolo" value="<%= protocolo %>">  <%# Define valor de campo. %>
+              <label>Nova senha<%# Identifica campo. %>
+                <input type="password" name="senha" minlength="12"<%# Define valor de campo. %>
+                  maxlength="72" autocomplete="new-password" required>  <%# Define valor de maxlength. %>
+              </label>  <%# Encerra elemento da interface. %>
+              <label>Confirmar nova senha<%# Identifica campo. %>
+                <input type="password" name="confirmar" minlength="12"<%# Define valor de campo. %>
+                  maxlength="72" autocomplete="new-password" required>  <%# Define valor de maxlength. %>
+              </label>  <%# Encerra elemento da interface. %>
+              <button class="btn btn-primary" type="submit">  <%# Cria botão de ação. %>
+                Salvar nova senha<%# Exibe conteúdo na interface. %>
+              </button>  <%# Encerra elemento da interface. %>
+            </form>  <%# Encerra elemento da interface. %>
+          </section>  <%# Encerra elemento da interface. %>
+        </main>  <%# Encerra elemento da interface. %>
+    <%- include("partials/footer", {"scripts": []}) %>  <%# Inclui componente footer. %>

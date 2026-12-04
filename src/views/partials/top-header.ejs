@@ -1,0 +1,57 @@
+<header class="top-header">  <%# Define valor de cabeçalho. %>
+<div class="search-bar">  <%# Agrupa conteúdo. %>
+            <i aria-hidden="true" class="fa-solid fa-magnifying-glass"></i>  <%# Exibe ícone visual. %>
+            <input<%# Define campo editável. %>
+              id="<%= pagina === "kids" ? "kids-search" : "menu-search" %>"<%# Define valor de id. %>
+              aria-label="<%= pagina === "kids" ? "Buscar produtos na Área Kids" : "Buscar produtos no cardápio" %>"<%# Define valor de aria-label. %>
+              placeholder="<%= pagina === "kids" ? "Buscar na Área Kids..." : "Buscar no cardápio..." %>"<%# Define valor de placeholder. %>
+              type="search"<%# Define valor de type. %>
+            />  <%# Encerra marcação do elemento. %>
+          </div>  <%# Encerra elemento HTML. %>
+          <div class="header-actions">  <%# Agrupa elementos visuais. %>
+            <button<%# Oferece ação ao usuário. %>
+              type="button"<%# Define atributo do elemento. %>
+              aria-label="Atualizar página"<%# Define atributo do elemento. %>
+              class="header-icon-btn page-refresh-button"<%# Define atributo do elemento. %>
+              id="page-refresh-button"<%# Define atributo do elemento. %>
+              title="Atualizar página"<%# Exibe conteúdo da página. %>
+            ><%# Encerra marcação do elemento. %>
+              <i aria-hidden="true" class="fa-solid fa-rotate-right"></i><%# Exibe conteúdo da página. %>
+              <span>Atualizar</span><%# Exibe conteúdo da página. %>
+            </button><%# Encerra marcação do elemento. %>
+            <a<%# Cria ligação navegável. %>
+              aria-label="Carrinho zerado"<%# Define valor de aria-label. %>
+              class="header-icon-btn"<%# Define valor de class. %>
+              href="/pedido"<%# Define valor de href. %>
+              title="Ver pedido da mesa"<%# Define valor de title. %>
+            >  <%# Encerra marcação do elemento. %>
+              <i aria-hidden="true" class="fa-solid fa-cart-shopping"></i>  <%# Exibe ícone visual. %>
+              <span class="badge-count">0</span>  <%# Exibe texto auxiliar. %>
+            </a>  <%# Encerra elemento HTML. %>
+            <a<%# Cria ligação navegável. %>
+              aria-label="Meu perfil"<%# Define valor de aria-label. %>
+              class="header-icon-btn<% if (typeof usuario !== "undefined" && usuario && usuario.tipo === "cliente" && usuario.nome) { %> header-profile-link<% } %>"<%# Define valor de class. %>
+              href="/perfil"<%# Define valor de href. %>
+              title="Minha Conta / Entrar"<%# Define valor de title. %>
+            >  <%# Encerra marcação do elemento. %>
+              <i aria-hidden="true" class="fa-regular fa-user"></i>  <%# Exibe ícone visual. %>
+              <% if (typeof usuario !== "undefined" && usuario && usuario.tipo === "cliente" && usuario.nome) { %><%# Processa expressão do template. %>
+              <span class="header-profile-name"><%= usuario.nome %></span><%# Processa expressão do template. %>
+              <% } %><%# Processa expressão do template. %>
+            </a>  <%# Encerra elemento HTML. %>
+            <% if (typeof usuario !== "undefined" && usuario && usuario.tipo === "cliente") { %><%# Processa expressão do template. %>
+            <form action="/auth/logout" class="header-logout-form" id="customer-logout-form" method="post"><%# Exibe conteúdo da página. %>
+              <%- include("csrf-field") %><%# Inclui componente reutilizável. %>
+              <button<%# Oferece ação ao usuário. %>
+                type="submit"<%# Define atributo do elemento. %>
+                class="header-logout-button"<%# Define atributo do elemento. %>
+                title="Sair da conta"<%# Exibe conteúdo da página. %>
+                aria-label="Sair da conta"<%# Define atributo do elemento. %>
+              ><%# Encerra marcação do elemento. %>
+                <i aria-hidden="true" class="fa-solid fa-arrow-right-from-bracket"></i><%# Exibe conteúdo da página. %>
+                <span>Sair da conta</span><%# Exibe conteúdo da página. %>
+              </button><%# Encerra marcação do elemento. %>
+            </form><%# Encerra marcação do elemento. %>
+            <% } %><%# Processa expressão do template. %>
+          </div>  <%# Encerra elemento HTML. %>
+        </header>  <%# Encerra elemento HTML. %>

@@ -1,0 +1,370 @@
+[
+  {
+    "id": 1,
+    "nome": "Cheeseburger Clássico",
+    "preco": 24.9,
+    "disponivel": true,
+    "categoria": "hamburgueres",
+    "imagem": "/images/burger-classic.jpg"
+  },
+  {
+    "id": 2,
+    "nome": "Bacon Burger",
+    "preco": 27.9,
+    "disponivel": true,
+    "categoria": "hamburgueres",
+    "imagem": "/images/burger-bacon.jpg"
+  },
+  {
+    "id": 3,
+    "nome": "Smash Burger Duplo",
+    "preco": 29.9,
+    "disponivel": true,
+    "categoria": "hamburgueres",
+    "imagem": "/images/burger-smash.jpg"
+  },
+  {
+    "id": 4,
+    "nome": "Trufado Artesanal",
+    "preco": 34.9,
+    "disponivel": true,
+    "categoria": "hamburgueres",
+    "imagem": "/images/burger-truffle.jpg"
+  },
+  {
+    "id": 5,
+    "nome": "Pixel Smash",
+    "preco": 29.9,
+    "disponivel": true,
+    "categoria": "hamburgueres",
+    "imagem": "/images/PixelSmash.jpg"
+  },
+  {
+    "id": 6,
+    "nome": "Boss Bacon",
+    "preco": 37.9,
+    "disponivel": true,
+    "categoria": "hamburgueres",
+    "imagem": "/images/BossBacon.jpg"
+  },
+  {
+    "id": 7,
+    "nome": "XP Chicken",
+    "preco": 31.9,
+    "disponivel": true,
+    "categoria": "hamburgueres",
+    "imagem": "/images/XPChicken.jpg"
+  },
+  {
+    "id": 8,
+    "nome": "Double Respawn",
+    "preco": 36.9,
+    "disponivel": true,
+    "categoria": "hamburgueres",
+    "imagem": "/images/DoubleRespawn.jpg"
+  },
+  {
+    "id": 9,
+    "nome": "Combo Player 1",
+    "preco": 39.9,
+    "disponivel": true,
+    "categoria": "combos",
+    "imagem": "/images/ComboPlayer1.jpg"
+  },
+  {
+    "id": 10,
+    "nome": "Combo Duplo Clássico",
+    "preco": 42.9,
+    "disponivel": true,
+    "categoria": "combos",
+    "imagem": "/images/burger-combo.jpg"
+  },
+  {
+    "id": 11,
+    "nome": "Combo Co-op",
+    "preco": 44.9,
+    "disponivel": true,
+    "categoria": "combos",
+    "imagem": "/images/ComboCoOp.jpg"
+  },
+  {
+    "id": 12,
+    "nome": "Combo Bacon Lovers",
+    "preco": 46.9,
+    "disponivel": true,
+    "categoria": "combos",
+    "imagem": "/images/ComboBaconLovers.jpg"
+  },
+  {
+    "id": 13,
+    "nome": "Batata Frita Crocante",
+    "preco": 12.9,
+    "disponivel": true,
+    "categoria": "acompanhamentos",
+    "imagem": "/images/BatataFritaCrocante.jpg"
+  },
+  {
+    "id": 14,
+    "nome": "Onion Rings Especial",
+    "preco": 15.9,
+    "disponivel": true,
+    "categoria": "acompanhamentos",
+    "imagem": "/images/OnionRingsEspecial.jpg"
+  },
+  {
+    "id": 15,
+    "nome": "Nuggets Artesanais (8 un)",
+    "preco": 16.9,
+    "disponivel": true,
+    "categoria": "acompanhamentos",
+    "imagem": "/images/NuggetsArtesanais.jpg"
+  },
+  {
+    "id": 16,
+    "nome": "Batata Cheddar & Bacon",
+    "preco": 19.9,
+    "disponivel": true,
+    "categoria": "acompanhamentos",
+    "imagem": "/images/BatataCheddarBacon.jpg"
+  },
+  {
+    "id": 17,
+    "nome": "XP Fries — Batata Rústica",
+    "preco": 16.9,
+    "disponivel": true,
+    "categoria": "acompanhamentos",
+    "imagem": "/images/XPFriesBatataRustica.jpg"
+  },
+  {
+    "id": 18,
+    "nome": "Chicken Bites Crocantes (8 un)",
+    "preco": 19.9,
+    "disponivel": true,
+    "categoria": "acompanhamentos",
+    "imagem": "/images/ChickenBitesCrocantes.jpg"
+  },
+  {
+    "id": 19,
+    "nome": "Cheese Balls — Esferas de Queijo (8 un)",
+    "preco": 15.9,
+    "disponivel": true,
+    "categoria": "acompanhamentos",
+    "imagem": "/images/CheeseBallsEsferasQueijo.jpg"
+  },
+  {
+    "id": 20,
+    "nome": "Boss Fries — Batata Suprema",
+    "preco": 24.9,
+    "disponivel": true,
+    "categoria": "acompanhamentos",
+    "imagem": "/images/BossFries.jpg"
+  },
+  {
+    "id": 21,
+    "nome": "Coca-Cola Lata 350ml",
+    "preco": 7.0,
+    "disponivel": true,
+    "categoria": "bebidas",
+    "imagem": "/images/drinks.jpg"
+  },
+  {
+    "id": 22,
+    "nome": "Sprite Lata 350ml",
+    "preco": 7.0,
+    "disponivel": true,
+    "categoria": "bebidas",
+    "imagem": "/images/sprite.png"
+  },
+  {
+    "id": 23,
+    "nome": "Guaraná Antarctica 350ml",
+    "preco": 7.0,
+    "disponivel": true,
+    "categoria": "bebidas",
+    "imagem": "/images/guarana.png"
+  },
+  {
+    "id": 24,
+    "nome": "Água Mineral 500 ml",
+    "preco": 4.9,
+    "disponivel": true,
+    "categoria": "bebidas",
+    "imagem": "/images/agua.jpg"
+  },
+  {
+    "id": 25,
+    "nome": "Suco Natural de Laranja 400 ml",
+    "preco": 9.9,
+    "disponivel": true,
+    "categoria": "bebidas",
+    "imagem": "/images/sucolaranja.jpg"
+  },
+  {
+    "id": 26,
+    "nome": "Coca-Cola Original 2 Litros",
+    "preco": 14.9,
+    "disponivel": true,
+    "categoria": "bebidas",
+    "imagem": "/images/cocacola2lt.jpg"
+  },
+  {
+    "id": 27,
+    "nome": "Brownie com Sorvete",
+    "preco": 16.9,
+    "disponivel": true,
+    "categoria": "sobremesas",
+    "imagem": "/images/dessert.jpg"
+  },
+  {
+    "id": 28,
+    "nome": "Milkshake 8-Bit — Chocolate com Oreo",
+    "preco": 14.9,
+    "disponivel": true,
+    "categoria": "sobremesas",
+    "imagem": "/images/Milkshake8Bit.jpg"
+  },
+  {
+    "id": 29,
+    "nome": "Cookie XP — Cookie com Sorvete",
+    "preco": 18.9,
+    "disponivel": true,
+    "categoria": "sobremesas",
+    "imagem": "/images/CookieXP.jpg"
+  },
+  {
+    "id": 30,
+    "nome": "Churros XP — Churros com Doce de Leite",
+    "preco": 17.9,
+    "disponivel": true,
+    "categoria": "sobremesas",
+    "imagem": "/images/ChurrosXP.jpg"
+  },
+  {
+    "id": 31,
+    "nome": "Bloco Craft",
+    "preco": 22.9,
+    "disponivel": true,
+    "categoria": "kids",
+    "imagem": "/images/BlocoCraft.jpg"
+  },
+  {
+    "id": 32,
+    "nome": "Combo Creeper Crunch",
+    "preco": 32.9,
+    "disponivel": true,
+    "categoria": "kids",
+    "imagem": "/images/ComboCreeperCrunch.jpg"
+  },
+  {
+    "id": 33,
+    "nome": "X-Player Verde",
+    "preco": 23.9,
+    "disponivel": true,
+    "categoria": "kids",
+    "imagem": "/images/XPlayerVerde.jpg"
+  },
+  {
+    "id": 34,
+    "nome": "Play Power Azul",
+    "preco": 27.9,
+    "disponivel": true,
+    "categoria": "kids",
+    "imagem": "/images/PlayPowerAzul.jpg"
+  },
+  {
+    "id": 35,
+    "nome": "Super Hero Smash",
+    "preco": 24.9,
+    "disponivel": true,
+    "categoria": "kids",
+    "imagem": "/images/SuperHeroSmash.jpg"
+  },
+  {
+    "id": 36,
+    "nome": "Aranha Burger",
+    "preco": 26.9,
+    "disponivel": true,
+    "categoria": "kids",
+    "imagem": "/images/AranhaBurger.jpg"
+  },
+  {
+    "id": 37,
+    "nome": "Kart Turbo",
+    "preco": 29.9,
+    "disponivel": true,
+    "categoria": "kids",
+    "imagem": "/images/KartTurbo.jpg"
+  },
+  {
+    "id": 38,
+    "nome": "Combo Mini Boss",
+    "preco": 38.9,
+    "disponivel": true,
+    "categoria": "kids",
+    "imagem": "/images/ComboMiniBoss.jpg"
+  },
+  {
+    "id": 39,
+    "nome": "Creeper Brownie — Explosão de Chocolate",
+    "preco": 19.9,
+    "disponivel": true,
+    "categoria": "kids",
+    "imagem": "/images/CreeperBrownie.jpg"
+  },
+  {
+    "id": 40,
+    "nome": "Poção de Vida — Sundae HP+",
+    "preco": 16.9,
+    "disponivel": true,
+    "categoria": "kids",
+    "imagem": "/images/PocaoDeVida.png"
+  },
+  {
+    "id": 41,
+    "nome": "PlayStation Choco Buttons",
+    "preco": 18.9,
+    "disponivel": true,
+    "categoria": "kids",
+    "imagem": "/images/PlayStationChoco.jpg"
+  },
+  {
+    "id": 42,
+    "nome": "Xbox Green Shake",
+    "preco": 19.9,
+    "disponivel": true,
+    "categoria": "kids",
+    "imagem": "/images/XboxGreenShake.jpg"
+  },
+  {
+    "id": 43,
+    "nome": "Super Hero Waffle — Poder Supremo",
+    "preco": 22.9,
+    "disponivel": true,
+    "categoria": "kids",
+    "imagem": "/images/SuperHeroWaffle.jpg"
+  },
+  {
+    "id": 44,
+    "nome": "Aranha Choco Web — Teia de Chocolate",
+    "preco": 17.9,
+    "disponivel": true,
+    "categoria": "kids",
+    "imagem": "/images/AranhaChoco.jpg"
+  },
+  {
+    "id": 45,
+    "nome": "Kart Turbo Donuts",
+    "preco": 17.9,
+    "disponivel": true,
+    "categoria": "kids",
+    "imagem": "/images/KartTurboDonuts.jpg"
+  },
+  {
+    "id": 46,
+    "nome": "Baú do Tesouro — Loot Box Doce",
+    "preco": 24.9,
+    "disponivel": true,
+    "categoria": "kids",
+    "imagem": "/images/BauDoTesouro.png"
+  }
+]

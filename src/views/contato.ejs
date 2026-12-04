@@ -1,0 +1,75 @@
+<%- include("partials/head", {"titulo": "Contato & Localização — Pixel Burguer", "descricao": "Confira o endereço, horários e canais de atendimento da Pixel Burguer.", "escala": "1.0", "estilos": ["/css/style.css", "/css/tema-gamer.css", "/css/pixel-ui.css"], "icone": true, "classe": ""}) %>  <%# Inclui componente head. %>
+    <%- include("partials/skip-link") %>  <%# Cria ligação navegável. %>
+
+    <div class="app-layout">  <%# Agrupa elementos visuais. %>
+      <%- include("partials/sidebar-cliente", { pagina }) %>  <%# Define barra lateral. %>
+
+      <div class="main-content">  <%# Agrupa elementos visuais. %>
+        <%- include("partials/top-header", { pagina }) %>  <%# Inicia cabeçalho visual. %>
+
+        <main class="page-container" id="conteudo-principal">  <%# Inicia conteúdo principal. %>
+          <header class="contato-header">  <%# Inicia cabeçalho visual. %>
+            <h1>Fale Conosco &amp; Onde Estamos</h1>  <%# Exibe título principal. %>
+            <p>  <%# Exibe parágrafo informativo. %>
+              Confira as informações da nossa unidade e os canais de<%# Exibe conteúdo na interface. %>
+              atendimento.<%# Exibe conteúdo na interface. %>
+            </p>  <%# Encerra elemento da interface. %>
+          </header>  <%# Encerra elemento HTML. %>
+          <div class="contato-grid contato-grid-contact-info">  <%# Agrupa elementos visuais. %>
+            <div class="contato-info-col">  <%# Agrupa elementos visuais. %>
+              <article class="contato-info-card">  <%# Inicia cartão conteúdo. %>
+                <div aria-hidden="true" class="contato-info-icon">  <%# Agrupa elementos visuais. %>
+                  <i class="fa-solid fa-location-dot"></i>  <%# Exibe ícone visual. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="contato-info-content">  <%# Agrupa elementos visuais. %>
+                  <h3>Nosso Endereço Físico</h3>  <%# Exibe subtítulo informativo. %>
+                  <p><strong>Pixel Burguer — Salão Principal</strong></p>  <%# Exibe parágrafo informativo. %>
+                  <p>Avenida XXX, Lorena/SP</p>  <%# Exibe parágrafo informativo. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+
+              <article class="contato-info-card">  <%# Inicia cartão conteúdo. %>
+                <div aria-hidden="true" class="contato-info-icon">  <%# Agrupa elementos visuais. %>
+                  <i class="fa-regular fa-clock"></i>  <%# Exibe ícone visual. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="contato-info-content">  <%# Agrupa elementos visuais. %>
+                  <h3>Horários de Atendimento no Salão</h3>  <%# Exibe subtítulo informativo. %>
+                  <p><strong>Terça a Quinta:</strong> 18h00 às 23h00</p>  <%# Exibe parágrafo informativo. %>
+                  <p><strong>Sexta e Sábado:</strong> 18h00 às 00h00</p>  <%# Exibe parágrafo informativo. %>
+                  <p><strong>Domingo:</strong> 18h00 às 23h30</p>  <%# Exibe parágrafo informativo. %>
+                  <p style="color: #f87171">  <%# Exibe parágrafo informativo. %>
+                    Segundas-feiras: Fechado para descanso<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+
+              <article class="contato-info-card">  <%# Inicia cartão conteúdo. %>
+                <div aria-hidden="true" class="contato-info-icon">  <%# Agrupa elementos visuais. %>
+                  <i class="fa-solid fa-phone"></i>  <%# Exibe ícone visual. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="contato-info-content">  <%# Agrupa elementos visuais. %>
+                  <h3>Telefone &amp; WhatsApp</h3>  <%# Exibe subtítulo informativo. %>
+                  <p>  <%# Exibe parágrafo informativo. %>
+                    WhatsApp da Lanchonete: <strong>(11) 98700-0001</strong>  <%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <p>Telefone Fixo: (11) 3450-0001</p>  <%# Exibe parágrafo informativo. %>
+                  <p>Atendimento durante o horário de funcionamento</p>  <%# Exibe parágrafo informativo. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+
+              <article class="contato-info-card">  <%# Inicia cartão conteúdo. %>
+                <div aria-hidden="true" class="contato-info-icon">  <%# Agrupa elementos visuais. %>
+                  <i class="fa-regular fa-envelope"></i>  <%# Exibe ícone visual. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="contato-info-content">  <%# Agrupa elementos visuais. %>
+                  <h3>E-mail de Contato</h3>  <%# Exibe subtítulo informativo. %>
+                  <p><strong>contato@pixelburguer.com.br</strong></p>  <%# Exibe parágrafo informativo. %>
+                  <p>eventos@pixelburguer.com.br</p>  <%# Exibe parágrafo informativo. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+            </div>  <%# Encerra elemento da interface. %>
+          </div>  <%# Encerra elemento da interface. %>
+        </main>  <%# Encerra elemento HTML. %>
+      </div>  <%# Encerra elemento HTML. %>
+    </div>  <%# Encerra elemento HTML. %>
+    <%- include("partials/footer", {"scripts": ["/js/comum.js"]}) %>  <%# Inclui componente footer. %>

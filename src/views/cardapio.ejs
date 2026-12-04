@@ -1,0 +1,1787 @@
+<%- include("partials/head", {"titulo": "Cardápio — Pixel Burguer", "descricao": "Confira o cardápio completo da Pixel Burguer: hambúrgueres artesanais, combos especiais, porções, bebidas e sobremesas.", "escala": "1.0", "estilos": ["/css/style.css", "/css/pixel-ui.css"], "icone": true, "classe": ""}) %>  <%# Inclui componente head. %>
+    <%- include("partials/skip-link") %>  <%# Cria ligação navegável. %>
+
+    <div class="app-layout">  <%# Agrupa elementos visuais. %>
+      <%- include("partials/sidebar-cliente", { pagina }) %>  <%# Define barra lateral. %>
+
+      <div class="main-content">  <%# Agrupa elementos visuais. %>
+        <%- include("partials/top-header", { pagina }) %>  <%# Inicia cabeçalho visual. %>
+
+        <main class="page-container" id="conteudo-principal">  <%# Inicia conteúdo principal. %>
+          <header class="cardapio-header">  <%# Inicia cabeçalho visual. %>
+            <div class="cardapio-top-bar">  <%# Agrupa elementos visuais. %>
+              <div class="cardapio-title-group">  <%# Agrupa elementos visuais. %>
+                <h1>Nosso Cardápio</h1>  <%# Exibe título principal. %>
+                <p>  <%# Exibe parágrafo informativo. %>
+                  Escolha seus itens favoritos para saborear quentinho na sua<%# Exibe conteúdo na interface. %>
+                  mesa.<%# Exibe conteúdo na interface. %>
+                </p>  <%# Encerra elemento da interface. %>
+              </div>  <%# Encerra elemento HTML. %>
+
+            </div>  <%# Encerra elemento HTML. %>
+          </header>  <%# Encerra elemento da interface. %>
+
+          <nav aria-label="Filtro de categorias" class="category-filter-nav">  <%# Define navegação principal. %>
+            <a class="category-pill active" href="#todos">  <%# Cria ligação navegável. %>
+              <i aria-hidden="true" class="fa-solid fa-fire"></i>  <%# Exibe ícone visual. %>
+              <span>Todos</span>  <%# Exibe texto auxiliar. %>
+            </a>  <%# Encerra elemento HTML. %>
+            <a class="category-pill" href="#hamburgueres">  <%# Cria ligação navegável. %>
+              <i aria-hidden="true" class="fa-solid fa-burger"></i>  <%# Exibe ícone visual. %>
+              <span>Hambúrgueres</span>  <%# Exibe texto auxiliar. %>
+            </a>  <%# Encerra elemento HTML. %>
+            <a class="category-pill" href="#combos">  <%# Cria ligação navegável. %>
+              <i aria-hidden="true" class="fa-solid fa-box-archive"></i>  <%# Exibe ícone visual. %>
+              <span>Combos</span>  <%# Exibe texto auxiliar. %>
+            </a>  <%# Encerra elemento HTML. %>
+            <a class="category-pill" href="#acompanhamentos">  <%# Cria ligação navegável. %>
+              <i aria-hidden="true" class="fa-solid fa-bowl-food"></i>  <%# Exibe ícone visual. %>
+              <span>Acompanhamentos</span>  <%# Exibe texto auxiliar. %>
+            </a>  <%# Encerra elemento HTML. %>
+            <a class="category-pill" href="#bebidas">  <%# Cria ligação navegável. %>
+              <i aria-hidden="true" class="fa-solid fa-wine-bottle"></i>  <%# Exibe ícone visual. %>
+              <span>Bebidas</span>  <%# Exibe texto auxiliar. %>
+            </a>  <%# Encerra elemento HTML. %>
+            <a class="category-pill" href="#sobremesas">  <%# Cria ligação navegável. %>
+              <i aria-hidden="true" class="fa-solid fa-ice-cream"></i>  <%# Exibe ícone visual. %>
+              <span>Sobremesas</span>  <%# Exibe texto auxiliar. %>
+            </a>  <%# Encerra elemento HTML. %>
+          </nav>  <%# Encerra elemento HTML. %>
+
+          <section<%# Inicia seção temática. %>
+            aria-labelledby="cat-hamburgueres"<%# Define valor de aria-labelledby. %>
+            class="menu-category-section"<%# Define valor de class. %>
+            id="hamburgueres"<%# Define valor de id. %>
+          >  <%# Encerra marcação do elemento. %>
+            <div class="category-section-header">  <%# Agrupa elementos visuais. %>
+              <i aria-hidden="true" class="fa-solid fa-burger"></i>  <%# Exibe ícone visual. %>
+              <h2 class="category-section-title" id="cat-hamburgueres">  <%# Exibe título secundário. %>
+                Hambúrgueres Artesanais<%# Exibe conteúdo na interface. %>
+              </h2>  <%# Encerra elemento da interface. %>
+              <span class="category-item-count">8 itens</span>  <%# Exibe texto auxiliar. %>
+            </div>  <%# Encerra elemento HTML. %>
+            <div class="cardapio-grid">  <%# Agrupa elementos visuais. %>
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="hamburgueres"<%# Define valor de data-category. %>
+                data-product-id="1"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <span class="product-badge badge-popular">Mais Vendido</span>  <%# Exibe texto auxiliar. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="Cheeseburger Clássico"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/burger-classic.jpg"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">Cheeseburger Clássico</h3>  <%# Exibe subtítulo informativo. %>
+                  <p class="product-desc">  <%# Exibe parágrafo informativo. %>
+                    Pão brioche dourado na manteiga, hambúrguer 180g bovino,<%# Exibe conteúdo na interface. %>
+                    queijo cheddar derretido, alface fresca, tomate e molho<%# Exibe conteúdo na interface. %>
+                    especial Express.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <div class="product-price">R$ 24,90</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar Cheeseburger Clássico ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="hamburgueres"<%# Define valor de data-category. %>
+                data-product-id="2"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="Bacon Burger"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/burger-bacon.jpg"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">Bacon Burger</h3>  <%# Exibe subtítulo informativo. %>
+                  <p class="product-desc">  <%# Exibe parágrafo informativo. %>
+                    Pão brioche, hambúrguer 180g, generosas fatias de bacon<%# Exibe conteúdo na interface. %>
+                    artesanal crocante, queijo cheddar fatiado, cebola roxa e<%# Exibe conteúdo na interface. %>
+                    barbecue especial.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <div class="product-price">R$ 27,90</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar Bacon Burger ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="hamburgueres"<%# Define valor de data-category. %>
+                data-product-id="3"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <span class="product-badge badge-new">Novo</span>  <%# Exibe texto auxiliar. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="Smash Burger Duplo"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/burger-smash.jpg"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">Smash Burger Duplo</h3>  <%# Exibe subtítulo informativo. %>
+                  <p class="product-desc">  <%# Exibe parágrafo informativo. %>
+                    Dois smash burgers de 90g ultra prensados com crostinha<%# Exibe conteúdo na interface. %>
+                    crocante, dobro de american cheese, cebola caramelizada e<%# Exibe conteúdo na interface. %>
+                    maionese defumada.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <div class="product-price">R$ 29,90</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar Smash Burger ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="hamburgueres"<%# Define valor de data-category. %>
+                data-product-id="4"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <span class="product-badge badge-available"<%# Exibe texto auxiliar. %>
+                    >Especial do Chef</span<%# Exibe conteúdo na interface. %>
+                  >  <%# Encerra marcação do elemento. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="Trufado Artesanal"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/burger-truffle.jpg"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">Trufado Artesanal</h3>  <%# Exibe subtítulo informativo. %>
+                  <p class="product-desc">  <%# Exibe parágrafo informativo. %>
+                    Pão australiano, hambúrguer de costela 200g, queijo gouda<%# Exibe conteúdo na interface. %>
+                    cremoso, mix de cogumelos salteados e maionese trufada<%# Exibe conteúdo na interface. %>
+                    exclusiva.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <div class="product-price">R$ 34,90</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar Trufado Artesanal ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="hamburgueres"<%# Define valor de data-category. %>
+                data-product-id="5"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <span class="product-badge badge-available"<%# Exibe texto auxiliar. %>
+                    >Especial do Chef</span<%# Exibe conteúdo na interface. %>
+                  >  <%# Encerra marcação do elemento. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="Pixel Smash"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/PixelSmash.jpg"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">Pixel Smash</h3>  <%# Exibe subtítulo informativo. %>
+                  <p class="product-desc">  <%# Exibe parágrafo informativo. %>
+                    Pão brioche tostado, dois hambúrgueres smash de carne<%# Exibe conteúdo na interface. %>
+                    bovina, queijo cheddar derretido, alface americana, tomate,<%# Exibe conteúdo na interface. %>
+                    picles e molho especial da casa.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <div class="product-price">R$ 29,90</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar Pixel Smash ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="hamburgueres"<%# Define valor de data-category. %>
+                data-product-id="6"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <span class="product-badge badge-available"<%# Exibe texto auxiliar. %>
+                    >Especial do Chef</span<%# Exibe conteúdo na interface. %>
+                  >  <%# Encerra marcação do elemento. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="Boss Bacon"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/BossBacon.jpg"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">Boss Bacon</h3>  <%# Exibe subtítulo informativo. %>
+                  <p class="product-desc">  <%# Exibe parágrafo informativo. %>
+                    Pão brioche, hambúrguer bovino artesanal de 180 g, cheddar<%# Exibe conteúdo na interface. %>
+                    cremoso, tiras de bacon crocante, anéis de cebola empanados<%# Exibe conteúdo na interface. %>
+                    e molho barbecue.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <div class="product-price">R$ 37,90</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar Boss Bacon ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="hamburgueres"<%# Define valor de data-category. %>
+                data-product-id="7"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <span class="product-badge badge-available"<%# Exibe texto auxiliar. %>
+                    >Especial do Chef</span<%# Exibe conteúdo na interface. %>
+                  >  <%# Encerra marcação do elemento. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="XP Chicken"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/XPChicken.jpg"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">XP Chicken</h3>  <%# Exibe subtítulo informativo. %>
+                  <p class="product-desc">  <%# Exibe parágrafo informativo. %>
+                    Pão brioche, filé de frango empanado e crocante, queijo<%# Exibe conteúdo na interface. %>
+                    cheddar, alface fresca, tomate e maionese verde temperada<%# Exibe conteúdo na interface. %>
+                    com ervas.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <div class="product-price">R$ 31,90</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar XP Chicken ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="hamburgueres"<%# Define valor de data-category. %>
+                data-product-id="8"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <span class="product-badge badge-available"<%# Exibe texto auxiliar. %>
+                    >Especial do Chef</span<%# Exibe conteúdo na interface. %>
+                  >  <%# Encerra marcação do elemento. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="Double Respawn"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/DoubleRespawn.jpg"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">Double Respawn</h3>  <%# Exibe subtítulo informativo. %>
+                  <p class="product-desc">  <%# Exibe parágrafo informativo. %>
+                    Pão brioche, dois hambúrgueres bovinos artesanais, duas<%# Exibe conteúdo na interface. %>
+                    camadas de cheddar, cebola caramelizada, picles e molho<%# Exibe conteúdo na interface. %>
+                    especial da casa.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <div class="product-price">R$ 36,90</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar Double Respawn ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+            </div>  <%# Encerra elemento HTML. %>
+          </section>  <%# Encerra elemento HTML. %>
+
+          <section<%# Inicia seção temática. %>
+            aria-labelledby="cat-combos"<%# Define valor de aria-labelledby. %>
+            class="menu-category-section"<%# Define valor de class. %>
+            id="combos"<%# Define valor de id. %>
+          >  <%# Encerra marcação do elemento. %>
+            <div class="category-section-header">  <%# Agrupa elementos visuais. %>
+              <i aria-hidden="true" class="fa-solid fa-box-archive"></i>  <%# Exibe ícone visual. %>
+              <h2 class="category-section-title" id="cat-combos">  <%# Exibe título secundário. %>
+                Combos Completos<%# Exibe conteúdo na interface. %>
+              </h2>  <%# Encerra elemento da interface. %>
+              <span class="category-item-count">4 itens</span>  <%# Exibe texto auxiliar. %>
+            </div>  <%# Encerra elemento HTML. %>
+            <div class="cardapio-grid">  <%# Agrupa elementos visuais. %>
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="combos"<%# Define valor de data-category. %>
+                data-product-id="9"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <span class="product-badge badge-popular">Mais Pedido</span>  <%# Exibe texto auxiliar. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="Combo Player 1"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/ComboPlayer1.jpg"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">Combo Player 1</h3>  <%# Exibe subtítulo informativo. %>
+                  <p class="product-desc">  <%# Exibe parágrafo informativo. %>
+                    Pixel Smash com duas carnes smash, cheddar, salada e molho<%# Exibe conteúdo na interface. %>
+                    especial + porção individual de batatas fritas crocantes +<%# Exibe conteúdo na interface. %>
+                    refrigerante de 350 ml.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <div class="product-price">R$ 39,90</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar Combo Player 1 ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="combos"<%# Define valor de data-category. %>
+                data-product-id="10"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <span class="product-badge badge-popular">Mais Pedido</span>  <%# Exibe texto auxiliar. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="Combo Duplo Clássico"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/burger-combo.jpg"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">Combo Duplo Clássico</h3>  <%# Exibe subtítulo informativo. %>
+                  <p class="product-desc">  <%# Exibe parágrafo informativo. %>
+                    Hambúrguer duplo artesanal com cheddar e bacon, acompanha<%# Exibe conteúdo na interface. %>
+                    porção média de batata frita crocante e refrigerante gelado<%# Exibe conteúdo na interface. %>
+                    de 350ml.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <div class="product-price">R$ 42,90</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar Combo Duplo ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="combos"<%# Define valor de data-category. %>
+                data-product-id="11"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <span class="product-badge badge-popular">Mais Pedido</span>  <%# Exibe texto auxiliar. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="Combo Co-op"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/ComboCoOp.jpg"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">Combo Co-op</h3>  <%# Exibe subtítulo informativo. %>
+                  <p class="product-desc">  <%# Exibe parágrafo informativo. %>
+                    1 Boss Bacon com hambúrguer artesanal, cheddar, bacon, onion<%# Exibe conteúdo na interface. %>
+                    rings e barbecue + porção de batatas rústicas temperadas +<%# Exibe conteúdo na interface. %>
+                    refrigerante de 350 ml.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <div class="product-price">R$ 44,90</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar Combo Duplo ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="combos"<%# Define valor de data-category. %>
+                data-product-id="12"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="Combo Bacon Lovers"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/ComboBaconLovers.jpg"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">Combo Bacon Lovers</h3>  <%# Exibe subtítulo informativo. %>
+                  <p class="product-desc">  <%# Exibe parágrafo informativo. %>
+                    Bacon Burger 180g caprichado, batata rústica com cheddar<%# Exibe conteúdo na interface. %>
+                    cremoso e bacon bits + milkshake de chocolate 400ml.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <div class="product-price">R$ 46,90</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar Combo Bacon Lovers ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+            </div>  <%# Encerra elemento HTML. %>
+          </section>  <%# Encerra elemento HTML. %>
+
+          <section<%# Inicia seção temática. %>
+            aria-labelledby="cat-acompanhamentos"<%# Define valor de aria-labelledby. %>
+            class="menu-category-section"<%# Define valor de class. %>
+            id="acompanhamentos"<%# Define valor de id. %>
+          >  <%# Encerra marcação do elemento. %>
+            <div class="category-section-header">  <%# Agrupa elementos visuais. %>
+              <i aria-hidden="true" class="fa-solid fa-bowl-food"></i>  <%# Exibe ícone visual. %>
+              <h2 class="category-section-title" id="cat-acompanhamentos">  <%# Exibe título secundário. %>
+                Acompanhamentos<%# Exibe conteúdo na interface. %>
+              </h2>  <%# Encerra elemento da interface. %>
+              <span class="category-item-count">8 itens</span>  <%# Exibe texto auxiliar. %>
+            </div>  <%# Encerra elemento HTML. %>
+            <div class="cardapio-grid">  <%# Agrupa elementos visuais. %>
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="acompanhamentos"<%# Define valor de data-category. %>
+                data-product-id="13"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="Batata Frita Crocante"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/BatataFritaCrocante.jpg"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">Batata Frita Crocante</h3>  <%# Exibe subtítulo informativo. %>
+                  <p class="product-desc">  <%# Exibe parágrafo informativo. %>
+                    Porção individual de batatas selecionadas, cortadas em<%# Exibe conteúdo na interface. %>
+                    palito, temperadas com sal marinho e páprica suave.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <div class="product-price">R$ 12,90</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar Batata Frita ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="acompanhamentos"<%# Define valor de data-category. %>
+                data-product-id="14"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="Onion Rings Especial"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/OnionRingsEspecial.jpg"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">Onion Rings Especial</h3>  <%# Exibe subtítulo informativo. %>
+                  <p class="product-desc">  <%# Exibe parágrafo informativo. %>
+                    Anéis de cebola fresca empanados em massa crocante especial<%# Exibe conteúdo na interface. %>
+                    da casa, acompanhados de molho barbecue defumado.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <div class="product-price">R$ 15,90</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar Onion Rings ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="acompanhamentos"<%# Define valor de data-category. %>
+                data-product-id="15"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="Nuggets Artesanais"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/NuggetsArtesanais.jpg"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">Nuggets Artesanais (8 un)</h3>  <%# Exibe subtítulo informativo. %>
+                  <p class="product-desc">  <%# Exibe parágrafo informativo. %>
+                    Pedaços selecionados de peito de frango marinados em ervas<%# Exibe conteúdo na interface. %>
+                    finas e empanados na farinha panko crocante.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <div class="product-price">R$ 16,90</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar Nuggets ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="acompanhamentos"<%# Define valor de data-category. %>
+                data-product-id="16"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="Batata Cheddar &amp; Bacon"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/BatataCheddarBacon.jpg"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">Batata Cheddar &amp; Bacon</h3>  <%# Exibe subtítulo informativo. %>
+                  <p class="product-desc">  <%# Exibe parágrafo informativo. %>
+                    Porção de batatas fritas crocantes, cobertas com cheddar<%# Exibe conteúdo na interface. %>
+                    cremoso e generosos pedaços de bacon dourado, finalizadas<%# Exibe conteúdo na interface. %>
+                    com cebolinha fresca.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <div class="product-price">R$ 19,90</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar Batata Cheddar &amp; Bacon ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="acompanhamentos"<%# Define valor de data-category. %>
+                data-product-id="17"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="XP Fries — Batata Rústica"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/XPFriesBatataRustica.jpg"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">XP Fries — Batata Rústica</h3>  <%# Exibe subtítulo informativo. %>
+                  <p class="product-desc">  <%# Exibe parágrafo informativo. %>
+                    Batatas rústicas com casca, cortadas em gomos, temperadas<%# Exibe conteúdo na interface. %>
+                    com páprica defumada, alho e ervas finas, acompanhadas de<%# Exibe conteúdo na interface. %>
+                    maionese especial da casa.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <div class="product-price">R$ 16,90</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar XP Fries — Batata Rústica ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="acompanhamentos"<%# Define valor de data-category. %>
+                data-product-id="18"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="Chicken Bites Crocantes"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/ChickenBitesCrocantes.jpg"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">Chicken Bites Crocantes (8 un)</h3>  <%# Exibe subtítulo informativo. %>
+                  <p class="product-desc">  <%# Exibe parágrafo informativo. %>
+                    Cubos suculentos de peito de frango marinados em temperos<%# Exibe conteúdo na interface. %>
+                    especiais, empanados em farinha panko e fritos até ficarem<%# Exibe conteúdo na interface. %>
+                    dourados. Acompanham molho de cheddar cremoso.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <div class="product-price">R$ 19,90</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar Chicken Bites Crocantes ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="acompanhamentos"<%# Define valor de data-category. %>
+                data-product-id="19"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="Cheese Balls — Esferas de Queijo (8 un)"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/CheeseBallsEsferasQueijo.jpg"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">  <%# Exibe subtítulo informativo. %>
+                    Cheese Balls — Esferas de Queijo (8 un)<%# Exibe conteúdo na interface. %>
+                  </h3>  <%# Encerra elemento da interface. %>
+                  <p class="product-desc">  <%# Exibe parágrafo informativo. %>
+                    Bolinhas de queijo muçarela com recheio cremoso, envolvidas<%# Exibe conteúdo na interface. %>
+                    em uma casquinha crocante e dourada, acompanhadas de molho<%# Exibe conteúdo na interface. %>
+                    barbecue artesanal.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <div class="product-price">R$ 15,90</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar Cheese Balls ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="acompanhamentos"<%# Define valor de data-category. %>
+                data-product-id="20"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="Boss Fries — Batata Suprema"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/BossFries.jpg"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">Boss Fries — Batata Suprema</h3>  <%# Exibe subtítulo informativo. %>
+                  <p class="product-desc">  <%# Exibe parágrafo informativo. %>
+                    Porção generosa de batatas fritas crocantes, cobertas com<%# Exibe conteúdo na interface. %>
+                    cheddar cremoso, carne bovina desfiada, bacon crocante,<%# Exibe conteúdo na interface. %>
+                    cebola caramelizada e molho especial Pixel Burguer.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <div class="product-price">R$ 24,90</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar Boss Fries ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+            </div>  <%# Encerra elemento HTML. %>
+          </section>  <%# Encerra elemento HTML. %>
+
+          <section<%# Inicia seção temática. %>
+            aria-labelledby="cat-bebidas"<%# Define valor de aria-labelledby. %>
+            class="menu-category-section"<%# Define valor de class. %>
+            id="bebidas"<%# Define valor de id. %>
+          >  <%# Encerra marcação do elemento. %>
+            <div class="category-section-header">  <%# Agrupa elementos visuais. %>
+              <i aria-hidden="true" class="fa-solid fa-wine-bottle"></i>  <%# Exibe ícone visual. %>
+              <h2 class="category-section-title" id="cat-bebidas">Bebidas</h2>  <%# Exibe título secundário. %>
+              <span class="category-item-count">6 itens</span>  <%# Exibe texto auxiliar. %>
+            </div>  <%# Encerra elemento HTML. %>
+            <div class="cardapio-grid">  <%# Agrupa elementos visuais. %>
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="bebidas"<%# Define valor de data-category. %>
+                data-product-id="21"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="Coca-Cola 350ml"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/drinks.jpg"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">Coca-Cola Lata 350ml</h3>  <%# Exibe subtítulo informativo. %>
+                  <p class="product-desc">  <%# Exibe parágrafo informativo. %>
+                    Refrigerante Coca-Cola original estupidamente gelado.<%# Exibe conteúdo na interface. %>
+                    Servido com copo e gelo na mesa.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <div class="product-price">R$ 7,00</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar Coca-Cola ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="bebidas"<%# Define valor de data-category. %>
+                data-product-id="22"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <span class="product-badge badge-popular">Favorito</span>  <%# Exibe texto auxiliar. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="Sprite"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/sprite.png"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">Sprite Lata 350ml</h3>  <%# Exibe subtítulo informativo. %>
+                  <p class="product-desc">Refrigerante Sprite 350ml.</p>  <%# Exibe parágrafo informativo. %>
+                  <div class="product-price">R$ 7,00</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar Milkshake ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="bebidas"<%# Define valor de data-category. %>
+                data-product-id="23"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="Guaraná Antarctica 350ml"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/guarana.png"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">Guaraná Antarctica 350ml</h3>  <%# Exibe subtítulo informativo. %>
+                  <p class="product-desc">  <%# Exibe parágrafo informativo. %>
+                    Refrigerante Guaraná Antarctica lata 350ml gelada.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <div class="product-price">R$ 7,00</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar Guaraná Antarctica ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="bebidas"<%# Define valor de data-category. %>
+                data-product-id="24"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="Água mineral 500 ml"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/agua.jpg"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">Água Mineral 500 ml</h3>  <%# Exibe subtítulo informativo. %>
+                  <p class="product-desc">  <%# Exibe parágrafo informativo. %>
+                    Água mineral natural, leve e refrescante, servida gelada.<%# Exibe conteúdo na interface. %>
+                    Disponível nas versões com e sem gás.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <div class="product-price">R$ 4,90</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar Água Mineral ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="bebidas"<%# Define valor de data-category. %>
+                data-product-id="25"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="Suco natural de laranja 400 ml"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/sucolaranja.jpg"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">Suco Natural de Laranja 400 ml</h3>  <%# Exibe subtítulo informativo. %>
+                  <p class="product-desc">  <%# Exibe parágrafo informativo. %>
+                    Suco preparado com laranjas frescas, espremidas na hora, sem<%# Exibe conteúdo na interface. %>
+                    adição de conservantes. Uma opção natural e refrescante para<%# Exibe conteúdo na interface. %>
+                    acompanhar qualquer lanche.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <div class="product-price">R$ 9,90</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar Suco Natural de Laranja ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="bebidas"<%# Define valor de data-category. %>
+                data-product-id="26"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="Coca-Cola Original 2 litros"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/cocacola2lt.jpg"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">Coca-Cola Original 2 Litros</h3>  <%# Exibe subtítulo informativo. %>
+                  <p class="product-desc">  <%# Exibe parágrafo informativo. %>
+                    Refrigerante Coca-Cola Original em garrafa PET de 2 litros,<%# Exibe conteúdo na interface. %>
+                    servido bem gelado. Perfeito para compartilhar com a família<%# Exibe conteúdo na interface. %>
+                    e os amigos enquanto aproveitam seus hambúrgueres favoritos<%# Exibe conteúdo na interface. %>
+                    da Pixel Burguer.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <div class="product-price">R$ 14,90</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar Coca-Cola Original 2 Litros ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+            </div>  <%# Encerra elemento HTML. %>
+          </section>  <%# Encerra elemento HTML. %>
+
+          <section<%# Inicia seção temática. %>
+            aria-labelledby="cat-sobremesas"<%# Define valor de aria-labelledby. %>
+            class="menu-category-section"<%# Define valor de class. %>
+            id="sobremesas"<%# Define valor de id. %>
+          >  <%# Encerra marcação do elemento. %>
+            <div class="category-section-header">  <%# Agrupa elementos visuais. %>
+              <i aria-hidden="true" class="fa-solid fa-ice-cream"></i>  <%# Exibe ícone visual. %>
+              <h2 class="category-section-title" id="cat-sobremesas">  <%# Exibe título secundário. %>
+                Sobremesas<%# Exibe conteúdo na interface. %>
+              </h2>  <%# Encerra elemento da interface. %>
+              <span class="category-item-count">4 itens</span>  <%# Exibe texto auxiliar. %>
+            </div>  <%# Encerra elemento HTML. %>
+            <div class="cardapio-grid">  <%# Agrupa elementos visuais. %>
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="sobremesas"<%# Define valor de data-category. %>
+                data-product-id="27"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="Brownie com Sorvete"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/dessert.jpg"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">Brownie com Sorvete</h3>  <%# Exibe subtítulo informativo. %>
+                  <p class="product-desc">  <%# Exibe parágrafo informativo. %>
+                    Brownie de chocolate meio amargo com nozes crocantes,<%# Exibe conteúdo na interface. %>
+                    servido quentinho com bola de sorvete de baunilha.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <div class="product-price">R$ 16,90</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar Brownie ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="sobremesas"<%# Define valor de data-category. %>
+                data-product-id="28"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="Milkshake 8-Bit"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/Milkshake8Bit.jpg"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">  <%# Exibe subtítulo informativo. %>
+                    Milkshake 8-Bit — Chocolate com Oreo<%# Exibe conteúdo na interface. %>
+                  </h3>  <%# Encerra elemento da interface. %>
+                  <p class="product-desc">  <%# Exibe parágrafo informativo. %>
+                    Milkshake cremoso de chocolate, preparado com sorvete, leite<%# Exibe conteúdo na interface. %>
+                    e pedaços crocantes de biscoito Oreo, finalizado com<%# Exibe conteúdo na interface. %>
+                    chantilly, calda de chocolate e farelos de biscoito.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <div class="product-price">R$ 14,90</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar Milkshake ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="sobremesas"<%# Define valor de data-category. %>
+                data-product-id="29"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="Cookie XP"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/CookieXP.jpg"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">Cookie XP — Cookie com Sorvete</h3>  <%# Exibe subtítulo informativo. %>
+                  <p class="product-desc">  <%# Exibe parágrafo informativo. %>
+                    Cookie artesanal de chocolate com gotas de chocolate ao<%# Exibe conteúdo na interface. %>
+                    leite, servido quentinho com uma bola de sorvete de<%# Exibe conteúdo na interface. %>
+                    baunilha, calda de chocolate e pedaços crocantes de cookie.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <div class="product-price">R$ 18,90</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar Cookie XP ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+
+              <article<%# Inicia cartão conteúdo. %>
+                class="product-card"<%# Define valor de class. %>
+                data-category="sobremesas"<%# Define valor de data-category. %>
+                data-product-id="30"<%# Define valor de data-product-id. %>
+              >  <%# Encerra marcação do elemento. %>
+                <div class="product-img-wrapper">  <%# Agrupa elementos visuais. %>
+                  <img<%# Exibe imagem ilustrativa. %>
+                    alt="Churros com Doce de Leite"<%# Define valor de alt. %>
+                    class="product-img"<%# Define valor de class. %>
+                    loading="lazy"<%# Define valor de loading. %>
+                    src="/images/ChurrosXP.jpg"<%# Define valor de src. %>
+                  />  <%# Encerra marcação do elemento. %>
+                </div>  <%# Encerra elemento HTML. %>
+                <div class="product-content">  <%# Agrupa elementos visuais. %>
+                  <h3 class="product-title">  <%# Exibe subtítulo informativo. %>
+                    Churros XP — Churros com Doce de Leite<%# Exibe conteúdo na interface. %>
+                  </h3>  <%# Encerra elemento da interface. %>
+                  <p class="product-desc">  <%# Exibe parágrafo informativo. %>
+                    Porção de minichurros dourados, crocantes por fora e macios<%# Exibe conteúdo na interface. %>
+                    por dentro, polvilhados com açúcar e canela, acompanhados de<%# Exibe conteúdo na interface. %>
+                    doce de leite cremoso para mergulhar.<%# Exibe conteúdo na interface. %>
+                  </p>  <%# Encerra elemento da interface. %>
+                  <div class="product-price">R$ 17,90</div>  <%# Agrupa elementos visuais. %>
+                  <div class="product-actions">  <%# Agrupa elementos visuais. %>
+                    <div<%# Agrupa elementos visuais. %>
+                      aria-label="Controle de quantidade"<%# Define valor de aria-label. %>
+                      class="qty-selector"<%# Define valor de class. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Diminuir"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        −<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                      <span class="qty-number">0</span>  <%# Exibe texto auxiliar. %>
+                      <button<%# Adiciona botão interativo. %>
+                        aria-label="Aumentar"<%# Define valor de aria-label. %>
+                        class="qty-btn"<%# Define valor de class. %>
+                        type="button"<%# Define valor de type. %>
+                      >  <%# Encerra marcação do elemento. %>
+                        +<%# Exibe conteúdo na interface. %>
+                      </button>  <%# Encerra elemento da interface. %>
+                    </div>  <%# Encerra elemento HTML. %>
+                    <button<%# Adiciona botão interativo. %>
+                      aria-label="Adicionar Churros XP ao pedido"<%# Define valor de aria-label. %>
+                      class="btn-add-product"<%# Define valor de class. %>
+                      type="button"<%# Define valor de type. %>
+                    >  <%# Encerra marcação do elemento. %>
+                      <i aria-hidden="true" class="fa-solid fa-plus"></i>  <%# Exibe ícone visual. %>
+                      <span>Adicionar</span>  <%# Exibe texto auxiliar. %>
+                    </button>  <%# Encerra elemento HTML. %>
+                  </div>  <%# Encerra elemento HTML. %>
+                </div>  <%# Encerra elemento HTML. %>
+              </article>  <%# Encerra elemento HTML. %>
+            </div>  <%# Encerra elemento HTML. %>
+          </section>  <%# Encerra elemento HTML. %>
+
+          <aside<%# Define barra lateral. %>
+            aria-label="Resumo do pedido na mesa"<%# Define valor de aria-label. %>
+            class="cardapio-cart-bar"<%# Define valor de class. %>
+          >  <%# Encerra marcação do elemento. %>
+            <div class="cart-bar-info">  <%# Agrupa elementos visuais. %>
+              <div aria-hidden="true" class="cart-bar-badge">  <%# Agrupa elementos visuais. %>
+                <i class="fa-solid fa-receipt"></i>  <%# Exibe ícone visual. %>
+              </div>  <%# Encerra elemento HTML. %>
+              <div class="cart-bar-text">  <%# Agrupa elementos visuais. %>
+                <h4>Pedido da Mesa (0 itens)</h4>  <%# Exibe subtítulo informativo. %>
+                <p>  <%# Exibe parágrafo informativo. %>
+                  Total atual: <strong>R$ 0,00</strong> • Marque seus itens para<%# Exibe conteúdo na interface. %>
+                  enviar à cozinha<%# Exibe conteúdo na interface. %>
+                </p>  <%# Encerra elemento da interface. %>
+              </div>  <%# Encerra elemento HTML. %>
+            </div>  <%# Encerra elemento HTML. %>
+            <a<%# Cria ligação navegável. %>
+              class="btn btn-primary"<%# Define valor de class. %>
+              href="/pedido"<%# Define valor de href. %>
+              title="Abrir comanda e fazer pedido na mesa"<%# Define valor de title. %>
+            >  <%# Encerra marcação do elemento. %>
+              Ver Pedido da Mesa<%# Exibe conteúdo na interface. %>
+              <i aria-hidden="true" class="fa-solid fa-arrow-right"></i>  <%# Exibe conteúdo de ícone. %>
+            </a>  <%# Encerra elemento HTML. %>
+          </aside>  <%# Finaliza elemento atual. %>
+        </main>  <%# Encerra elemento HTML. %>
+      </div>  <%# Encerra elemento HTML. %>
+    </div>  <%# Encerra elemento HTML. %>
+    <%- include("partials/footer", {"scripts": ["/js/comum.js", "/js/cardapio.js"]}) %>  <%# Inclui componente footer. %>

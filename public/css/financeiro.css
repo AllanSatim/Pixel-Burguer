@@ -1,409 +1,409 @@
-.fin-page {
+.fin-page { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: grid; /* Define exibição. */
-  gap: 20px; /* Define espaçamento. */
-  padding-bottom: 40px; /* Define padding-bottom. */
-}
-.fin-head {
+  display: grid; /* Define valor de exibição. */
+  gap: 20px; /* Define valor de espaçamento. */
+  padding-bottom: 40px; /* Define valor de padding-bottom. */
+} /* Encerra regra de estilo. */
+.fin-head { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: flex; /* Define exibição. */
+  display: flex; /* Define valor de exibição. */
   justify-content: space-between; /* Distribui elementos. */
   align-items: flex-start; /* Alinha elementos. */
-  gap: 16px; /* Define espaçamento. */
-  flex-wrap: wrap; /* Define flex-wrap. */
-}
-.fin-head h1 {
+  gap: 16px; /* Define valor de espaçamento. */
+  flex-wrap: wrap; /* Define valor de flex-wrap. */
+} /* Encerra regra de estilo. */
+.fin-head h1 { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
   font-size: clamp(27px, 4vw, 38px); /* Dimensiona texto. */
-  margin: 0; /* Define margem. */
-  color: var(--text-main); /* Define cor. */
-}
-.fin-head p,
-.fin-muted {
+  margin: 0; /* Define valor de margem. */
+  color: var(--text-main); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.fin-head p, /* Continua configuração de estilo. */
+.fin-muted { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  color: var(--text-muted); /* Define cor. */
+  color: var(--text-muted); /* Define valor de cor. */
   font-size: 15px; /* Dimensiona texto. */
-}
-.fin-eyebrow {
+} /* Encerra regra de estilo. */
+.fin-eyebrow { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  color: var(--neon-cyan); /* Define cor. */
+  color: var(--neon-cyan); /* Define valor de cor. */
   font-weight: 700; /* Define peso tipográfico. */
-  text-transform: uppercase; /* Define text-transform. */
-  letter-spacing: 0.12em; /* Define letter-spacing. */
+  text-transform: uppercase; /* Define valor de text-transform. */
+  letter-spacing: 0.12em; /* Define valor de letter-spacing. */
   font-size: 13px; /* Dimensiona texto. */
-}
-.fin-controls {
+} /* Encerra regra de estilo. */
+.fin-controls { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: flex; /* Define exibição. */
-  gap: 12px; /* Define espaçamento. */
+  display: flex; /* Define valor de exibição. */
+  gap: 12px; /* Define valor de espaçamento. */
   align-items: end; /* Alinha elementos. */
-  flex-wrap: wrap; /* Define flex-wrap. */
-}
-.fin-controls label,
-.fin-form label {
+  flex-wrap: wrap; /* Define valor de flex-wrap. */
+} /* Encerra regra de estilo. */
+.fin-controls label, /* Continua configuração de estilo. */
+.fin-form label { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: grid; /* Define exibição. */
-  gap: 5px; /* Define espaçamento. */
-  color: var(--text-muted); /* Define cor. */
+  display: grid; /* Define valor de exibição. */
+  gap: 5px; /* Define valor de espaçamento. */
+  color: var(--text-muted); /* Define valor de cor. */
   font-weight: 600; /* Define peso tipográfico. */
-}
-.fin-controls input,
-.fin-form input,
-.fin-form select {
+} /* Encerra regra de estilo. */
+.fin-controls input, /* Continua configuração de estilo. */
+.fin-form input, /* Continua configuração de estilo. */
+.fin-form select { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  background: var(--bg-input); /* Define fundo. */
-  border: 1px solid var(--border-light); /* Define border. */
-  color: var(--text-main); /* Define cor. */
-  color-scheme: dark; /* Define color-scheme. */
+  background: var(--bg-input); /* Define valor de fundo. */
+  border: 1px solid var(--border-light); /* Define valor de border. */
+  color: var(--text-main); /* Define valor de cor. */
+  color-scheme: dark; /* Define valor de color-scheme. */
   border-radius: 8px; /* Arredonda bordas. */
-  min-height: 42px; /* Define min-height. */
+  min-height: 42px; /* Define valor de min-height. */
   padding: 8px 12px; /* Define espaçamento interno. */
-  font: inherit; /* Define font. */
-  width: 100%; /* Define largura. */
-  min-width: 0; /* Define min-width. */
-}
-.fin-controls input {
+  font: inherit; /* Define valor de font. */
+  width: 100%; /* Define valor de largura. */
+  min-width: 0; /* Define valor de min-width. */
+} /* Encerra regra de estilo. */
+.fin-controls input { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  width: auto; /* Define largura. */
-}
-.fin-notice {
+  width: auto; /* Define valor de largura. */
+} /* Encerra regra de estilo. */
+.fin-notice { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  background: var(--neon-cyan-light); /* Define fundo. */
-  border: 1px solid var(--border-glow-cyan); /* Define border. */
-  color: var(--text-main); /* Define cor. */
+  background: var(--neon-cyan-light); /* Define valor de fundo. */
+  border: 1px solid var(--border-glow-cyan); /* Define valor de border. */
+  color: var(--text-main); /* Define valor de cor. */
   border-radius: 10px; /* Arredonda bordas. */
   padding: 12px 16px; /* Define espaçamento interno. */
   font-size: 14px; /* Dimensiona texto. */
-}
-.fin-error {
+} /* Encerra regra de estilo. */
+.fin-error { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  color: #ffc0ce; /* Define cor. */
-  background: #341422; /* Define fundo. */
-  border: 1px solid var(--danger); /* Define border. */
+  color: #ffc0ce; /* Define valor de cor. */
+  background: #341422; /* Define valor de fundo. */
+  border: 1px solid var(--danger); /* Define valor de border. */
   padding: 12px; /* Define espaçamento interno. */
   border-radius: 8px; /* Arredonda bordas. */
-}
-.fin-periods {
+} /* Encerra regra de estilo. */
+.fin-periods { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: grid; /* Define exibição. */
-  grid-template-columns: repeat(
-    4,
-    minmax(0, 1fr)
-  ); /* Define grid-template-columns. */
-  gap: 12px; /* Define espaçamento. */
-}
-.fin-period {
+  display: grid; /* Define valor de exibição. */
+  grid-template-columns: repeat( /* Define colunas da grade. */
+    4, /* Continua configuração de estilo. */
+    minmax(0, 1fr) /* Continua configuração de estilo. */
+  ); /* Define valor de grid-template-columns. */
+  gap: 12px; /* Define valor de espaçamento. */
+} /* Encerra regra de estilo. */
+.fin-period { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: grid; /* Define exibição. */
-  gap: 6px; /* Define espaçamento. */
-  text-align: left; /* Define text-align. */
+  display: grid; /* Define valor de exibição. */
+  gap: 6px; /* Define valor de espaçamento. */
+  text-align: left; /* Define valor de text-align. */
   padding: 16px; /* Define espaçamento interno. */
-  background: var(--bg-card); /* Define fundo. */
-  border: 1px solid var(--border-light); /* Define border. */
+  background: var(--bg-card); /* Define valor de fundo. */
+  border: 1px solid var(--border-light); /* Define valor de border. */
   border-radius: 12px; /* Arredonda bordas. */
-  color: var(--text-main); /* Define cor. */
-  font: inherit; /* Define font. */
-  cursor: pointer; /* Define cursor. */
-  min-width: 0; /* Define min-width. */
-}
-.fin-period[aria-pressed="true"] {
+  color: var(--text-main); /* Define valor de cor. */
+  font: inherit; /* Define valor de font. */
+  cursor: pointer; /* Define valor de cursor. */
+  min-width: 0; /* Define valor de min-width. */
+} /* Encerra regra de estilo. */
+.fin-period[aria-pressed="true"] { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  border-color: var(--neon-cyan); /* Define border-color. */
-  box-shadow: 0 0 0 1px var(--neon-cyan); /* Define sombra. */
-}
-.fin-period strong {
+  border-color: var(--neon-cyan); /* Define valor de border-color. */
+  box-shadow: 0 0 0 1px var(--neon-cyan); /* Define valor de sombra. */
+} /* Encerra regra de estilo. */
+.fin-period strong { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
   font-size: clamp(20px, 2.6vw, 29px); /* Dimensiona texto. */
-  overflow-wrap: anywhere; /* Define overflow-wrap. */
-  font-variant-numeric: tabular-nums; /* Define font-variant-numeric. */
-}
-.fin-period span {
+  overflow-wrap: anywhere; /* Define valor de overflow-wrap. */
+  font-variant-numeric: tabular-nums; /* Define valor de font-variant-numeric. */
+} /* Encerra regra de estilo. */
+.fin-period span { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  color: var(--text-muted); /* Define cor. */
+  color: var(--text-muted); /* Define valor de cor. */
   font-size: 14px; /* Dimensiona texto. */
-}
-.fin-period .fin-title {
+} /* Encerra regra de estilo. */
+.fin-period .fin-title { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
   font-size: 16px; /* Dimensiona texto. */
   font-weight: 700; /* Define peso tipográfico. */
-  color: var(--neon-cyan); /* Define cor. */
-}
-.fin-detail-heading {
+  color: var(--neon-cyan); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.fin-detail-heading { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: flex; /* Define exibição. */
+  display: flex; /* Define valor de exibição. */
   justify-content: space-between; /* Distribui elementos. */
-  gap: 12px; /* Define espaçamento. */
+  gap: 12px; /* Define valor de espaçamento. */
   align-items: center; /* Alinha elementos. */
-  flex-wrap: wrap; /* Define flex-wrap. */
-}
-.fin-detail-heading h2,
-.fin-panel h2 {
+  flex-wrap: wrap; /* Define valor de flex-wrap. */
+} /* Encerra regra de estilo. */
+.fin-detail-heading h2, /* Continua configuração de estilo. */
+.fin-panel h2 { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
   font-size: 21px; /* Dimensiona texto. */
-  margin: 0 0 6px; /* Define margem. */
-}
-.fin-kpis {
+  margin: 0 0 6px; /* Define valor de margem. */
+} /* Encerra regra de estilo. */
+.fin-kpis { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: grid; /* Define exibição. */
-  grid-template-columns: repeat(
-    4,
-    minmax(0, 1fr)
-  ); /* Define grid-template-columns. */
-  gap: 12px; /* Define espaçamento. */
-}
-.fin-kpi,
-.fin-panel {
+  display: grid; /* Define valor de exibição. */
+  grid-template-columns: repeat( /* Define colunas da grade. */
+    4, /* Continua configuração de estilo. */
+    minmax(0, 1fr) /* Continua configuração de estilo. */
+  ); /* Define valor de grid-template-columns. */
+  gap: 12px; /* Define valor de espaçamento. */
+} /* Encerra regra de estilo. */
+.fin-kpi, /* Continua configuração de estilo. */
+.fin-panel { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  background: var(--bg-card); /* Define fundo. */
-  border: 1px solid var(--border-light); /* Define border. */
+  background: var(--bg-card); /* Define valor de fundo. */
+  border: 1px solid var(--border-light); /* Define valor de border. */
   border-radius: 12px; /* Arredonda bordas. */
   padding: 17px; /* Define espaçamento interno. */
-  min-width: 0; /* Define min-width. */
-}
-.fin-kpi {
+  min-width: 0; /* Define valor de min-width. */
+} /* Encerra regra de estilo. */
+.fin-kpi { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: grid; /* Define exibição. */
-  gap: 5px; /* Define espaçamento. */
-}
-.fin-kpi span {
+  display: grid; /* Define valor de exibição. */
+  gap: 5px; /* Define valor de espaçamento. */
+} /* Encerra regra de estilo. */
+.fin-kpi span { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  color: var(--text-muted); /* Define cor. */
+  color: var(--text-muted); /* Define valor de cor. */
   font-size: 14px; /* Dimensiona texto. */
-}
-.fin-kpi strong {
+} /* Encerra regra de estilo. */
+.fin-kpi strong { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
   font-size: clamp(20px, 2.3vw, 29px); /* Dimensiona texto. */
-  overflow-wrap: anywhere; /* Define overflow-wrap. */
-}
-.fin-positive {
+  overflow-wrap: anywhere; /* Define valor de overflow-wrap. */
+} /* Encerra regra de estilo. */
+.fin-positive { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  color: var(--neon-green) !important; /* Define cor. */
-}
-.fin-negative {
+  color: var(--neon-green) !important; /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.fin-negative { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  color: #ff8ba5 !important; /* Define cor. */
-}
-.fin-split {
+  color: #ff8ba5 !important; /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.fin-split { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: grid; /* Define exibição. */
-  grid-template-columns: 1.3fr 1fr; /* Define grid-template-columns. */
-  gap: 16px; /* Define espaçamento. */
-}
-.fin-chart {
+  display: grid; /* Define valor de exibição. */
+  grid-template-columns: 1.3fr 1fr; /* Define valor de grid-template-columns. */
+  gap: 16px; /* Define valor de espaçamento. */
+} /* Encerra regra de estilo. */
+.fin-chart { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: grid; /* Define exibição. */
-  gap: 10px; /* Define espaçamento. */
-  max-height: 340px; /* Define max-height. */
+  display: grid; /* Define valor de exibição. */
+  gap: 10px; /* Define valor de espaçamento. */
+  max-height: 340px; /* Define valor de max-height. */
   overflow: auto; /* Controla transbordamento. */
-  padding-right: 4px; /* Define padding-right. */
-}
-.fin-chart-row {
+  padding-right: 4px; /* Define valor de padding-right. */
+} /* Encerra regra de estilo. */
+.fin-chart-row { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: grid; /* Define exibição. */
-  grid-template-columns: 65px 1fr; /* Define grid-template-columns. */
+  display: grid; /* Define valor de exibição. */
+  grid-template-columns: 65px 1fr; /* Define valor de grid-template-columns. */
   align-items: center; /* Alinha elementos. */
-  gap: 10px; /* Define espaçamento. */
-}
-.fin-chart-row > span {
+  gap: 10px; /* Define valor de espaçamento. */
+} /* Encerra regra de estilo. */
+.fin-chart-row > span { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
   font-size: 13px; /* Dimensiona texto. */
-  color: var(--text-muted); /* Define cor. */
-}
-.fin-bars {
+  color: var(--text-muted); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.fin-bars { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: grid; /* Define exibição. */
-  gap: 3px; /* Define espaçamento. */
-}
-.fin-bar-line {
+  display: grid; /* Define valor de exibição. */
+  gap: 3px; /* Define valor de espaçamento. */
+} /* Encerra regra de estilo. */
+.fin-bar-line { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: grid; /* Define exibição. */
-  grid-template-columns: minmax(0, 1fr) auto; /* Define grid-template-columns. */
+  display: grid; /* Define valor de exibição. */
+  grid-template-columns: minmax(0, 1fr) auto; /* Define valor de grid-template-columns. */
   align-items: center; /* Alinha elementos. */
-  gap: 6px; /* Define espaçamento. */
-  min-height: 18px; /* Define min-height. */
-}
-.fin-track {
+  gap: 6px; /* Define valor de espaçamento. */
+  min-height: 18px; /* Define valor de min-height. */
+} /* Encerra regra de estilo. */
+.fin-track { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  height: 9px; /* Define altura. */
-  background: var(--bg-input); /* Define fundo. */
+  height: 9px; /* Define valor de altura. */
+  background: var(--bg-input); /* Define valor de fundo. */
   border-radius: 4px; /* Arredonda bordas. */
   overflow: hidden; /* Controla transbordamento. */
-}
-.fin-fill {
+} /* Encerra regra de estilo. */
+.fin-fill { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  height: 100%; /* Define altura. */
+  height: 100%; /* Define valor de altura. */
   border-radius: 4px; /* Arredonda bordas. */
-  background: var(--neon-green); /* Define fundo. */
-}
-.fin-fill.expense {
+  background: var(--neon-green); /* Define valor de fundo. */
+} /* Encerra regra de estilo. */
+.fin-fill.expense { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  background: var(--neon-amber); /* Define fundo. */
-}
-.fin-bar-line small {
+  background: var(--neon-amber); /* Define valor de fundo. */
+} /* Encerra regra de estilo. */
+.fin-bar-line small { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
   font-size: 12px; /* Dimensiona texto. */
-  white-space: nowrap; /* Define white-space. */
-}
-.fin-legend {
+  white-space: nowrap; /* Define valor de white-space. */
+} /* Encerra regra de estilo. */
+.fin-legend { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: flex; /* Define exibição. */
-  gap: 16px; /* Define espaçamento. */
-  margin: 8px 0 14px; /* Define margem. */
+  display: flex; /* Define valor de exibição. */
+  gap: 16px; /* Define valor de espaçamento. */
+  margin: 8px 0 14px; /* Define valor de margem. */
   font-size: 13px; /* Dimensiona texto. */
-  color: var(--text-muted); /* Define cor. */
-}
-.fin-legend i {
+  color: var(--text-muted); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.fin-legend i { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: inline-block; /* Define exibição. */
-  width: 10px; /* Define largura. */
-  height: 10px; /* Define altura. */
+  display: inline-block; /* Define valor de exibição. */
+  width: 10px; /* Define valor de largura. */
+  height: 10px; /* Define valor de altura. */
   border-radius: 3px; /* Arredonda bordas. */
-  margin-right: 6px; /* Define margin-right. */
-  background: var(--neon-green); /* Define fundo. */
-}
-.fin-legend i.expense {
+  margin-right: 6px; /* Define valor de margin-right. */
+  background: var(--neon-green); /* Define valor de fundo. */
+} /* Encerra regra de estilo. */
+.fin-legend i.expense { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  background: var(--neon-amber); /* Define fundo. */
-}
-.fin-methods {
+  background: var(--neon-amber); /* Define valor de fundo. */
+} /* Encerra regra de estilo. */
+.fin-methods { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: grid; /* Define exibição. */
-  gap: 13px; /* Define espaçamento. */
-  margin-top: 16px; /* Define margin-top. */
-}
-.fin-method {
+  display: grid; /* Define valor de exibição. */
+  gap: 13px; /* Define valor de espaçamento. */
+  margin-top: 16px; /* Define valor de margin-top. */
+} /* Encerra regra de estilo. */
+.fin-method { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: flex; /* Define exibição. */
+  display: flex; /* Define valor de exibição. */
   justify-content: space-between; /* Distribui elementos. */
-  gap: 8px; /* Define espaçamento. */
-  border-bottom: 1px solid var(--border); /* Define border-bottom. */
-  padding-bottom: 8px; /* Define padding-bottom. */
-}
-.fin-table-wrap {
+  gap: 8px; /* Define valor de espaçamento. */
+  border-bottom: 1px solid var(--border); /* Define valor de border-bottom. */
+  padding-bottom: 8px; /* Define valor de padding-bottom. */
+} /* Encerra regra de estilo. */
+.fin-table-wrap { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
   overflow: auto; /* Controla transbordamento. */
-  max-height: 380px; /* Define max-height. */
-}
-.fin-table {
+  max-height: 380px; /* Define valor de max-height. */
+} /* Encerra regra de estilo. */
+.fin-table { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  border-collapse: collapse; /* Define border-collapse. */
-  width: 100%; /* Define largura. */
+  border-collapse: collapse; /* Define valor de border-collapse. */
+  width: 100%; /* Define valor de largura. */
   font-size: 14px; /* Dimensiona texto. */
-  text-align: left; /* Define text-align. */
-  white-space: nowrap; /* Define white-space. */
-}
-.fin-table th,
-.fin-table td {
+  text-align: left; /* Define valor de text-align. */
+  white-space: nowrap; /* Define valor de white-space. */
+} /* Encerra regra de estilo. */
+.fin-table th, /* Continua configuração de estilo. */
+.fin-table td { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
   padding: 10px 8px; /* Define espaçamento interno. */
-  border-bottom: 1px solid var(--border); /* Define border-bottom. */
-  text-align: left; /* Define text-align. */
-}
-.fin-table th {
+  border-bottom: 1px solid var(--border); /* Define valor de border-bottom. */
+  text-align: left; /* Define valor de text-align. */
+} /* Encerra regra de estilo. */
+.fin-table th { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  color: var(--text-muted); /* Define cor. */
+  color: var(--text-muted); /* Define valor de cor. */
   font-weight: 600; /* Define peso tipográfico. */
-  position: sticky; /* Define posição. */
-  top: 0; /* Define top. */
-  background: var(--bg-card); /* Define fundo. */
-}
-.fin-table td:first-child {
+  position: sticky; /* Define valor de posição. */
+  top: 0; /* Define valor de top. */
+  background: var(--bg-card); /* Define valor de fundo. */
+} /* Encerra regra de estilo. */
+.fin-table td:first-child { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  white-space: normal; /* Define white-space. */
-  min-width: 100px; /* Define min-width. */
-}
-.fin-form {
+  white-space: normal; /* Define valor de white-space. */
+  min-width: 100px; /* Define valor de min-width. */
+} /* Encerra regra de estilo. */
+.fin-form { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: grid; /* Define exibição. */
-  grid-template-columns: 2fr 1.2fr 1fr 1fr auto; /* Define grid-template-columns. */
+  display: grid; /* Define valor de exibição. */
+  grid-template-columns: 2fr 1.2fr 1fr 1fr auto; /* Define valor de grid-template-columns. */
   align-items: end; /* Alinha elementos. */
-  gap: 10px; /* Define espaçamento. */
-  margin: 16px 0; /* Define margem. */
-}
-.fin-page button:disabled {
+  gap: 10px; /* Define valor de espaçamento. */
+  margin: 16px 0; /* Define valor de margem. */
+} /* Encerra regra de estilo. */
+.fin-page button:disabled { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  opacity: 0.55; /* Define opacidade. */
-  cursor: wait; /* Define cursor. */
-}
-.fin-small-btn {
+  opacity: 0.55; /* Define valor de opacidade. */
+  cursor: wait; /* Define valor de cursor. */
+} /* Encerra regra de estilo. */
+.fin-small-btn { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  border: 1px solid var(--border-light); /* Define border. */
+  border: 1px solid var(--border-light); /* Define valor de border. */
   border-radius: 6px; /* Arredonda bordas. */
-  color: #ff8ba5; /* Define cor. */
-  background: transparent; /* Define fundo. */
+  color: #ff8ba5; /* Define valor de cor. */
+  background: transparent; /* Define valor de fundo. */
   padding: 5px 10px; /* Define espaçamento interno. */
-  font: inherit; /* Define font. */
-  cursor: pointer; /* Define cursor. */
-}
-.fin-msg {
+  font: inherit; /* Define valor de font. */
+  cursor: pointer; /* Define valor de cursor. */
+} /* Encerra regra de estilo. */
+.fin-msg { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
   font-size: 14px; /* Dimensiona texto. */
-  color: var(--neon-green); /* Define cor. */
-  min-height: 20px; /* Define min-height. */
-}
-.fin-summary {
+  color: var(--neon-green); /* Define valor de cor. */
+  min-height: 20px; /* Define valor de min-height. */
+} /* Encerra regra de estilo. */
+.fin-summary { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: grid; /* Define exibição. */
-  gap: 16px; /* Define espaçamento. */
-}
-.fin-page [hidden] {
+  display: grid; /* Define valor de exibição. */
+  gap: 16px; /* Define valor de espaçamento. */
+} /* Encerra regra de estilo. */
+.fin-page [hidden] { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  display: none !important; /* Define exibição. */
-}
-.fin-empty {
+  display: none !important; /* Define valor de exibição. */
+} /* Encerra regra de estilo. */
+.fin-empty { /* Define estilos dos seletores. */
   /* Estiliza seletor. */
-  text-align: center; /* Define text-align. */
-  color: var(--text-muted); /* Define cor. */
+  text-align: center; /* Define valor de text-align. */
+  color: var(--text-muted); /* Define valor de cor. */
   padding: 20px !important; /* Define espaçamento interno. */
-}
-@media (max-width: 1150px) {
+} /* Encerra regra de estilo. */
+@media (max-width: 1150px) { /* Aplica estilos por resolução. */
   /* Adapta resolução. */
-  .fin-kpis,
-  .fin-periods {
+  .fin-kpis, /* Continua configuração de estilo. */
+  .fin-periods { /* Define estilos dos seletores. */
     /* Estiliza seletor. */
-    grid-template-columns: repeat(
-      2,
-      minmax(0, 1fr)
-    ); /* Define grid-template-columns. */
-  }
-  .fin-form {
+    grid-template-columns: repeat( /* Define colunas da grade. */
+      2, /* Continua configuração de estilo. */
+      minmax(0, 1fr) /* Continua configuração de estilo. */
+    ); /* Define valor de grid-template-columns. */
+  } /* Encerra regra de estilo. */
+  .fin-form { /* Define estilos dos seletores. */
     /* Estiliza seletor. */
-    grid-template-columns: repeat(
-      2,
-      minmax(0, 1fr)
-    ); /* Define grid-template-columns. */
-  }
-  .fin-form button {
+    grid-template-columns: repeat( /* Define colunas da grade. */
+      2, /* Continua configuração de estilo. */
+      minmax(0, 1fr) /* Continua configuração de estilo. */
+    ); /* Define valor de grid-template-columns. */
+  } /* Encerra regra de estilo. */
+  .fin-form button { /* Define estilos dos seletores. */
     /* Estiliza seletor. */
-    justify-self: start; /* Define justify-self. */
-  }
-}
-@media (max-width: 800px) {
+    justify-self: start; /* Define valor de justify-self. */
+  } /* Encerra regra de estilo. */
+} /* Encerra regra de estilo. */
+@media (max-width: 800px) { /* Aplica estilos por resolução. */
   /* Adapta resolução. */
-  .fin-split {
+  .fin-split { /* Define estilos dos seletores. */
     /* Estiliza seletor. */
-    grid-template-columns: 1fr; /* Define grid-template-columns. */
-  }
-}
-@media (max-width: 470px) {
+    grid-template-columns: 1fr; /* Define valor de grid-template-columns. */
+  } /* Encerra regra de estilo. */
+} /* Encerra regra de estilo. */
+@media (max-width: 470px) { /* Aplica estilos por resolução. */
   /* Adapta resolução. */
-  .fin-period,
-  .fin-kpi,
-  .fin-panel {
+  .fin-period, /* Continua configuração de estilo. */
+  .fin-kpi, /* Continua configuração de estilo. */
+  .fin-panel { /* Define estilos dos seletores. */
     /* Estiliza seletor. */
     padding: 12px; /* Define espaçamento interno. */
-  }
-  .fin-form {
+  } /* Encerra regra de estilo. */
+  .fin-form { /* Define estilos dos seletores. */
     /* Estiliza seletor. */
-    grid-template-columns: 1fr; /* Define grid-template-columns. */
-  }
-  .fin-kpi strong,
-  .fin-period strong {
+    grid-template-columns: 1fr; /* Define valor de grid-template-columns. */
+  } /* Encerra regra de estilo. */
+  .fin-kpi strong, /* Continua configuração de estilo. */
+  .fin-period strong { /* Define estilos dos seletores. */
     /* Estiliza seletor. */
     font-size: 20px; /* Dimensiona texto. */
-  }
-  .fin-controls {
+  } /* Encerra regra de estilo. */
+  .fin-controls { /* Define estilos dos seletores. */
     /* Estiliza seletor. */
-    width: 100%; /* Define largura. */
-  }
-}
+    width: 100%; /* Define valor de largura. */
+  } /* Encerra regra de estilo. */
+} /* Encerra regra de estilo. */

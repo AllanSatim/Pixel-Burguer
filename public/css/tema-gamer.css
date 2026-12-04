@@ -1,4 +1,4 @@
-:root {
+:root { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
   --bg-main: #10121b; /* Define cor reutilizável. */
   --bg-sidebar: #0b0d15; /* Define cor reutilizável. */
@@ -40,9 +40,9 @@
   --danger-bg: rgba(215, 130, 124, 0.12); /* Define cor reutilizável. */
   --info: #80b6b6; /* Define cor reutilizável. */
   --info-bg: rgba(128, 182, 182, 0.12); /* Define cor reutilizável. */
-  --font-sans:
+  --font-sans: /* Define variável visual --font-sans. */
     "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif; /* Define estilo reutilizável. */
-  --font-display:
+  --font-display: /* Define variável visual --font-display. */
     "Rajdhani", "Trebuchet MS", "Arial Narrow", sans-serif; /* Define estilo reutilizável. */
   --radius-sm: 9px; /* Define estilo reutilizável. */
   --radius-md: 13px; /* Define estilo reutilizável. */
@@ -51,92 +51,92 @@
   --shadow-card: 0 14px 45px rgba(0, 0, 0, 0.23); /* Define estilo reutilizável. */
   --shadow-glow: 0 0 24px rgba(128, 182, 182, 0.1); /* Define cor reutilizável. */
   --shadow-input: 0 0 0 3px rgba(128, 182, 182, 0.23); /* Define estilo reutilizável. */
-}
+} /* Encerra regra de estilo. */
 
-body,
+body, /* Continua configuração de estilo. */
 .app-layout,  /* Continua seletor composto. */
-.main-content {
+.main-content { /* Define estilos dos seletores. */
   /* Continua seletor composto. */
   background-color: var(--bg-main); /* Define fundo visual. */
-}
-body {
+} /* Encerra regra de estilo. */
+body { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  background-image:
-    radial-gradient(
+  background-image: /* Configura propriedade CSS background-image. */
+    radial-gradient( /* Continua configuração de estilo. */
       /* Continua seletor composto. */ ellipse at 90% 0%,
-      rgba(128, 182, 182, 0.073),
-      transparent 40%
-    ),
-    radial-gradient(
+      rgba(128, 182, 182, 0.073), /* Continua configuração de estilo. */
+      transparent 40% /* Continua configuração de estilo. */
+    ), /* Continua configuração de estilo. */
+    radial-gradient( /* Continua configuração de estilo. */
       /* Continua seletor composto. */ ellipse at 10% 95%,
-      rgba(230, 174, 112, 0.048),
-      transparent 46%
-    ),
-    linear-gradient(rgba(229, 235, 248, 0.012) 1px, transparent 1px),
+      rgba(230, 174, 112, 0.048), /* Continua configuração de estilo. */
+      transparent 46% /* Continua configuração de estilo. */
+    ), /* Continua configuração de estilo. */
+    linear-gradient(rgba(229, 235, 248, 0.012) 1px, transparent 1px), /* Continua configuração de estilo. */
     /* Continua seletor composto. */
     linear-gradient(90deg, rgba(229, 235, 248, 0.012) 1px, transparent 1px); /* Define fundo visual. */
-  background-size:
-    auto,
-    auto,
-    52px 52px,
+  background-size: /* Configura propriedade CSS background-size. */
+    auto, /* Continua configuração de estilo. */
+    auto, /* Continua configuração de estilo. */
+    52px 52px, /* Continua configuração de estilo. */
     52px 52px; /* Configura propriedade visual. */
-}
-:where(button, a, input, select, textarea):focus-visible {
+} /* Encerra regra de estilo. */
+:where(button, a, input, select, textarea):focus-visible { /* Define estilos dos seletores. */
   /* Estiliza foco teclado. */
   outline: 2px solid var(--neon-cyan); /* Configura propriedade visual. */
   outline-offset: 3px; /* Configura propriedade visual. */
-}
-::selection {
+} /* Encerra regra de estilo. */
+::selection { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  background: rgba(128, 182, 182, 0.33); /* Define fundo. */
-  color: #fff; /* Define cor. */
-}
-::-webkit-scrollbar-track {
+  background: rgba(128, 182, 182, 0.33); /* Define valor de fundo. */
+  color: #fff; /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+::-webkit-scrollbar-track { /* Define estilos dos seletores. */
   /* Estiliza navegação lateral. */
-  background: var(--bg-sidebar); /* Define fundo. */
-}
-::-webkit-scrollbar-thumb {
+  background: var(--bg-sidebar); /* Define valor de fundo. */
+} /* Encerra regra de estilo. */
+::-webkit-scrollbar-thumb { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  background: #384151; /* Define fundo. */
-}
-::-webkit-scrollbar-thumb:hover {
+  background: #384151; /* Define valor de fundo. */
+} /* Encerra regra de estilo. */
+::-webkit-scrollbar-thumb:hover { /* Define estilos dos seletores. */
   /* Estiliza interação ponteiro. */
-  background: var(--neon-cyan); /* Define fundo. */
-  box-shadow: none; /* Define sombra. */
-}
+  background: var(--neon-cyan); /* Define valor de fundo. */
+  box-shadow: none; /* Define valor de sombra. */
+} /* Encerra regra de estilo. */
 
-.sidebar {
+.sidebar { /* Define estilos dos seletores. */
   /* Estiliza navegação lateral. */
-  background: linear-gradient(
-    170deg,
-    #10131e 0%,
-    #0a0c14 82%
+  background: linear-gradient( /* Define fundo do componente. */
+    170deg, /* Continua configuração de estilo. */
+    #10131e 0%, /* Continua configuração de estilo. */
+    #0a0c14 82% /* Continua configuração de estilo. */
   ); /* Define fundo visual. */
-  border-right-color: rgba(
-    230,
-    174,
-    112,
-    0.13
+  border-right-color: rgba( /* Configura propriedade CSS border-right-color. */
+    230, /* Continua configuração de estilo. */
+    174, /* Continua configuração de estilo. */
+    112, /* Continua configuração de estilo. */
+    0.13 /* Continua configuração de estilo. */
   ); /* Configura propriedade visual. */
   padding: 30px 17px 24px; /* Define espaçamento interno. */
-}
-.sidebar-brand {
+} /* Encerra regra de estilo. */
+.sidebar-brand { /* Define estilos dos seletores. */
   /* Estiliza navegação lateral. */
   justify-content: center; /* Distribui elementos. */
-  width: 100%; /* Define largura. */
+  width: 100%; /* Define valor de largura. */
   padding: 0 0 24px; /* Define espaçamento interno. */
-}
-.sidebar-brand .logo-img {
+} /* Encerra regra de estilo. */
+.sidebar-brand .logo-img { /* Define estilos dos seletores. */
   /* Estiliza navegação lateral. */
-  width: 132px; /* Define largura. */
-  max-height: 132px; /* Define max-height. */
-  object-fit: contain; /* Define object-fit. */
-}
-.sidebar-nav {
+  width: 132px; /* Define valor de largura. */
+  max-height: 132px; /* Define valor de max-height. */
+  object-fit: contain; /* Define valor de object-fit. */
+} /* Encerra regra de estilo. */
+.sidebar-nav { /* Define estilos dos seletores. */
   /* Estiliza navegação lateral. */
-  gap: 7px; /* Define espaçamento. */
-}
-.nav-link {
+  gap: 7px; /* Define valor de espaçamento. */
+} /* Encerra regra de estilo. */
+.nav-link { /* Define estilos dos seletores. */
   /* Estiliza navegação lateral. */
   color: #aeb4c1; /* Define cor visual. */
   border: 1px solid transparent; /* Define borda elemento. */
@@ -144,132 +144,132 @@ body {
   border-radius: 12px; /* Arredonda cantos visuais. */
   font-weight: 650; /* Configura tipografia visual. */
   letter-spacing: 0.05px; /* Ajusta apresentação textual. */
-}
-.nav-link:hover {
+} /* Encerra regra de estilo. */
+.nav-link:hover { /* Define estilos dos seletores. */
   /* Estiliza interação ponteiro. */
-  color: var(--text-main); /* Define cor. */
-  background: rgba(128, 182, 182, 0.07); /* Define fundo. */
-  border-color: rgba(128, 182, 182, 0.1); /* Define border-color. */
-}
-.nav-link:hover i {
+  color: var(--text-main); /* Define valor de cor. */
+  background: rgba(128, 182, 182, 0.07); /* Define valor de fundo. */
+  border-color: rgba(128, 182, 182, 0.1); /* Define valor de border-color. */
+} /* Encerra regra de estilo. */
+.nav-link:hover i { /* Define estilos dos seletores. */
   /* Estiliza interação ponteiro. */
-  color: var(--neon-cyan); /* Define cor. */
-}
-.nav-link.active {
+  color: var(--neon-cyan); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.nav-link.active { /* Define estilos dos seletores. */
   /* Estiliza estado ativo. */
   border-color: rgba(230, 174, 112, 0.18); /* Configura propriedade visual. */
   border-left-color: var(--primary); /* Configura propriedade visual. */
   color: var(--text-main); /* Define cor visual. */
-  background: linear-gradient(
-    90deg,
-    rgba(230, 174, 112, 0.14),
-    rgba(230, 174, 112, 0.025)
+  background: linear-gradient( /* Define fundo do componente. */
+    90deg, /* Continua configuração de estilo. */
+    rgba(230, 174, 112, 0.14), /* Continua configuração de estilo. */
+    rgba(230, 174, 112, 0.025) /* Continua configuração de estilo. */
   ); /* Define fundo visual. */
-}
-.nav-link.active i {
+} /* Encerra regra de estilo. */
+.nav-link.active i { /* Define estilos dos seletores. */
   /* Estiliza estado ativo. */
-  color: var(--primary); /* Define cor. */
-}
-.nav-link-admin,
-.nav-link-admin:hover {
+  color: var(--primary); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.nav-link-admin, /* Continua configuração de estilo. */
+.nav-link-admin:hover { /* Define estilos dos seletores. */
   /* Continua seletor composto. */
-  border: 1px dashed rgba(152, 144, 183, 0.28); /* Define border. */
-  background: rgba(152, 144, 183, 0.065); /* Define fundo. */
-  color: #c4bfda; /* Define cor. */
-}
-.nav-link-admin i,
-.nav-link-admin .nav-badge-pill {
+  border: 1px dashed rgba(152, 144, 183, 0.28); /* Define valor de border. */
+  background: rgba(152, 144, 183, 0.065); /* Define valor de fundo. */
+  color: #c4bfda; /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.nav-link-admin i, /* Continua configuração de estilo. */
+.nav-link-admin .nav-badge-pill { /* Define estilos dos seletores. */
   /* Continua seletor composto. */
-  color: #b3a9d0; /* Define cor. */
-}
-.nav-badge-pill {
+  color: #b3a9d0; /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.nav-badge-pill { /* Define estilos dos seletores. */
   /* Estiliza navegação lateral. */
-  background: rgba(152, 144, 183, 0.15); /* Define fundo. */
-}
-.sidebar-footer {
+  background: rgba(152, 144, 183, 0.15); /* Define valor de fundo. */
+} /* Encerra regra de estilo. */
+.sidebar-footer { /* Define estilos dos seletores. */
   /* Estiliza navegação lateral. */
-  gap: 12px; /* Define espaçamento. */
-}
-.sidebar-footer .footer-icon {
+  gap: 12px; /* Define valor de espaçamento. */
+} /* Encerra regra de estilo. */
+.sidebar-footer .footer-icon { /* Define estilos dos seletores. */
   /* Estiliza navegação lateral. */
-  width: 42px; /* Define largura. */
-  height: 42px; /* Define altura. */
-  flex: 0 0 42px; /* Define flex. */
-  object-fit: contain; /* Define object-fit. */
-}
-.sidebar-footer .accent-line {
+  width: 42px; /* Define valor de largura. */
+  height: 42px; /* Define valor de altura. */
+  flex: 0 0 42px; /* Define valor de flex. */
+  object-fit: contain; /* Define valor de object-fit. */
+} /* Encerra regra de estilo. */
+.sidebar-footer .accent-line { /* Define estilos dos seletores. */
   /* Estiliza navegação lateral. */
-  background: linear-gradient(
-    90deg,
-    var(--primary),
-    var(--neon-cyan)
-  ); /* Define fundo. */
-  width: 62px; /* Define largura. */
-  height: 3px; /* Define altura. */
-}
+  background: linear-gradient( /* Define fundo do componente. */
+    90deg, /* Continua configuração de estilo. */
+    var(--primary), /* Continua configuração de estilo. */
+    var(--neon-cyan) /* Continua configuração de estilo. */
+  ); /* Define valor de fundo. */
+  width: 62px; /* Define valor de largura. */
+  height: 3px; /* Define valor de altura. */
+} /* Encerra regra de estilo. */
 
-.top-header {
+.top-header { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
   background: rgba(15, 18, 27, 0.94); /* Define fundo visual. */
   border-bottom: 1px solid var(--border); /* Define borda elemento. */
   backdrop-filter: blur(16px); /* Configura propriedade visual. */
   min-height: 76px; /* Configura altura elemento. */
-}
-.search-bar input,
-.cardapio-search-box input,
-.admin-search-input {
+} /* Encerra regra de estilo. */
+.search-bar input, /* Continua configuração de estilo. */
+.cardapio-search-box input, /* Continua configuração de estilo. */
+.admin-search-input { /* Define estilos dos seletores. */
   /* Estiliza cartões visuais. */
   background: #171d29; /* Define fundo visual. */
   border-color: var(--border); /* Configura propriedade visual. */
-}
-.search-bar input:focus,
-.cardapio-search-box input:focus,
-.form-input:focus,
-.form-textarea:focus,
-.admin-search-input:focus {
+} /* Encerra regra de estilo. */
+.search-bar input:focus, /* Continua configuração de estilo. */
+.cardapio-search-box input:focus, /* Continua configuração de estilo. */
+.form-input:focus, /* Continua configuração de estilo. */
+.form-textarea:focus, /* Continua configuração de estilo. */
+.admin-search-input:focus { /* Define estilos dos seletores. */
   /* Estiliza foco teclado. */
   border-color: var(--neon-cyan); /* Configura propriedade visual. */
   box-shadow: var(--shadow-input); /* Aplica sombra visual. */
-}
-.header-icon-btn {
+} /* Encerra regra de estilo. */
+.header-icon-btn { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  border-color: var(--border); /* Define border-color. */
-  background: #1b202c; /* Define fundo. */
-}
-.header-icon-btn:hover {
+  border-color: var(--border); /* Define valor de border-color. */
+  background: #1b202c; /* Define valor de fundo. */
+} /* Encerra regra de estilo. */
+.header-icon-btn:hover { /* Define estilos dos seletores. */
   /* Estiliza interação ponteiro. */
-  background: #2a303e; /* Define fundo. */
-  border-color: var(--primary); /* Define border-color. */
-  color: var(--primary); /* Define cor. */
-}
-.badge-count {
+  background: #2a303e; /* Define valor de fundo. */
+  border-color: var(--primary); /* Define valor de border-color. */
+  color: var(--primary); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.badge-count { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  background: var(--primary); /* Define fundo. */
-  color: #1c1820; /* Define cor. */
-  box-shadow: none; /* Define sombra. */
-}
-.page-container {
+  background: var(--primary); /* Define valor de fundo. */
+  color: #1c1820; /* Define valor de cor. */
+  box-shadow: none; /* Define valor de sombra. */
+} /* Encerra regra de estilo. */
+.page-container { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  max-width: 1740px; /* Define max-width. */
-  width: 100%; /* Define largura. */
-  margin-inline: auto; /* Define margin-inline. */
-}
+  max-width: 1740px; /* Define valor de max-width. */
+  width: 100%; /* Define valor de largura. */
+  margin-inline: auto; /* Define valor de margin-inline. */
+} /* Encerra regra de estilo. */
 
-.hero-banner {
+.hero-banner { /* Define estilos dos seletores. */
   /* Estiliza destaque principal. */
   min-height: 280px; /* Configura altura elemento. */
-  background:
-    radial-gradient(
+  background: /* Define fundo do componente. */
+    radial-gradient( /* Continua configuração de estilo. */
       /* Continua seletor composto. */ circle at 64% 32%,
-      rgba(230, 174, 112, 0.09),
-      transparent 35%
-    ),
+      rgba(230, 174, 112, 0.09), /* Continua configuração de estilo. */
+      transparent 35% /* Continua configuração de estilo. */
+    ), /* Continua configuração de estilo. */
     linear-gradient(120deg, #202332 0%, #1b202d 55%, #26222d 100%); /* Define fundo visual. */
   border: 1px solid rgba(230, 174, 112, 0.2); /* Define borda elemento. */
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.21); /* Aplica sombra visual. */
   isolation: isolate; /* Configura propriedade visual. */
-}
-.hero-banner::after {
+} /* Encerra regra de estilo. */
+.hero-banner::after { /* Define estilos dos seletores. */
   /* Estiliza destaque principal. */
   content: "01 / PLAYER ONE"; /* Insere conteúdo decorativo. */
   position: absolute; /* Configura posicionamento elemento. */
@@ -283,831 +283,831 @@ body {
   border: 1px solid rgba(230, 174, 112, 0.23); /* Define borda elemento. */
   padding: 9px 13px; /* Define espaçamento interno. */
   border-radius: 7px; /* Arredonda cantos visuais. */
-}
-.hero-content {
+} /* Encerra regra de estilo. */
+.hero-content { /* Define estilos dos seletores. */
   /* Estiliza destaque principal. */
-  flex: 0 0 53%; /* Define flex. */
-  max-width: 760px; /* Define max-width. */
+  flex: 0 0 53%; /* Define valor de flex. */
+  max-width: 760px; /* Define valor de max-width. */
   padding: 18px 20px 20px 42px; /* Define espaçamento interno. */
-}
-.hero-subtitle {
+} /* Encerra regra de estilo. */
+.hero-subtitle { /* Define estilos dos seletores. */
   /* Estiliza destaque principal. */
-  color: #e7bc88; /* Define cor. */
+  color: #e7bc88; /* Define valor de cor. */
   font-weight: 800; /* Define peso tipográfico. */
-  letter-spacing: 1.9px; /* Define letter-spacing. */
+  letter-spacing: 1.9px; /* Define valor de letter-spacing. */
   font-size: 11px; /* Dimensiona texto. */
-}
-.hero-accent-line {
+} /* Encerra regra de estilo. */
+.hero-accent-line { /* Define estilos dos seletores. */
   /* Estiliza destaque principal. */
-  background: var(--primary); /* Define fundo. */
-  height: 3px; /* Define altura. */
-  width: 27px; /* Define largura. */
-}
-.hero-title {
+  background: var(--primary); /* Define valor de fundo. */
+  height: 3px; /* Define valor de altura. */
+  width: 27px; /* Define valor de largura. */
+} /* Encerra regra de estilo. */
+.hero-title { /* Define estilos dos seletores. */
   /* Estiliza destaque principal. */
   font-size: clamp(2.4rem, 3.7vw, 4.2rem); /* Dimensiona texto. */
-  letter-spacing: -0.8px; /* Define letter-spacing. */
-  line-height: 1.02; /* Define line-height. */
+  letter-spacing: -0.8px; /* Define valor de letter-spacing. */
+  line-height: 1.02; /* Define valor de line-height. */
   font-weight: 800; /* Define peso tipográfico. */
-  margin: 12px 0; /* Define margem. */
-}
-.hero-title .highlight {
+  margin: 12px 0; /* Define valor de margem. */
+} /* Encerra regra de estilo. */
+.hero-title .highlight { /* Define estilos dos seletores. */
   /* Estiliza destaque principal. */
-  color: #e6ae70; /* Define cor. */
-  max-width: 590px; /* Define max-width. */
-}
-.hero-text {
+  color: #e6ae70; /* Define valor de cor. */
+  max-width: 590px; /* Define valor de max-width. */
+} /* Encerra regra de estilo. */
+.hero-text { /* Define estilos dos seletores. */
   /* Estiliza destaque principal. */
   font-size: 15px; /* Dimensiona texto. */
-  line-height: 1.75; /* Define line-height. */
-  max-width: 500px; /* Define max-width. */
-  color: #bbc0cc; /* Define cor. */
-  margin-bottom: 18px; /* Define margin-bottom. */
-}
-.hero-image-wrapper {
+  line-height: 1.75; /* Define valor de line-height. */
+  max-width: 500px; /* Define valor de max-width. */
+  color: #bbc0cc; /* Define valor de cor. */
+  margin-bottom: 18px; /* Define valor de margin-bottom. */
+} /* Encerra regra de estilo. */
+.hero-image-wrapper { /* Define estilos dos seletores. */
   /* Estiliza destaque principal. */
-  width: 47%; /* Define largura. */
-  flex: 1 1 47%; /* Define flex. */
-  align-self: stretch; /* Define align-self. */
-  height: auto; /* Define altura. */
-  min-height: 280px; /* Define min-height. */
+  width: 47%; /* Define valor de largura. */
+  flex: 1 1 47%; /* Define valor de flex. */
+  align-self: stretch; /* Define valor de align-self. */
+  height: auto; /* Define valor de altura. */
+  min-height: 280px; /* Define valor de min-height. */
   overflow: hidden; /* Controla transbordamento. */
-}
-.hero-img {
+} /* Encerra regra de estilo. */
+.hero-img { /* Define estilos dos seletores. */
   /* Estiliza destaque principal. */
-  object-fit: cover; /* Define object-fit. */
-  object-position: center; /* Define object-position. */
-  filter: saturate(0.91); /* Define filter. */
-}
-.hero-image-wrapper::before {
+  object-fit: cover; /* Define valor de object-fit. */
+  object-position: center; /* Define valor de object-position. */
+  filter: saturate(0.91); /* Define valor de filter. */
+} /* Encerra regra de estilo. */
+.hero-image-wrapper::before { /* Define estilos dos seletores. */
   /* Estiliza destaque principal. */
-  width: 105px; /* Define largura. */
-  background: linear-gradient(
-    90deg,
-    #1d2230 0%,
-    transparent
-  ); /* Define fundo. */
-}
-.hero-image-wrapper::after {
+  width: 105px; /* Define valor de largura. */
+  background: linear-gradient( /* Define fundo do componente. */
+    90deg, /* Continua configuração de estilo. */
+    #1d2230 0%, /* Continua configuração de estilo. */
+    transparent /* Continua configuração de estilo. */
+  ); /* Define valor de fundo. */
+} /* Encerra regra de estilo. */
+.hero-image-wrapper::after { /* Define estilos dos seletores. */
   /* Estiliza destaque principal. */
-  content: ""; /* Define content. */
-  position: absolute; /* Define posição. */
-  inset: 0; /* Define inset. */
-  background: linear-gradient(
-    0deg,
-    rgba(16, 18, 27, 0.1),
-    transparent 38%
-  ); /* Define fundo. */
-  pointer-events: none; /* Define pointer-events. */
-}
+  content: ""; /* Define valor de content. */
+  position: absolute; /* Define valor de posição. */
+  inset: 0; /* Define valor de inset. */
+  background: linear-gradient( /* Define fundo do componente. */
+    0deg, /* Continua configuração de estilo. */
+    rgba(16, 18, 27, 0.1), /* Continua configuração de estilo. */
+    transparent 38% /* Continua configuração de estilo. */
+  ); /* Define valor de fundo. */
+  pointer-events: none; /* Define valor de pointer-events. */
+} /* Encerra regra de estilo. */
 
-.btn-primary,
-.btn-gamer-cyan,
-.hero-btn {
+.btn-primary, /* Continua configuração de estilo. */
+.btn-gamer-cyan, /* Continua configuração de estilo. */
+.hero-btn { /* Define estilos dos seletores. */
   /* Estiliza botão interativo. */
   background: var(--primary); /* Define fundo visual. */
   color: #171923; /* Define cor visual. */
   border: 1px solid rgba(255, 220, 171, 0.48); /* Define borda elemento. */
   box-shadow: 0 5px 18px rgba(230, 174, 112, 0.12); /* Aplica sombra visual. */
   font-weight: 800; /* Configura tipografia visual. */
-}
-.btn-primary:hover,
-.btn-gamer-cyan:hover,
-.hero-btn:hover {
+} /* Encerra regra de estilo. */
+.btn-primary:hover, /* Continua configuração de estilo. */
+.btn-gamer-cyan:hover, /* Continua configuração de estilo. */
+.hero-btn:hover { /* Define estilos dos seletores. */
   /* Estiliza interação ponteiro. */
   background: var(--primary-hover); /* Define fundo visual. */
   color: #141820; /* Define cor visual. */
   border-color: #f8d5ab; /* Configura propriedade visual. */
   box-shadow: 0 6px 24px rgba(230, 174, 112, 0.19); /* Aplica sombra visual. */
   transform: translateY(-2px); /* Transforma elemento visual. */
-}
-.btn-outline,
-.btn-secondary {
+} /* Encerra regra de estilo. */
+.btn-outline, /* Continua configuração de estilo. */
+.btn-secondary { /* Define estilos dos seletores. */
   /* Estiliza botão interativo. */
-  border-color: rgba(128, 182, 182, 0.36); /* Define border-color. */
-  color: #b6d5d5; /* Define cor. */
-}
-.btn-outline:hover,
-.btn-secondary:hover {
+  border-color: rgba(128, 182, 182, 0.36); /* Define valor de border-color. */
+  color: #b6d5d5; /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.btn-outline:hover, /* Continua configuração de estilo. */
+.btn-secondary:hover { /* Define estilos dos seletores. */
   /* Estiliza interação ponteiro. */
-  border-color: var(--neon-cyan); /* Define border-color. */
-  background: rgba(128, 182, 182, 0.1); /* Define fundo. */
-  color: #edf9f7; /* Define cor. */
-}
+  border-color: var(--neon-cyan); /* Define valor de border-color. */
+  background: rgba(128, 182, 182, 0.1); /* Define valor de fundo. */
+  color: #edf9f7; /* Define valor de cor. */
+} /* Encerra regra de estilo. */
 
-.section-title,
-.category-section-title {
+.section-title, /* Continua configuração de estilo. */
+.category-section-title { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
   font-weight: 800; /* Define peso tipográfico. */
-  letter-spacing: -0.15px; /* Define letter-spacing. */
-}
-.section-title::before {
+  letter-spacing: -0.15px; /* Define valor de letter-spacing. */
+} /* Encerra regra de estilo. */
+.section-title::before { /* Define estilos dos seletores. */
   /* Estiliza pseudoelemento visual. */
   content: ""; /* Insere conteúdo decorativo. */
-  display: inline-block; /* Define exibição. */
-  vertical-align: middle; /* Define vertical-align. */
-  width: 5px; /* Define largura. */
-  height: 23px; /* Define altura. */
+  display: inline-block; /* Define valor de exibição. */
+  vertical-align: middle; /* Define valor de vertical-align. */
+  width: 5px; /* Define valor de largura. */
+  height: 23px; /* Define valor de altura. */
   border-radius: 4px; /* Arredonda cantos visuais. */
-  background: var(--primary); /* Define fundo. */
-  margin-right: 12px; /* Define margin-right. */
-}
-.section-link {
+  background: var(--primary); /* Define valor de fundo. */
+  margin-right: 12px; /* Define valor de margin-right. */
+} /* Encerra regra de estilo. */
+.section-link { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  color: var(--neon-cyan); /* Define cor. */
-}
-.products-grid,
-.cardapio-grid {
+  color: var(--neon-cyan); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.products-grid, /* Continua configuração de estilo. */
+.cardapio-grid { /* Define estilos dos seletores. */
   /* Estiliza cartões visuais. */
-  gap: 19px; /* Define espaçamento. */
-}
-.product-card {
+  gap: 19px; /* Define valor de espaçamento. */
+} /* Encerra regra de estilo. */
+.product-card { /* Define estilos dos seletores. */
   /* Estiliza cartões visuais. */
   background: #1b202c; /* Define fundo visual. */
   border: 1px solid var(--border); /* Define borda elemento. */
   border-radius: 18px; /* Arredonda cantos visuais. */
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09); /* Aplica sombra visual. */
   overflow: hidden; /* Controla conteúdo excedente. */
-}
-.product-card:hover {
+} /* Encerra regra de estilo. */
+.product-card:hover { /* Define estilos dos seletores. */
   /* Estiliza interação ponteiro. */
-  border-color: rgba(230, 174, 112, 0.34); /* Define border-color. */
+  border-color: rgba(230, 174, 112, 0.34); /* Define valor de border-color. */
   transform: translateY(-4px); /* Aplica transformação. */
-  box-shadow: 0 22px 32px rgba(0, 0, 0, 0.16); /* Define sombra. */
-}
-.product-img-wrapper {
+  box-shadow: 0 22px 32px rgba(0, 0, 0, 0.16); /* Define valor de sombra. */
+} /* Encerra regra de estilo. */
+.product-img-wrapper { /* Define estilos dos seletores. */
   /* Estiliza imagem exibida. */
-  background: #211e27; /* Define fundo. */
-  position: relative; /* Define posição. */
+  background: #211e27; /* Define valor de fundo. */
+  position: relative; /* Define valor de posição. */
   overflow: hidden; /* Controla transbordamento. */
-}
-.products-grid .product-img-wrapper {
+} /* Encerra regra de estilo. */
+.products-grid .product-img-wrapper { /* Define estilos dos seletores. */
   /* Estiliza imagem exibida. */
-  height: 280px; /* Define altura. */
-}
-.cardapio-grid .product-img-wrapper {
+  height: 280px; /* Define valor de altura. */
+} /* Encerra regra de estilo. */
+.cardapio-grid .product-img-wrapper { /* Define estilos dos seletores. */
   /* Estiliza cartões visuais. */
-  height: 310px; /* Define altura. */
-}
-.product-img {
+  height: 310px; /* Define valor de altura. */
+} /* Encerra regra de estilo. */
+.product-img { /* Define estilos dos seletores. */
   /* Estiliza imagem exibida. */
-  object-fit: cover; /* Define object-fit. */
+  object-fit: cover; /* Define valor de object-fit. */
   transform: scale(1); /* Aplica transformação. */
-  transition: transform 0.4s ease; /* Define transição. */
-}
-.product-card:hover .product-img {
+  transition: transform 0.4s ease; /* Define valor de transição. */
+} /* Encerra regra de estilo. */
+.product-card:hover .product-img { /* Define estilos dos seletores. */
   /* Estiliza interação ponteiro. */
   transform: scale(1.045); /* Aplica transformação. */
-}
-.product-content {
+} /* Encerra regra de estilo. */
+.product-content { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
   padding: 19px 19px 20px; /* Define espaçamento interno. */
-}
-.product-title {
+} /* Encerra regra de estilo. */
+.product-title { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  color: var(--text-main); /* Define cor. */
+  color: var(--text-main); /* Define valor de cor. */
   font-size: 17px; /* Dimensiona texto. */
-}
-.product-desc {
+} /* Encerra regra de estilo. */
+.product-desc { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  color: var(--text-muted); /* Define cor. */
-  line-height: 1.62; /* Define line-height. */
-}
-.product-price {
+  color: var(--text-muted); /* Define valor de cor. */
+  line-height: 1.62; /* Define valor de line-height. */
+} /* Encerra regra de estilo. */
+.product-price { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  color: #f0bd81; /* Define cor. */
+  color: #f0bd81; /* Define valor de cor. */
   font-weight: 800; /* Define peso tipográfico. */
-  letter-spacing: 0.2px; /* Define letter-spacing. */
-}
-.qty-selector {
+  letter-spacing: 0.2px; /* Define valor de letter-spacing. */
+} /* Encerra regra de estilo. */
+.qty-selector { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  border: 1px solid var(--border); /* Define border. */
-  background: #121722; /* Define fundo. */
-}
-.qty-btn:hover {
+  border: 1px solid var(--border); /* Define valor de border. */
+  background: #121722; /* Define valor de fundo. */
+} /* Encerra regra de estilo. */
+.qty-btn:hover { /* Define estilos dos seletores. */
   /* Estiliza interação ponteiro. */
-  background: rgba(128, 182, 182, 0.12); /* Define fundo. */
-  color: var(--neon-cyan); /* Define cor. */
-}
-.btn-add-product {
+  background: rgba(128, 182, 182, 0.12); /* Define valor de fundo. */
+  color: var(--neon-cyan); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.btn-add-product { /* Define estilos dos seletores. */
   /* Estiliza botão interativo. */
-  border: 1px solid rgba(230, 174, 112, 0.34); /* Define border. */
-  color: #f1c18a; /* Define cor. */
-  background: rgba(230, 174, 112, 0.1); /* Define fundo. */
-}
-.btn-add-product:hover {
+  border: 1px solid rgba(230, 174, 112, 0.34); /* Define valor de border. */
+  color: #f1c18a; /* Define valor de cor. */
+  background: rgba(230, 174, 112, 0.1); /* Define valor de fundo. */
+} /* Encerra regra de estilo. */
+.btn-add-product:hover { /* Define estilos dos seletores. */
   /* Estiliza interação ponteiro. */
-  background: var(--primary); /* Define fundo. */
-  color: #161b24; /* Define cor. */
-  border-color: var(--primary); /* Define border-color. */
-}
-.product-badge {
+  background: var(--primary); /* Define valor de fundo. */
+  color: #161b24; /* Define valor de cor. */
+  border-color: var(--primary); /* Define valor de border-color. */
+} /* Encerra regra de estilo. */
+.product-badge { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.13); /* Define sombra. */
-}
-.badge-popular,
-.badge-new {
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.13); /* Define valor de sombra. */
+} /* Encerra regra de estilo. */
+.badge-popular, /* Continua configuração de estilo. */
+.badge-new { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  background: var(--primary); /* Define fundo. */
-  color: #201921; /* Define cor. */
-}
-.badge-available {
+  background: var(--primary); /* Define valor de fundo. */
+  color: #201921; /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.badge-available { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  background: #30443f; /* Define fundo. */
-  color: #bddfd4; /* Define cor. */
-}
+  background: #30443f; /* Define valor de fundo. */
+  color: #bddfd4; /* Define valor de cor. */
+} /* Encerra regra de estilo. */
 
-.cardapio-header h1,
-.pedido-header h1,
-.contato-header h1,
-.admin-title-area h1 {
+.cardapio-header h1, /* Continua configuração de estilo. */
+.pedido-header h1, /* Continua configuração de estilo. */
+.contato-header h1, /* Continua configuração de estilo. */
+.admin-title-area h1 { /* Define estilos dos seletores. */
   /* Estiliza cartões visuais. */
-  color: var(--text-main); /* Define cor. */
-}
-.category-pill {
+  color: var(--text-main); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.category-pill { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  background: #1a1f2c; /* Define fundo. */
-  border-color: var(--border); /* Define border-color. */
-  color: #c4c9d4; /* Define cor. */
-}
-.category-pill:hover,
-.category-pill.active {
+  background: #1a1f2c; /* Define valor de fundo. */
+  border-color: var(--border); /* Define valor de border-color. */
+  color: #c4c9d4; /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.category-pill:hover, /* Continua configuração de estilo. */
+.category-pill.active { /* Define estilos dos seletores. */
   /* Estiliza interação ponteiro. */
-  background: rgba(128, 182, 182, 0.12); /* Define fundo. */
-  border-color: rgba(128, 182, 182, 0.4); /* Define border-color. */
-  color: #daf0f0; /* Define cor. */
-}
-.menu-category-section {
+  background: rgba(128, 182, 182, 0.12); /* Define valor de fundo. */
+  border-color: rgba(128, 182, 182, 0.4); /* Define valor de border-color. */
+  color: #daf0f0; /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.menu-category-section { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  scroll-margin-top: 110px; /* Define scroll-margin-top. */
-}
-.category-section-header i {
+  scroll-margin-top: 110px; /* Define valor de scroll-margin-top. */
+} /* Encerra regra de estilo. */
+.category-section-header i { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  color: var(--primary); /* Define cor. */
-}
-.cardapio-cart-bar {
+  color: var(--primary); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.cardapio-cart-bar { /* Define estilos dos seletores. */
   /* Estiliza cartões visuais. */
   background: rgba(23, 30, 41, 0.97); /* Define fundo visual. */
-  border-color: rgba(230, 174, 112, 0.36); /* Define border-color. */
+  border-color: rgba(230, 174, 112, 0.36); /* Define valor de border-color. */
   box-shadow: 0 20px 55px rgba(0, 0, 0, 0.4); /* Aplica sombra visual. */
-  backdrop-filter: blur(16px); /* Define backdrop-filter. */
-}
-.cart-bar-badge {
+  backdrop-filter: blur(16px); /* Define valor de backdrop-filter. */
+} /* Encerra regra de estilo. */
+.cart-bar-badge { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  background: rgba(230, 174, 112, 0.12); /* Define fundo. */
-  color: var(--primary); /* Define cor. */
-}
+  background: rgba(230, 174, 112, 0.12); /* Define valor de fundo. */
+  color: var(--primary); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
 
-.dining-banner {
+.dining-banner { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  background: linear-gradient(
-    125deg,
-    #222a33,
-    #1b222d 64%,
-    #202630
+  background: linear-gradient( /* Define fundo do componente. */
+    125deg, /* Continua configuração de estilo. */
+    #222a33, /* Continua configuração de estilo. */
+    #1b222d 64%, /* Continua configuração de estilo. */
+    #202630 /* Continua configuração de estilo. */
   ); /* Define fundo visual. */
   border-color: rgba(128, 182, 182, 0.2); /* Configura propriedade visual. */
-  box-shadow: var(--shadow-card); /* Define sombra. */
-}
-.dining-icon {
+  box-shadow: var(--shadow-card); /* Define valor de sombra. */
+} /* Encerra regra de estilo. */
+.dining-icon { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  background: rgba(128, 182, 182, 0.12); /* Define fundo. */
-  border-color: rgba(128, 182, 182, 0.25); /* Define border-color. */
-  color: var(--neon-cyan); /* Define cor. */
-}
-.dining-tag {
+  background: rgba(128, 182, 182, 0.12); /* Define valor de fundo. */
+  border-color: rgba(128, 182, 182, 0.25); /* Define valor de border-color. */
+  color: var(--neon-cyan); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.dining-tag { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  color: var(--neon-cyan); /* Define cor. */
-}
-.dining-right-bg {
+  color: var(--neon-cyan); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.dining-right-bg { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  opacity: 0.22; /* Define opacidade. */
-}
+  opacity: 0.22; /* Define valor de opacidade. */
+} /* Encerra regra de estilo. */
 
-.auth-wrapper {
+.auth-wrapper { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  background: radial-gradient(
-    ellipse at 50% 0%,
-    rgba(128, 182, 182, 0.085),
-    transparent 55%
-  ); /* Define fundo. */
-}
-.auth-card,
-.auth-card-signup,
-.auth-card-recovery,
-.checkout-card,
-.order-summary-card,
-.contato-info-card,
-.sobre-card,
-.pillar-card {
+  background: radial-gradient( /* Define fundo do componente. */
+    ellipse at 50% 0%, /* Continua configuração de estilo. */
+    rgba(128, 182, 182, 0.085), /* Continua configuração de estilo. */
+    transparent 55% /* Continua configuração de estilo. */
+  ); /* Define valor de fundo. */
+} /* Encerra regra de estilo. */
+.auth-card, /* Continua configuração de estilo. */
+.auth-card-signup, /* Continua configuração de estilo. */
+.auth-card-recovery, /* Continua configuração de estilo. */
+.checkout-card, /* Continua configuração de estilo. */
+.order-summary-card, /* Continua configuração de estilo. */
+.contato-info-card, /* Continua configuração de estilo. */
+.sobre-card, /* Continua configuração de estilo. */
+.pillar-card { /* Define estilos dos seletores. */
   /* Estiliza cartões visuais. */
   background: #1a1f2b; /* Define fundo visual. */
-  border: 1px solid var(--border); /* Define border. */
-  box-shadow: var(--shadow-card); /* Define sombra. */
-}
-.auth-card,
-.auth-card-signup,
-.auth-card-recovery {
+  border: 1px solid var(--border); /* Define valor de border. */
+  box-shadow: var(--shadow-card); /* Define valor de sombra. */
+} /* Encerra regra de estilo. */
+.auth-card, /* Continua configuração de estilo. */
+.auth-card-signup, /* Continua configuração de estilo. */
+.auth-card-recovery { /* Define estilos dos seletores. */
   /* Estiliza cartões visuais. */
-  border-top: 3px solid var(--primary); /* Define border-top. */
-}
-.auth-logo-img {
+  border-top: 3px solid var(--primary); /* Define valor de border-top. */
+} /* Encerra regra de estilo. */
+.auth-logo-img { /* Define estilos dos seletores. */
   /* Estiliza imagem exibida. */
-  max-width: 155px; /* Define max-width. */
-}
-.auth-title {
+  max-width: 155px; /* Define valor de max-width. */
+} /* Encerra regra de estilo. */
+.auth-title { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  color: var(--text-main); /* Define cor. */
-}
-.form-input,
-.form-textarea,
-.form-select {
+  color: var(--text-main); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.form-input, /* Continua configuração de estilo. */
+.form-textarea, /* Continua configuração de estilo. */
+.form-select { /* Define estilos dos seletores. */
   /* Estiliza campo formulário. */
-  background: #121824; /* Define fundo. */
-  border: 1px solid var(--border); /* Define border. */
-  color: var(--text-main); /* Define cor. */
-}
-.form-label {
+  background: #121824; /* Define valor de fundo. */
+  border: 1px solid var(--border); /* Define valor de border. */
+  color: var(--text-main); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.form-label { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  color: #dce0e8; /* Define cor. */
-}
-.form-input::placeholder,
-.form-textarea::placeholder {
+  color: #dce0e8; /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.form-input::placeholder, /* Continua configuração de estilo. */
+.form-textarea::placeholder { /* Define estilos dos seletores. */
   /* Estiliza campo formulário. */
-  color: #8f97a6; /* Define cor. */
-}
-.payment-method-card {
+  color: #8f97a6; /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.payment-method-card { /* Define estilos dos seletores. */
   /* Estiliza cartões visuais. */
-  border-color: var(--border); /* Define border-color. */
-  background: #131923; /* Define fundo. */
-}
-.payment-method-card.active,
-.payment-method-card:has(input:checked) {
+  border-color: var(--border); /* Define valor de border-color. */
+  background: #131923; /* Define valor de fundo. */
+} /* Encerra regra de estilo. */
+.payment-method-card.active, /* Continua configuração de estilo. */
+.payment-method-card:has(input:checked) { /* Define estilos dos seletores. */
   /* Estiliza estado ativo. */
-  border-color: var(--primary); /* Define border-color. */
-  background: rgba(230, 174, 112, 0.095); /* Define fundo. */
-}
-.order-summary-card {
+  border-color: var(--primary); /* Define valor de border-color. */
+  background: rgba(230, 174, 112, 0.095); /* Define valor de fundo. */
+} /* Encerra regra de estilo. */
+.order-summary-card { /* Define estilos dos seletores. */
   /* Estiliza cartões visuais. */
-  border-top: 3px solid var(--primary); /* Define border-top. */
-}
-.summary-total-val {
+  border-top: 3px solid var(--primary); /* Define valor de border-top. */
+} /* Encerra regra de estilo. */
+.summary-total-val { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  color: var(--primary); /* Define cor. */
-}
-.sobre-hero {
+  color: var(--primary); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.sobre-hero { /* Define estilos dos seletores. */
   /* Estiliza destaque principal. */
-  background: linear-gradient(120deg, #212632, #1a1f2c); /* Define fundo. */
-  border: 1px solid rgba(230, 174, 112, 0.19); /* Define border. */
-}
-.sobre-tag,
-.sobre-hero h1 span {
+  background: linear-gradient(120deg, #212632, #1a1f2c); /* Define valor de fundo. */
+  border: 1px solid rgba(230, 174, 112, 0.19); /* Define valor de border. */
+} /* Encerra regra de estilo. */
+.sobre-tag, /* Continua configuração de estilo. */
+.sobre-hero h1 span { /* Define estilos dos seletores. */
   /* Estiliza destaque principal. */
-  color: var(--primary); /* Define cor. */
-}
+  color: var(--primary); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
 
-.kpi-card,
-.kanban-column,
-.admin-filters-bar,
-.admin-user-profile {
+.kpi-card, /* Continua configuração de estilo. */
+.kanban-column, /* Continua configuração de estilo. */
+.admin-filters-bar, /* Continua configuração de estilo. */
+.admin-user-profile { /* Define estilos dos seletores. */
   /* Estiliza cartões visuais. */
-  background: #1a1f2b; /* Define fundo. */
-  border-color: var(--border); /* Define border-color. */
-}
-.kpi-card:hover {
+  background: #1a1f2b; /* Define valor de fundo. */
+  border-color: var(--border); /* Define valor de border-color. */
+} /* Encerra regra de estilo. */
+.kpi-card:hover { /* Define estilos dos seletores. */
   /* Estiliza interação ponteiro. */
-  border-color: var(--border-light); /* Define border-color. */
-}
-.kpi-recebidos .kpi-icon-box {
+  border-color: var(--border-light); /* Define valor de border-color. */
+} /* Encerra regra de estilo. */
+.kpi-recebidos .kpi-icon-box { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  background: rgba(128, 182, 182, 0.11); /* Define fundo. */
-  color: var(--neon-cyan); /* Define cor. */
-  border-color: rgba(128, 182, 182, 0.27); /* Define border-color. */
-}
-.kpi-preparo .kpi-icon-box {
+  background: rgba(128, 182, 182, 0.11); /* Define valor de fundo. */
+  color: var(--neon-cyan); /* Define valor de cor. */
+  border-color: rgba(128, 182, 182, 0.27); /* Define valor de border-color. */
+} /* Encerra regra de estilo. */
+.kpi-preparo .kpi-icon-box { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  background: rgba(230, 174, 112, 0.1); /* Define fundo. */
-  color: var(--primary); /* Define cor. */
-  border-color: rgba(230, 174, 112, 0.23); /* Define border-color. */
-}
-.kpi-prontos .kpi-icon-box {
+  background: rgba(230, 174, 112, 0.1); /* Define valor de fundo. */
+  color: var(--primary); /* Define valor de cor. */
+  border-color: rgba(230, 174, 112, 0.23); /* Define valor de border-color. */
+} /* Encerra regra de estilo. */
+.kpi-prontos .kpi-icon-box { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  background: rgba(158, 186, 153, 0.12); /* Define fundo. */
-  color: var(--success); /* Define cor. */
-  border-color: rgba(158, 186, 153, 0.3); /* Define border-color. */
-}
-.admin-tab-btn.active {
+  background: rgba(158, 186, 153, 0.12); /* Define valor de fundo. */
+  color: var(--success); /* Define valor de cor. */
+  border-color: rgba(158, 186, 153, 0.3); /* Define valor de border-color. */
+} /* Encerra regra de estilo. */
+.admin-tab-btn.active { /* Define estilos dos seletores. */
   /* Estiliza estado ativo. */
-  background: var(--primary); /* Define fundo. */
-  color: #151a22; /* Define cor. */
-  border-color: var(--primary); /* Define border-color. */
-}
-.store-status-badge {
+  background: var(--primary); /* Define valor de fundo. */
+  color: #151a22; /* Define valor de cor. */
+  border-color: var(--primary); /* Define valor de border-color. */
+} /* Encerra regra de estilo. */
+.store-status-badge { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  background: rgba(158, 186, 153, 0.09); /* Define fundo. */
-  border-color: rgba(158, 186, 153, 0.29); /* Define border-color. */
-}
+  background: rgba(158, 186, 153, 0.09); /* Define valor de fundo. */
+  border-color: rgba(158, 186, 153, 0.29); /* Define valor de border-color. */
+} /* Encerra regra de estilo. */
 
-.toast-pixel {
+.toast-pixel { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
   position: fixed; /* Configura posicionamento elemento. */
-  bottom: 25px; /* Define bottom. */
-  right: 24px; /* Define right. */
-  z-index: 9999; /* Define empilhamento. */
+  bottom: 25px; /* Define valor de bottom. */
+  right: 24px; /* Define valor de right. */
+  z-index: 9999; /* Define valor de empilhamento. */
   display: flex; /* Define exibição elemento. */
   align-items: center; /* Alinha elementos. */
-  gap: 11px; /* Define espaçamento. */
+  gap: 11px; /* Define valor de espaçamento. */
   background: #26342f; /* Define fundo visual. */
-  color: #e7f4ea; /* Define cor. */
+  color: #e7f4ea; /* Define valor de cor. */
   border: 1px solid rgba(158, 186, 153, 0.42); /* Define borda elemento. */
   border-radius: 12px; /* Arredonda bordas. */
   padding: 14px 19px; /* Define espaçamento interno. */
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4); /* Define sombra. */
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4); /* Define valor de sombra. */
   max-width: min(380px, calc(100vw - 30px)); /* Configura largura elemento. */
   font-size: 14px; /* Dimensiona texto. */
   font-weight: 650; /* Define peso tipográfico. */
-}
-.cart-line {
+} /* Encerra regra de estilo. */
+.cart-line { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  display: flex; /* Define exibição. */
+  display: flex; /* Define valor de exibição. */
   align-items: center; /* Alinha elementos. */
   justify-content: space-between; /* Distribui elementos. */
-  gap: 18px; /* Define espaçamento. */
+  gap: 18px; /* Define valor de espaçamento. */
   padding: 12px 0; /* Define espaçamento interno. */
-  border-bottom: 1px solid var(--border); /* Define border-bottom. */
-}
-.cart-line:last-child {
+  border-bottom: 1px solid var(--border); /* Define valor de border-bottom. */
+} /* Encerra regra de estilo. */
+.cart-line:last-child { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  border-bottom: 0; /* Define border-bottom. */
-}
-.cart-line-info {
+  border-bottom: 0; /* Define valor de border-bottom. */
+} /* Encerra regra de estilo. */
+.cart-line-info { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  flex: 1; /* Define flex. */
-}
-.cart-line-info strong {
+  flex: 1; /* Define valor de flex. */
+} /* Encerra regra de estilo. */
+.cart-line-info strong { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  display: block; /* Define exibição. */
-  color: var(--text-main); /* Define cor. */
-}
-.cart-line-info small {
+  display: block; /* Define valor de exibição. */
+  color: var(--text-main); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.cart-line-info small { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  color: var(--text-muted); /* Define cor. */
-}
-.cart-line-actions {
+  color: var(--text-muted); /* Define valor de cor. */
+} /* Encerra regra de estilo. */
+.cart-line-actions { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  display: flex; /* Define exibição. */
+  display: flex; /* Define valor de exibição. */
   align-items: center; /* Alinha elementos. */
-  gap: 10px; /* Define espaçamento. */
-}
-.cart-line-actions button {
+  gap: 10px; /* Define valor de espaçamento. */
+} /* Encerra regra de estilo. */
+.cart-line-actions button { /* Define estilos dos seletores. */
   /* Estiliza botão interativo. */
-  background: rgba(128, 182, 182, 0.11); /* Define fundo. */
-  border: 1px solid rgba(128, 182, 182, 0.23); /* Define border. */
-  color: var(--text-main); /* Define cor. */
-  width: 32px; /* Define largura. */
-  height: 32px; /* Define altura. */
+  background: rgba(128, 182, 182, 0.11); /* Define valor de fundo. */
+  border: 1px solid rgba(128, 182, 182, 0.23); /* Define valor de border. */
+  color: var(--text-main); /* Define valor de cor. */
+  width: 32px; /* Define valor de largura. */
+  height: 32px; /* Define valor de altura. */
   border-radius: 8px; /* Arredonda bordas. */
-  cursor: pointer; /* Define cursor. */
-}
-.cart-line-actions button:hover {
+  cursor: pointer; /* Define valor de cursor. */
+} /* Encerra regra de estilo. */
+.cart-line-actions button:hover { /* Define estilos dos seletores. */
   /* Estiliza interação ponteiro. */
-  border-color: var(--primary); /* Define border-color. */
-}
-.status-note {
+  border-color: var(--primary); /* Define valor de border-color. */
+} /* Encerra regra de estilo. */
+.status-note { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  display: block; /* Define exibição. */
-  margin-top: 10px; /* Define margin-top. */
-  color: var(--text-muted); /* Define cor. */
+  display: block; /* Define valor de exibição. */
+  margin-top: 10px; /* Define valor de margin-top. */
+  color: var(--text-muted); /* Define valor de cor. */
   font-size: 12px; /* Dimensiona texto. */
-}
-.search-empty {
+} /* Encerra regra de estilo. */
+.search-empty { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
   padding: 30px; /* Define espaçamento interno. */
-  color: var(--text-muted); /* Define cor. */
-  text-align: center; /* Define text-align. */
-  border: 1px dashed var(--border); /* Define border. */
+  color: var(--text-muted); /* Define valor de cor. */
+  text-align: center; /* Define valor de text-align. */
+  border: 1px dashed var(--border); /* Define valor de border. */
   border-radius: 12px; /* Arredonda bordas. */
-}
-.skip-link {
+} /* Encerra regra de estilo. */
+.skip-link { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  position: fixed; /* Define posição. */
-  z-index: 999; /* Define empilhamento. */
-  left: 15px; /* Define left. */
-  top: -100px; /* Define top. */
+  position: fixed; /* Define valor de posição. */
+  z-index: 999; /* Define valor de empilhamento. */
+  left: 15px; /* Define valor de left. */
+  top: -100px; /* Define valor de top. */
   padding: 10px 16px; /* Define espaçamento interno. */
-  background: var(--primary); /* Define fundo. */
-  color: #12151d; /* Define cor. */
+  background: var(--primary); /* Define valor de fundo. */
+  color: #12151d; /* Define valor de cor. */
   border-radius: 7px; /* Arredonda bordas. */
-}
-.skip-link:focus {
+} /* Encerra regra de estilo. */
+.skip-link:focus { /* Define estilos dos seletores. */
   /* Estiliza foco teclado. */
-  top: 12px; /* Define top. */
-}
+  top: 12px; /* Define valor de top. */
+} /* Encerra regra de estilo. */
 
-@media (max-width: 1200px) {
+@media (max-width: 1200px) { /* Aplica estilos por resolução. */
   /* Adapta resolução visual. */
-  .hero-content {
+  .hero-content { /* Define estilos dos seletores. */
     /* Estiliza destaque principal. */
     padding: 36px 28px; /* Define espaçamento interno. */
-  }
-  .hero-title {
+  } /* Encerra regra de estilo. */
+  .hero-title { /* Define estilos dos seletores. */
     /* Estiliza destaque principal. */
     font-size: clamp(2.3rem, 4.3vw, 3.8rem); /* Dimensiona texto. */
-  }
-}
-@media (max-width: 991px) {
+  } /* Encerra regra de estilo. */
+} /* Encerra regra de estilo. */
+@media (max-width: 991px) { /* Aplica estilos por resolução. */
   /* Adapta resolução visual. */
-  .sidebar {
+  .sidebar { /* Define estilos dos seletores. */
     /* Estiliza navegação lateral. */
-    position: relative; /* Define posição. */
-    width: 100%; /* Define largura. */
-    height: auto; /* Define altura. */
+    position: relative; /* Define valor de posição. */
+    width: 100%; /* Define valor de largura. */
+    height: auto; /* Define valor de altura. */
     padding: 14px 18px; /* Define espaçamento interno. */
-  }
-  .sidebar-brand {
+  } /* Encerra regra de estilo. */
+  .sidebar-brand { /* Define estilos dos seletores. */
     /* Estiliza navegação lateral. */
     justify-content: flex-start; /* Distribui elementos. */
     padding: 0; /* Define espaçamento interno. */
-  }
-  .sidebar-brand .logo-img {
+  } /* Encerra regra de estilo. */
+  .sidebar-brand .logo-img { /* Define estilos dos seletores. */
     /* Estiliza navegação lateral. */
-    width: 120px; /* Define largura. */
-    max-height: 120px; /* Define max-height. */
-  }
-  .sidebar-nav {
+    width: 120px; /* Define valor de largura. */
+    max-height: 120px; /* Define valor de max-height. */
+  } /* Encerra regra de estilo. */
+  .sidebar-nav { /* Define estilos dos seletores. */
     /* Estiliza navegação lateral. */
-    gap: 5px; /* Define espaçamento. */
-    padding-top: 10px; /* Define padding-top. */
-  }
-  .nav-link.active {
+    gap: 5px; /* Define valor de espaçamento. */
+    padding-top: 10px; /* Define valor de padding-top. */
+  } /* Encerra regra de estilo. */
+  .nav-link.active { /* Define estilos dos seletores. */
     /* Estiliza estado ativo. */
-    border-left: 1px solid rgba(230, 174, 112, 0.5); /* Define border-left. */
-    border-bottom: 2px solid var(--primary); /* Define border-bottom. */
-  }
-  .hero-banner {
+    border-left: 1px solid rgba(230, 174, 112, 0.5); /* Define valor de border-left. */
+    border-bottom: 2px solid var(--primary); /* Define valor de border-bottom. */
+  } /* Encerra regra de estilo. */
+  .hero-banner { /* Define estilos dos seletores. */
     /* Estiliza destaque principal. */
-    flex-direction: column; /* Define flex-direction. */
-  }
-  .hero-content {
+    flex-direction: column; /* Define valor de flex-direction. */
+  } /* Encerra regra de estilo. */
+  .hero-content { /* Define estilos dos seletores. */
     /* Estiliza destaque principal. */
-    flex: 1 1 auto; /* Define flex. */
-    max-width: none; /* Define max-width. */
-    width: 100%; /* Define largura. */
+    flex: 1 1 auto; /* Define valor de flex. */
+    max-width: none; /* Define valor de max-width. */
+    width: 100%; /* Define valor de largura. */
     padding: 42px 36px 28px; /* Define espaçamento interno. */
-  }
-  .hero-image-wrapper {
+  } /* Encerra regra de estilo. */
+  .hero-image-wrapper { /* Define estilos dos seletores. */
     /* Estiliza destaque principal. */
-    width: 100%; /* Define largura. */
-    min-height: 285px; /* Define min-height. */
-    max-height: 325px; /* Define max-height. */
-  }
-  .hero-image-wrapper::before {
+    width: 100%; /* Define valor de largura. */
+    min-height: 285px; /* Define valor de min-height. */
+    max-height: 325px; /* Define valor de max-height. */
+  } /* Encerra regra de estilo. */
+  .hero-image-wrapper::before { /* Define estilos dos seletores. */
     /* Estiliza destaque principal. */
-    display: none; /* Define exibição. */
-  }
-  .hero-img {
+    display: none; /* Define valor de exibição. */
+  } /* Encerra regra de estilo. */
+  .hero-img { /* Define estilos dos seletores. */
     /* Estiliza destaque principal. */
-    object-position: center 42%; /* Define object-position. */
-  }
-  .hero-banner::after {
+    object-position: center 42%; /* Define valor de object-position. */
+  } /* Encerra regra de estilo. */
+  .hero-banner::after { /* Define estilos dos seletores. */
     /* Estiliza destaque principal. */
-    top: auto; /* Define top. */
-    bottom: 14px; /* Define bottom. */
-  }
-  .dining-right-bg {
+    top: auto; /* Define valor de top. */
+    bottom: 14px; /* Define valor de bottom. */
+  } /* Encerra regra de estilo. */
+  .dining-right-bg { /* Define estilos dos seletores. */
     /* Seleciona elementos visuais. */
-    opacity: 0.12; /* Define opacidade. */
-  }
-}
-@media (max-width: 576px) {
+    opacity: 0.12; /* Define valor de opacidade. */
+  } /* Encerra regra de estilo. */
+} /* Encerra regra de estilo. */
+@media (max-width: 576px) { /* Aplica estilos por resolução. */
   /* Adapta resolução visual. */
-  .top-header {
+  .top-header { /* Define estilos dos seletores. */
     /* Seleciona elementos visuais. */
-    min-height: 58px; /* Define min-height. */
+    min-height: 58px; /* Define valor de min-height. */
     padding: 0 14px; /* Define espaçamento interno. */
-  }
-  .sidebar {
+  } /* Encerra regra de estilo. */
+  .sidebar { /* Define estilos dos seletores. */
     /* Estiliza navegação lateral. */
     padding: 12px 14px; /* Define espaçamento interno. */
-  }
-  .sidebar-brand .logo-img {
+  } /* Encerra regra de estilo. */
+  .sidebar-brand .logo-img { /* Define estilos dos seletores. */
     /* Estiliza navegação lateral. */
-    width: 105px; /* Define largura. */
-    max-height: 105px; /* Define max-height. */
-  }
-  .page-container {
+    width: 105px; /* Define valor de largura. */
+    max-height: 105px; /* Define valor de max-height. */
+  } /* Encerra regra de estilo. */
+  .page-container { /* Define estilos dos seletores. */
     /* Seleciona elementos visuais. */
     padding: 20px 15px 40px; /* Define espaçamento interno. */
-  }
-  .hero-content {
+  } /* Encerra regra de estilo. */
+  .hero-content { /* Define estilos dos seletores. */
     /* Estiliza destaque principal. */
     padding: 34px 22px 24px; /* Define espaçamento interno. */
-  }
-  .hero-title {
+  } /* Encerra regra de estilo. */
+  .hero-title { /* Define estilos dos seletores. */
     /* Estiliza destaque principal. */
     font-size: clamp(2.15rem, 10.8vw, 3.3rem); /* Dimensiona texto. */
-    margin: 14px 0; /* Define margem. */
-  }
-  .hero-text {
+    margin: 14px 0; /* Define valor de margem. */
+  } /* Encerra regra de estilo. */
+  .hero-text { /* Define estilos dos seletores. */
     /* Estiliza destaque principal. */
     font-size: 14px; /* Dimensiona texto. */
-    line-height: 1.6; /* Define line-height. */
-  }
-  .hero-image-wrapper {
+    line-height: 1.6; /* Define valor de line-height. */
+  } /* Encerra regra de estilo. */
+  .hero-image-wrapper { /* Define estilos dos seletores. */
     /* Estiliza destaque principal. */
-    min-height: 210px; /* Define min-height. */
-    max-height: 230px; /* Define max-height. */
-  }
-  .hero-banner::after {
+    min-height: 210px; /* Define valor de min-height. */
+    max-height: 230px; /* Define valor de max-height. */
+  } /* Encerra regra de estilo. */
+  .hero-banner::after { /* Define estilos dos seletores. */
     /* Estiliza destaque principal. */
-    right: 12px; /* Define right. */
-    bottom: 12px; /* Define bottom. */
+    right: 12px; /* Define valor de right. */
+    bottom: 12px; /* Define valor de bottom. */
     font-size: 9px; /* Dimensiona texto. */
-  }
-  .products-grid,
-  .cardapio-grid {
+  } /* Encerra regra de estilo. */
+  .products-grid, /* Continua configuração de estilo. */
+  .cardapio-grid { /* Define estilos dos seletores. */
     /* Estiliza cartões visuais. */
-    gap: 17px; /* Define espaçamento. */
-  }
-  .products-grid .product-img-wrapper {
+    gap: 17px; /* Define valor de espaçamento. */
+  } /* Encerra regra de estilo. */
+  .products-grid .product-img-wrapper { /* Define estilos dos seletores. */
     /* Estiliza imagem exibida. */
-    height: 240px; /* Define altura. */
-  }
-  .cardapio-grid .product-img-wrapper {
+    height: 240px; /* Define valor de altura. */
+  } /* Encerra regra de estilo. */
+  .cardapio-grid .product-img-wrapper { /* Define estilos dos seletores. */
     /* Estiliza cartões visuais. */
-    height: 300px; /* Define altura. */
-  }
-  .product-content {
+    height: 300px; /* Define valor de altura. */
+  } /* Encerra regra de estilo. */
+  .product-content { /* Define estilos dos seletores. */
     /* Seleciona elementos visuais. */
     padding: 17px; /* Define espaçamento interno. */
-  }
-  .section-title {
+  } /* Encerra regra de estilo. */
+  .section-title { /* Define estilos dos seletores. */
     /* Seleciona elementos visuais. */
     font-size: 22px; /* Dimensiona texto. */
-  }
-  .dining-banner {
+  } /* Encerra regra de estilo. */
+  .dining-banner { /* Define estilos dos seletores. */
     /* Seleciona elementos visuais. */
-    margin-top: 34px; /* Define margin-top. */
-  }
-  .toast-pixel {
+    margin-top: 34px; /* Define valor de margin-top. */
+  } /* Encerra regra de estilo. */
+  .toast-pixel { /* Define estilos dos seletores. */
     /* Seleciona elementos visuais. */
-    right: 15px; /* Define right. */
-    bottom: 15px; /* Define bottom. */
-  }
-}
+    right: 15px; /* Define valor de right. */
+    bottom: 15px; /* Define valor de bottom. */
+  } /* Encerra regra de estilo. */
+} /* Encerra regra de estilo. */
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) { /* Aplica estilos por resolução. */
   /* Adapta resolução visual. */
-  *,
-  *::before,
-  *::after {
+  *, /* Continua configuração de estilo. */
+  *::before, /* Continua configuração de estilo. */
+  *::after { /* Define estilos dos seletores. */
     /* Estiliza pseudoelemento visual. */
-    animation-duration: 0.01ms !important; /* Define animation-duration. */
-    transition-duration: 0.01ms !important; /* Define transition-duration. */
-    scroll-behavior: auto !important; /* Define scroll-behavior. */
-  }
-}
+    animation-duration: 0.01ms !important; /* Define valor de animation-duration. */
+    transition-duration: 0.01ms !important; /* Define valor de transition-duration. */
+    scroll-behavior: auto !important; /* Define valor de scroll-behavior. */
+  } /* Encerra regra de estilo. */
+} /* Encerra regra de estilo. */
 
-.nav-link i::before,
-.header-icon-btn i::before,
-.search-bar i::before,
-.cardapio-search-box i::before,
-.dining-icon i::before {
+.nav-link i::before, /* Continua configuração de estilo. */
+.header-icon-btn i::before, /* Continua configuração de estilo. */
+.search-bar i::before, /* Continua configuração de estilo. */
+.cardapio-search-box i::before, /* Continua configuração de estilo. */
+.dining-icon i::before { /* Define estilos dos seletores. */
   /* Continua seletor composto. */
-  font-family:
-    "Segoe UI Symbol", "Arial", sans-serif !important; /* Define fonte. */
-  font-style: normal; /* Define font-style. */
+  font-family: /* Configura propriedade CSS font-family. */
+    "Segoe UI Symbol", "Arial", sans-serif !important; /* Define valor de fonte. */
+  font-style: normal; /* Define valor de font-style. */
   font-weight: 800; /* Define peso tipográfico. */
-}
-.fa-house::before {
+} /* Encerra regra de estilo. */
+.fa-house::before { /* Define estilos dos seletores. */
   /* Estiliza pseudoelemento visual. */
-  content: "⌂" !important; /* Define content. */
-}
-.fa-burger::before {
+  content: "⌂" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+.fa-burger::before { /* Define estilos dos seletores. */
   /* Estiliza pseudoelemento visual. */
-  content: "☰" !important; /* Define content. */
-}
-.fa-receipt::before {
+  content: "☰" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+.fa-receipt::before { /* Define estilos dos seletores. */
   /* Estiliza pseudoelemento visual. */
-  content: "▤" !important; /* Define content. */
-}
-.fa-circle-info::before {
+  content: "▤" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+.fa-circle-info::before { /* Define estilos dos seletores. */
   /* Estiliza pseudoelemento visual. */
-  content: "ⓘ" !important; /* Define content. */
-}
-.fa-envelope::before {
+  content: "ⓘ" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+.fa-envelope::before { /* Define estilos dos seletores. */
   /* Estiliza pseudoelemento visual. */
-  content: "✉" !important; /* Define content. */
-}
-.fa-shield-halved::before {
+  content: "✉" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+.fa-shield-halved::before { /* Define estilos dos seletores. */
   /* Estiliza pseudoelemento visual. */
-  content: "⛨" !important; /* Define content. */
-}
-.fa-cart-shopping::before,
-.fa-basket-shopping::before {
+  content: "⛨" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+.fa-cart-shopping::before, /* Continua configuração de estilo. */
+.fa-basket-shopping::before { /* Define estilos dos seletores. */
   /* Estiliza pseudoelemento visual. */
-  content: "▣" !important; /* Define content. */
-}
-.fa-user::before {
+  content: "▣" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+.fa-user::before { /* Define estilos dos seletores. */
   /* Estiliza pseudoelemento visual. */
-  content: "♙" !important; /* Define content. */
-}
-.fa-magnifying-glass::before {
+  content: "♙" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+.fa-magnifying-glass::before { /* Define estilos dos seletores. */
   /* Estiliza pseudoelemento visual. */
-  content: "⌕" !important; /* Define content. */
-}
-.fa-gamepad::before {
+  content: "⌕" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+.fa-gamepad::before { /* Define estilos dos seletores. */
   /* Estiliza pseudoelemento visual. */
-  content: "✣" !important; /* Define content. */
-}
-.fa-arrow-right::before {
+  content: "✣" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+.fa-arrow-right::before { /* Define estilos dos seletores. */
   /* Estiliza pseudoelemento visual. */
-  content: "→" !important; /* Define content. */
-}
-.fa-arrow-left::before {
+  content: "→" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+.fa-arrow-left::before { /* Define estilos dos seletores. */
   /* Estiliza pseudoelemento visual. */
-  content: "←" !important; /* Define content. */
-}
-.fa-plus::before {
+  content: "←" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+.fa-plus::before { /* Define estilos dos seletores. */
   /* Estiliza pseudoelemento visual. */
-  content: "+" !important; /* Define content. */
-}
-.fa-clock-rotate-left::before {
+  content: "+" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+.fa-clock-rotate-left::before { /* Define estilos dos seletores. */
   /* Estiliza pseudoelemento visual. */
-  content: "↶" !important; /* Define content. */
-}
-.fa-bell-concierge::before {
+  content: "↶" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+.fa-bell-concierge::before { /* Define estilos dos seletores. */
   /* Estiliza pseudoelemento visual. */
-  content: "✦" !important; /* Define content. */
-}
-.fa-fire::before,
-.fa-fire-flame-curved::before {
+  content: "✦" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+.fa-fire::before, /* Continua configuração de estilo. */
+.fa-fire-flame-curved::before { /* Define estilos dos seletores. */
   /* Estiliza pseudoelemento visual. */
-  content: "♨" !important; /* Define content. */
-}
-.fa-box-archive::before {
+  content: "♨" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+.fa-box-archive::before { /* Define estilos dos seletores. */
   /* Estiliza pseudoelemento visual. */
-  content: "▥" !important; /* Define content. */
-}
-.fa-bowl-food::before {
+  content: "▥" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+.fa-bowl-food::before { /* Define estilos dos seletores. */
   /* Estiliza pseudoelemento visual. */
-  content: "◉" !important; /* Define content. */
-}
-.fa-ice-cream::before {
+  content: "◉" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+.fa-ice-cream::before { /* Define estilos dos seletores. */
   /* Estiliza pseudoelemento visual. */
-  content: "♢" !important; /* Define content. */
-}
-.fa-wine-bottle::before {
+  content: "♢" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+.fa-wine-bottle::before { /* Define estilos dos seletores. */
   /* Estiliza pseudoelemento visual. */
-  content: "♧" !important; /* Define content. */
-}
-.fa-location-dot::before {
+  content: "♧" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+.fa-location-dot::before { /* Define estilos dos seletores. */
   /* Estiliza pseudoelemento visual. */
-  content: "⌖" !important; /* Define content. */
-}
-.fa-phone::before {
+  content: "⌖" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+.fa-phone::before { /* Define estilos dos seletores. */
   /* Estiliza pseudoelemento visual. */
-  content: "☎" !important; /* Define content. */
-}
-.fa-chair::before {
+  content: "☎" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+.fa-chair::before { /* Define estilos dos seletores. */
   /* Estiliza pseudoelemento visual. */
-  content: "▥" !important; /* Define content. */
-}
-.fa-wallet::before {
+  content: "▥" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+.fa-wallet::before { /* Define estilos dos seletores. */
   /* Estiliza pseudoelemento visual. */
-  content: "▱" !important; /* Define content. */
-}
-.fa-paper-plane::before {
+  content: "▱" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+.fa-paper-plane::before { /* Define estilos dos seletores. */
   /* Estiliza pseudoelemento visual. */
-  content: "➤" !important; /* Define content. */
-}
-.fa-lock::before,
-.fa-key::before {
+  content: "➤" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+.fa-lock::before, /* Continua configuração de estilo. */
+.fa-key::before { /* Define estilos dos seletores. */
   /* Estiliza pseudoelemento visual. */
-  content: "⚿" !important; /* Define content. */
-}
-.fa-circle-check::before {
+  content: "⚿" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
+.fa-circle-check::before { /* Define estilos dos seletores. */
   /* Estiliza pseudoelemento visual. */
-  content: "✓" !important; /* Define content. */
-}
+  content: "✓" !important; /* Define valor de content. */
+} /* Encerra regra de estilo. */
 
-[hidden] {
+[hidden] { /* Define estilos dos seletores. */
   /* Seleciona elementos visuais. */
-  display: none !important; /* Define exibição. */
-}
+  display: none !important; /* Define valor de exibição. */
+} /* Encerra regra de estilo. */
 
-@media (max-width: 576px) {
+@media (max-width: 576px) { /* Aplica estilos por resolução. */
   /* Adapta resolução visual. */
-  .cart-line {
+  .cart-line { /* Define estilos dos seletores. */
     /* Seleciona elementos visuais. */
-    flex-wrap: wrap; /* Define flex-wrap. */
-  }
-  .cart-line-info {
+    flex-wrap: wrap; /* Define valor de flex-wrap. */
+  } /* Encerra regra de estilo. */
+  .cart-line-info { /* Define estilos dos seletores. */
     /* Seleciona elementos visuais. */
-    flex-basis: 100%; /* Define flex-basis. */
-  }
-  .cart-line-actions {
+    flex-basis: 100%; /* Define valor de flex-basis. */
+  } /* Encerra regra de estilo. */
+  .cart-line-actions { /* Define estilos dos seletores. */
     /* Seleciona elementos visuais. */
-    flex: 1 1 auto; /* Define flex. */
-  }
-}
+    flex: 1 1 auto; /* Define valor de flex. */
+  } /* Encerra regra de estilo. */
+} /* Encerra regra de estilo. */
